@@ -1,6 +1,6 @@
 {
   "nom": "demo",
-  "date": "2026-11-15T02:46:48.784Z",
+  "date": "2026-11-15T03:04:29.143Z",
   "seuil": 0.85,
   "variantes": {
     "original": {
@@ -53,65 +53,83 @@
         "capture": "references/demo/silhouettes/original-bureau.png"
       }
     },
-    "a": {
+    "a2": {
       "mobile": {
         "titre": {
-          "texte": "Organisez vos tâches, seul ou en équipe.",
+          "texte": "Votre semaine en vrac, rangée en un geste.",
           "zone": {
             "x": 4,
-            "y": 18,
-            "l": 84,
-            "h": 15
+            "y": 10,
+            "l": 92,
+            "h": 7
           }
         },
         "premiereAction": {
-          "texte": "Commencer gratuitement",
+          "texte": "Trier ma semaine",
           "element": "button",
           "zone": {
-            "x": 4,
-            "y": 52,
-            "l": 58,
-            "h": 5
+            "x": 8,
+            "y": 76,
+            "l": 83,
+            "h": 6
           }
         },
-        "preuve": null,
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 4,
+            "y": 28,
+            "l": 92,
+            "h": 62
+          },
+          "partEcran": 57
+        },
         "actionsVisibles": 7,
-        "capture": "references/demo/silhouettes/a-mobile.png"
+        "capture": "references/demo/silhouettes/a2-mobile.png"
       },
       "bureau": {
         "titre": {
-          "texte": "Organisez vos tâches, seul ou en équipe.",
+          "texte": "Votre semaine en vrac, rangée en un geste.",
           "zone": {
-            "x": 13,
-            "y": 16,
-            "l": 37,
-            "h": 22
+            "x": 8,
+            "y": 11,
+            "l": 42,
+            "h": 10
           }
         },
         "premiereAction": {
-          "texte": "Commencer gratuitement",
+          "texte": "Trier ma semaine",
           "element": "button",
           "zone": {
-            "x": 13,
-            "y": 54,
-            "l": 16,
+            "x": 26,
+            "y": 69,
+            "l": 12,
             "h": 5
           }
         },
-        "preuve": null,
-        "actionsVisibles": 7,
-        "capture": "references/demo/silhouettes/a-bureau.png"
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 8,
+            "y": 23,
+            "l": 83,
+            "h": 53
+          },
+          "partEcran": 44
+        },
+        "actionsVisibles": 8,
+        "capture": "references/demo/silhouettes/a2-bureau.png"
       }
     },
-    "b": {
+    "b2": {
       "mobile": {
         "titre": {
-          "texte": "Révolutionnez votre productivité avec l'IA",
+          "texte": "Seul ou à plusieurs, chaque tâche trouve sa place.",
           "zone": {
             "x": 4,
-            "y": 17,
-            "l": 84,
-            "h": 8
+            "y": 18,
+            "l": 92,
+            "h": 17
           }
         },
         "premiereAction": {
@@ -119,64 +137,73 @@
           "element": "button",
           "zone": {
             "x": 4,
-            "y": 41,
-            "l": 59,
-            "h": 5
+            "y": 54,
+            "l": 63,
+            "h": 6
           }
         },
         "preuve": null,
-        "actionsVisibles": 7,
-        "capture": "references/demo/silhouettes/b-mobile.png"
+        "actionsVisibles": 10,
+        "capture": "references/demo/silhouettes/b2-mobile.png"
       },
       "bureau": {
         "titre": {
-          "texte": "Révolutionnez votre productivité avec l'IA",
+          "texte": "Seul ou à plusieurs, chaque tâche trouve sa place.",
           "zone": {
-            "x": 11,
+            "x": 7,
             "y": 18,
-            "l": 40,
-            "h": 14
+            "l": 71,
+            "h": 31
           }
         },
         "premiereAction": {
           "texte": "Commencer gratuitement",
           "element": "button",
           "zone": {
-            "x": 57,
-            "y": 27,
-            "l": 16,
+            "x": 7,
+            "y": 72,
+            "l": 17,
             "h": 5
           }
         },
-        "preuve": null,
-        "actionsVisibles": 7,
-        "capture": "references/demo/silhouettes/b-bureau.png"
+        "preuve": {
+          "element": "div",
+          "zone": {
+            "x": 44,
+            "y": 99,
+            "l": 50,
+            "h": 48
+          },
+          "partEcran": 24
+        },
+        "actionsVisibles": 13,
+        "capture": "references/demo/silhouettes/b2-bureau.png"
       }
     }
   },
   "paires": [
     {
-      "a": "a",
-      "b": "b",
-      "mobile": 0.59,
-      "bureau": 0.67,
+      "a": "a2",
+      "b": "b2",
+      "mobile": 0.44,
+      "bureau": 0.61,
       "axes": {
         "mobile": {
           "composition": true,
-          "hierarchie": false,
-          "preuve": false,
-          "premierGeste": false,
-          "distincts": 1
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 4
         },
         "bureau": {
           "composition": true,
-          "hierarchie": false,
-          "preuve": false,
-          "premierGeste": false,
-          "distincts": 1
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 4
         }
       },
-      "tropProches": true
+      "tropProches": false
     }
   ]
 }

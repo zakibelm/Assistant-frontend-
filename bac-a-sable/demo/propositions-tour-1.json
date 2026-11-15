@@ -1,0 +1,46 @@
+{
+  "recommandation": "Variante A, « Carnet de planification », parce qu'elle répond au brief (clair, posé, crédible, surtout pas « template SaaS ») en montrant le produit au lieu de le vanter : la liste dont les coches se dessinent dit en deux secondes ce que fait TaskFlow, et les textes réécrits ne promettent que ce que la page affirme déjà. Elle corrige les cinq défauts relevés (mobile, contraste, décor violet, pulsation et focus, balisage et labels).",
+  "variantes": [
+    {
+      "id": "a",
+      "titre": "Carnet de planification",
+      "resume": "Papier gris clair #f1f2ef, encre presque noire #1b1d1c, accent brique #b03c0d ; Literata (titre du hero seulement) et Atkinson Hyperlegible Next ; ton calme et précis ; effet fort : aperçu d'une liste du jour dont trois coches se dessinent en SVG, sans bibliothèque. Textes du hero et des fonctionnalités réécrits à partir des faits de la page.",
+      "recommandee": true
+    },
+    {
+      "id": "b",
+      "titre": "Encre bleue",
+      "resume": "Blanc froid #f5f6f8, surfaces blanches, accent bleu encre #23408e ; IBM Plex Sans et IBM Plex Mono (prix, compteurs) ; ton net et outillé ; effet fort : un tableau À faire / En cours / Fait où un ticket glisse une fois vers « Fait ». Textes d'origine conservés."
+    }
+  ],
+  "questions": [
+    {
+      "question": "Quelle direction visuelle retenir ?",
+      "options": [
+        { "id": "A", "texte": "Variante A, « Carnet de planification » (papier gris, brique, serif pour le titre)" },
+        { "id": "B", "texte": "Variante B, « Encre bleue » (blanc froid, bleu encre, IBM Plex)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le bleu sur blanc reste proche du registre SaaS que le brief veut éviter ; le papier gris et la brique donnent à TaskFlow une identité propre tout en restant sobres. Le serif est réservé au seul titre pour ne pas tomber dans le pastiche « éditorial »."
+    },
+    {
+      "question": "Puis-je réécrire les textes creux du hero et des fonctionnalités ?",
+      "options": [
+        { "id": "A", "texte": "Oui, sobrement, à partir des seuls faits de la page (tâches, IA disponible à toute heure, formule Gratuit, données protégées)" },
+        { "id": "B", "texte": "Non, garder les textes d'origine (« Révolutionnez votre productivité… », « Une vitesse incroyable… »)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Les formules d'origine (« révolutionnez », « boostez », « innovante ») sont précisément ce qui fait « page générée » ; le brief demande un ton posé et crédible. La réécriture n'ajoute aucune promesse : les tarifs, le formulaire, les boutons et le pied de page gardent leurs textes."
+    },
+    {
+      "question": "Quel effet fort garder dans le hero ?",
+      "options": [
+        { "id": "A", "texte": "Les coches qui se dessinent dans une liste de tâches (CSS + SVG, sans bibliothèque)" },
+        { "id": "B", "texte": "Le ticket qui glisse vers « Fait » dans un mini tableau (CSS seul)" },
+        { "id": "C", "texte": "Aucun effet : aperçu statique" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La coche est le geste central d'un gestionnaire de tâches, elle se lit aussi bien sur mobile (le mini tableau devient serré à 390 px), ne coûte aucun octet de bibliothèque et se réduit proprement à l'état final sous prefers-reduced-motion. Les deux effets sont interchangeables : B peut aussi aller sur la variante A."
+    }
+  ]
+}

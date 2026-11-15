@@ -1,0 +1,135 @@
+{
+  "nom": "demo",
+  "id": "a2",
+  "date": "2026-11-15T03:04:36.473Z",
+  "signature": {
+    "nom": "La semaine se range",
+    "declencheur": "toucher « Trier ma semaine »",
+    "role": "montrer en un geste ce que TaskFlow fait d'une liste notée en vrac : chaque tâche rejoint son échéance",
+    "etatFinal": "cinq tâches alignées sous Aujourd'hui (2), Demain (2) et Plus tard (1) ; compteur « 5 triées » ; le bouton propose « Remettre en vrac »"
+  },
+  "mobile": {
+    "reponseMs": 15,
+    "cls": 0,
+    "images": 40,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "bouton": "Remettre en vrac",
+      "compteur": "5 triées",
+      "groupes": [
+        "Aujourd'hui",
+        "Demain",
+        "Plus tard"
+      ],
+      "taches": [
+        {
+          "texte": "Relancer le devis de l'atelier Morel",
+          "groupe": "Aujourd'hui"
+        },
+        {
+          "texte": "Envoyer la facture de mars",
+          "groupe": "Aujourd'hui"
+        },
+        {
+          "texte": "Préparer la réunion d'équipe",
+          "groupe": "Demain"
+        },
+        {
+          "texte": "Relire la présentation de jeudi",
+          "groupe": "Demain"
+        },
+        {
+          "texte": "Ranger les fichiers du projet",
+          "groupe": "Plus tard"
+        }
+      ]
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 2,
+    "cls": 0,
+    "images": 40,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "bouton": "Remettre en vrac",
+      "compteur": "5 triées",
+      "groupes": [
+        "Aujourd'hui",
+        "Demain",
+        "Plus tard"
+      ],
+      "taches": [
+        {
+          "texte": "Relancer le devis de l'atelier Morel",
+          "groupe": "Aujourd'hui"
+        },
+        {
+          "texte": "Envoyer la facture de mars",
+          "groupe": "Aujourd'hui"
+        },
+        {
+          "texte": "Préparer la réunion d'équipe",
+          "groupe": "Demain"
+        },
+        {
+          "texte": "Relire la présentation de jeudi",
+          "groupe": "Demain"
+        },
+        {
+          "texte": "Ranger les fichiers du projet",
+          "groupe": "Plus tard"
+        }
+      ]
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 15,
+    "cls": 0,
+    "images": 40,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "bouton": "Remettre en vrac",
+      "compteur": "5 triées",
+      "groupes": [
+        "Aujourd'hui",
+        "Demain",
+        "Plus tard"
+      ],
+      "taches": [
+        {
+          "texte": "Relancer le devis de l'atelier Morel",
+          "groupe": "Aujourd'hui"
+        },
+        {
+          "texte": "Envoyer la facture de mars",
+          "groupe": "Aujourd'hui"
+        },
+        {
+          "texte": "Préparer la réunion d'équipe",
+          "groupe": "Demain"
+        },
+        {
+          "texte": "Relire la présentation de jeudi",
+          "groupe": "Demain"
+        },
+        {
+          "texte": "Ranger les fichiers du projet",
+          "groupe": "Plus tard"
+        }
+      ]
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

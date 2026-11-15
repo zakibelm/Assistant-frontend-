@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI</title>
+  <meta name="description" content="TaskFlow AI range vos tâches par échéance, seul ou en équipe. Formule Gratuit pour découvrir, Pro à 19 € par mois, Équipe à 49 € par mois.">
+  <meta name="theme-color" content="#f4f4f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete-int">
+      <a class="logo" href="#" translate="no">TaskFlow AI</a>
+      <nav class="liens" aria-label="Navigation principale">
+        <a href="#">Accueil</a>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#pricing">Tarifs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="ouverture" aria-labelledby="titre-hero">
+      <div class="conteneur">
+        <div class="intro">
+          <h1 id="titre-hero">Votre semaine en vrac, rangée en un geste.</h1>
+          <p class="chapo">TaskFlow AI classe vos tâches par échéance, seul ou en équipe, avec une IA qui travaille pour vous à toute heure. Essayez sur l'exemple ci-dessous.</p>
+        </div>
+
+        <section class="demo" data-demo data-preuve aria-labelledby="titre-demo">
+          <div class="demo-cote" aria-hidden="true">
+            <p class="cote-titre">Vues</p>
+            <ul class="vues">
+              <li class="vue vue-vrac"><span>Boîte de réception</span><b data-compte="vrac">5</b></li>
+              <li class="vue"><span>Aujourd'hui</span><b data-compte="auj">0</b></li>
+              <li class="vue"><span>Demain</span><b data-compte="dem">0</b></li>
+              <li class="vue"><span>Plus tard</span><b data-compte="tard">0</b></li>
+            </ul>
+          </div>
+
+          <div class="demo-corps">
+            <div class="demo-tete">
+              <h2 id="titre-demo">Exemple : ma semaine</h2>
+              <span class="demo-compteur" id="demo-compteur">5 en vrac</span>
+            </div>
+
+            <div class="scene" id="scene">
+              <p class="groupe" style="--y1: 0px">Aujourd'hui</p>
+              <p class="groupe" style="--y1: 124px">Demain</p>
+              <p class="groupe" style="--y1: 248px">Plus tard</p>
+              <ul class="taches" aria-label="Tâches de l'exemple">
+                <li class="tache" style="--i:0; --x0: 6px; --y0: 4px; --r0: -1.4deg; --y1: 152px"><span class="rond" aria-hidden="true"></span><span class="libelle">Préparer la réunion d'équipe</span><span class="echeance">demain</span></li>
+                <li class="tache" style="--i:1; --x0: -8px; --y0: 70px; --r0: 1.2deg; --y1: 276px"><span class="rond" aria-hidden="true"></span><span class="libelle">Ranger les fichiers du projet</span><span class="echeance">plus tard</span></li>
+                <li class="tache" data-echeance="auj" style="--i:2; --x0: 12px; --y0: 138px; --r0: -0.8deg; --y1: 28px"><span class="rond" aria-hidden="true"></span><span class="libelle">Relancer le devis de l'atelier Morel</span><span class="echeance">aujourd'hui</span></li>
+                <li class="tache" style="--i:3; --x0: -10px; --y0: 206px; --r0: 1.6deg; --y1: 200px"><span class="rond" aria-hidden="true"></span><span class="libelle">Relire la présentation de jeudi</span><span class="echeance">demain</span></li>
+                <li class="tache" data-echeance="auj" style="--i:4; --x0: 4px; --y0: 272px; --r0: -1deg; --y1: 76px"><span class="rond" aria-hidden="true"></span><span class="libelle">Envoyer la facture de mars</span><span class="echeance">aujourd'hui</span></li>
+              </ul>
+            </div>
+
+            <div class="demo-pied">
+              <button class="btn btn-demo" id="trier" type="button" aria-controls="scene">Trier ma semaine</button>
+              <p class="demo-aide" id="demo-statut" role="status" aria-live="polite">Cinq tâches notées au fil de l'eau, sans ordre.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="btn btn-plein" type="button" onclick="startTrial()">Commencer gratuitement</button>
+          <button class="btn btn-ligne" type="button" onclick="startTrial()">Essayer avec mes tâches</button>
+          <p class="actions-note">Formule Gratuit : 0&nbsp;€, pour découvrir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="titre-features">
+      <div class="conteneur">
+        <h2 id="titre-features">Ce que fait TaskFlow</h2>
+        <div class="grille-3">
+          <article class="carte entree">
+            <p class="index" aria-hidden="true">01</p>
+            <h3>Rapide</h3>
+            <p>Ajouter, trier et cocher une tâche se fait sans attendre.</p>
+          </article>
+          <article class="carte entree">
+            <p class="index" aria-hidden="true">02</p>
+            <h3>Sécurisé</h3>
+            <p>Vos données sont protégées en permanence.</p>
+          </article>
+          <article class="carte entree">
+            <p class="index" aria-hidden="true">03</p>
+            <h3>Assisté par l'IA</h3>
+            <p>Une IA qui travaille pour vous, 24&nbsp;heures sur&nbsp;24.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="titre-pricing">
+      <div class="conteneur">
+        <h2 id="titre-pricing">Tarifs</h2>
+        <div class="grille-3">
+          <article class="carte formule entree">
+            <h3>Gratuit</h3>
+            <p class="price">0&nbsp;€</p>
+            <p>Pour découvrir</p>
+            <button class="btn btn-ligne" type="button" onclick="choosePlan('free')">Choisir<span class="sr"> la formule Gratuit</span></button>
+          </article>
+          <article class="carte formule formule-pro entree">
+            <h3>Pro</h3>
+            <p class="price">19&nbsp;€<span>/mois</span></p>
+            <p>Pour les pros</p>
+            <button class="btn btn-plein" type="button" onclick="choosePlan('pro')">Choisir<span class="sr"> la formule Pro</span></button>
+          </article>
+          <article class="carte formule entree">
+            <h3>Équipe</h3>
+            <p class="price">49&nbsp;€<span>/mois</span></p>
+            <p>Pour les équipes</p>
+            <button class="btn btn-ligne" type="button" onclick="choosePlan('team')">Choisir<span class="sr"> la formule Équipe</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="titre-contact">
+      <div class="conteneur contact-int">
+        <div>
+          <h2 id="titre-contact">Contactez-nous</h2>
+          <p class="contact-note">Une question sur une formule ou sur l'essai ? Écrivez-nous.</p>
+        </div>
+        <div>
+          <form id="contact-form" onsubmit="return sendForm(event)">
+            <label for="champ-nom">Nom</label>
+            <input id="champ-nom" type="text" name="nom" placeholder="Camille Durand" autocomplete="name">
+            <label for="champ-email">Email</label>
+            <input id="champ-email" type="email" name="email" placeholder="camille@exemple.fr" autocomplete="email" spellcheck="false">
+            <label for="champ-message">Message</label>
+            <textarea id="champ-message" name="message" placeholder="Votre question…" rows="5"></textarea>
+            <button class="btn btn-plein" type="submit">Envoyer</button>
+          </form>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="conteneur">© 2026 TaskFlow AI. Tous droits réservés.</div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

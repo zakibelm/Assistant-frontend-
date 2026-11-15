@@ -61,7 +61,7 @@ h3{margin:16px 0 4px}
 <h1>demo : propositions à valider</h1>
 <p class="sous">Bac à sable : les variantes ci-dessous sont des pages réelles et cliquables, construites à partir de l'original. Rien n'est encore modifié dans <code>sorties/</code>. Faites défiler et cliquez dans chaque écran.</p>
 
-<div class="reco"><p class="titre">Recommandation de l'agent</p><p>Variante A, « Carnet de planification », parce qu'elle répond au brief (clair, posé, crédible, surtout pas « template SaaS ») en montrant le produit au lieu de le vanter : la liste dont les coches se dessinent dit en deux secondes ce que fait TaskFlow, et les textes réécrits ne promettent que ce que la page affirme déjà. Elle corrige les cinq défauts relevés (mobile, contraste, décor violet, pulsation et focus, balisage et labels).</p></div>
+<div class="reco"><p class="titre">Recommandation de l'agent</p><p>Variante A2, « Le tri d'abord », parce que le brief vise un essai gratuit chez des indépendants qui découvrent la page sur mobile : A2 met le produit dans la main dès le premier écran (un geste, et la semaine se range) au lieu de le décrire. Les boutons d'essai sont juste en dessous de la preuve. B2 est plus calme et plus mémorable par sa typographie, mais sa preuve n'arrive qu'au deuxième écran.</p></div>
 
 <div role="tablist" aria-label="Taille d'écran"><button role="tab" id="o-mobile" data-taille="mobile" aria-selected="true">Mobile <span class="dims">390 px</span></button><button role="tab" id="o-tablette" data-taille="tablette" aria-selected="false">Tablette <span class="dims">820 px</span></button><button role="tab" id="o-bureau" data-taille="bureau" aria-selected="false">Bureau <span class="dims">1440 px</span></button></div>
 <div class="grille">
@@ -78,63 +78,71 @@ h3{margin:16px 0 4px}
     </article>
     <article class="colonne recommandee">
       <header>
-        <h3>Variante A · Carnet de planification</h3>
+        <h3>Variante A2 · Le tri d'abord</h3>
         <p class="badge">Recommandée</p>
-        <p class="resume">Papier gris clair #f1f2ef, encre presque noire #1b1d1c, accent brique #b03c0d ; Literata (titre du hero seulement) et Atkinson Hyperlegible Next ; ton calme et précis ; effet fort : aperçu d'une liste du jour dont trois coches se dessinent en SVG, sans bibliothèque. Textes du hero et des fonctionnalités réécrits à partir des faits de la page.</p>
-        
-        
+        <p class="resume">La page s'ouvre sur une semaine de tâches notées en vrac et un seul bouton : « Trier ma semaine ».</p>
+        <p class="sig"><strong>Signature</strong> Les cinq tâches de travers se redressent et rejoignent leur échéance (Aujourd'hui, Demain, Plus tard), les en-têtes de groupe apparaissent, le groupe « Aujourd'hui » s'éclaire une fois.</p>
+        <p class="sig"><strong>À essayer</strong> Sur le téléphone, toucher le grand bouton « Trier ma semaine » sous la liste ; le toucher à nouveau pour remettre en vrac.</p>
       </header>
-      <div class="ecran" data-src="../../bac-a-sable/demo/a/index.html" data-image="apercu-a"></div>
-      <p class="liens"><a href="../../bac-a-sable/demo/a/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-a" target="_blank" rel="noopener">Capture pleine page</a></p>
+      <div class="ecran" data-src="../../bac-a-sable/demo/a2/index.html" data-image="apercu-a2"></div>
+      <p class="liens"><a href="../../bac-a-sable/demo/a2/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-a2" target="_blank" rel="noopener">Capture pleine page</a></p>
     </article>
     <article class="colonne">
       <header>
-        <h3>Variante B · Encre bleue</h3>
+        <h3>Variante B2 · Une pile, puis trois colonnes</h3>
         
-        <p class="resume">Blanc froid #f5f6f8, surfaces blanches, accent bleu encre #23408e ; IBM Plex Sans et IBM Plex Mono (prix, compteurs) ; ton net et outillé ; effet fort : un tableau À faire / En cours / Fait où un ticket glisse une fois vers « Fait ». Textes d'origine conservés.</p>
-        
-        
+        <p class="resume">La page se lit comme un court article : seul ou à plusieurs, la même liste de tâches change de forme.</p>
+        <p class="sig"><strong>Signature</strong> La pile de six fiches se distribue en trois colonnes (Camille, Malik, Inès), chaque fiche prend l'initiale de sa personne, et la formule conseillée passe de Pro à Équipe.</p>
+        <p class="sig"><strong>À essayer</strong> Sur le téléphone, faire défiler jusqu'au chapitre 01 et toucher « En équipe » ; « Seul » rassemble la pile.</p>
       </header>
-      <div class="ecran" data-src="../../bac-a-sable/demo/b/index.html" data-image="apercu-b"></div>
-      <p class="liens"><a href="../../bac-a-sable/demo/b/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-b" target="_blank" rel="noopener">Capture pleine page</a></p>
+      <div class="ecran" data-src="../../bac-a-sable/demo/b2/index.html" data-image="apercu-b2"></div>
+      <p class="liens"><a href="../../bac-a-sable/demo/b2/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-b2" target="_blank" rel="noopener">Capture pleine page</a></p>
     </article></div>
 <p class="note">Si un écran reste vide (page ouverte depuis le disque dans un navigateur qui bloque les cadres locaux), lancez <code>node outils/serveur.cjs demo</code> et ouvrez l'adresse affichée.</p>
 
-
-
-
+<h2>Ce qui les distingue, sans parler de couleur</h2>
+    <div class="defile"><table><thead><tr><th></th><th scope="col">A2 · Le tri d'abord</th><th scope="col">B2 · Une pile, puis trois colonnes</th></tr></thead><tbody>
+    <tr><th scope="row">Premier écran</th><td><strong>Comprendre</strong> : TaskFlow range des tâches éparses par échéance, en un geste.<br><strong>Voir</strong> : Mobile : un titre court, puis la liste en vrac de l'exemple sur 55 % de l'écran et son bouton. Bureau : titre et chapo sur une ligne, puis une fenêtre d'application (vues à gauche, liste à droite) sur toute la largeur, et les deux boutons d'essai juste dessous.<br><strong>Faire</strong> : Toucher « Trier ma semaine », puis « Commencer gratuitement » (visible sous la démonstration, sans défiler au bureau).</td><td><strong>Comprendre</strong> : TaskFlow sert aussi bien à l'indépendant qu'à la petite équipe.<br><strong>Voir</strong> : Mobile : le titre en grand sur près de la moitié de l'écran, le chapo, le bouton d'essai, puis le sommaire. Bureau : le titre sur dix colonnes, le chapo et les boutons à gauche, le sommaire numéroté en bas à droite.<br><strong>Faire</strong> : Toucher « Commencer gratuitement », ou suivre le sommaire jusqu'au chapitre 01.</td></tr>
+    <tr><th scope="row">Composition</th><td>Un bloc dominant : la fenêtre de démonstration pleine largeur, le texte réduit à une bande au-dessus. Silhouette « capture produit ».</td><td>Typographique et asymétrique : un grand bloc de texte, beaucoup d'air, un sommaire en marge ; aucune image dans le premier écran.</td></tr><tr><th scope="row">Hiérarchie</th><td>La démonstration se lit en premier ; le titre (26 px en mobile, 40 px au bureau) n'est qu'une légende.</td><td>Le titre se lit en premier, par son échelle (46 px en mobile, 96 px au bureau, graisse légère).</td></tr><tr><th scope="row">Place de la preuve</th><td>Dans le premier écran, au centre : la liste qui se range sous les yeux, compteurs des vues mis à jour.</td><td>Au chapitre 01, sous le premier écran : la pile de six tâches qui se distribue en trois colonnes, et la formule conseillée qui suit.</td></tr><tr><th scope="row">Premier geste</th><td>Un bouton de démonstration, « Trier ma semaine », pleine largeur en mobile, avant les boutons d'essai.</td><td>« Commencer gratuitement » directement sous le chapo ; la démonstration vient ensuite, au fil de la lecture.</td></tr>
+    </tbody></table></div>
+    <p class="note">Revue des silhouettes en niveaux de gris : A2/B2 4/4 axes distincts en mobile, 4/4 en bureau. <a href="silhouettes.html">Voir les silhouettes</a></p>
+<h2>Animations signature, image par image (mobile)</h2><figure class="film"><figcaption><strong>A2 · La semaine se range</strong> — geste : toucher « Trier ma semaine » · rôle : montrer en un geste ce que TaskFlow fait d'une liste notée en vrac : chaque tâche rejoint son échéance · état final : cinq tâches alignées sous Aujourd'hui (2), Demain (2) et Plus tard (1) ; compteur « 5 triées » ; le bouton propose « Remettre en vrac »</figcaption>
+      <div class="images"><img src="mouvement/a2-mobile-1-avant.png" alt="a2, avant" loading="lazy"><img src="mouvement/a2-mobile-2-pendant-25.png" alt="a2, pendant-25" loading="lazy"><img src="mouvement/a2-mobile-3-pendant-50.png" alt="a2, pendant-50" loading="lazy"><img src="mouvement/a2-mobile-4-pendant-75.png" alt="a2, pendant-75" loading="lazy"><img src="mouvement/a2-mobile-5-apres.png" alt="a2, apres" loading="lazy"></div>
+      <p class="note">✓ réponse au geste 13 ms · ✓ CLS 0 · ✓ p95 17 ms (indicatif) · ✓ mouvement réduit : même information</p></figure><figure class="film"><figcaption><strong>B2 · La pile se distribue</strong> — geste : toucher « En équipe » · rôle : faire voir la relation entre travailler seul et en équipe : la même pile de six tâches se partage en trois colonnes, une par personne, et la formule conseillée suit · état final : trois colonnes Camille · 2, Malik · 2, Inès · 2 ; chaque fiche porte l'initiale de la personne ; « Formule adaptée : Équipe, 49 € par mois »</figcaption>
+      <div class="images"><img src="mouvement/b2-mobile-1-avant.png" alt="b2, avant" loading="lazy"><img src="mouvement/b2-mobile-2-pendant-25.png" alt="b2, pendant-25" loading="lazy"><img src="mouvement/b2-mobile-3-pendant-50.png" alt="b2, pendant-50" loading="lazy"><img src="mouvement/b2-mobile-4-pendant-75.png" alt="b2, pendant-75" loading="lazy"><img src="mouvement/b2-mobile-5-apres.png" alt="b2, apres" loading="lazy"></div>
+      <p class="note">✓ réponse au geste 14 ms · ✓ CLS 0 · ✓ p95 17 ms (indicatif) · ✓ mouvement réduit : même information</p></figure>
+<h2>Références et choix</h2><h3>A2 · Le tri d'abord</h3><ul class="refs"><li><strong>DESIGN.md « Linear » (collection VoltAgent/awesome-design-md, getdesign.md/linear.app), mon choix, principes seulement</strong> — principe : La capture produit est le protagoniste de la page ; l'habillage reste minimal · où : Premier écran : la fenêtre de démonstration (data-demo) prend 55 % de l'écran mobile et toute la largeur au bureau · apport : Le produit prouve ce qu'il fait avant que le texte le dise</li><li><strong>DESIGN.md « Linear »</strong> — principe : Rythme de 4 px, rayons 8 / 12 / 16 (boutons, cartes, fenêtre), boutons non arrondis en pilule · où : style.css : --r-s, --r-m, --r-l ; .btn ; .demo · apport : Une densité d'outil de travail, crédible pour des indépendants, loin du « template SaaS »</li><li><strong>DESIGN.md « Linear »</strong> — principe : Mono réservé aux jetons de statut et aux compteurs · où : Échéances (« aujourd'hui », « demain »), compteur « 5 en vrac / 5 triées », chiffres des vues et des prix · apport : Les données se distinguent du texte courant et se comparent d'un coup d'œil (chiffres tabulaires)</li><li><strong>skill motion-design</strong> — principe : Mouvement court et décalé (40 ms par élément), courbe de sortie, amplitude réduite sur mobile · où : .tache : 520 ms au bureau, 440 ms et amplitude 0,55 sur mobile · apport : Le tri se lit comme une seule action, sans spectacle</li></ul><h3>B2 · Une pile, puis trois colonnes</h3><ul class="refs"><li><strong>DESIGN.md « Oura » (collection VoltAgent/awesome-design-md, getdesign.md/oura), mon choix, principes seulement</strong> — principe : La hiérarchie vient de l'échelle, pas de la graisse : serif léger en très grand · où : h1 en Newsreader 300, 46 px en mobile et 96 px au bureau ; h2 de chapitre en 36 / 52 px · apport : Une page posée, mémorable par sa typographie, sans effet décoratif</li><li><strong>DESIGN.md « Oura »</strong> — principe : L'espace vide comme structure : grands écarts entre chapitres · où : .chapitre : 72 px en mobile, 112 px au bureau ; colonne de texte collante à gauche · apport : On lit un chapitre à la fois ; la preuve arrive quand on y est prêt</li><li><strong>DESIGN.md « Oura »</strong> — principe : Cibles tactiles d'au moins 44 px, boutons en pilule · où : Bascule « Seul / En équipe », boutons d'essai, liens du sommaire · apport : Une démonstration agréable au pouce</li><li><strong>skill motion-design</strong> — principe : Décalage de 55 ms par fiche, courbe douce, les en-têtes n'apparaissent qu'après le mouvement · où : .fiche : 640 ms au bureau, 480 ms sur mobile · apport : Le regard suit la distribution, puis lit qui fait quoi</li></ul>
 <h2>Décisions à prendre</h2><ol class="questions">
     <li>
-      <p class="q">Quelle direction visuelle retenir ?</p>
+      <p class="q">Quelle expérience retenir ?</p>
       <ul class="options">
-        <li class="choisie"><span class="lettre">1A</span> Variante A, « Carnet de planification » (papier gris, brique, serif pour le titre) <strong>← recommandé</strong></li>
-        <li><span class="lettre">1B</span> Variante B, « Encre bleue » (blanc froid, bleu encre, IBM Plex)</li>
+        <li class="choisie"><span class="lettre">1A</span> A2, « Le tri d'abord » : la démonstration est le premier écran <strong>← recommandé</strong></li>
+        <li><span class="lettre">1B</span> B2, « Une pile, puis trois colonnes » : page éditoriale, la démonstration au chapitre 01</li>
       </ul>
-      <p class="pourquoi">Pourquoi : Le bleu sur blanc reste proche du registre SaaS que le brief veut éviter ; le papier gris et la brique donnent à TaskFlow une identité propre tout en restant sobres. Le serif est réservé au seul titre pour ne pas tomber dans le pastiche « éditorial ».</p>
+      <p class="pourquoi">Pourquoi : Le brief veut lancer un essai chez des visiteurs qui découvrent la page sur mobile : prouver d'abord, par un geste, convertit mieux qu'un titre, et les boutons d'essai sont juste sous la preuve.</p>
     </li>
     <li>
-      <p class="q">Puis-je réécrire les textes creux du hero et des fonctionnalités ?</p>
+      <p class="q">Les exemples des démonstrations (tri par échéance dans A2, répartition entre personnes dans B2) correspondent-ils à ce que fait vraiment TaskFlow ?</p>
       <ul class="options">
-        <li class="choisie"><span class="lettre">2A</span> Oui, sobrement, à partir des seuls faits de la page (tâches, IA disponible à toute heure, formule Gratuit, données protégées) <strong>← recommandé</strong></li>
-        <li><span class="lettre">2B</span> Non, garder les textes d'origine (« Révolutionnez votre productivité… », « Une vitesse incroyable… »)</li>
+        <li class="choisie"><span class="lettre">2A</span> Oui, on garde ces exemples, marqués « Exemple » <strong>← recommandé</strong></li>
+        <li><span class="lettre">2B</span> Non : je précise ce que fait le produit et l'exemple est adapté</li>
       </ul>
-      <p class="pourquoi">Pourquoi : Les formules d'origine (« révolutionnez », « boostez », « innovante ») sont précisément ce qui fait « page générée » ; le brief demande un ton posé et crédible. La réécriture n'ajoute aucune promesse : les tarifs, le formulaire, les boutons et le pied de page gardent leurs textes.</p>
+      <p class="pourquoi">Pourquoi : Le brief dit que TaskFlow « organise les tâches d'une personne ou d'une équipe » : trier par échéance et répartir entre personnes en sont les deux cas les plus simples. Les démonstrations sont marquées comme exemples et n'ajoutent ni chiffre ni promesse ; si le produit fait autre chose, l'exemple se change sans toucher à la composition.</p>
     </li>
     <li>
-      <p class="q">Quel effet fort garder dans le hero ?</p>
+      <p class="q">Le second bouton d'essai (« Voir la démo » dans l'original) lance l'essai gratuit, pas une démo : quel libellé ?</p>
       <ul class="options">
-        <li class="choisie"><span class="lettre">3A</span> Les coches qui se dessinent dans une liste de tâches (CSS + SVG, sans bibliothèque) <strong>← recommandé</strong></li>
-        <li><span class="lettre">3B</span> Le ticket qui glisse vers « Fait » dans un mini tableau (CSS seul)</li>
-        <li><span class="lettre">3C</span> Aucun effet : aperçu statique</li>
+        <li class="choisie"><span class="lettre">3A</span> Un libellé fidèle à l'action : « Essayer avec mes tâches » (A2) ou « Démarrer avec la formule Gratuit » (B2) <strong>← recommandé</strong></li>
+        <li><span class="lettre">3B</span> Garder « Voir la démo »</li>
       </ul>
-      <p class="pourquoi">Pourquoi : La coche est le geste central d'un gestionnaire de tâches, elle se lit aussi bien sur mobile (le mini tableau devient serré à 390 px), ne coûte aucun octet de bibliothèque et se réduit proprement à l'état final sous prefers-reduced-motion. Les deux effets sont interchangeables : B peut aussi aller sur la variante A.</p>
+      <p class="pourquoi">Pourquoi : La démonstration est désormais dans la page ; un bouton « Voir la démo » qui ouvre l'essai tromperait l'utilisateur (constat 10 de la revue du code). L'action, startTrial(), ne change pas.</p>
     </li></ol>
 
 <h2>Pour valider</h2>
 <pre>/refonte demo valide
     → j'applique la variante recommandée et toutes les recommandations
 
-/refonte demo valide B 1B 2B
+/refonte demo valide B2 1B 2B
     → autre variante et/ou autres options (numéro de question + lettre)
 
 /refonte demo valide + vos remarques libres

@@ -1,0 +1,165 @@
+{
+  "nom": "demo",
+  "id": "b2",
+  "date": "2026-11-15T03:04:45.944Z",
+  "signature": {
+    "nom": "La pile se distribue",
+    "declencheur": "toucher « En équipe »",
+    "role": "faire voir la relation entre travailler seul et en équipe : la même pile de six tâches se partage en trois colonnes, une par personne, et la formule conseillée suit",
+    "etatFinal": "trois colonnes Camille · 2, Malik · 2, Inès · 2 ; chaque fiche porte l'initiale de la personne ; « Formule adaptée : Équipe, 49 € par mois »"
+  },
+  "mobile": {
+    "reponseMs": 13,
+    "cls": 0,
+    "images": 52,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "mode": "équipe",
+      "colonnes": [
+        "Camille · 2",
+        "Malik · 2",
+        "Inès · 2"
+      ],
+      "fiches": [
+        {
+          "titre": "Devis de l'atelier Morel",
+          "colonne": "Camille · 2",
+          "qui": "Camille"
+        },
+        {
+          "titre": "Maquette de l'accueil",
+          "colonne": "Malik · 2",
+          "qui": "Malik"
+        },
+        {
+          "titre": "Relance du client Arnal",
+          "colonne": "Inès · 2",
+          "qui": "Inès"
+        },
+        {
+          "titre": "Facture de mars",
+          "colonne": "Camille · 2",
+          "qui": "Camille"
+        },
+        {
+          "titre": "Textes de la page tarifs",
+          "colonne": "Malik · 2",
+          "qui": "Malik"
+        },
+        {
+          "titre": "Point d'équipe de lundi",
+          "colonne": "Inès · 2",
+          "qui": "Inès"
+        }
+      ],
+      "conseil": "Équipe, 49 € par mois"
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 2,
+    "cls": 0,
+    "images": 52,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "mode": "équipe",
+      "colonnes": [
+        "Camille · 2",
+        "Malik · 2",
+        "Inès · 2"
+      ],
+      "fiches": [
+        {
+          "titre": "Devis de l'atelier Morel",
+          "colonne": "Camille · 2",
+          "qui": "Camille"
+        },
+        {
+          "titre": "Maquette de l'accueil",
+          "colonne": "Malik · 2",
+          "qui": "Malik"
+        },
+        {
+          "titre": "Relance du client Arnal",
+          "colonne": "Inès · 2",
+          "qui": "Inès"
+        },
+        {
+          "titre": "Facture de mars",
+          "colonne": "Camille · 2",
+          "qui": "Camille"
+        },
+        {
+          "titre": "Textes de la page tarifs",
+          "colonne": "Malik · 2",
+          "qui": "Malik"
+        },
+        {
+          "titre": "Point d'équipe de lundi",
+          "colonne": "Inès · 2",
+          "qui": "Inès"
+        }
+      ],
+      "conseil": "Équipe, 49 € par mois"
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 15,
+    "cls": 0,
+    "images": 52,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "mode": "équipe",
+      "colonnes": [
+        "Camille · 2",
+        "Malik · 2",
+        "Inès · 2"
+      ],
+      "fiches": [
+        {
+          "titre": "Devis de l'atelier Morel",
+          "colonne": "Camille · 2",
+          "qui": "Camille"
+        },
+        {
+          "titre": "Maquette de l'accueil",
+          "colonne": "Malik · 2",
+          "qui": "Malik"
+        },
+        {
+          "titre": "Relance du client Arnal",
+          "colonne": "Inès · 2",
+          "qui": "Inès"
+        },
+        {
+          "titre": "Facture de mars",
+          "colonne": "Camille · 2",
+          "qui": "Camille"
+        },
+        {
+          "titre": "Textes de la page tarifs",
+          "colonne": "Malik · 2",
+          "qui": "Malik"
+        },
+        {
+          "titre": "Point d'équipe de lundi",
+          "colonne": "Inès · 2",
+          "qui": "Inès"
+        }
+      ],
+      "conseil": "Équipe, 49 € par mois"
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

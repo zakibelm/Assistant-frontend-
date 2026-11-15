@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI</title>
+  <meta name="description" content="TaskFlow AI organise les tâches d'une personne ou d'une équipe. Formule Gratuit pour découvrir, Pro à 19 € par mois, Équipe à 49 € par mois.">
+  <meta name="theme-color" content="#f5efe4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="page entete-int">
+      <a class="logo" href="#" translate="no">TaskFlow AI</a>
+      <nav class="liens" aria-label="Navigation principale">
+        <a href="#">Accueil</a>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#pricing">Tarifs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="une" aria-labelledby="titre-hero">
+      <div class="page une-grille">
+        <p class="surtitre">Gestionnaire de tâches pour indépendants et petites équipes</p>
+        <h1 id="titre-hero">Seul ou à plusieurs, chaque tâche trouve sa place.</h1>
+        <div class="une-suite">
+          <p class="chapo">Une liste claire quand vous travaillez seul, une répartition lisible quand l'équipe s'agrandit, et une IA qui travaille pour vous à toute heure.</p>
+          <div class="actions">
+            <button class="btn btn-plein" type="button" onclick="startTrial()">Commencer gratuitement</button>
+            <button class="btn btn-texte" type="button" onclick="startTrial()">Démarrer avec la formule Gratuit</button>
+          </div>
+        </div>
+        <nav class="sommaire" aria-label="Sommaire">
+          <p class="sommaire-titre">Dans cette page</p>
+          <ol>
+            <li><a href="#repartition"><span>01</span>Une pile, puis trois colonnes</a></li>
+            <li><a href="#features"><span>02</span>Ce que fait TaskFlow</a></li>
+            <li><a href="#pricing"><span>03</span>Tarifs</a></li>
+            <li><a href="#contact"><span>04</span>Contact</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="chapitre repartition" id="repartition" aria-labelledby="titre-repartition">
+      <div class="page chapitre-grille">
+        <div class="chapitre-texte entree">
+          <p class="numero" aria-hidden="true">01</p>
+          <h2 id="titre-repartition">Une pile, puis trois colonnes.</h2>
+          <p>Seul, toutes les tâches reposent sur vous : TaskFlow les garde en une seule liste. Quand l'équipe arrive, la même liste se partage, et chacun voit ce qui lui revient.</p>
+          <p class="exemple-note">Exemple : six tâches d'une petite agence.</p>
+        </div>
+
+        <div class="atelier" data-demo data-preuve>
+          <div class="bascule" role="group" aria-label="Mode de travail de l'exemple">
+            <button class="bascule-btn" id="mode-seul" type="button" aria-pressed="true">Seul</button>
+            <button class="bascule-btn" id="mode-equipe" type="button" aria-pressed="false">En équipe</button>
+          </div>
+
+          <div class="plateau" id="plateau">
+            <p class="tete-col tete-seul">Vous · 6 tâches</p>
+            <p class="tete-col tete-equipe" style="--c:0">Camille · 2</p>
+            <p class="tete-col tete-equipe" style="--c:1">Malik · 2</p>
+            <p class="tete-col tete-equipe" style="--c:2">Inès · 2</p>
+            <ul class="fiches" aria-label="Tâches de l'exemple">
+              <li class="fiche" style="--i:0; --c:0; --k:0; --r:-1.5deg"><span class="fiche-titre">Devis de l'atelier Morel</span><span class="qui" aria-hidden="true"><b class="qui-seul">V</b><b class="qui-equipe">C</b></span><span class="sr qui-texte">Vous</span></li>
+              <li class="fiche" style="--i:1; --c:1; --k:0; --r:1deg"><span class="fiche-titre">Maquette de l'accueil</span><span class="qui" aria-hidden="true"><b class="qui-seul">V</b><b class="qui-equipe">M</b></span><span class="sr qui-texte">Vous</span></li>
+              <li class="fiche" style="--i:2; --c:2; --k:0; --r:-.8deg"><span class="fiche-titre">Relance du client Arnal</span><span class="qui" aria-hidden="true"><b class="qui-seul">V</b><b class="qui-equipe">I</b></span><span class="sr qui-texte">Vous</span></li>
+              <li class="fiche" style="--i:3; --c:0; --k:1; --r:1.4deg"><span class="fiche-titre">Facture de mars</span><span class="qui" aria-hidden="true"><b class="qui-seul">V</b><b class="qui-equipe">C</b></span><span class="sr qui-texte">Vous</span></li>
+              <li class="fiche" style="--i:4; --c:1; --k:1; --r:-1deg"><span class="fiche-titre">Textes de la page tarifs</span><span class="qui" aria-hidden="true"><b class="qui-seul">V</b><b class="qui-equipe">M</b></span><span class="sr qui-texte">Vous</span></li>
+              <li class="fiche" style="--i:5; --c:2; --k:1; --r:.6deg"><span class="fiche-titre">Point d'équipe de lundi</span><span class="qui" aria-hidden="true"><b class="qui-seul">V</b><b class="qui-equipe">I</b></span><span class="sr qui-texte">Vous</span></li>
+            </ul>
+            <p class="legende legende-seul">Une seule pile : tout repose sur vous.</p>
+            <p class="legende legende-equipe">Trois colonnes : chacun voit ce qui lui revient.</p>
+          </div>
+
+          <p class="formule-conseil" role="status" aria-live="polite">Formule adaptée : <a href="#pricing" id="conseil">Pro, 19&nbsp;€ par mois</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre" id="features" aria-labelledby="titre-features">
+      <div class="page chapitre-grille">
+        <div class="chapitre-texte entree">
+          <p class="numero" aria-hidden="true">02</p>
+          <h2 id="titre-features">Ce que fait TaskFlow</h2>
+        </div>
+        <dl class="qualites">
+          <div class="entree"><dt>Rapide</dt><dd>Ajouter, trier et cocher une tâche se fait sans attendre.</dd></div>
+          <div class="entree"><dt>Sécurisé</dt><dd>Vos données sont protégées en permanence.</dd></div>
+          <div class="entree"><dt>Assisté par l'IA</dt><dd>Une IA qui travaille pour vous, 24&nbsp;heures sur&nbsp;24.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="chapitre" id="pricing" aria-labelledby="titre-pricing">
+      <div class="page chapitre-grille">
+        <div class="chapitre-texte entree">
+          <p class="numero" aria-hidden="true">03</p>
+          <h2 id="titre-pricing">Tarifs</h2>
+        </div>
+        <ul class="tarifs">
+          <li class="tarif entree" data-formule="free">
+            <h3>Gratuit</h3>
+            <p class="tarif-pour">Pour découvrir</p>
+            <p class="price">0&nbsp;€</p>
+            <button class="btn btn-ligne" type="button" onclick="choosePlan('free')">Choisir<span class="sr"> la formule Gratuit</span></button>
+          </li>
+          <li class="tarif tarif-pro entree" data-formule="pro">
+            <h3>Pro</h3>
+            <p class="tarif-pour">Pour les pros</p>
+            <p class="price">19&nbsp;€<span>/mois</span></p>
+            <button class="btn btn-plein" type="button" onclick="choosePlan('pro')">Choisir<span class="sr"> la formule Pro</span></button>
+          </li>
+          <li class="tarif entree" data-formule="team">
+            <h3>Équipe</h3>
+            <p class="tarif-pour">Pour les équipes</p>
+            <p class="price">49&nbsp;€<span>/mois</span></p>
+            <button class="btn btn-ligne" type="button" onclick="choosePlan('team')">Choisir<span class="sr"> la formule Équipe</span></button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapitre" id="contact" aria-labelledby="titre-contact">
+      <div class="page chapitre-grille">
+        <div class="chapitre-texte entree">
+          <p class="numero" aria-hidden="true">04</p>
+          <h2 id="titre-contact">Contactez-nous</h2>
+          <p>Une question sur une formule ou sur l'essai ? Écrivez-nous.</p>
+        </div>
+        <div>
+          <form id="contact-form" onsubmit="return sendForm(event)">
+            <label for="champ-nom">Nom</label>
+            <input id="champ-nom" type="text" name="nom" placeholder="Camille Durand" autocomplete="name">
+            <label for="champ-email">Email</label>
+            <input id="champ-email" type="email" name="email" placeholder="camille@exemple.fr" autocomplete="email" spellcheck="false">
+            <label for="champ-message">Message</label>
+            <textarea id="champ-message" name="message" placeholder="Votre question…" rows="5"></textarea>
+            <button class="btn btn-plein" type="submit">Envoyer</button>
+          </form>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page">© 2026 TaskFlow AI. Tous droits réservés.</div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
