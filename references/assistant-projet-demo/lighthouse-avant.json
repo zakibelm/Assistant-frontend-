@@ -1,0 +1,38 @@
+{
+  "nom": "assistant-projet-demo",
+  "etat": "avant",
+  "date": "2026-11-15T04:26:11.214Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 96,
+        "accessibilite": 89,
+        "bonnesPratiques": 86,
+        "seo": 90
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "`<html>` element does not have a `[lang]` attribute",
+        "Page lacks the HTML doctype, thus triggering quirks-mode",
+        "Document does not have a meta description",
+        "Document doesn't use legible font sizes"
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 89,
+        "bonnesPratiques": 89,
+        "seo": 90
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "`<html>` element does not have a `[lang]` attribute",
+        "Page lacks the HTML doctype, thus triggering quirks-mode",
+        "Document does not have a meta description"
+      ]
+    }
+  }
+}
