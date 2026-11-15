@@ -1,7 +1,19 @@
 /* TaskFlow AI : carnet de planification. */
 
-/* ---------- Typographie ---------- */
+/* ---------- Couleurs ---------- */
 :root {
+  --fond: #f1f2ef;        /* papier gris */
+  --surface: #fafaf8;     /* feuille */
+  --texte: #1b1d1c;       /* encre */
+  --secondaire: #50565a;  /* texte secondaire */
+  --attenue: #656b6e;     /* mentions, tâches faites */
+  --accent: #b03c0d;      /* brique : actions, coches */
+  --accent-fort: #8c300a; /* brique au survol */
+  --trait: #dcdfdc;       /* filets décoratifs */
+  --bord-champ: #80878a;  /* bords des champs et boutons secondaires (3:1) */
+  --sur-accent: #ffffff;
+
+/* ---------- Typographie ---------- */
   --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Literata", Georgia, "Times New Roman", serif;
 
@@ -41,13 +53,19 @@ body {
   font-family: var(--sans);
   font-size: var(--t-texte);
   line-height: 1.6;
-  background: #f2f2f2;
-  color: #1b1b1b;
+  background: var(--fond);
+  color: var(--texte);
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 { margin: 0; line-height: 1.15; font-weight: 600; text-wrap: balance; }
 p { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 
 .conteneur {
   width: 100%;
@@ -61,13 +79,14 @@ p { margin: 0; }
   left: var(--e-4);
   top: calc(-1 * var(--e-12));
   padding: var(--e-2) var(--e-3);
-  background: #1b1b1b;
-  color: #fff;
+  background: var(--texte);
+  color: var(--surface);
   z-index: 10;
 }
 .evitement:focus { top: var(--e-2); }
 
 /* En-tête */
+.navbar { background: var(--fond); border-bottom: 1px solid var(--trait); }
 .navbar-int {
   display: flex;
   flex-wrap: wrap;
@@ -81,11 +100,12 @@ p { margin: 0; }
   font-weight: 600;
   font-size: var(--t-chapo);
   letter-spacing: -0.01em;
-  color: inherit;
+  color: var(--texte);
   text-decoration: none;
 }
 .links { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-5); }
-.links a { font-size: var(--t-lien); padding: var(--e-1) 0; color: #555; }
+.links a { font-size: var(--t-lien); padding: var(--e-1) 0; color: var(--secondaire); text-decoration: none; }
+.links a:hover { color: var(--texte); text-decoration: underline; text-underline-offset: 4px; }
 
 /* Hero */
 .hero { padding: var(--e-12) 0 var(--e-16); }
@@ -102,7 +122,7 @@ p { margin: 0; }
   margin-top: var(--e-5);
   font-size: var(--t-chapo);
   max-width: 46ch;
-  color: #555;
+  color: var(--secondaire);
 }
 .actions { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-8); }
 
@@ -114,8 +134,18 @@ p { margin: 0; }
   padding: var(--e-3) var(--e-5);
   min-height: 44px;
   border-radius: var(--rayon);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--sur-accent);
   cursor: pointer;
 }
+.btn:hover { background: var(--accent-fort); border-color: var(--accent-fort); }
+.btn-outline {
+  background: transparent;
+  color: var(--texte);
+  border-color: var(--bord-champ);
+}
+.btn-outline:hover { background: var(--surface); border-color: var(--texte); color: var(--texte); }
 
 /* Aperçu : liste de tâches */
 .apercu {
@@ -123,34 +153,48 @@ p { margin: 0; }
   width: 100%;
   padding: var(--e-5);
   border-radius: var(--rayon-carte);
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  box-shadow: 0 1px 0 var(--trait), 0 12px 32px -20px rgba(27, 29, 28, 0.25);
 }
-.apercu-tete { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--e-3); }
+.apercu-tete { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--e-3); border-bottom: 1px solid var(--trait); }
 .apercu-titre { font-weight: 600; }
-.apercu-compte { font-size: var(--t-petit); font-variant-numeric: tabular-nums; }
+.apercu-compte { font-size: var(--t-petit); color: var(--attenue); font-variant-numeric: tabular-nums; }
 .taches { list-style: none; margin: 0; padding: 0; }
-.tache { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) 0; }
-.case { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.tache.fait span { text-decoration: line-through; }
+.tache { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) 0; border-bottom: 1px solid var(--trait); }
+.tache:last-child { border-bottom: 0; }
+.case { width: 20px; height: 20px; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.case rect { stroke: var(--bord-champ); stroke-width: 1.5; }
+.case path { stroke: var(--accent); stroke-width: 2.25; }
+.tache.fait rect { stroke: var(--accent); }
+.tache.fait span { color: var(--attenue); text-decoration: line-through; text-decoration-color: var(--bord-champ); }
 
 /* Sections */
 h2 { font-size: var(--t-h2); letter-spacing: -0.015em; margin-bottom: var(--e-8); }
 h3 { font-size: var(--t-h3); }
-.features, .pricing, .contact { padding: var(--e-16) 0; }
+.features, .pricing, .contact { padding: var(--e-16) 0; border-top: 1px solid var(--trait); }
 
 .cards { display: grid; gap: var(--e-4); }
-.card { padding: var(--e-6); border-radius: var(--rayon-carte); }
-.card p { margin-top: var(--e-2); }
-.cards-features .card { padding: var(--e-4) 0 0; border-radius: 0; }
+.card {
+  padding: var(--e-6);
+  border-radius: var(--rayon-carte);
+  background: var(--surface);
+  border: 1px solid var(--trait);
+}
+.card p { margin-top: var(--e-2); color: var(--secondaire); }
+.cards-features .card { padding: var(--e-4) 0 0; border-radius: 0; background: transparent; border: 0; border-top: 2px solid var(--texte); }
 .cards-prix .card { display: flex; flex-direction: column; }
 .cards-prix .btn { align-self: flex-start; margin-top: var(--e-6); }
 .card .price {
   font-size: var(--t-prix);
   font-weight: 600;
+  color: var(--texte);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   margin-top: var(--e-3);
 }
-.price span { font-size: var(--t-texte); font-weight: 400; letter-spacing: 0; }
+.price span { font-size: var(--t-texte); font-weight: 400; color: var(--attenue); letter-spacing: 0; }
+.popular { border: 2px solid var(--accent); }
 
 /* Contact */
 .contact-int { max-width: 560px; }
@@ -163,12 +207,17 @@ input, textarea {
   padding: var(--e-3) var(--e-4);
   min-height: 44px;
   border-radius: var(--rayon);
+  border: 1px solid var(--bord-champ);
+  background: var(--surface);
+  color: var(--texte);
 }
+input::placeholder, textarea::placeholder { color: var(--attenue); }
+input:focus-visible, textarea:focus-visible { outline-offset: 1px; border-color: var(--accent); }
 textarea { resize: vertical; }
 form .btn { justify-self: start; margin-top: var(--e-5); }
-#form-status { margin-top: var(--e-4); min-height: 1.6em; font-weight: 500; }
+#form-status { margin-top: var(--e-4); min-height: 1.6em; font-weight: 500; color: var(--texte); }
 
-.footer { padding: var(--e-6) var(--gouttiere); text-align: center; font-size: var(--t-petit); }
+.footer { padding: var(--e-6) var(--gouttiere); text-align: center; font-size: var(--t-petit); color: var(--attenue); border-top: 1px solid var(--trait); }
 
 /* Tablette */
 @media (min-width: 720px) {
