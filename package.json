@@ -17,7 +17,8 @@
     "preuve": "node outils/preuve-regressions.cjs",
     "silhouettes": "node outils/silhouettes.cjs",
     "mouvement": "node outils/mouvement.cjs",
-    "publier": "node outils/publier.cjs"
+    "publier": "node outils/publier.cjs",
+    "motion": "node outils/motion-lint.cjs"
   },
   "devDependencies": {
     "lighthouse": "12.8.2",

@@ -30,6 +30,7 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
 1. Lance l'agent **`expert-frontend`** avec cette consigne : « Phase AUDIT sur `entrees/<nom>/`. Applique les étapes a) et b) de ta méthode : mesures d'avant (captures, Lighthouse, scénario avec attentes), revue du code selon les Web Interface Guidelines avec constats `fichier:ligne` rejoués dans le navigateur, audit, puis le bac à sable (étapes 4.1 à 4.5 : deux expériences conçues avant d'être codées, distinctes sur au moins 3 axes dont la composition, une animation signature chacune, revue sur le rendu réel). Arrête-toi à c) et rends le rapport avec la section de validation au format exact. »
 2. **Vérifie toi-même, sans croire le rapport sur parole** :
    - `node outils/silhouettes.cjs <nom>` : aucune paire « trop proche » ;
+   - `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` pour chaque variante : une page statique est refusée ;
    - `node outils/mouvement.cjs <nom> <id>` pour chaque variante : réponse, stabilité, mouvement réduit et absence d'erreur au vert ;
    - `references/<nom>/apercu.html` existe, et chaque variante de `propositions.json` a `concept`, `premierEcran`, `axes`, `references`, `signature` et `geste` ;
    - chaque question du rapport a une option recommandée.

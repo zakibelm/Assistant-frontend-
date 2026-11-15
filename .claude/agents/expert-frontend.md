@@ -68,6 +68,8 @@ Rends un rapport qui contient :
    - `references` : pour chaque référence (DESIGN.md du brief, site, principe d'un skill), `{ source, principe, ou, apport }` — le principe repris, l'endroit exact où il est visible dans la variante, ce qu'il apporte ;
    - **Aplats d'abord** : chaque variante tient debout en aplats et par sa composition. Si tu proposes un dégradé, `degrade: { role, ou }` explique le rôle qu'il joue, et tu fournis une version en aplats de cette variante pour comparaison (`bac-a-sable/<nom>/<id>-aplats/`, ajoutée à `variantes` avec `"comparaisonDe": "<id>"`).
 
+   **Mouvement : applique le skill `motion-site`** (lis `.claude/skills/motion-site/SKILL.md` avant de coder). Une variante qui ne bouge pas est refusée : GSAP 3.13 (gratuit, plugins inclus : ScrollTrigger, SplitText, Flip, Draggable…), Lenis sur ordinateur, entrée chorégraphiée du premier écran, sections dévoilées au défilement, au moins un moment épinglé/scrubé ou un geste animé, micro-interactions partout où l'on touche. `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` doit passer.
+
    **4.2 Une animation signature par variante, différente dans A et B, propre au produit.** Un aperçu qui réagit à une action, un scénario qui se déroule à mesure que l'utilisateur avance, une transition qui révèle une relation que l'écran statique explique mal… Décris-la dans `bac-a-sable/<nom>/<id>/signature.cjs` (format en tête de `outils/mouvement.cjs`) : `declencheur` (le geste), `role` (ce qu'elle explique), `etatFinal` (ce qui reste à l'écran), `cible`, `jouer(page)` et `lireEtat(page)`. Dans `propositions.json`, chaque variante a aussi `signature` (une phrase) et `geste` (comment l'essayer, en une phrase, sur téléphone).
    - **Moteur** : celui déjà présent dans le projet (GSAP, Motion…) quand il convient ; sinon CSS, Web Animations API ou une bibliothèque de la boîte à effets, installée selon les règles.
    - **Mobile** : chorégraphie adaptée (amplitudes plus courtes, déclenchée au toucher ou au défilement, jamais au survol seul), cibles d'au moins 44 px.
@@ -80,6 +82,7 @@ Rends un rapport qui contient :
 
    **4.5 Revue sur le rendu réel, puis corrections.** Dans cet ordre, et recommence tant qu'un point échoue :
    - **Composition** : `node outils/silhouettes.cjs <nom>` compare les premiers écrans A/B en niveaux de gris (mobile et bureau) et sur les 4 axes. S'il signale « trop proches » (moins de 3 axes distincts, ou même composition), retravaille la variante la moins distinctive. Regarde toi-même `references/<nom>/silhouettes.html`.
+   - **Vie et performance** : `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` (moteur, défilement, moment épinglé ou geste, transform/opacity seulement, mouvement réduit).
    - **Mouvement** : `node outils/mouvement.cjs <nom> <id>` pour chaque variante rejoue l'animation signature en mobile tactile, en bureau et en mouvement réduit, et filme avant, pendant (25, 50, 75 %) et après. Regarde les images. Corrige toute réponse au geste > 100 ms, tout décalage de mise en page (CLS > 0,02), tout texte illisible pendant l'animation, toute animation qui gêne une action, et toute perte d'information en mouvement réduit.
    - **Finition** : espacements et alignements (grille de 4 px), états survol / focus / actif / désactivé, clavier et focus (`node outils/interactions.cjs` sur la variante via `--url`), puis `node outils/logique.cjs <nom> --url-apres <url de la variante>` (attentes et parcours métier) et `node outils/approbation.cjs verifier <nom>` s'il existe une approbation (intégrité des entrées et des variantes approuvées).
    - Enfin `node outils/apercu.cjs <nom>` : captures et contrôles de chaque variante, et page de décision `references/<nom>/apercu.html`.
@@ -125,7 +128,7 @@ Copie ensuite `entrees/<nom>/` vers `sorties/<nom>/`, sans `BRIEF.md` (l'origina
 1. **Hiérarchie et typographie** : titres, échelle, graisses, longueur de ligne, ordre de lecture.
 2. **Espacement** : grille de 4 px, rythme vertical, marges, alignements.
 3. **Couleurs** : palette validée, états (survol, focus, désactivé), contraste.
-4. **Mouvement** : lis d'abord `.claude/skills/motion-design/SKILL.md`. Puis l'effet signature, les entrées au défilement, les micro-interactions (survol, focus, appui), les transitions d'état, les vidéos, et `prefers-reduced-motion`. Voir la règle « Une page vivante ».
+4. **Mouvement** : lis d'abord `.claude/skills/motion-site/SKILL.md` (outils et règles) et `.claude/skills/motion-design/SKILL.md` (durées, courbes, chorégraphie). `node outils/motion-lint.cjs sorties/<nom>` doit passer. Puis l'effet signature, les entrées au défilement, les micro-interactions (survol, focus, appui), les transitions d'état, les vidéos, et `prefers-reduced-motion`. Voir la règle « Une page vivante ».
 
 Avant la première passe, vérifie l'approbation : `node outils/approbation.cjs verifier <nom>`. Si elle est invalide (variante modifiée après validation), arrête-toi et signale-le.
 
@@ -164,8 +167,11 @@ Après **chaque** passe, lance `node outils/logique.cjs <nom>` : si la logique a
 
 | Bibliothèque | Paquet npm | Pour quoi |
 | --- | --- | --- |
+| [greensock/GSAP](https://gsap.com) 3.13+ | `gsap` (+ `@gsap/react`) | **moteur par défaut**, gratuit plugins inclus : ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin, CustomEase (recettes : skill `motion-site`) |
+| [darkroomengineering/lenis](https://lenis.dev) | `lenis` | défilement fluide sur ordinateur, branché sur ScrollTrigger |
+| [React Bits](https://reactbits.dev) | via `npx shadcn@latest add @react-bits/<Composant>-TS-TW` | textes et arrière-plans animés, **React seulement** ; licence MIT + Commons Clause (ne pas revendre les composants) |
+| [21st.dev](https://21st.dev) | commande shadcn indiquée sur chaque composant | designs prêts avec leur prompt : référence de principe, ou composant React après lecture du code et de sa licence |
 | [motiondivision/motion](https://github.com/motiondivision/motion) | `motion` | animations d'interface, entrées, gestes, défilement (JS ou React) |
-| [greensock/GSAP](https://github.com/greensock/GSAP) | `gsap` | timelines précises, défilement orchestré, SVG |
 | [juliangarnier/anime](https://github.com/juliangarnier/anime) | `animejs` | animations légères de valeurs, SVG, décalages |
 | [ruucm/shadergradient](https://github.com/ruucm/shadergradient) | `@shadergradient/react` | fond en dégradé animé par shader |
 | [dashersw/liquid-glass-js](https://github.com/dashersw/liquid-glass-js) | voir son README | effet de verre liquide sur un élément |

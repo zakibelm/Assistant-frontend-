@@ -52,6 +52,8 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
         ├── hallmark/            audit et refonte de pages
         ├── impeccable/          critique de design et détecteur
         ├── motion-design/       principes de mouvement (LottieFiles)
+        ├── motion-site/         GSAP, ScrollTrigger, SplitText, Lenis, React Bits, 21st.dev + règles vérifiées
+        ├── web-design-guidelines/  revue du code selon les règles de Vercel
         └── unslop/              retirer l'aspect « généré par IA »
 ```
 
