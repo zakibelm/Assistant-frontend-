@@ -35,7 +35,9 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 | `npm run preuve <nom>` | Injecte les régressions de `tests/<nom>/regressions.cjs` dans des copies jetables : chacune doit être bloquée. |
 | `npm run approbation verifier <nom>` | La variante validée et les sources de l'entrée n'ont pas changé depuis la validation. |
 | `npm run decision verifier <nom>` | Une décision « ship » existe et porte sur ce livrable exact et cette approbation. |
-| `npm run ci` | Tout ce qui précède, pour chaque interface de `tests/`. |
+| `npm run silhouettes <nom>` | Compare les premiers écrans des variantes en niveaux de gris sur 4 axes (composition, hiérarchie, preuve, premier geste) : au moins 3 distincts, dont la composition. |
+| `npm run mouvement <nom> <id>` | Rejoue l'animation signature d'une variante (mobile tactile, bureau, mouvement réduit) : images avant/pendant/après, réponse au geste, décalages, information conservée. |
+| `npm run ci` | Tout ce qui précède (hors bac à sable), pour chaque interface de `tests/`. |
 
 **Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit et publie captures, rapports et pages de comparaison en artefact du commit.
 

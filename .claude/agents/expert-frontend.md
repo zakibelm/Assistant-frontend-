@@ -33,6 +33,8 @@ Tu es en général lancé par le skill `/refonte`, qui t'indique la phase : **AU
 
 Lis `entrees/<nom>/BRIEF.md` s'il existe : public, marque, contraintes, ce qu'il ne faut pas toucher, droit de réécrire les textes. S'il n'existe pas, note tes hypothèses dans l'audit.
 
+**DESIGN.md de référence** (facultatif, rubrique du brief) : un fichier local, ou une entrée de la collection [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). Lis-le en entier avant de concevoir les variantes. N'en reprends que les principes pertinents pour ce produit (densité, échelle typographique, rythme d'espacement, rayon, traitement des données, ton du mouvement) ; ne copie jamais une marque, ses couleurs ou ses logos. Chaque principe repris est noté dans `propositions.json` (`references`) : le principe, l'endroit où il est visible, ce qu'il apporte.
+
 Lis les fichiers reçus : `package.json`, fichiers de config (Vite, Next, Astro, Tailwind…), extensions, imports. Note la stack exacte (ex. « HTML + CSS statique, sans build », « React 18 + Vite + Tailwind 3 »). La refonte reste dans cette stack : pas de migration, pas de nouveau framework, pas de réécriture en Tailwind d'un projet en CSS pur, ni l'inverse.
 
 ## b) Mesurer et auditer sans rien modifier
@@ -43,7 +45,8 @@ Aucun fichier de `entrees/` ni de `sorties/` n'est modifié à cette étape. Tu 
    - `node outils/captures.cjs <nom> avant`
    - `node outils/lighthouse.cjs <nom> avant`
    - **Scénario de logique** : écris `tests/<nom>/scenario.cjs` (le format est décrit en tête de `outils/logique.cjs` ; exemple : `tests/demo/scenario.cjs`). Il clique sur chaque action, remplit chaque formulaire (cas invalide puis valide) et renvoie ce qu'on peut observer : textes de retour, `localStorage`, URL, requêtes, valeurs des champs. **Il contient obligatoirement un bloc `attentes`** qui écrit en clair chaque parcours critique (ex. « un formulaire incomplet est refusé avec tel message », « 3 liens vers /register ») : sans lui, deux versions qui ont le même bogue passeraient la comparaison. N'utilise que des sélecteurs que la refonte ne changera pas : ids, `name`, attributs d'événement, routes. Jamais de classes ni de textes décoratifs. Lance ensuite `node outils/logique.cjs <nom>` : la référence doit passer sans erreur.
-2. **Audit** avec **unslop** (étapes Audit, Decide et Direction) ou **hallmark** (`audit <chemin>`), appuyé sur les captures, les notes Lighthouse et le détecteur d'impeccable.
+2. **Revue du code selon les Web Interface Guidelines** (skill `web-design-guidelines` ; règles figées dans `.claude/skills/web-design-guidelines/regles-figees.md` si le réseau échoue) : constats au format `fichier:ligne` sur le focus, les formulaires, les cibles tactiles, les états, les animations, le contenu. Écris-les dans `references/<nom>/revue-code.md`, avec la version des règles utilisée. **Rejoue dans le navigateur** chaque constat important (outils `interactions.cjs`, `captures.cjs`, ou un petit script Playwright dans le scratchpad) et note s'il est confirmé, avec la preuve (capture ou mesure). Un constat non confirmé est marqué comme tel, pas supprimé.
+3. **Audit** avec **unslop** (étapes Audit, Decide et Direction) ou **hallmark** (`audit <chemin>`), appuyé sur les captures, les notes Lighthouse, le détecteur d'impeccable et la revue du code.
 
 Rends un rapport qui contient :
 
@@ -57,18 +60,41 @@ Rends un rapport qui contient :
    - **Effet fort** : le seul effet marquant prévu pour la page, et la bibliothèque choisie si besoin.
 5. **Questions à trancher** : ce que le brief laisse ouvert (réécriture des textes, alternatives de palette…).
 
-3. **Bac à sable : montrer au lieu de décrire.** L'utilisateur doit voir la direction avant de la valider.
-   - Construis **2 variantes** jouables : `bac-a-sable/<nom>/a/` (ta recommandation) et `bac-a-sable/<nom>/b/` (une alternative franche, pas une nuance de la première : autre palette, autre typo, ou autre effet fort). Une 3e variante seulement si une décision majeure l'exige.
-   - Chaque variante est une copie de `entrees/<nom>/` (sans `BRIEF.md`) où tu appliques la direction proposée : palette, typographie, espacement principal, **mouvement réel** (effet signature, entrées, micro-interactions, vidéos : l'utilisateur doit sentir la page vivre dans l'aperçu), et les corrections des 5 défauts. C'est une maquette fidèle, pas la refonte finale : pas de commits par passe, pas de finition de détail.
-   - **Les mêmes règles s'appliquent** : logique métier intacte (`app.js`, ids, `name`, événements identiques), `prefers-reduced-motion`, contraste AA, aucune erreur console, pas de débordement. Si une proposition textuelle dépend d'une question (ex. réécriture des textes), applique ta recommandation dans la variante A et garde les textes d'origine dans la variante B, pour que la différence soit visible.
-   - Écris `bac-a-sable/<nom>/propositions.json` (format en tête de `outils/apercu.cjs`) : la recommandation globale, les variantes (`recommandee: true` sur la tienne), et chaque question avec ses options, **l'option recommandée** et pourquoi.
-   - Lance `node outils/apercu.cjs <nom>` : il capture et contrôle chaque variante (corrige si débordement ou erreur console) et génère `references/<nom>/apercu.html`.
+4. **Bac à sable : deux expériences réellement distinctes, au niveau d'une équipe frontend senior.** L'utilisateur doit pouvoir expliquer la différence entre A et B **sans parler de couleurs**, puis la sentir en les manipulant sur son téléphone.
+
+   **4.1 Concevoir avant de coder.** Écris d'abord, dans `propositions.json`, pour chaque variante :
+   - `concept` : une phrase ; `premierEcran` : ce que l'utilisateur doit **comprendre**, **voir** et **pouvoir faire** dès le premier écran (mobile et bureau) ;
+   - `axes` : sa réponse sur les 4 axes — `composition` (la silhouette de la page), `hierarchie` (ce qui se lit en premier), `preuve` (où et comment le produit prouve ce qu'il dit), `premiereInteraction` (le premier geste proposé). **A et B diffèrent sur au moins 3 axes, dont obligatoirement la composition.** Choisis les concepts d'après le produit, pas d'après une recette : par exemple A s'ouvre sur une démonstration du produit qu'on manipule, B adopte une composition éditoriale où les preuves se révèlent au fil de la lecture — ce ne sont que des exemples ;
+   - `references` : pour chaque référence (DESIGN.md du brief, site, principe d'un skill), `{ source, principe, ou, apport }` — le principe repris, l'endroit exact où il est visible dans la variante, ce qu'il apporte ;
+   - **Aplats d'abord** : chaque variante tient debout en aplats et par sa composition. Si tu proposes un dégradé, `degrade: { role, ou }` explique le rôle qu'il joue, et tu fournis une version en aplats de cette variante pour comparaison (`bac-a-sable/<nom>/<id>-aplats/`, ajoutée à `variantes` avec `"comparaisonDe": "<id>"`).
+
+   **4.2 Une animation signature par variante, différente dans A et B, propre au produit.** Un aperçu qui réagit à une action, un scénario qui se déroule à mesure que l'utilisateur avance, une transition qui révèle une relation que l'écran statique explique mal… Décris-la dans `bac-a-sable/<nom>/<id>/signature.cjs` (format en tête de `outils/mouvement.cjs`) : `declencheur` (le geste), `role` (ce qu'elle explique), `etatFinal` (ce qui reste à l'écran), `cible`, `jouer(page)` et `lireEtat(page)`. Dans `propositions.json`, chaque variante a aussi `signature` (une phrase) et `geste` (comment l'essayer, en une phrase, sur téléphone).
+   - **Moteur** : celui déjà présent dans le projet (GSAP, Motion…) quand il convient ; sinon CSS, Web Animations API ou une bibliothèque de la boîte à effets, installée selon les règles.
+   - **Mobile** : chorégraphie adaptée (amplitudes plus courtes, déclenchée au toucher ou au défilement, jamais au survol seul), cibles d'au moins 44 px.
+   - **Mouvement réduit** : même information et mêmes actions, sans déplacement (état final direct ou fondu court).
+   - Marque la zone de preuve principale avec `data-preuve` (et une démonstration manipulable avec `data-demo`) pour que les outils la repèrent.
+
+   **4.3 Les détails qui se sentent à l'usage.** Les boutons réagissent **immédiatement** au toucher (état `:active` visible en moins de 100 ms, `touch-action: manipulation`, pas d'attente d'animation pour répondre). Les changements d'état restent lisibles (pas de texte qui bouge pendant qu'on le lit). Les transitions guident le regard vers l'élément pertinent (ce qui vient de changer). Rien ne décale la mise en page pendant une animation (anime `transform` et `opacity`, réserve la place).
+
+   **4.4 Construire.** Chaque variante est une copie de `entrees/<nom>/` (sans `BRIEF.md`) ; logique métier intacte (`app.js`, ids, `name`, événements, routes), `prefers-reduced-motion`, contraste AA, aucune erreur console, pas de débordement. Si une proposition textuelle dépend d'une question, applique ta recommandation dans A et garde les textes d'origine dans B. Si `bac-a-sable/<nom>/` contient déjà des variantes approuvées (`approbations/<nom>.json`), ne les modifie jamais : nouveau tour avec de nouveaux identifiants (`a2`, `b2`…), et l'ancien `propositions.json` copié en `propositions-tour-<n>.json`.
+
+   **4.5 Revue sur le rendu réel, puis corrections.** Dans cet ordre, et recommence tant qu'un point échoue :
+   - **Composition** : `node outils/silhouettes.cjs <nom>` compare les premiers écrans A/B en niveaux de gris (mobile et bureau) et sur les 4 axes. S'il signale « trop proches » (moins de 3 axes distincts, ou même composition), retravaille la variante la moins distinctive. Regarde toi-même `references/<nom>/silhouettes.html`.
+   - **Mouvement** : `node outils/mouvement.cjs <nom> <id>` pour chaque variante rejoue l'animation signature en mobile tactile, en bureau et en mouvement réduit, et filme avant, pendant (25, 50, 75 %) et après. Regarde les images. Corrige toute réponse au geste > 100 ms, tout décalage de mise en page (CLS > 0,02), tout texte illisible pendant l'animation, toute animation qui gêne une action, et toute perte d'information en mouvement réduit.
+   - **Finition** : espacements et alignements (grille de 4 px), états survol / focus / actif / désactivé, clavier et focus (`node outils/interactions.cjs` sur la variante via `--url`), puis `node outils/logique.cjs <nom> --url-apres <url de la variante>` (attentes et parcours métier) et `node outils/approbation.cjs verifier <nom>` s'il existe une approbation (intégrité des entrées et des variantes approuvées).
+   - Enfin `node outils/apercu.cjs <nom>` : captures et contrôles de chaque variante, et page de décision `references/<nom>/apercu.html`.
 
 ## c) Demander la validation, avec ta recommandation
 
 Arrête-toi après l'audit et le bac à sable. Termine ton rapport par cette section, **dans ce format exact** :
 
 ```
+## Les deux concepts
+- **A — <titre>** : <concept, une phrase>. Animation signature : <une phrase>. Pour l'essayer : <le geste, une phrase>.
+- **B — <titre>** : <concept, une phrase>. Animation signature : <une phrase>. Pour l'essayer : <le geste, une phrase>.
+Ce qui les distingue, sans parler de couleur : <composition, hiérarchie, preuve, premier geste — en une ou deux phrases>.
+Revue : silhouettes <n>/4 axes distincts (mobile), <n>/4 (bureau) ; mouvement A et B : réponse, stabilité, mouvement réduit.
+
 ## Ma recommandation
 <Variante A — titre>, parce que <raison en une ou deux phrases, liée au brief et aux défauts>.
 

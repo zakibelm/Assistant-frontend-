@@ -14,7 +14,9 @@
     "approbation": "node outils/approbation.cjs",
     "decision": "node outils/decision.cjs",
     "interactions": "node outils/interactions.cjs",
-    "preuve": "node outils/preuve-regressions.cjs"
+    "preuve": "node outils/preuve-regressions.cjs",
+    "silhouettes": "node outils/silhouettes.cjs",
+    "mouvement": "node outils/mouvement.cjs"
   },
   "devDependencies": {
     "lighthouse": "12.8.2",

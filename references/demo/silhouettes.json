@@ -1,0 +1,182 @@
+{
+  "nom": "demo",
+  "date": "2026-11-15T02:46:48.784Z",
+  "seuil": 0.85,
+  "variantes": {
+    "original": {
+      "mobile": {
+        "titre": {
+          "texte": "Révolutionnez votre productivité avec l'IA",
+          "zone": {
+            "x": 5,
+            "y": 31,
+            "l": 90,
+            "h": 26
+          }
+        },
+        "premiereAction": {
+          "texte": "Accueil",
+          "element": "a",
+          "zone": {
+            "x": 40,
+            "y": 2,
+            "l": 13,
+            "h": 2
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 6,
+        "capture": "references/demo/silhouettes/original-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Révolutionnez votre productivité avec l'IA",
+          "zone": {
+            "x": 1,
+            "y": 23,
+            "l": 97,
+            "h": 6
+          }
+        },
+        "premiereAction": {
+          "texte": "Accueil",
+          "element": "a",
+          "zone": {
+            "x": 75,
+            "y": 2,
+            "l": 4,
+            "h": 2
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 6,
+        "capture": "references/demo/silhouettes/original-bureau.png"
+      }
+    },
+    "a": {
+      "mobile": {
+        "titre": {
+          "texte": "Organisez vos tâches, seul ou en équipe.",
+          "zone": {
+            "x": 4,
+            "y": 18,
+            "l": 84,
+            "h": 15
+          }
+        },
+        "premiereAction": {
+          "texte": "Commencer gratuitement",
+          "element": "button",
+          "zone": {
+            "x": 4,
+            "y": 52,
+            "l": 58,
+            "h": 5
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 7,
+        "capture": "references/demo/silhouettes/a-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Organisez vos tâches, seul ou en équipe.",
+          "zone": {
+            "x": 13,
+            "y": 16,
+            "l": 37,
+            "h": 22
+          }
+        },
+        "premiereAction": {
+          "texte": "Commencer gratuitement",
+          "element": "button",
+          "zone": {
+            "x": 13,
+            "y": 54,
+            "l": 16,
+            "h": 5
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 7,
+        "capture": "references/demo/silhouettes/a-bureau.png"
+      }
+    },
+    "b": {
+      "mobile": {
+        "titre": {
+          "texte": "Révolutionnez votre productivité avec l'IA",
+          "zone": {
+            "x": 4,
+            "y": 17,
+            "l": 84,
+            "h": 8
+          }
+        },
+        "premiereAction": {
+          "texte": "Commencer gratuitement",
+          "element": "button",
+          "zone": {
+            "x": 4,
+            "y": 41,
+            "l": 59,
+            "h": 5
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 7,
+        "capture": "references/demo/silhouettes/b-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Révolutionnez votre productivité avec l'IA",
+          "zone": {
+            "x": 11,
+            "y": 18,
+            "l": 40,
+            "h": 14
+          }
+        },
+        "premiereAction": {
+          "texte": "Commencer gratuitement",
+          "element": "button",
+          "zone": {
+            "x": 57,
+            "y": 27,
+            "l": 16,
+            "h": 5
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 7,
+        "capture": "references/demo/silhouettes/b-bureau.png"
+      }
+    }
+  },
+  "paires": [
+    {
+      "a": "a",
+      "b": "b",
+      "mobile": 0.59,
+      "bureau": 0.67,
+      "axes": {
+        "mobile": {
+          "composition": true,
+          "hierarchie": false,
+          "preuve": false,
+          "premierGeste": false,
+          "distincts": 1
+        },
+        "bureau": {
+          "composition": true,
+          "hierarchie": false,
+          "preuve": false,
+          "premierGeste": false,
+          "distincts": 1
+        }
+      },
+      "tropProches": true
+    }
+  ]
+}

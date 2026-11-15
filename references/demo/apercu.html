@@ -23,7 +23,7 @@ h3{font-size:16px;font-weight:600;margin:0}
 [role=tab]:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .dims{font-size:13px;color:var(--second)}
 .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
-.colonne header{min-height:84px}
+.colonne header{min-height:120px}
 .badge{display:inline-block;margin:4px 0 0;font-size:13px;color:var(--reco);border:1px solid currentColor;padding:0 8px}
 .resume{color:var(--second);font-size:14px;margin:4px 0 12px}
 .colonne.recommandee .ecran{outline:2px solid var(--reco);outline-offset:4px}
@@ -43,6 +43,17 @@ ol.questions>li{background:var(--surface);border:1px solid var(--filet);padding:
 .pourquoi{color:var(--second);font-size:14px;margin:8px 0 0}
 pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;overflow-x:auto;font-size:14px;max-width:80ch}
 .note{color:var(--second);font-size:14px}
+.sig{font-size:14px;margin:2px 0}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;background:var(--surface);border:1px solid var(--filet);min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--filet);font-size:14px}
+h3{margin:16px 0 4px}
+.refs{max-width:90ch;padding-left:20px;font-size:14px}
+.film{margin:0 0 24px;background:var(--surface);border:1px solid var(--filet);padding:12px}
+.film figcaption{font-size:14px;margin-bottom:8px}
+.images{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.images img{width:100%;border:1px solid var(--filet)}
+@media (max-width:640px){.images{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -59,6 +70,8 @@ pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;ov
         <h3>Original</h3>
         
         <p class="resume">L'interface telle que déposée.</p>
+        
+        
       </header>
       <div class="ecran" data-src="../../entrees/demo/index.html" data-image="avant"></div>
       <p class="liens"><a href="../../entrees/demo/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="avant" target="_blank" rel="noopener">Capture pleine page</a></p>
@@ -68,6 +81,8 @@ pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;ov
         <h3>Variante A · Carnet de planification</h3>
         <p class="badge">Recommandée</p>
         <p class="resume">Papier gris clair #f1f2ef, encre presque noire #1b1d1c, accent brique #b03c0d ; Literata (titre du hero seulement) et Atkinson Hyperlegible Next ; ton calme et précis ; effet fort : aperçu d'une liste du jour dont trois coches se dessinent en SVG, sans bibliothèque. Textes du hero et des fonctionnalités réécrits à partir des faits de la page.</p>
+        
+        
       </header>
       <div class="ecran" data-src="../../bac-a-sable/demo/a/index.html" data-image="apercu-a"></div>
       <p class="liens"><a href="../../bac-a-sable/demo/a/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-a" target="_blank" rel="noopener">Capture pleine page</a></p>
@@ -77,11 +92,16 @@ pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;ov
         <h3>Variante B · Encre bleue</h3>
         
         <p class="resume">Blanc froid #f5f6f8, surfaces blanches, accent bleu encre #23408e ; IBM Plex Sans et IBM Plex Mono (prix, compteurs) ; ton net et outillé ; effet fort : un tableau À faire / En cours / Fait où un ticket glisse une fois vers « Fait ». Textes d'origine conservés.</p>
+        
+        
       </header>
       <div class="ecran" data-src="../../bac-a-sable/demo/b/index.html" data-image="apercu-b"></div>
       <p class="liens"><a href="../../bac-a-sable/demo/b/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-b" target="_blank" rel="noopener">Capture pleine page</a></p>
     </article></div>
 <p class="note">Si un écran reste vide (page ouverte depuis le disque dans un navigateur qui bloque les cadres locaux), lancez <code>node outils/serveur.cjs demo</code> et ouvrez l'adresse affichée.</p>
+
+
+
 
 <h2>Décisions à prendre</h2><ol class="questions">
     <li>

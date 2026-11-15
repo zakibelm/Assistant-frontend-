@@ -17,6 +17,7 @@
 - **Logo ou éléments à garder** :
 - **Ton souhaité** (3 adjectifs) :
 - **Sites qui vous plaisent** (liens, ou captures déposées dans `references/<nom>/inspirations/`) :
+- **DESIGN.md de référence** (facultatif : un fichier, ou une entrée de https://github.com/VoltAgent/awesome-design-md) — l'agent en reprend les principes pertinents (densité, échelle typographique, rythme…) et note lesquels ont guidé chaque variante :
 - **Ce que vous ne voulez surtout pas** :
 
 ## Les contraintes

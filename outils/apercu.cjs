@@ -84,7 +84,9 @@ const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
       <header>
         <h3>${c.id === 'original' ? 'Original' : `Variante ${echapper(c.id.toUpperCase())} · ${echapper(c.titre)}`}</h3>
         ${c.recommandee ? '<p class="badge">Recommandée</p>' : ''}
-        <p class="resume">${echapper(c.resume)}</p>
+        <p class="resume">${echapper(c.concept || c.resume)}</p>
+        ${c.signature ? `<p class="sig"><strong>Signature</strong> ${echapper(c.signature)}</p>` : ''}
+        ${c.geste ? `<p class="sig"><strong>À essayer</strong> ${echapper(c.geste)}</p>` : ''}
       </header>
       <div class="ecran" data-src="${c.src ? echapper(c.src) : ''}" data-image="${echapper(c.image)}"></div>
       <p class="liens">${c.src ? `<a href="${echapper(c.src)}" target="_blank" rel="noopener">Ouvrir en grand</a> · ` : ''}<a class="lien-capture" href="#" data-image="${echapper(c.image)}" target="_blank" rel="noopener">Capture pleine page</a></p>
@@ -98,6 +100,31 @@ const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
       </ul>
       ${q.pourquoi ? `<p class="pourquoi">Pourquoi : ${echapper(q.pourquoi)}</p>` : ''}
     </li>`).join('');
+
+  // Ce qui distingue les variantes, sans parler de couleur (axes déclarés + revue des silhouettes).
+  const AXES = { composition: 'Composition', hierarchie: 'Hiérarchie', preuve: 'Place de la preuve', premiereInteraction: 'Premier geste' };
+  const avecAxes = triees.filter((v) => v.axes);
+  const silh = (() => { try { return JSON.parse(fs.readFileSync(path.join(refs, 'silhouettes.json'), 'utf8')); } catch { return null; } })();
+  const blocDifferences = avecAxes.length >= 2 ? `<h2>Ce qui les distingue, sans parler de couleur</h2>
+    <div class="defile"><table><thead><tr><th></th>${avecAxes.map((v) => `<th scope="col">${echapper(v.id.toUpperCase())} · ${echapper(v.titre)}</th>`).join('')}</tr></thead><tbody>
+    ${avecAxes.some((v) => v.premierEcran) ? `<tr><th scope="row">Premier écran</th>${avecAxes.map((v) => `<td>${v.premierEcran ? ['comprendre', 'voir', 'faire'].filter((k) => v.premierEcran[k]).map((k) => `<strong>${k === 'faire' ? 'Faire' : k === 'voir' ? 'Voir' : 'Comprendre'}</strong> : ${echapper(v.premierEcran[k])}`).join('<br>') : '—'}</td>`).join('')}</tr>` : ''}
+    ${Object.entries(AXES).map(([k, lib]) => `<tr><th scope="row">${lib}</th>${avecAxes.map((v) => `<td>${echapper(v.axes[k] || '—')}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    ${silh ? `<p class="note">Revue des silhouettes en niveaux de gris : ${silh.paires.map((p) => `${echapper(p.a.toUpperCase())}/${echapper(p.b.toUpperCase())} ${p.axes.mobile.distincts}/4 axes distincts en mobile, ${p.axes.bureau.distincts}/4 en bureau${p.tropProches ? ' (trop proches)' : ''}`).join(' ; ')}. <a href="silhouettes.html">Voir les silhouettes</a></p>` : ''}` : '';
+
+  // Animations signature : séquence avant / pendant / après, et mesures.
+  const blocMouvement = triees.some((v) => fs.existsSync(path.join(refs, `mouvement-${v.id}.json`))) ? `<h2>Animations signature, image par image (mobile)</h2>${triees.map((v) => {
+    let m = null; try { m = JSON.parse(fs.readFileSync(path.join(refs, `mouvement-${v.id}.json`), 'utf8')); } catch { return ''; }
+    const im = ['1-avant', '2-pendant-25', '3-pendant-50', '4-pendant-75', '5-apres'];
+    const ok = (b) => (b === null ? '–' : b ? '✓' : '✗');
+    return `<figure class="film"><figcaption><strong>${echapper(v.id.toUpperCase())} · ${echapper(m.signature.nom)}</strong> — geste : ${echapper(m.signature.declencheur)} · rôle : ${echapper(m.signature.role)} · état final : ${echapper(m.signature.etatFinal)}</figcaption>
+      <div class="images">${im.map((n) => `<img src="mouvement/${echapper(v.id)}-mobile-${n}.png" alt="${echapper(v.id)}, ${n.replace(/^\d-/, '')}" loading="lazy">`).join('')}</div>
+      <p class="note">${ok(m.verdict.reponse)} réponse au geste ${m.mobile.reponseMs ?? '—'} ms · ${ok(m.verdict.stabilite)} CLS ${m.mobile.cls} · ${ok(m.verdict.fluidite)} p95 ${m.mobile.p95Ms ?? '—'} ms (indicatif) · ${ok(m.verdict.mouvementReduit)} mouvement réduit : même information</p></figure>`;
+  }).join('')}` : '';
+
+  // Références : principe repris, où, apport.
+  const avecRefs = triees.filter((v) => (v.references || []).length || v.degrade);
+  const blocReferences = avecRefs.length ? `<h2>Références et choix</h2>${avecRefs.map((v) => `<h3>${echapper(v.id.toUpperCase())} · ${echapper(v.titre)}</h3><ul class="refs">${(v.references || []).map((r) => `<li><strong>${echapper(r.source)}</strong> — principe : ${echapper(r.principe)} · où : ${echapper(r.ou)} · apport : ${echapper(r.apport)}</li>`).join('')}${v.degrade ? `<li><strong>Dégradé</strong> — rôle : ${echapper(v.degrade.role)} · où : ${echapper(v.degrade.ou)}${v.degrade.versionAplats ? ` · version en aplats : variante ${echapper(v.degrade.versionAplats.toUpperCase())}` : ''}</li>` : ''}</ul>`).join('')}` : '';
 
   const variantesIds = triees.map((v) => v.id.toUpperCase()).join(' ou ');
   const recoVariante = triees.find((v) => v.recommandee);
@@ -131,7 +158,7 @@ h3{font-size:16px;font-weight:600;margin:0}
 [role=tab]:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .dims{font-size:13px;color:var(--second)}
 .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
-.colonne header{min-height:84px}
+.colonne header{min-height:120px}
 .badge{display:inline-block;margin:4px 0 0;font-size:13px;color:var(--reco);border:1px solid currentColor;padding:0 8px}
 .resume{color:var(--second);font-size:14px;margin:4px 0 12px}
 .colonne.recommandee .ecran{outline:2px solid var(--reco);outline-offset:4px}
@@ -151,6 +178,17 @@ ol.questions>li{background:var(--surface);border:1px solid var(--filet);padding:
 .pourquoi{color:var(--second);font-size:14px;margin:8px 0 0}
 pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;overflow-x:auto;font-size:14px;max-width:80ch}
 .note{color:var(--second);font-size:14px}
+.sig{font-size:14px;margin:2px 0}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;background:var(--surface);border:1px solid var(--filet);min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--filet);font-size:14px}
+h3{margin:16px 0 4px}
+.refs{max-width:90ch;padding-left:20px;font-size:14px}
+.film{margin:0 0 24px;background:var(--surface);border:1px solid var(--filet);padding:12px}
+.film figcaption{font-size:14px;margin-bottom:8px}
+.images{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.images img{width:100%;border:1px solid var(--filet)}
+@media (max-width:640px){.images{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -164,6 +202,9 @@ pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;ov
 <div class="grille">${cartes}</div>
 <p class="note">Si un écran reste vide (page ouverte depuis le disque dans un navigateur qui bloque les cadres locaux), lancez <code>node outils/serveur.cjs ${echapper(nom)}</code> et ouvrez l'adresse affichée.</p>
 
+${blocDifferences}
+${blocMouvement}
+${blocReferences}
 ${questions ? `<h2>Décisions à prendre</h2><ol class="questions">${questions}</ol>` : ''}
 
 <h2>Pour valider</h2>
