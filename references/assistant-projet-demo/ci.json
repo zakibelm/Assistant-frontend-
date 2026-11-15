@@ -1,0 +1,16 @@
+{
+  "nom": "assistant-projet-demo",
+  "commit": "6a6fa6b",
+  "date": "2026-11-15T06:10:36.186Z",
+  "passe": false,
+  "etapes": {
+    "logique": true,
+    "approbation": true,
+    "regressions": true,
+    "captures": true,
+    "interactions": true,
+    "lighthouse": true,
+    "seuils": true,
+    "decision": false
+  }
+}

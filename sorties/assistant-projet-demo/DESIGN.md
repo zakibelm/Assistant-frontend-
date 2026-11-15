@@ -7,6 +7,7 @@ colors:
   sunken: "#E4E9EE"
   line: "#D3DAE1"
   line-strong: "#AEB9C4"
+  field-line: "#6E7B8A"
   ink: "#121A24"
   muted: "#4E5B6B"
   primary: "#0B6E6C"
@@ -181,7 +182,8 @@ Une palette froide et retenue, où le vert canard est la seule couleur qui appel
 - **Blanc poste** (#FFFFFF) : cartes, panneaux, rail, zone de l'assistant.
 - **Gris creusé** (#E4E9EE) : bulles de l'assistant, en-têtes de tableau, bloc de résolution d'une carte, groupe « Voir comme / Recommencer ».
 - **Filet** (#D3DAE1) : bordure des cartes et panneaux, séparateurs.
-- **Filet appuyé** (#AEB9C4) : bordure des boutons secondaires et des champs, étoiles éteintes.
+- **Filet appuyé** (#AEB9C4) : filet décoratif plus marqué : bordure des boutons secondaires, pointillés des états vides et de « + Ajouter », étoiles éteintes.
+- **Contour de champ** (#6E7B8A) : contour de tout ce qui se remplit : champs, zones de texte, menus, « Voir comme », boîte de brief, titre éditable du plan. 4,32:1 sur blanc, 3,81:1 sur le fond, 3,53:1 sur la zone creusée.
 - **Encre** (#121A24) : texte principal, titres ; fond du toast et de la visite guidée.
 - **Encre seconde** (#4E5B6B) : métadonnées, libellés, texte d'aide, rubriques non actives. 6,11:1 sur le fond.
 
@@ -191,12 +193,14 @@ Une palette froide et retenue, où le vert canard est la seule couleur qui appel
 - **Ambre de repère** (#C98A0B) et **ambre voilé** (#FBEFC9) : uniquement le repère de la visite guidée (contour) et le bref surlignage de « ce qui vient de changer ».
 
 ### Thème sombre
-Mêmes rôles, valeurs propres : fond #0E141B, surface #161E27, creusé #1D2732, filet #2A3644, encre #E6EBF0, encre seconde #9AA8B7, vert canard éclairci #5CC4BF avec texte #04201F, états #A9B4C2 / #E5AD52 / #F2958B / #6BC795 sur fonds #3A2C12 / #3D1F1C / #173326. La visite guidée s'inverse (fond clair #E6EBF0, accent #0B6E6C).
+Mêmes rôles, valeurs propres : fond #0E141B, surface #161E27, creusé #1D2732, filet #2A3644, contour de champ #7D8DA0 (4,46 à 5,46:1), encre #E6EBF0, encre seconde #9AA8B7, vert canard éclairci #5CC4BF avec texte #04201F, états #A9B4C2 / #E5AD52 / #F2958B / #6BC795 sur fonds #3A2C12 / #3D1F1C / #173326. La visite guidée s'inverse (fond clair #E6EBF0, accent #0B6E6C).
 
 ### Named Rules
 **The One Action Color Rule.** Le vert canard est la seule couleur d'action. Un bouton n'est jamais rouge, ambre ou vert d'état : les couleurs d'état décrivent, elles ne commandent pas (seul « Supprimer » prend le texte rouge, sans fond).
 
 **The Pair Rule.** Un état se montre en couple : texte foncé de l'état sur son fond voilé, ou pastille pleine à texte blanc. Jamais une couleur d'état seule sur un grand aplat, jamais une bande latérale colorée sur une carte.
+
+**The Field Edge Rule.** Ce qui se remplit a un contour d'au moins 3:1 contre ce qui l'entoure (contour de champ). Les filets #D3DAE1 et #AEB9C4 sont décoratifs : ils ne bordent jamais un champ.
 
 **The Amber Is Attention Rule.** L'ambre de repère ne sert qu'à montrer où regarder (visite guidée, élément qui vient de changer) et disparaît d'elle-même. Elle ne porte aucun état durable.
 
@@ -214,7 +218,7 @@ Mêmes rôles, valeurs propres : fond #0E141B, surface #161E27, creusé #1D2732,
 - **Title** (Plex Sans 600, 16 px, 1,35) : titre d'une carte de décision, d'un groupe de tâches, d'une leçon. Le nom d'un projet dans sa carte de rythme passe en Archivo 600, 16 px.
 - **Body** (Plex Sans 400, 14 px, 1,5 ; 15 px sur téléphone) : tout le texte courant. Phrase d'accroche du point du jour en 16 px, 62 caractères au plus ; descriptions en 70 à 72 caractères au plus.
 - **Label** (Plex Sans 500 à 600, 12 à 13 px, casse normale) : métadonnées, badges, en-têtes de tableau, libellés de champ.
-- **Numeric** (Plex Mono 500, chiffres tabulaires) : compteur du jour, numéro d'étape de la visite, dates saisies. Partout ailleurs, les chiffres de Plex Sans passent en `tabular-nums`.
+- **Numeric** (Plex Mono 500, chiffres tabulaires) : compteur du jour, dates saisies. Partout ailleurs, les chiffres de Plex Sans passent en `tabular-nums`.
 
 ### Named Rules
 **The Mono Is For Numbers Rule.** IBM Plex Mono ne sert qu'aux chiffres, aux dates et aux identifiants techniques (modèle d'IA). Jamais pour un libellé, un titre ou une phrase.
@@ -247,7 +251,7 @@ Système plat par défaut, avec une ombre douce unique pour ce qui flotte. La pr
 
 ## Shapes
 
-Coins doucement arrondis, de plus en plus ronds à mesure que l'objet est petit et cliquable. Cartes et panneaux à 10 px, contrôles (boutons, champs, menus) à 8 px, petites cibles en ligne (sélecteur de responsable, bouton de note, fermeture) à 6 px, pastille de statut à 5 px, badge « exemple » à 4 px. Badges, filtres, suggestions et compteur sont en pilule complète (999 px). Les bulles de conversation gardent un coin de 4 px du côté de leur auteur. Le logo est une tuile sombre arrondie (7 px sur 28 px). Bordures toujours de 1 px ; le pointillé signale ce qui reste à faire ou à ajouter (état vide, « + Ajouter », titre éditable).
+Coins doucement arrondis, de plus en plus ronds à mesure que l'objet est petit et cliquable. Cartes et panneaux à 10 px, contrôles (boutons, champs, menus) à 8 px, petites cibles en ligne (sélecteur de responsable, bouton de note, fermeture) à 6 px, pastille de statut à 5 px, badge « exemple » à 4 px. Badges, filtres, suggestions et compteur sont en pilule complète (999 px). Les bulles de conversation gardent un coin de 4 px du côté de leur auteur. Le logo est une tuile sombre arrondie (7 px sur 28 px). Bordures toujours de 1 px (2 px en pointillé sous le titre éditable) ; le pointillé signale ce qui reste à faire ou à ajouter (état vide, « + Ajouter », titre éditable).
 
 ## Components
 
@@ -272,7 +276,7 @@ Précis et sobres : la forme est constante, seule la couleur dit l'importance.
 - **Internal Padding:** 12 px × 16 px pour une carte de décision, 16 px pour un panneau ou une carte de projet ; 12 px entre les blocs internes.
 
 ### Inputs / Fields
-- **Style:** fond gris matin (creusé dans la surface), filet appuyé, coins de 8 px, hauteur de 44 px, texte de 16 px pour éviter le zoom sur téléphone ; texte indicatif en encre seconde.
+- **Style:** fond gris matin (creusé dans la surface) ou blanc dans un bloc creusé, contour de champ de 1 px (voir The Field Edge Rule), coins de 8 px, hauteur de 44 px, texte de 16 px pour éviter le zoom sur téléphone ; texte indicatif en encre seconde.
 - **Focus:** contour de 2 px vert canard ; la boîte de brief prend un filet et un anneau de 1 px vert canard.
 - **Error / Disabled:** erreur en texte rouge d'état, 13 px 500, sous le champ ; désactivé sur fond creusé.
 
@@ -284,16 +288,19 @@ Précis et sobres : la forme est constante, seule la couleur dit l'importance.
 ### Carte de décision (signature)
 Une carte = une décision. Badge de type et métadonnées en tête, titre de 16 px, phrase d'explication en encre seconde, puis la rangée d'actions (une principale, des secondaires, un lien vers l'assistant). La résolution (nouvelle date, réassignation) s'ouvre dans un bloc creusé de 8 px à l'intérieur de la carte. Une fois réglée, la carte se replie en une seule ligne : badge vert « ✓ Réglé » (coche dessinée en SVG), phrase de ce qui a été fait en encre, et « Annuler ».
 
-**Mouvement :** GSAP Flip mesure les cartes avant et après le changement ; les cartes voisines glissent à leur nouvelle place (0,4 s, `power3.inOut`, décalage de 15 ms). La carte réglée se replie en hauteur (`scaleY` contre-compensé sur son contenu, 0,4 s, `power3.inOut`), son contenu réapparaît de 4 px vers le haut (0,24 s, `power3.out`, décalage de 40 ms) et la coche tourne en se posant (0,42 s, `back.out(2.4)`). Le compteur du jour roule vers sa nouvelle valeur. Un surlignage ambre voilé de 1,4 s, en opacité seulement, marque ce qui vient de changer.
+**Mouvement :** GSAP Flip mesure les cartes avant et après le changement ; les cartes voisines glissent à leur nouvelle place (0,4 s, `power3.inOut`, décalage de 15 ms). La carte réglée se replie en hauteur (`scaleY` contre-compensé sur son contenu, 0,4 s, `power3.inOut`), son contenu réapparaît de 4 px vers le haut (0,24 s, `power3.out`, décalage de 40 ms) et la coche tourne en se posant (0,42 s, `back.out(2.4)`). Le compteur du jour roule vers sa nouvelle valeur, sans rebond. Un surlignage ambre voilé de 1,4 s, en opacité seulement, marque ce qui vient de changer.
 
 ### Compteur du jour
-Pilule de 28 px dans l'en-tête, chiffre en Plex Mono : rouge voilé tant qu'il reste des décisions, vert voilé à zéro.
+Pilule de 28 px à côté de la salutation, chiffre en Plex Mono : rouge voilé tant qu'il reste des décisions, vert voilé à zéro. Quand la valeur change, le chiffre roule verticalement (0,45 s, `power3.out`) et la pilule revient de 1,08 à 1 (0,4 s, `power3.out`), sans rebond.
+
+### En-tête du point du jour
+Salutation en Display et compteur sur une ligne, la date sur sa propre ligne en dessous (13 px, encre seconde), puis la phrase d'accroche en 16 px.
 
 ### Assistant
-Zone blanche collée, ombre de zone, coins de 10 px. Avatar rond vert canard voilé, bulles en gris creusé (coin de 4 px côté assistant), messages de l'utilisateur en vert canard plein, texte blanc. Champ de question et bouton « Demander » en vert canard de 44 px. L'attente se montre par trois points qui pulsent en opacité.
+Zone blanche de hauteur naturelle, collée à 24 px du haut sur ordinateur, ombre de zone, coins de 10 px. Avatar rond vert canard voilé, bulles en gris creusé (coin de 4 px côté assistant), messages de l'utilisateur en vert canard plein, texte blanc. Champ de question et bouton « Demander » en vert canard de 44 px. L'attente se montre par trois points qui pulsent en opacité.
 
 ### Visite guidée
-Boîte sombre (encre, coins de 12 px) au pied du rail sur ordinateur, en bande pleine largeur en bas sur tablette et téléphone ; une ligne repliée qui se déplie. Numéro d'étape en Plex Mono, bouton d'étape en vert canard. L'élément montré reçoit un contour ambre de 2 px décalé de 8 px.
+Boîte sombre (encre, coins de 12 px) au pied du rail sur ordinateur, en bande pleine largeur en bas sur tablette et téléphone ; une ligne repliée qui se déplie. Numéro d'étape en Plex Sans 12 px, bouton d'étape en vert canard. L'élément montré reçoit un contour ambre de 2 px décalé de 8 px.
 
 ## Do's and Don'ts
 
@@ -302,6 +309,7 @@ Boîte sombre (encre, coins de 12 px) au pied du rail sur ordinateur, en bande p
 - **Do** réserver le vert canard (#0B6E6C) aux actions, au focus et à la position courante, avec au plus une action principale par carte.
 - **Do** montrer un état en couple : texte de l'état sur son fond voilé, ou pastille pleine à texte blanc, tous en AA.
 - **Do** écrire chiffres et dates en IBM Plex Mono ou en chiffres tabulaires.
+- **Do** border tout champ, menu et zone de texte avec le contour de champ (#6E7B8A, #7D8DA0 en sombre), à 3:1 au moins.
 - **Do** n'animer que transform et opacité, avec GSAP Flip pour les réarrangements, et couper toute animation sous `prefers-reduced-motion`.
 - **Do** donner 44 px à toute cible tactile, et 40 px au moins aux actions au clavier et à la souris.
 - **Do** dessiner les icônes en SVG au trait (16 px, trait de 1,75, bouts arrondis).
@@ -313,3 +321,4 @@ Boîte sombre (encre, coins de 12 px) au pied du rail sur ordinateur, en bande p
 - **Don't** mettre de capitales ni d'espacement élargi sur les libellés, ni de surtitre au-dessus des titres.
 - **Don't** ajouter d'ombre aux cartes et aux panneaux posés dans le flux.
 - **Don't** employer IBM Plex Mono pour du texte ou des titres.
+- **Don't** faire rebondir un indicateur (ni `elastic`, ni dépassement sur un compteur) : la seule courbe à dépassement est celle de la coche de « Réglé ».

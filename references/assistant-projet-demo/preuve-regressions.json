@@ -1,6 +1,6 @@
 {
   "nom": "assistant-projet-demo",
-  "date": "2026-11-15T06:02:53.530Z",
+  "date": "2026-11-15T06:07:46.456Z",
   "regressions": [
     {
       "description": "l'attribut data-act des cartes du point du jour est renommé (« Ou demander à l'assistant » ne fait plus rien)",

@@ -1,7 +1,7 @@
 {
   "nom": "assistant-projet-demo",
   "etat": "apres",
-  "date": "2026-11-15T06:02:53.941Z",
+  "date": "2026-11-15T06:07:52.591Z",
   "url": "sorties/assistant-projet-demo/",
   "pages": {
     "/": {
@@ -23,7 +23,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 158,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +35,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 1227,
+          "ms": 1228,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -62,7 +62,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 158,
+        "ms": 157,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -74,7 +74,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 1227,
+        "ms": 1228,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

@@ -89,6 +89,23 @@
         "dark": "#3D4B5B",
         "cssVar": "--line-strong"
       },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Contour de champ",
+        "canonical": "oklch(57.7% 0.028 252)",
+        "tonalRamp": [
+          "#070C11",
+          "#1F262D",
+          "#3A434D",
+          "#576270",
+          "#788492",
+          "#9CA6B2",
+          "#C1CAD4",
+          "#E8EFF7"
+        ],
+        "dark": "#7D8DA0",
+        "cssVar": "--field-line"
+      },
       "ink": {
         "role": "neutral",
         "displayName": "Encre",
@@ -430,7 +447,12 @@
       {
         "name": "check",
         "value": "0.42s back.out(2.4), scale .3 et rotation -20° vers 1 et 0",
-        "purpose": "La coche de « Réglé » se pose."
+        "purpose": "La coche de « Réglé » se pose ; seule courbe à dépassement du système."
+      },
+      {
+        "name": "tally",
+        "value": "chiffre yPercent ±110 → 0 en 0.45s power3.out ; pilule scale 1.08 → 1 en 0.4s power3.out",
+        "purpose": "Le compteur du jour change de valeur, sans rebond."
       },
       {
         "name": "spot",
@@ -461,7 +483,8 @@
       "rail": "236px",
       "assistant": "344px",
       "tap": "40px (44px au tactile et sous 760px)",
-      "pagePadding": "24px / 20px / 16px"
+      "pagePadding": "24px / 20px / 16px",
+      "assistantHeight": "hauteur naturelle, collé à 24px du haut"
     }
   },
   "components": [
@@ -495,7 +518,7 @@
       "refersTo": "input-field",
       "description": "Champ creusé dans la surface, 16 px pour éviter le zoom sur téléphone.",
       "html": "<input class=\"ds-input\" placeholder=\"Demander à l'assistant…\">",
-      "css": ".ds-input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line-strong,#AEB9C4);border-radius:8px;background:var(--bg,#EEF1F4);color:var(--ink,#121A24);caret-color:var(--accent,#0B6E6C);font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:16px}.ds-input::placeholder{color:var(--muted,#4E5B6B);opacity:1}.ds-input:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}"
+      "css": ".ds-input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--field-line,#6E7B8A);border-radius:8px;background:var(--bg,#EEF1F4);color:var(--ink,#121A24);caret-color:var(--accent,#0B6E6C);font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:16px}.ds-input::placeholder{color:var(--muted,#4E5B6B);opacity:1}.ds-input:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}"
     },
     {
       "name": "Rubrique du rail",
@@ -568,6 +591,11 @@
         "section": "colors"
       },
       {
+        "name": "The Field Edge Rule",
+        "body": "Ce qui se remplit a un contour d'au moins 3:1 contre ce qui l'entoure (contour de champ). Les filets #D3DAE1 et #AEB9C4 sont décoratifs : ils ne bordent jamais un champ.",
+        "section": "colors"
+      },
+      {
         "name": "The Amber Is Attention Rule",
         "body": "L'ambre de repère ne sert qu'à montrer où regarder (visite guidée, élément qui vient de changer) et disparaît d'elle-même. Elle ne porte aucun état durable.",
         "section": "colors"
@@ -598,6 +626,7 @@
       "**Do** réserver le vert canard (#0B6E6C) aux actions, au focus et à la position courante, avec au plus une action principale par carte.",
       "**Do** montrer un état en couple : texte de l'état sur son fond voilé, ou pastille pleine à texte blanc, tous en AA.",
       "**Do** écrire chiffres et dates en IBM Plex Mono ou en chiffres tabulaires.",
+      "**Do** border tout champ, menu et zone de texte avec le contour de champ (#6E7B8A, #7D8DA0 en sombre), à 3:1 au moins.",
       "**Do** n'animer que transform et opacité, avec GSAP Flip pour les réarrangements, et couper toute animation sous `prefers-reduced-motion`.",
       "**Do** donner 44 px à toute cible tactile, et 40 px au moins aux actions au clavier et à la souris.",
       "**Do** dessiner les icônes en SVG au trait (16 px, trait de 1,75, bouts arrondis)."
@@ -608,7 +637,8 @@
       "**Don't** utiliser l'ambre de repère pour un état durable.",
       "**Don't** mettre de capitales ni d'espacement élargi sur les libellés, ni de surtitre au-dessus des titres.",
       "**Don't** ajouter d'ombre aux cartes et aux panneaux posés dans le flux.",
-      "**Don't** employer IBM Plex Mono pour du texte ou des titres."
+      "**Don't** employer IBM Plex Mono pour du texte ou des titres.",
+      "**Don't** faire rebondir un indicateur (ni `elastic`, ni dépassement sur un compteur) : la seule courbe à dépassement est celle de la coche de « Réglé »."
     ]
   }
 }
