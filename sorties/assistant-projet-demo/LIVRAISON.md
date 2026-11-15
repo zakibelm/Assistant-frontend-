@@ -84,4 +84,4 @@ Voir `sorties/assistant-projet-demo/DESIGN.md` (rédigé par `impeccable-documen
 - **Polices** : chargées en `media="print" onload` (repli `<noscript>`) ; une CSP stricte sans `unsafe-inline` dans le dépôt produit bloquerait ce gestionnaire en ligne.
 - **Mouvement après le contenu** : la page s'affiche avant GSAP, l'entrée se joue au `DOMContentLoaded` ; sur connexion lente, on voit brièvement la page fixe (CLS 0).
 - **Grille de 4 px** : espacements légèrement différents de l'aperçu validé (6 / 10 / 14 px ramenés à 8 / 12 / 16).
-- **Intégration au dépôt produit** : remplacer `demo/index.html` par ce fichier (non fait ici).
+- **Intégration au dépôt produit** : faite sur la branche `refonte-demo-le-poste` de zakibelm/mon-project-assistant-ai (commit `7f1e216`, à partir de 40bc038), sans toucher à la branche existante.
