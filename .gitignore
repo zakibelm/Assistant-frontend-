@@ -1,0 +1,41 @@
+# Dépendances
+node_modules/
+.pnpm-store/
+bower_components/
+
+# Builds et caches
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+.astro/
+.vite/
+.parcel-cache/
+.turbo/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# Moteur impeccable (binaire de 23 Mo, retéléchargé par son lanceur)
+.claude/skills/impeccable/scripts/bin/
+
+# Journaux et environnement
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.*
+!.env.example
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Réglages Claude personnels (hooks d'impeccable posés par son installateur)
+.claude/settings.local.json

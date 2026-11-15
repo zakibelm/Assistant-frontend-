@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">🚀 TaskFlow AI</div>
+    <div class="links">
+      <a href="#">Accueil</a>
+      <a href="#features">Fonctionnalités</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="badge">Nouveau ✨</span>
+    <h1 class="gradient-text">Révolutionnez votre productivité avec l'IA</h1>
+    <p>La solution tout-en-un qui transforme votre façon de travailler. Boostez votre efficacité grâce à notre plateforme innovante et intuitive.</p>
+    <button class="btn" onclick="startTrial()">Commencer gratuitement</button>
+    <button class="btn btn-outline" onclick="startTrial()">Voir la démo</button>
+  </div>
+
+  <div class="features" id="features">
+    <h2>Nos fonctionnalités</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Rapide</h3>
+        <p>Une vitesse incroyable pour toutes vos tâches.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Sécurisé</h3>
+        <p>Vos données sont protégées en permanence.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤖</div>
+        <h3>Intelligent</h3>
+        <p>L'IA qui travaille pour vous, 24h/24.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pricing" id="pricing">
+    <h2>Tarifs</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Gratuit</h3>
+        <div class="price">0 €</div>
+        <p>Pour découvrir</p>
+        <button class="btn" onclick="choosePlan('free')">Choisir</button>
+      </div>
+      <div class="card popular">
+        <h3>Pro</h3>
+        <div class="price">19 €/mois</div>
+        <p>Pour les pros</p>
+        <button class="btn" onclick="choosePlan('pro')">Choisir</button>
+      </div>
+      <div class="card">
+        <h3>Équipe</h3>
+        <div class="price">49 €/mois</div>
+        <p>Pour les équipes</p>
+        <button class="btn" onclick="choosePlan('team')">Choisir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact" id="contact">
+    <h2>Contactez-nous</h2>
+    <form id="contact-form" onsubmit="return sendForm(event)">
+      <input type="text" name="nom" placeholder="Nom">
+      <input type="email" name="email" placeholder="Email">
+      <textarea name="message" placeholder="Message"></textarea>
+      <button class="btn" type="submit">Envoyer</button>
+    </form>
+    <p id="form-status"></p>
+  </div>
+
+  <div class="footer">
+    © 2026 TaskFlow AI. Tous droits réservés.
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
