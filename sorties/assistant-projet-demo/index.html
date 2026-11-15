@@ -17,14 +17,14 @@
 /* Le poste : trois zones fixes sur ordinateur (projets à gauche, décisions au centre, assistant à droite) ;
    sur téléphone, l'en-tête, puis les décisions, puis les projets, puis l'assistant. */
 :root{
-  --bg:#F2F4F3; --surface:#FFFFFF; --sunken:#E8ECEB; --line:#D5DCDA; --line-strong:#D5DCDA;
-  --ink:#0F1E24; --muted:#5A6A70; --accent:#0B6E6C; --accent-ink:#FFFFFF; --accent-soft:#D3EAE8; --accent-press:#0B6E6C;
-  --st-todo:#8A979E; --st-doing:#C98A0B; --st-block:#C2413A; --st-done:#2E8B57; --on-pill:#FFFFFF;
-  --soft-doing:#F7ECD3; --soft-block:#F6E0DE; --soft-done:#DCEEE3;
-  --sev3:#C2413A; --sev2:#C98A0B; --sev1:#6E8A92;
-  --spot:#E8A317; --spot-soft:#FBEFC9;
-  --tour-bg:#0F1E24; --tour-ink:#EAF2F1; --tour-muted:#9FB5B3; --tour-line:#2C3B40;
-  --shadow:none;
+  --bg:#EEF1F4; --surface:#FFFFFF; --sunken:#E4E9EE; --line:#D3DAE1; --line-strong:#AEB9C4;
+  --ink:#121A24; --muted:#4E5B6B; --accent:#0B6E6C; --accent-ink:#FFFFFF; --accent-soft:#DCEDEC; --accent-press:#09595A;
+  --st-todo:#5E6B7A; --st-doing:#8A5A00; --st-block:#B3261E; --st-done:#1A6E44; --on-pill:#FFFFFF;
+  --soft-doing:#F6EBD6; --soft-block:#F8E3E1; --soft-done:#DDEFE5;
+  --sev3:var(--st-block); --sev2:var(--st-doing); --sev1:#7A8796;
+  --spot:#C98A0B; --spot-soft:#FBEFC9;
+  --tour-bg:#121A24; --tour-ink:#F1F4F7; --tour-muted:#B7C2CE; --tour-line:#2C3846;
+  --shadow:0 1px 2px rgb(18 26 36 / .06), 0 8px 24px -12px rgb(18 26 36 / .18);
   --f-display:"Archivo","Segoe UI",system-ui,sans-serif;
   --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -33,21 +33,21 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0B1418; --surface:#122027; --sunken:#182A32; --line:#25383F; --line-strong:#25383F;
-  --ink:#E3ECEB; --muted:#93A6A9; --accent:#3FB5B1; --accent-ink:#04201F; --accent-soft:#163A39; --accent-press:#3FB5B1;
-  --st-todo:#7D8B92; --st-doing:#E0A52C; --st-block:#E2675F; --st-done:#4CB27A; --on-pill:#FFFFFF;
+  --bg:#0E141B; --surface:#161E27; --sunken:#1D2732; --line:#2A3644; --line-strong:#3D4B5B;
+  --ink:#E6EBF0; --muted:#9AA8B7; --accent:#5CC4BF; --accent-ink:#04201F; --accent-soft:#16383A; --accent-press:#7FD3CF;
+  --st-todo:#A9B4C2; --st-doing:#E5AD52; --st-block:#F2958B; --st-done:#6BC795; --on-pill:#0E141B;
   --soft-doing:#3A2C12; --soft-block:#3D1F1C; --soft-done:#173326;
-  --sev3:#E2675F; --sev2:#E0A52C; --sev1:#7D9AA2; --spot:#F2B63C; --spot-soft:#3A2C12;
-  --tour-bg:#050C0F; --tour-ink:#E3ECEB; --tour-muted:#8AA3A3; --tour-line:#25383F;
-  --shadow:none; color-scheme:dark}}
+  --sev1:#7D8B9A; --spot:#E5AD52; --spot-soft:#3A2C12;
+  --tour-bg:#E6EBF0; --tour-ink:#121A24; --tour-muted:#3F4B59; --tour-line:#C3CCD5;
+  --shadow:0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -14px rgb(0 0 0 / .6); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0B1418; --surface:#122027; --sunken:#182A32; --line:#25383F; --line-strong:#25383F;
-  --ink:#E3ECEB; --muted:#93A6A9; --accent:#3FB5B1; --accent-ink:#04201F; --accent-soft:#163A39; --accent-press:#3FB5B1;
-  --st-todo:#7D8B92; --st-doing:#E0A52C; --st-block:#E2675F; --st-done:#4CB27A; --on-pill:#FFFFFF;
+  --bg:#0E141B; --surface:#161E27; --sunken:#1D2732; --line:#2A3644; --line-strong:#3D4B5B;
+  --ink:#E6EBF0; --muted:#9AA8B7; --accent:#5CC4BF; --accent-ink:#04201F; --accent-soft:#16383A; --accent-press:#7FD3CF;
+  --st-todo:#A9B4C2; --st-doing:#E5AD52; --st-block:#F2958B; --st-done:#6BC795; --on-pill:#0E141B;
   --soft-doing:#3A2C12; --soft-block:#3D1F1C; --soft-done:#173326;
-  --sev3:#E2675F; --sev2:#E0A52C; --sev1:#7D9AA2; --spot:#F2B63C; --spot-soft:#3A2C12;
-  --tour-bg:#050C0F; --tour-ink:#E3ECEB; --tour-muted:#8AA3A3; --tour-line:#25383F;
-  --shadow:none; color-scheme:dark}
+  --sev1:#7D8B9A; --spot:#E5AD52; --spot-soft:#3A2C12;
+  --tour-bg:#E6EBF0; --tour-ink:#121A24; --tour-muted:#3F4B59; --tour-line:#C3CCD5;
+  --shadow:0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -14px rgb(0 0 0 / .6); color-scheme:dark}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
