@@ -1,0 +1,212 @@
+/* Variante B : encre bleue (maquette du bac à sable). */
+:root {
+  --fond: #f5f6f8;
+  --surface: #ffffff;
+  --texte: #14182b;
+  --secondaire: #4a5068;
+  --attenue: #636a82;
+  --accent: #23408e;
+  --accent-fort: #182e6b;
+  --accent-pale: #e6ebf6;
+  --trait: #dfe1e8;
+  --bord-champ: #7c8298;
+
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --gouttiere: 16px;
+  --rayon: 4px;
+  --ecart-col: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--fond);
+  color: var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+p { margin: 0; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.conteneur { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 var(--gouttiere); }
+
+.evitement { position: absolute; left: 16px; top: -48px; padding: 8px 12px; background: var(--accent); color: #fff; z-index: 10; }
+.evitement:focus { top: 8px; }
+
+/* En-tête */
+.navbar { background: var(--surface); border-bottom: 1px solid var(--trait); }
+.navbar-int {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 24px; padding-top: 12px; padding-bottom: 12px;
+}
+.logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 600; font-size: 1.0625rem; color: var(--texte); text-decoration: none;
+}
+.logo-marque { width: 14px; height: 14px; background: var(--accent); border-radius: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.links a { color: var(--secondaire); text-decoration: none; font-size: 0.9375rem; padding: 6px 0; }
+.links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Hero */
+.hero { padding: 48px 0 56px; }
+.hero-texte { display: grid; gap: 24px; }
+.hero h1 {
+  font-size: clamp(2.125rem, 6.4vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  max-width: 16ch;
+}
+.chapo { font-size: 1.0625rem; color: var(--secondaire); max-width: 48ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* Boutons */
+.btn {
+  font: inherit; font-weight: 500; font-size: 1rem; line-height: 1;
+  padding: 13px 20px; min-height: 44px;
+  border-radius: var(--rayon);
+  border: 1px solid var(--accent);
+  background: var(--accent); color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: var(--accent-fort); border-color: var(--accent-fort); }
+.btn-outline { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+.btn-outline:hover { background: var(--accent-pale); color: var(--accent-fort); }
+
+/* Tableau : l'effet fort, un ticket passe de « En cours » à « Fait ». */
+.tableau {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ecart-col);
+  margin-top: 40px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 8px;
+}
+.colonne { display: grid; grid-auto-rows: min-content; gap: 8px; min-width: 0; }
+.colonne-titre {
+  font-family: var(--mono); font-size: 0.75rem; color: var(--attenue);
+  display: flex; justify-content: space-between; padding: 0 2px 4px;
+}
+.ticket {
+  height: 60px;
+  padding: 8px 10px;
+  font-size: 0.8125rem; line-height: 1.35;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+/* Pastille d'état : contour = en cours ou à faire, pleine = fait. */
+.ticket::before {
+  content: ""; flex: none; width: 8px; height: 8px; margin-top: 5px;
+  border-radius: 50%; border: 1.5px solid var(--bord-champ);
+}
+.ticket-fait { color: var(--secondaire); }
+.ticket-fait::before { background: var(--accent); border-color: var(--accent); }
+
+/* État final : le ticket est rangé dans « Fait » (affiché tel quel si le mouvement est réduit). */
+.ticket-mobile {
+  transform: translateX(calc(100% + var(--ecart-col)));
+  color: var(--secondaire);
+  position: relative;
+  z-index: 1;
+}
+.ticket-mobile::before { background: var(--accent); border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-mobile { animation: ranger 900ms cubic-bezier(0.22, 1, 0.36, 1) 900ms both; }
+  .ticket-mobile::before { animation: pastille 200ms ease-out 1650ms both; }
+}
+@keyframes ranger {
+  0% { transform: translateX(0); color: var(--texte); box-shadow: none; }
+  15% { transform: translateX(0) translateY(-3px); box-shadow: 0 8px 20px -10px rgba(20, 24, 43, 0.35); }
+  85% { transform: translateX(calc(100% + var(--ecart-col))) translateY(-3px); box-shadow: 0 8px 20px -10px rgba(20, 24, 43, 0.35); }
+  100% { transform: translateX(calc(100% + var(--ecart-col))); color: var(--secondaire); box-shadow: none; }
+}
+@keyframes pastille {
+  from { background: transparent; border-color: var(--bord-champ); }
+  to { background: var(--accent); border-color: var(--accent); }
+}
+
+/* Sections */
+.features, .pricing, .contact { padding: 64px 0; }
+.features { background: var(--surface); border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 32px; }
+h3 { font-size: 1.125rem; font-weight: 600; }
+
+.cards { display: grid; gap: 16px; }
+.card p { color: var(--secondaire); margin-top: 8px; }
+.card .index { font-family: var(--mono); font-size: 0.8125rem; color: var(--accent); margin: 0 0 12px; }
+.cards-features .card { padding: 20px 16px; border-top: 1px solid var(--trait); }
+
+.cards-prix .card {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--trait); border-radius: 8px; padding: 24px;
+}
+.cards-prix .btn { margin-top: 24px; align-self: stretch; }
+.card .price {
+  font-family: var(--mono); font-weight: 500; font-size: 2rem; letter-spacing: -0.02em;
+  color: var(--texte); margin-top: 16px;
+}
+.price span { font-size: 0.9375rem; color: var(--attenue); letter-spacing: 0; }
+.cards-prix .popular { border: 2px solid var(--accent); padding: 23px; }
+
+/* Contact */
+.contact-grille { display: grid; gap: 8px; }
+form { display: grid; gap: 4px; max-width: 560px; }
+label { font-size: 0.875rem; font-weight: 500; margin-top: 12px; }
+label:first-child { margin-top: 0; }
+input, textarea {
+  font: inherit; width: 100%; padding: 11px 12px; min-height: 44px;
+  border: 1px solid var(--bord-champ); border-radius: var(--rayon);
+  background: var(--surface); color: var(--texte);
+}
+input::placeholder, textarea::placeholder { color: var(--attenue); }
+input:focus-visible, textarea:focus-visible { outline-offset: 1px; border-color: var(--accent); }
+textarea { resize: vertical; }
+form .btn { margin-top: 20px; justify-self: start; }
+#form-status { margin-top: 16px; min-height: 1.6em; font-weight: 500; }
+
+.footer {
+  border-top: 1px solid var(--trait);
+  padding: 24px var(--gouttiere);
+  color: var(--attenue);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Tablette */
+@media (min-width: 720px) {
+  :root { --gouttiere: 32px; --ecart-col: 16px; }
+  .hero { padding: 72px 0 80px; }
+  .tableau { padding: 20px; margin-top: 56px; }
+  .ticket { font-size: 0.875rem; padding: 10px 12px; }
+  .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cards-features { gap: 32px; }
+  .features, .pricing, .contact { padding: 88px 0; }
+}
+
+/* Bureau */
+@media (min-width: 1024px) {
+  .hero-texte { grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: end; }
+  .actions { margin-top: 28px; }
+  .contact-grille { grid-template-columns: 1fr 1.4fr; gap: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}

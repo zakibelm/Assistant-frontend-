@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu · demo</title>
+<style>
+:root{--fond:#f6f5f2;--surface:#fff;--texte:#1c1b19;--second:#5b5852;--filet:rgba(28,27,25,.12);--accent:#1c1b19;--reco:#1f6f43}
+@media (prefers-color-scheme:dark){:root{--fond:#161615;--surface:#1f1f1d;--texte:#ecebe7;--second:#a9a69f;--filet:rgba(236,235,231,.14);--accent:#ecebe7;--reco:#6cc497}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1600px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:600;margin:40px 0 12px}
+h3{font-size:16px;font-weight:600;margin:0}
+.sous{color:var(--second);margin:0 0 24px;max-width:70ch}
+.reco{background:var(--surface);border:1px solid var(--filet);border-left:3px solid var(--reco);padding:16px 20px;max-width:80ch;margin:0 0 32px}
+.reco p{margin:0}
+.reco .titre{font-weight:600;margin-bottom:4px}
+[role=tablist]{display:flex;gap:4px;border-bottom:1px solid var(--filet);margin-bottom:16px;flex-wrap:wrap}
+[role=tab]{font:inherit;background:none;border:0;border-bottom:2px solid transparent;color:var(--second);padding:8px 12px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--texte);border-bottom-color:var(--accent)}
+[role=tab]:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dims{font-size:13px;color:var(--second)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.colonne header{min-height:84px}
+.badge{display:inline-block;margin:4px 0 0;font-size:13px;color:var(--reco);border:1px solid currentColor;padding:0 8px}
+.resume{color:var(--second);font-size:14px;margin:4px 0 12px}
+.colonne.recommandee .ecran{outline:2px solid var(--reco);outline-offset:4px}
+.ecran{position:relative;background:var(--surface);border:1px solid var(--filet);overflow:hidden}
+.ecran iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.ecran img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.liens{font-size:14px;margin:8px 0 0}
+a{color:inherit}
+ol.questions{padding-left:0;list-style:none;max-width:80ch;margin:0}
+ol.questions>li{background:var(--surface);border:1px solid var(--filet);padding:16px 20px;margin-bottom:12px}
+.q{font-weight:600;margin:0 0 8px}
+.options{list-style:none;padding:0;margin:0}
+.options li{padding:4px 0}
+.options li.choisie{color:var(--reco)}
+.lettre{display:inline-block;min-width:2.5em;font-variant-numeric:tabular-nums;color:var(--second)}
+.choisie .lettre{color:inherit}
+.pourquoi{color:var(--second);font-size:14px;margin:8px 0 0}
+pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;overflow-x:auto;font-size:14px;max-width:80ch}
+.note{color:var(--second);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>demo : propositions à valider</h1>
+<p class="sous">Bac à sable : les variantes ci-dessous sont des pages réelles et cliquables, construites à partir de l'original. Rien n'est encore modifié dans <code>sorties/</code>. Faites défiler et cliquez dans chaque écran.</p>
+
+<div class="reco"><p class="titre">Recommandation de l'agent</p><p>Variante A, « Carnet de planification », parce qu'elle répond au brief (clair, posé, crédible, surtout pas « template SaaS ») en montrant le produit au lieu de le vanter : la liste dont les coches se dessinent dit en deux secondes ce que fait TaskFlow, et les textes réécrits ne promettent que ce que la page affirme déjà. Elle corrige les cinq défauts relevés (mobile, contraste, décor violet, pulsation et focus, balisage et labels).</p></div>
+
+<div role="tablist" aria-label="Taille d'écran"><button role="tab" id="o-mobile" data-taille="mobile" aria-selected="true">Mobile <span class="dims">390 px</span></button><button role="tab" id="o-tablette" data-taille="tablette" aria-selected="false">Tablette <span class="dims">820 px</span></button><button role="tab" id="o-bureau" data-taille="bureau" aria-selected="false">Bureau <span class="dims">1440 px</span></button></div>
+<div class="grille">
+    <article class="colonne">
+      <header>
+        <h3>Original</h3>
+        
+        <p class="resume">L'interface telle que déposée.</p>
+      </header>
+      <div class="ecran" data-src="../../entrees/demo/index.html" data-image="avant"></div>
+      <p class="liens"><a href="../../entrees/demo/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="avant" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article>
+    <article class="colonne recommandee">
+      <header>
+        <h3>Variante A · Carnet de planification</h3>
+        <p class="badge">Recommandée</p>
+        <p class="resume">Papier gris clair #f1f2ef, encre presque noire #1b1d1c, accent brique #b03c0d ; Literata (titre du hero seulement) et Atkinson Hyperlegible Next ; ton calme et précis ; effet fort : aperçu d'une liste du jour dont trois coches se dessinent en SVG, sans bibliothèque. Textes du hero et des fonctionnalités réécrits à partir des faits de la page.</p>
+      </header>
+      <div class="ecran" data-src="../../bac-a-sable/demo/a/index.html" data-image="apercu-a"></div>
+      <p class="liens"><a href="../../bac-a-sable/demo/a/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-a" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article>
+    <article class="colonne">
+      <header>
+        <h3>Variante B · Encre bleue</h3>
+        
+        <p class="resume">Blanc froid #f5f6f8, surfaces blanches, accent bleu encre #23408e ; IBM Plex Sans et IBM Plex Mono (prix, compteurs) ; ton net et outillé ; effet fort : un tableau À faire / En cours / Fait où un ticket glisse une fois vers « Fait ». Textes d'origine conservés.</p>
+      </header>
+      <div class="ecran" data-src="../../bac-a-sable/demo/b/index.html" data-image="apercu-b"></div>
+      <p class="liens"><a href="../../bac-a-sable/demo/b/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-b" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article></div>
+<p class="note">Si un écran reste vide (page ouverte depuis le disque dans un navigateur qui bloque les cadres locaux), lancez <code>node outils/serveur.cjs demo</code> et ouvrez l'adresse affichée.</p>
+
+<h2>Décisions à prendre</h2><ol class="questions">
+    <li>
+      <p class="q">Quelle direction visuelle retenir ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">1A</span> Variante A, « Carnet de planification » (papier gris, brique, serif pour le titre) <strong>← recommandé</strong></li>
+        <li><span class="lettre">1B</span> Variante B, « Encre bleue » (blanc froid, bleu encre, IBM Plex)</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Le bleu sur blanc reste proche du registre SaaS que le brief veut éviter ; le papier gris et la brique donnent à TaskFlow une identité propre tout en restant sobres. Le serif est réservé au seul titre pour ne pas tomber dans le pastiche « éditorial ».</p>
+    </li>
+    <li>
+      <p class="q">Puis-je réécrire les textes creux du hero et des fonctionnalités ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">2A</span> Oui, sobrement, à partir des seuls faits de la page (tâches, IA disponible à toute heure, formule Gratuit, données protégées) <strong>← recommandé</strong></li>
+        <li><span class="lettre">2B</span> Non, garder les textes d'origine (« Révolutionnez votre productivité… », « Une vitesse incroyable… »)</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Les formules d'origine (« révolutionnez », « boostez », « innovante ») sont précisément ce qui fait « page générée » ; le brief demande un ton posé et crédible. La réécriture n'ajoute aucune promesse : les tarifs, le formulaire, les boutons et le pied de page gardent leurs textes.</p>
+    </li>
+    <li>
+      <p class="q">Quel effet fort garder dans le hero ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">3A</span> Les coches qui se dessinent dans une liste de tâches (CSS + SVG, sans bibliothèque) <strong>← recommandé</strong></li>
+        <li><span class="lettre">3B</span> Le ticket qui glisse vers « Fait » dans un mini tableau (CSS seul)</li>
+        <li><span class="lettre">3C</span> Aucun effet : aperçu statique</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : La coche est le geste central d'un gestionnaire de tâches, elle se lit aussi bien sur mobile (le mini tableau devient serré à 390 px), ne coûte aucun octet de bibliothèque et se réduit proprement à l'état final sous prefers-reduced-motion. Les deux effets sont interchangeables : B peut aussi aller sur la variante A.</p>
+    </li></ol>
+
+<h2>Pour valider</h2>
+<pre>/refonte demo valide
+    → j'applique la variante recommandée et toutes les recommandations
+
+/refonte demo valide B 1B 2B
+    → autre variante et/ou autres options (numéro de question + lettre)
+
+/refonte demo valide + vos remarques libres
+    → ex. « valide, mais garde le titre actuel »</pre>
+</main>
+<script>
+var TAILLES = {"mobile":{"width":390,"height":844},"tablette":{"width":820,"height":1180},"bureau":{"width":1440,"height":900}};
+var taille = 'mobile';
+function rendre() {
+  document.querySelectorAll('.ecran').forEach(function (e) {
+    var t = TAILLES[taille], largeur = e.clientWidth || 300;
+    var echelle = Math.min(1, largeur / t.width);
+    e.style.height = Math.round(t.height * echelle) + 'px';
+    var src = e.getAttribute('data-src');
+    if (!src) {
+      e.innerHTML = '<img alt="Capture de l\'original, ' + taille + '" src="' + e.getAttribute('data-image') + '-' + taille + '.png">';
+      return;
+    }
+    var f = e.querySelector('iframe');
+    if (!f) { f = document.createElement('iframe'); f.src = src; f.title = 'Aperçu en direct'; f.loading = 'lazy'; e.appendChild(f); }
+    f.style.width = t.width + 'px'; f.style.height = t.height + 'px';
+    f.style.transform = 'scale(' + echelle + ')';
+  });
+  document.querySelectorAll('.lien-capture').forEach(function (a) { a.href = a.getAttribute('data-image') + '-' + taille + '.png'; });
+}
+var onglets = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+function choisir(o) {
+  onglets.forEach(function (x) { x.setAttribute('aria-selected', x === o); x.tabIndex = x === o ? 0 : -1; });
+  taille = o.getAttribute('data-taille'); rendre();
+}
+onglets.forEach(function (o, i) {
+  o.addEventListener('click', function () { choisir(o); });
+  o.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var n = onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length]; choisir(n); n.focus();
+  });
+});
+window.addEventListener('resize', rendre);
+choisir(onglets[0]);
+</script>
+</body>
+</html>

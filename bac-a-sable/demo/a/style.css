@@ -1,0 +1,285 @@
+/* Variante A : carnet de planification (maquette du bac à sable). Papier gris, encre brique. */
+:root {
+  --fond: #f1f2ef;
+  --surface: #fafaf8;
+  --texte: #1b1d1c;
+  --secondaire: #50565a;
+  --attenue: #656b6e;
+  --accent: #b03c0d;
+  --accent-fort: #8c300a;
+  --trait: #dcdfdc;
+  --bord-champ: #80878a;
+
+  --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+
+  --rayon: 8px;
+  --gouttiere: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--fond);
+  color: var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+p { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--gouttiere);
+}
+
+.evitement {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  padding: 8px 12px;
+  background: var(--texte);
+  color: var(--surface);
+  z-index: 10;
+}
+.evitement:focus { top: 8px; }
+
+/* En-tête */
+.navbar {
+  border-bottom: 1px solid var(--trait);
+  background: var(--fond);
+}
+.navbar-int {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.logo {
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--texte);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.links a {
+  color: var(--secondaire);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  padding: 4px 0;
+}
+.links a:hover { color: var(--texte); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Hero */
+.hero { padding: 48px 0 64px; }
+.hero-grille {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  max-width: 14ch;
+}
+.chapo {
+  margin-top: 20px;
+  font-size: 1.125rem;
+  color: var(--secondaire);
+  max-width: 46ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Boutons */
+.btn {
+  font: inherit;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 14px 20px;
+  min-height: 44px;
+  border-radius: var(--rayon);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: var(--accent-fort); border-color: var(--accent-fort); }
+.btn:active { transform: translateY(1px); }
+.btn-outline {
+  background: transparent;
+  color: var(--texte);
+  border-color: var(--bord-champ);
+}
+.btn-outline:hover { background: var(--surface); border-color: var(--texte); color: var(--texte); }
+
+/* Aperçu : liste de tâches */
+.apercu {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 0 var(--trait), 0 12px 32px -20px rgba(27, 29, 28, 0.25);
+  max-width: 440px;
+  width: 100%;
+}
+.apercu-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--trait);
+}
+.apercu-titre { font-weight: 600; }
+.apercu-compte { font-size: 0.875rem; color: var(--attenue); font-variant-numeric: tabular-nums; }
+.taches { list-style: none; margin: 0; padding: 0; }
+.tache {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--trait);
+  color: var(--texte);
+}
+.tache:last-child { border-bottom: 0; }
+.case { width: 20px; height: 20px; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.case rect { stroke: var(--bord-champ); stroke-width: 1.5; }
+.case path { stroke: var(--accent); stroke-width: 2.25; }
+
+/* État final (utilisé tel quel si le mouvement est réduit) */
+.tache.fait span { color: var(--attenue); text-decoration: line-through; text-decoration-color: var(--bord-champ); }
+.tache.fait rect { stroke: var(--accent); }
+
+/* L'effet fort : les coches se dessinent l'une après l'autre, une seule fois. */
+@media (prefers-reduced-motion: no-preference) {
+  .tache.fait path {
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+    animation: coche 420ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: calc(600ms + var(--i) * 550ms);
+  }
+  .tache.fait rect {
+    stroke: var(--bord-champ);
+    animation: case 200ms ease-out forwards;
+    animation-delay: calc(600ms + var(--i) * 550ms);
+  }
+  .tache.fait span {
+    color: var(--texte);
+    text-decoration-color: transparent;
+    animation: barre 300ms ease-out forwards;
+    animation-delay: calc(900ms + var(--i) * 550ms);
+  }
+}
+@keyframes coche { to { stroke-dashoffset: 0; } }
+@keyframes case { to { stroke: var(--accent); } }
+@keyframes barre { to { color: var(--attenue); text-decoration-color: var(--bord-champ); } }
+
+/* Sections */
+.features, .pricing, .contact { padding: 64px 0; border-top: 1px solid var(--trait); }
+h2 {
+  font-size: clamp(1.625rem, 4vw, 2rem);
+  letter-spacing: -0.015em;
+  margin-bottom: 32px;
+}
+h3 { font-size: 1.125rem; }
+
+.cards { display: grid; gap: 16px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  padding: 24px;
+}
+.card p { color: var(--secondaire); margin-top: 8px; }
+
+.cards-features .card { background: transparent; border: 0; border-top: 2px solid var(--texte); border-radius: 0; padding: 16px 0 0; }
+
+.cards-prix .card { display: flex; flex-direction: column; }
+.cards-prix .btn { margin-top: 24px; align-self: flex-start; }
+.card .price {
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--texte);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 12px;
+}
+.price span { font-size: 1rem; font-weight: 400; color: var(--attenue); letter-spacing: 0; }
+.popular { border: 2px solid var(--accent); }
+
+/* Contact */
+.contact-int { max-width: 560px; }
+form { display: grid; gap: 4px; }
+label { font-weight: 500; font-size: 0.9375rem; margin-top: 12px; }
+label:first-child { margin-top: 0; }
+input, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 12px 14px;
+  min-height: 44px;
+  border: 1px solid var(--bord-champ);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--texte);
+}
+input::placeholder, textarea::placeholder { color: var(--attenue); }
+input:focus-visible, textarea:focus-visible { outline-offset: 1px; border-color: var(--accent); }
+textarea { resize: vertical; }
+form .btn { margin-top: 20px; justify-self: start; }
+#form-status { margin-top: 16px; min-height: 1.6em; color: var(--texte); font-weight: 500; }
+
+.footer {
+  border-top: 1px solid var(--trait);
+  padding: 24px var(--gouttiere);
+  text-align: center;
+  color: var(--attenue);
+  font-size: 0.875rem;
+}
+
+/* Tablette */
+@media (min-width: 720px) {
+  :root { --gouttiere: 32px; }
+  .hero { padding: 80px 0 96px; }
+  .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cards-features { gap: 32px; }
+  .features, .pricing, .contact { padding: 88px 0; }
+}
+
+/* Bureau */
+@media (min-width: 1024px) {
+  .hero-grille { grid-template-columns: 1.15fr 1fr; gap: 64px; }
+  .apercu { justify-self: end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:active { transform: none; }
+}

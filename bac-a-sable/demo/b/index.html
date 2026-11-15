@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI</title>
+  <meta name="description" content="TaskFlow AI : la solution tout-en-un pour organiser votre travail. Formules Gratuit, Pro et Équipe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="navbar">
+    <div class="conteneur navbar-int">
+      <a class="logo" href="#"><span class="logo-marque" aria-hidden="true"></span>TaskFlow AI</a>
+      <nav class="links" aria-label="Navigation principale">
+        <a href="#">Accueil</a>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#pricing">Tarifs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre-hero">
+      <div class="conteneur">
+        <div class="hero-texte">
+          <h1 id="titre-hero">Révolutionnez votre productivité avec l'IA</h1>
+          <div class="hero-droite">
+            <p class="chapo">La solution tout-en-un qui transforme votre façon de travailler. Boostez votre efficacité grâce à notre plateforme innovante et intuitive.</p>
+            <div class="actions">
+              <button class="btn" type="button" onclick="startTrial()">Commencer gratuitement</button>
+              <button class="btn btn-outline" type="button" onclick="startTrial()">Voir la démo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tableau" aria-hidden="true">
+          <div class="colonne">
+            <p class="colonne-titre">À faire <span>2</span></p>
+            <div class="ticket">Préparer la réunion</div>
+            <div class="ticket">Mettre à jour le site</div>
+          </div>
+          <div class="colonne">
+            <p class="colonne-titre">En cours <span>1</span></p>
+            <div class="ticket">Répartir les tickets</div>
+            <div class="ticket ticket-mobile">Envoyer le devis</div>
+          </div>
+          <div class="colonne">
+            <p class="colonne-titre">Fait <span>2</span></p>
+            <div class="ticket ticket-fait">Relire la présentation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="titre-features">
+      <div class="conteneur">
+        <h2 id="titre-features">Nos fonctionnalités</h2>
+        <div class="cards cards-features">
+          <article class="card">
+            <p class="index" aria-hidden="true">01</p>
+            <h3>Rapide</h3>
+            <p>Une vitesse incroyable pour toutes vos tâches.</p>
+          </article>
+          <article class="card">
+            <p class="index" aria-hidden="true">02</p>
+            <h3>Sécurisé</h3>
+            <p>Vos données sont protégées en permanence.</p>
+          </article>
+          <article class="card">
+            <p class="index" aria-hidden="true">03</p>
+            <h3>Intelligent</h3>
+            <p>L'IA qui travaille pour vous, 24h/24.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="titre-pricing">
+      <div class="conteneur">
+        <h2 id="titre-pricing">Tarifs</h2>
+        <div class="cards cards-prix">
+          <article class="card">
+            <h3>Gratuit</h3>
+            <p class="price">0 €</p>
+            <p>Pour découvrir</p>
+            <button class="btn btn-outline" type="button" onclick="choosePlan('free')">Choisir</button>
+          </article>
+          <article class="card popular">
+            <h3>Pro</h3>
+            <p class="price">19 €<span>/mois</span></p>
+            <p>Pour les pros</p>
+            <button class="btn" type="button" onclick="choosePlan('pro')">Choisir</button>
+          </article>
+          <article class="card">
+            <h3>Équipe</h3>
+            <p class="price">49 €<span>/mois</span></p>
+            <p>Pour les équipes</p>
+            <button class="btn btn-outline" type="button" onclick="choosePlan('team')">Choisir</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="titre-contact">
+      <div class="conteneur contact-grille">
+        <h2 id="titre-contact">Contactez-nous</h2>
+        <div>
+          <form id="contact-form" onsubmit="return sendForm(event)">
+            <label for="champ-nom">Nom</label>
+            <input id="champ-nom" type="text" name="nom" placeholder="Nom" autocomplete="name">
+            <label for="champ-email">Email</label>
+            <input id="champ-email" type="email" name="email" placeholder="Email" autocomplete="email">
+            <label for="champ-message">Message</label>
+            <textarea id="champ-message" name="message" placeholder="Message" rows="5"></textarea>
+            <button class="btn" type="submit">Envoyer</button>
+          </form>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 TaskFlow AI. Tous droits réservés.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
