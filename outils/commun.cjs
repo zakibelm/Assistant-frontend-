@@ -185,7 +185,15 @@ async function capturerTailles(navigateur, url, dossier, prefixe) {
       if (!motif.includes('ERR_ABORTED')) console_.push(`requête échouée : ${r.url()} (${motif})`);
     });
     await page.goto(url, { waitUntil: 'networkidle' });
-    const pret = await attendrePret(page);
+    let pret = await attendrePret(page);
+    // Fait défiler la page jusqu'en bas puis remonte : déclenche les révélations au défilement
+    // (ScrollTrigger once), sans quoi une capture pleine page montre des sections jamais révélées.
+    await page.evaluate(async () => {
+      const pas = Math.max(200, innerHeight * 0.8);
+      for (let y = 0; y < document.documentElement.scrollHeight; y += pas) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
+      window.scrollTo(0, 0);
+    }).catch(() => {});
+    pret = await attendrePret(page);
     const mesure = await page.evaluate(() => ({
       largeurContenu: document.documentElement.scrollWidth,
       largeurEcran: document.documentElement.clientWidth,

@@ -126,3 +126,8 @@ En mouvement réduit : pas de défilement fluide, pas de scrub, pas de parallaxe
 - présence d'une prise en charge de `prefers-reduced-motion` (media query CSS ou `gsap.matchMedia`) ;
 - Lenis jamais actif sans condition de mouvement réduit ;
 - signale une page **sans moteur d'animation ni ScrollTrigger** (« page probablement statique ») et le nombre d'éléments animés au défilement.
+
+## Pièges connus
+
+- **Transition CSS sur `transform` + GSAP sur le même élément = conflit** : la transition CSS ralentit chaque image posée par GSAP, et l'élément peut rester bloqué à mi-course (vu sur A3 : un bouton figé 20 px trop bas après l'entrée). Pour la réponse au toucher, utiliser la propriété indépendante `scale` (`.btn:active { scale: .96 }`, `transition: scale 160ms`), qui se compose avec le `transform` de GSAP sans le toucher. `motion-lint` le signale.
+- **`gsap.from` + capture pleine page** : un contenu révélé au défilement n'est jamais révélé si l'outil ne défile pas. Les outils de l'atelier font défiler la page avant la capture ; partir d'un état visible (opacité ≥ 0,35) reste obligatoire.

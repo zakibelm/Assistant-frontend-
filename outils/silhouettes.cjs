@@ -4,8 +4,9 @@
 //
 // Pour l'original et chaque variante, en mobile et en bureau :
 //   - capture du PREMIER ÉCRAN en niveaux de gris (la couleur ne compte pas) ;
-//   - relevé du DOM : où sont le titre principal, la première action, la plus grande preuve visuelle
-//     (image, vidéo, canvas, svg ou bloc de démonstration), et quel est le premier geste proposé ;
+//   - relevé du DOM : où sont le titre principal, la preuve (zone [data-preuve], sinon le plus grand visuel
+//     non décoratif : les éléments aria-hidden sont ignorés) et le premier geste (une démonstration
+//     [data-demo] visible prime ; sinon la première action hors navigation) ;
 //   - pour chaque paire de variantes, 4 axes :
 //       composition    : silhouettes floutées comparées pixel à pixel (corrélation, 0 à 1) ; distincte sous 0,85 ;
 //       hiérarchie     : le titre principal change de place ou de taille (écart ≥ 10 points d'écran) ;
@@ -31,16 +32,24 @@ async function releve(page) {
     const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 4 && r.height > 4 && r.top < vh && r.bottom > 0 && s.visibility !== 'hidden' && s.opacity !== '0'; };
     const h1 = document.querySelector('h1');
     const actions = [...document.querySelectorAll('a[href], button, input, select, textarea, [role=button], [tabindex="0"]')].filter(visible);
-    const premiere = actions.find((a) => !a.closest('header, nav')) || actions[0];
+    // Premier geste : une démonstration manipulable marquée [data-demo] dans le premier écran prime ;
+    // sinon, la première action hors navigation.
+    const demo = [...document.querySelectorAll('[data-demo]')].find(visible);
+    const actionDemo = demo && [...demo.querySelectorAll('button, a[href], input, [role=button], [draggable], [tabindex="0"]')].find(visible);
+    const premiere = actionDemo || actions.find((a) => !a.closest('header, nav')) || actions[0];
+    // Preuve : la zone marquée [data-preuve] si elle est dans le premier écran ; sinon le plus grand visuel
+    // non décoratif (les éléments aria-hidden, fonds et ambiances, ne prouvent rien).
+    const marquee = [...document.querySelectorAll('[data-preuve]')].find(visible);
     const visuels = [...document.querySelectorAll('img, video, canvas, svg, [data-preuve], [data-demo]')].filter(visible)
+      .filter((el) => !el.closest('[aria-hidden="true"]'))
       .filter((el) => { const r = el.getBoundingClientRect(); return r.width * r.height >= vw * vh * 0.05; })
       .map((el) => ({ el, aire: el.getBoundingClientRect().width * el.getBoundingClientRect().height })).sort((a, b) => b.aire - a.aire);
-    const preuve = visuels[0]?.el;
+    const preuve = marquee || visuels[0]?.el;
     const texte = (el) => (el ? (el.getAttribute('aria-label') || el.textContent || el.getAttribute('alt') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 60) : null);
     return {
       titre: h1 ? { texte: texte(h1), zone: zone(h1) } : null,
-      premiereAction: premiere ? { texte: texte(premiere), element: premiere.tagName.toLowerCase(), zone: zone(premiere) } : null,
-      preuve: preuve ? { element: preuve.tagName.toLowerCase(), zone: zone(preuve), partEcran: Math.round(visuels[0].aire / (vw * vh) * 100) } : null,
+      premiereAction: premiere ? { texte: (actionDemo ? 'démonstration : ' : '') + texte(premiere), element: premiere.tagName.toLowerCase(), zone: zone(premiere) } : null,
+      preuve: preuve ? { element: preuve.tagName.toLowerCase(), zone: zone(preuve), partEcran: Math.round(Math.min(preuve.getBoundingClientRect().height, vh) * Math.min(preuve.getBoundingClientRect().width, vw) / (vw * vh) * 100) } : null,
       actionsVisibles: actions.length,
     };
   });

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Contrôle des interactions : clavier et focus, zoom (reflow), mouvement réduit, états clés.
-// Usage : node outils/interactions.cjs <nom> <avant|apres> [--url URL]
+// Usage : node outils/interactions.cjs <nom> <avant|apres> [--url URL] [--etiquette a3]
+//   --etiquette : nom des fichiers produits à la place de <avant|apres> (contrôle d'une variante du bac à sable
+//   sans écraser les fichiers « apres » de la livraison).
 //
 //   Clavier   : parcourt la page à la touche Tab (bureau) ; pour chaque arrêt, vérifie que le focus
 //               est VISIBLE (le contour, l'ombre, la bordure, le fond ou le soulignement change par
@@ -20,7 +22,7 @@ const MAX_ARRETS = 80;
 
 async function clavier(navigateur, url, dossierImages, etat) {
   const page = await navigateur.newPage({ viewport: TAILLES.bureau });
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
   await attendrePret(page);
   // Styles de chaque élément focalisable SANS focus, pour comparer ensuite.
   await page.evaluate(() => {
@@ -69,7 +71,7 @@ async function reflow(navigateur, url, dossierImages, etat) {
   const res = {};
   for (const [nom, viewport] of [['zoom-200', { width: 720, height: 450 }], ['zoom-400', { width: 320, height: 256 }]]) {
     const page = await navigateur.newPage({ viewport });
-    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
     await attendrePret(page);
     const m = await page.evaluate(() => ({ contenu: document.documentElement.scrollWidth, ecran: document.documentElement.clientWidth }));
     await page.screenshot({ path: path.join(dossierImages, `${etat}-${nom}.png`), fullPage: true });
@@ -113,7 +115,7 @@ async function etats(navigateur, url, dossierImages, etat, liste) {
       page.setDefaultTimeout(8000);
       page.on('dialog', (d) => d.accept());
       try {
-        await page.goto(url, { waitUntil: 'networkidle' });
+        await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
         await attendrePret(page);
         await e.action(page);
         await attendrePret(page, 4000);
@@ -140,20 +142,21 @@ async function etats(navigateur, url, dossierImages, etat, liste) {
   try { scenario = require(path.join(RACINE, 'tests', nom, 'scenario.cjs')); } catch { /* pas de scénario */ }
 
   const { url, fermer } = await cible(nom, etat, opts);
+  const etiquette = opts.etiquette && opts.etiquette !== true ? String(opts.etiquette) : etat;
   const navigateur = await chromium.launch();
   const rapport = {
     nom, etat, date: new Date().toISOString(),
-    clavier: await clavier(navigateur, url, dossierImages, etat),
-    zoom: await reflow(navigateur, url, dossierImages, etat),
+    clavier: await clavier(navigateur, url, dossierImages, etiquette),
+    zoom: await reflow(navigateur, url, dossierImages, etiquette),
     mouvementReduit: { pages: {} },
-    etats: scenario.etats ? await etats(navigateur, url, dossierImages, etat, scenario.etats) : [],
+    etats: scenario.etats ? await etats(navigateur, url, dossierImages, etiquette, scenario.etats) : [],
   };
   for (const [i, route] of (scenario.pages || ['/']).entries()) {
-    rapport.mouvementReduit.pages[route] = await mouvementReduit(navigateur, new URL(route.replace(/^\//, ''), url).href, dossierImages, i === 0 ? etat : `${etat}-${slugRoute(route)}`);
+    rapport.mouvementReduit.pages[route] = await mouvementReduit(navigateur, new URL(route.replace(/^\//, ''), url).href, dossierImages, i === 0 ? etiquette : `${etiquette}-${slugRoute(route)}`);
   }
   await navigateur.close();
   await fermer();
-  fs.writeFileSync(path.join(refs, `${etat}-interactions.json`), JSON.stringify(rapport, null, 2));
+  fs.writeFileSync(path.join(refs, `${etiquette}-interactions.json`), JSON.stringify(rapport, null, 2));
 
   const c = rapport.clavier;
   const ligne = (ok, texte) => console.log(`${ok ? '✓' : '✗'} ${texte}`);
@@ -165,5 +168,5 @@ async function etats(navigateur, url, dossierImages, etat, liste) {
     m.animationsEnBoucle.slice(0, 5).forEach((a) => console.log(`    en boucle : ${a}`));
   }
   rapport.etats.forEach((e) => ligne(!e.erreur, `état « ${e.etat} » (${e.taille}) : ${e.erreur || e.capture}`));
-  console.log(`Rapport : references/${nom}/${etat}-interactions.json`);
+  console.log(`Rapport : references/${nom}/${etiquette}-interactions.json`);
 })().catch((e) => arreter(e.message));

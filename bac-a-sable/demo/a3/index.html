@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI</title>
+  <meta name="description" content="TaskFlow AI range vos tâches par échéance, seul ou en équipe. Formule Gratuit pour découvrir, Pro à 19&nbsp;€ par mois, Équipe à 49&nbsp;€ par mois.">
+  <meta name="theme-color" content="#2433d6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#accueil" aria-label="TaskFlow AI, retour en haut">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+      <span>TaskFlow AI</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#comment">Comment</a>
+      <a href="#features">Fonctionnalités</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="titre">
+      <canvas id="champ" aria-hidden="true"></canvas>
+      <div class="hero-int">
+        <div class="hero-texte">
+          <h1 id="titre">Votre semaine en vrac. <span class="sauf">Rangée en un geste.</span></h1>
+          <p class="chapo">TaskFlow AI classe vos tâches par échéance, seul ou en équipe, avec une IA qui travaille pour vous à toute heure. Attrapez une tâche et lancez-la vers sa colonne, ou laissez TaskFlow trier.</p>
+          <div class="actions">
+            <button class="btn principal" type="button" onclick="startTrial()">Commencer gratuitement</button>
+            <button class="btn second" type="button" onclick="startTrial()">Essayer avec mes tâches</button>
+          </div>
+          <p class="mention">Formule Gratuit&nbsp;: 0&nbsp;€, pour découvrir.</p>
+        </div>
+
+        <div class="bureau" id="bureau" data-demo data-preuve role="region" aria-label="Démonstration : ranger une semaine de tâches">
+          <div class="bureau-tete">
+            <p class="bureau-titre">Exemple&nbsp;: ma semaine</p>
+            <p class="compteur" id="compteur" aria-live="polite"><span id="compteur-n">6</span> <span id="compteur-mot">en vrac</span></p>
+            <svg class="anneau" viewBox="0 0 36 36" aria-hidden="true"><circle class="anneau-fond" cx="18" cy="18" r="15"/><circle class="anneau-plein" id="anneau" cx="18" cy="18" r="15"/></svg>
+          </div>
+
+          <div class="vrac" id="vrac" aria-label="Tâches en vrac">
+            <div class="tache" data-eche="demain" style="--x:4%;--y:6%;--r:-5deg;--xm:2%;--ym:2%"><div class="tache-corps"><button class="case" type="button" aria-label="Marquer « Préparer la réunion d'équipe » comme faite"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg></button><span class="tache-titre">Préparer la réunion d'équipe</span><span class="eche">demain</span></div></div>
+            <div class="tache" data-eche="plustard" style="--x:40%;--y:2%;--r:4deg;--xm:28%;--ym:17%"><div class="tache-corps"><button class="case" type="button" aria-label="Marquer « Ranger les fichiers du projet » comme faite"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg></button><span class="tache-titre">Ranger les fichiers du projet</span><span class="eche">plus tard</span></div></div>
+            <div class="tache" data-eche="aujourdhui" style="--x:14%;--y:30%;--r:3deg;--xm:4%;--ym:33%"><div class="tache-corps"><button class="case" type="button" aria-label="Marquer « Relancer le devis Morel » comme faite"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg></button><span class="tache-titre">Relancer le devis Morel</span><span class="eche">aujourd'hui</span></div></div>
+            <div class="tache" data-eche="demain" style="--x:48%;--y:36%;--r:-3deg;--xm:26%;--ym:49%"><div class="tache-corps"><button class="case" type="button" aria-label="Marquer « Relire la présentation » comme faite"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg></button><span class="tache-titre">Relire la présentation</span><span class="eche">demain</span></div></div>
+            <div class="tache" data-eche="aujourdhui" style="--x:2%;--y:62%;--r:-2deg;--xm:2%;--ym:65%"><div class="tache-corps"><button class="case" type="button" aria-label="Marquer « Envoyer la facture de mars » comme faite"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg></button><span class="tache-titre">Envoyer la facture de mars</span><span class="eche">aujourd'hui</span></div></div>
+            <div class="tache" data-eche="plustard" style="--x:42%;--y:68%;--r:5deg;--xm:28%;--ym:80%"><div class="tache-corps"><button class="case" type="button" aria-label="Marquer « Trier la boîte de réception » comme faite"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg></button><span class="tache-titre">Trier la boîte de réception</span><span class="eche">plus tard</span></div></div>
+            <div class="vide" id="vide"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37.5 19"/></svg><p><strong>Tout est rangé.</strong> <span id="vide-detail">2 tâches pour aujourd'hui.</span></p></div>
+          </div>
+
+          <div class="couloirs">
+            <div class="couloir" data-couloir="aujourdhui"><p class="couloir-tete"><span>Aujourd'hui</span><span class="couloir-n">0</span></p><div class="liste" role="list"></div></div>
+            <div class="couloir" data-couloir="demain"><p class="couloir-tete"><span>Demain</span><span class="couloir-n">0</span></p><div class="liste" role="list"></div></div>
+            <div class="couloir" data-couloir="plustard"><p class="couloir-tete"><span>Plus tard</span><span class="couloir-n">0</span></p><div class="liste" role="list"></div></div>
+          </div>
+
+          <div class="bureau-pied">
+            <button class="btn trier" id="trier" type="button">Trier ma semaine</button>
+            <p class="aide">Ou attrapez une tâche et lancez-la vers sa colonne.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comment" id="comment" aria-labelledby="titre-comment">
+      <div class="comment-int">
+        <div class="etapes">
+          <h2 id="titre-comment">Comment TaskFlow range pour vous</h2>
+          <ol>
+            <li class="etape" data-etape="0"><span class="etape-n">1</span><div><h3>Notez sans réfléchir</h3><p>Ajoutez vos tâches comme elles viennent, dans n'importe quel ordre.</p></div></li>
+            <li class="etape" data-etape="1"><span class="etape-n">2</span><div><h3>TaskFlow propose l'échéance</h3><p>L'IA place chaque tâche dans Aujourd'hui, Demain ou Plus tard. Vous gardez la main.</p></div></li>
+            <li class="etape" data-etape="2"><span class="etape-n">3</span><div><h3>Partagez avec l'équipe</h3><p>Chacun voit ce qui lui revient, sans réunion de plus.</p></div></li>
+          </ol>
+          <div class="progression" aria-hidden="true"><span id="progression"></span></div>
+        </div>
+        <div class="ecran" id="ecran" aria-hidden="true">
+          <div class="ecran-tete"><span>Boîte de réception</span><span class="ecran-equipe"><i class="av av-c">C</i><i class="av av-m">M</i><i class="av av-i">I</i></span></div>
+          <ul class="ecran-liste">
+            <li class="el"><span class="el-titre">Devis de l'atelier Morel</span><span class="el-date">aujourd'hui</span><i class="el-av av-c">C</i></li>
+            <li class="el"><span class="el-titre">Maquette de l'accueil</span><span class="el-date">demain</span><i class="el-av av-m">M</i></li>
+            <li class="el"><span class="el-titre">Relance du client Arnal</span><span class="el-date">aujourd'hui</span><i class="el-av av-i">I</i></li>
+            <li class="el"><span class="el-titre">Textes de la page tarifs</span><span class="el-date">plus tard</span><i class="el-av av-m">M</i></li>
+          </ul>
+          <p class="ecran-note">Exemple</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="titre-features">
+      <div class="section-int">
+        <h2 id="titre-features">Ce que fait TaskFlow</h2>
+        <div class="cards">
+          <article class="card" data-revele>
+            <div class="illu illu-rapide" aria-hidden="true"><span class="saisie">Appeler le comptable</span><span class="curseur-texte"></span><span class="ajoutee">Appeler le comptable</span></div>
+            <h3>Rapide</h3>
+            <p>Ajouter, trier et cocher une tâche se fait sans attendre.</p>
+          </article>
+          <article class="card" data-revele>
+            <div class="illu illu-securise" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="anse" d="M20 30v-8a12 12 0 0 1 24 0v8"/><rect x="14" y="30" width="36" height="26" rx="6"/><circle cx="32" cy="43" r="3.5"/></svg></div>
+            <h3>Sécurisé</h3>
+            <p>Vos données sont protégées en permanence.</p>
+          </article>
+          <article class="card" data-revele>
+            <div class="illu illu-ia" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><g class="graduations"><path d="M32 10v4M32 50v4M10 32h4M50 32h4"/></g><path class="aiguille" d="M32 32V16"/><circle cx="32" cy="32" r="2.5" class="pivot"/></svg><span class="h24">24&nbsp;h</span></div>
+            <h3>Assisté par l'IA</h3>
+            <p>Une IA qui travaille pour vous, 24&nbsp;heures sur&nbsp;24.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="titre-pricing">
+      <div class="section-int">
+        <h2 id="titre-pricing">Tarifs</h2>
+        <div class="cards tarifs">
+          <article class="card tarif" data-revele>
+            <h3>Gratuit</h3>
+            <p class="price"><span class="montant" data-valeur="0">0</span>&nbsp;€</p>
+            <p>Pour découvrir</p>
+            <button class="btn choisir" type="button" onclick="choosePlan('free')">Choisir</button>
+            <p class="choisie" aria-live="polite"></p>
+          </article>
+          <article class="card tarif popular" data-revele>
+            <p class="reco">Le plus choisi</p>
+            <h3>Pro</h3>
+            <p class="price"><span class="montant" data-valeur="19">19</span>&nbsp;€<span class="par">/mois</span></p>
+            <p>Pour les pros</p>
+            <button class="btn choisir" type="button" onclick="choosePlan('pro')">Choisir</button>
+            <p class="choisie" aria-live="polite"></p>
+          </article>
+          <article class="card tarif" data-revele>
+            <h3>Équipe</h3>
+            <p class="price"><span class="montant" data-valeur="49">49</span>&nbsp;€<span class="par">/mois</span></p>
+            <p>Pour les équipes</p>
+            <button class="btn choisir" type="button" onclick="choosePlan('team')">Choisir</button>
+            <p class="choisie" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="titre-contact">
+      <div class="section-int contact-int">
+        <div>
+          <h2 id="titre-contact">Une question&nbsp;? Écrivez-nous.</h2>
+          <p class="chapo-contact">Réponse par email, en français.</p>
+        </div>
+        <div class="formulaire">
+          <form id="contact-form" onsubmit="return sendForm(event)" novalidate>
+            <div class="champ"><input id="f-nom" type="text" name="nom" placeholder=" " autocomplete="name"><label for="f-nom">Nom</label></div>
+            <div class="champ"><input id="f-email" type="email" name="email" placeholder=" " autocomplete="email" inputmode="email"><label for="f-email">Email</label></div>
+            <div class="champ"><textarea id="f-message" name="message" placeholder=" " rows="4"></textarea><label for="f-message">Message</label></div>
+            <button class="btn principal envoyer" type="submit">Envoyer</button>
+          </form>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ruban" aria-hidden="true">
+    <div class="ruban-piste" id="ruban">
+      <span>Relancer le devis Morel</span><span>Préparer la réunion d'équipe</span><span>Envoyer la facture de mars</span><span>Relire la présentation</span><span>Ranger les fichiers du projet</span><span>Trier la boîte de réception</span>
+      <span>Relancer le devis Morel</span><span>Préparer la réunion d'équipe</span><span>Envoyer la facture de mars</span><span>Relire la présentation</span><span>Ranger les fichiers du projet</span><span>Trier la boîte de réception</span>
+    </div>
+  </div>
+
+  <footer class="footer">© 2026 TaskFlow AI. Tous droits réservés.</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Draggable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/InertiaPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

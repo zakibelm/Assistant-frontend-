@@ -1,0 +1,80 @@
+{
+  "nom": "demo",
+  "etat": "apres",
+  "date": "2026-11-15T03:26:17.320Z",
+  "clavier": {
+    "arrets": 22,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "a « TaskFlow AI, retour en haut »",
+      "a « Comment »",
+      "a « Fonctionnalités »",
+      "a « Tarifs »",
+      "a « Contact »",
+      "button « Commencer gratuitement »",
+      "button « Essayer avec mes tâches »",
+      "button « Marquer « Préparer la réunion d'équipe » comme fai »",
+      "button « Marquer « Ranger les fichiers du projet » comme fa »",
+      "button « Marquer « Relancer le devis Morel » comme faite »",
+      "button « Marquer « Relire la présentation » comme faite »",
+      "button « Marquer « Envoyer la facture de mars » comme faite »",
+      "button « Marquer « Trier la boîte de réception » comme fait »",
+      "button « Trier ma semaine »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "formulaire-refuse",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/a3-formulaire-refuse-mobile.png"
+    },
+    {
+      "etat": "formulaire-refuse",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/a3-formulaire-refuse-bureau.png"
+    },
+    {
+      "etat": "formulaire-envoye",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/a3-formulaire-envoye-mobile.png"
+    },
+    {
+      "etat": "formulaire-envoye",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/a3-formulaire-envoye-bureau.png"
+    },
+    {
+      "etat": "survol-formule-pro",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/a3-survol-formule-pro-mobile.png"
+    },
+    {
+      "etat": "survol-formule-pro",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/a3-survol-formule-pro-bureau.png"
+    }
+  ]
+}

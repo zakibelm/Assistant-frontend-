@@ -1,6 +1,6 @@
 {
   "nom": "demo",
-  "date": "2026-11-15T03:04:29.143Z",
+  "date": "2026-11-15T03:31:15.777Z",
   "seuil": 0.85,
   "variantes": {
     "original": {
@@ -53,147 +53,138 @@
         "capture": "references/demo/silhouettes/original-bureau.png"
       }
     },
-    "a2": {
+    "a3": {
       "mobile": {
         "titre": {
-          "texte": "Votre semaine en vrac, rangée en un geste.",
+          "texte": "Votre semaine en vrac. Rangée en un geste.",
           "zone": {
             "x": 4,
             "y": 10,
             "l": 92,
-            "h": 7
+            "h": 20
           }
         },
         "premiereAction": {
-          "texte": "Trier ma semaine",
+          "texte": "démonstration : Marquer « Préparer la réunion d'équipe » comme faite",
           "element": "button",
           "zone": {
-            "x": 8,
-            "y": 76,
-            "l": 83,
-            "h": 6
-          }
-        },
-        "preuve": {
-          "element": "section",
-          "zone": {
-            "x": 4,
-            "y": 28,
-            "l": 92,
-            "h": 62
-          },
-          "partEcran": 57
-        },
-        "actionsVisibles": 7,
-        "capture": "references/demo/silhouettes/a2-mobile.png"
-      },
-      "bureau": {
-        "titre": {
-          "texte": "Votre semaine en vrac, rangée en un geste.",
-          "zone": {
-            "x": 8,
-            "y": 11,
-            "l": 42,
-            "h": 10
-          }
-        },
-        "premiereAction": {
-          "texte": "Trier ma semaine",
-          "element": "button",
-          "zone": {
-            "x": 26,
-            "y": 69,
-            "l": 12,
-            "h": 5
-          }
-        },
-        "preuve": {
-          "element": "section",
-          "zone": {
-            "x": 8,
-            "y": 23,
-            "l": 83,
-            "h": 53
-          },
-          "partEcran": 44
-        },
-        "actionsVisibles": 8,
-        "capture": "references/demo/silhouettes/a2-bureau.png"
-      }
-    },
-    "b2": {
-      "mobile": {
-        "titre": {
-          "texte": "Seul ou à plusieurs, chaque tâche trouve sa place.",
-          "zone": {
-            "x": 4,
-            "y": 18,
-            "l": 92,
-            "h": 17
-          }
-        },
-        "premiereAction": {
-          "texte": "Commencer gratuitement",
-          "element": "button",
-          "zone": {
-            "x": 4,
-            "y": 54,
-            "l": 63,
-            "h": 6
-          }
-        },
-        "preuve": null,
-        "actionsVisibles": 10,
-        "capture": "references/demo/silhouettes/b2-mobile.png"
-      },
-      "bureau": {
-        "titre": {
-          "texte": "Seul ou à plusieurs, chaque tâche trouve sa place.",
-          "zone": {
-            "x": 7,
-            "y": 18,
-            "l": 71,
-            "h": 31
-          }
-        },
-        "premiereAction": {
-          "texte": "Commencer gratuitement",
-          "element": "button",
-          "zone": {
-            "x": 7,
-            "y": 72,
-            "l": 17,
+            "x": 11,
+            "y": 86,
+            "l": 10,
             "h": 5
           }
         },
         "preuve": {
           "element": "div",
           "zone": {
-            "x": 44,
-            "y": 99,
-            "l": 50,
-            "h": 48
+            "x": 4,
+            "y": 74,
+            "l": 92,
+            "h": 95
           },
-          "partEcran": 24
+          "partEcran": 88
         },
-        "actionsVisibles": 13,
-        "capture": "references/demo/silhouettes/b2-bureau.png"
+        "actionsVisibles": 8,
+        "capture": "references/demo/silhouettes/a3-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Votre semaine en vrac. Rangée en un geste.",
+          "zone": {
+            "x": 6,
+            "y": 13,
+            "l": 39,
+            "h": 34
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : Marquer « Préparer la réunion d'équipe » comme faite",
+          "element": "button",
+          "zone": {
+            "x": 52,
+            "y": 23,
+            "l": 3,
+            "h": 4
+          }
+        },
+        "preuve": {
+          "element": "div",
+          "zone": {
+            "x": 49,
+            "y": 11,
+            "l": 46,
+            "h": 65
+          },
+          "partEcran": 30
+        },
+        "actionsVisibles": 14,
+        "capture": "references/demo/silhouettes/a3-bureau.png"
+      }
+    },
+    "b3": {
+      "mobile": {
+        "titre": {
+          "texte": "Une piledevientun plan.",
+          "zone": {
+            "x": 3,
+            "y": 14,
+            "l": 93,
+            "h": 21
+          }
+        },
+        "premiereAction": {
+          "texte": "Commencer gratuitement",
+          "element": "button",
+          "zone": {
+            "x": 4,
+            "y": 58,
+            "l": 64,
+            "h": 6
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 11,
+        "capture": "references/demo/silhouettes/b3-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Une piledevientun plan.",
+          "zone": {
+            "x": 7,
+            "y": 14,
+            "l": 84,
+            "h": 72
+          }
+        },
+        "premiereAction": {
+          "texte": "Commencer gratuitement",
+          "element": "button",
+          "zone": {
+            "x": 56,
+            "y": 96,
+            "l": 17,
+            "h": 6
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 7,
+        "capture": "references/demo/silhouettes/b3-bureau.png"
       }
     }
   },
   "paires": [
     {
-      "a": "a2",
-      "b": "b2",
-      "mobile": 0.44,
-      "bureau": 0.61,
+      "a": "a3",
+      "b": "b3",
+      "mobile": 0.58,
+      "bureau": 0.65,
       "axes": {
         "mobile": {
           "composition": true,
-          "hierarchie": true,
+          "hierarchie": false,
           "preuve": true,
           "premierGeste": true,
-          "distincts": 4
+          "distincts": 3
         },
         "bureau": {
           "composition": true,

@@ -37,7 +37,7 @@ async function jouer(url, scenario) {
   const erreurs = [];
   page.on('dialog', async (d) => { dialogues.push(`${d.type()} : ${d.message()}`); await d.accept(); });
   page.on('pageerror', (e) => erreurs.push(e.message));
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
   // Coupe animations et transitions : un élément qui pulse en boucle n'est jamais « stable »
   // pour Playwright. Le mouvement ne fait pas partie de la logique métier testée ici.
   await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });

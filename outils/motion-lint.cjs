@@ -61,6 +61,7 @@ for (const f of fichiers) {
 }
 
 const anime = /gsap\.|@keyframes|transition\s*:|\.animate\(|motion\./.test(texteTotal);
+if (/gsap\./.test(texteTotal) && /transition\s*:[^;]*\btransform\b/.test(texteTotal)) avertissements.push('transition CSS sur « transform » alors que GSAP anime la page : si GSAP anime aussi ces éléments, conflit (élément bloqué à mi-course). Préférer la propriété « scale » pour :active');
 const reduit = /prefers-reduced-motion/.test(texteTotal) || /gsap\.matchMedia/.test(texteTotal);
 if (anime && !reduit) bloquants.push('aucune prise en charge de prefers-reduced-motion (media query CSS ou gsap.matchMedia)');
 if (/new\s+Lenis\s*\(/.test(texteTotal)) {

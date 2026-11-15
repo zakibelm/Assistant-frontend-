@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI</title>
+  <meta name="description" content="TaskFlow AI range les tâches d'une personne ou d'une équipe. Formule Gratuit pour découvrir, Pro à 19 € par mois, Équipe à 49 € par mois.">
+  <meta name="theme-color" content="#e4e7ea">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23e8461e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="barre">
+    <div class="barre-int">
+      <a class="logo" href="#accueil" aria-label="TaskFlow AI, retour en haut">TaskFlow<span>AI</span></a>
+      <nav class="chapitres" aria-label="Chapitres">
+        <a href="#ch1" data-chap="ch1"><span class="num">01</span> La pile</a>
+        <a href="#fonctionnalites" data-chap="fonctionnalites"><span class="num">02</span> Fonctionnalités</a>
+        <a href="#tarifs" data-chap="tarifs"><span class="num">03</span> Tarifs</a>
+        <a href="#contact" data-chap="contact"><span class="num">04</span> Contact</a>
+        <span class="curseur-chap" aria-hidden="true"></span>
+      </nav>
+    </div>
+    <span class="jauge" aria-hidden="true"></span>
+  </header>
+
+  <main id="contenu">
+    <!-- Ouverture -->
+    <section class="ouverture" id="accueil" aria-labelledby="titre-principal">
+      <div class="cadre">
+        <h1 class="geant" id="titre-principal">Une pile<br>devient<br><em>un plan.</em></h1>
+        <div class="ouverture-bas">
+          <p class="chapo">TaskFlow AI range les tâches d'une personne ou d'une équipe, avec une IA qui travaille pour vous à toute heure. Faites défiler&nbsp;: la démonstration se déroule sous vos yeux.</p>
+          <div class="actions">
+            <button class="btn btn-plein" onclick="startTrial()">Commencer gratuitement</button>
+            <button class="btn btn-lien" onclick="startTrial()">Démarrer avec la formule Gratuit</button>
+          </div>
+        </div>
+        <ol class="sommaire" aria-label="Dans cette page">
+          <li><a href="#ch1"><span class="num">01</span><span class="lib">Une pile, puis trois colonnes</span></a></li>
+          <li><a href="#fonctionnalites"><span class="num">02</span><span class="lib">Ce que fait TaskFlow</span></a></li>
+          <li><a href="#tarifs"><span class="num">03</span><span class="lib">Tarifs</span></a></li>
+          <li><a href="#contact"><span class="num">04</span><span class="lib">Contact</span></a></li>
+        </ol>
+        <p class="defiler" aria-hidden="true"><span class="defiler-trait"></span>Faites défiler</p>
+      </div>
+    </section>
+
+    <!-- Chapitre 01 : la signature -->
+    <section class="chapitre-un" id="ch1" data-vue="seul" aria-labelledby="titre-ch1">
+      <div class="cadre ch1-grille">
+        <div class="ch1-texte">
+          <p class="num-chap" aria-hidden="true">01</p>
+          <h2 id="titre-ch1">Une pile, puis trois colonnes.</h2>
+          <p>Seul, toutes les tâches reposent sur vous&nbsp;: TaskFlow les garde en une seule liste. Quand l'équipe arrive, la même liste se partage, et chacun voit ce qui lui revient.</p>
+          <div class="bascule" role="group" aria-label="Vue de la démonstration">
+            <button type="button" id="vue-seul" class="bascule-btn" aria-pressed="true">Seul</button>
+            <button type="button" id="vue-equipe" class="bascule-btn" aria-pressed="false">En équipe</button>
+            <span class="bascule-fond" aria-hidden="true"></span>
+          </div>
+          <p class="formule">Formule adaptée&nbsp;:
+            <span class="rouleau" id="formule">
+              <span class="rouleau-piste">
+                <span class="rouleau-ligne" data-vue="seul">Pro, 19&nbsp;€ par mois</span>
+                <span class="rouleau-ligne" data-vue="equipe">Équipe, 49&nbsp;€ par mois</span>
+              </span>
+            </span>
+          </p>
+          <p class="legende" id="legende" aria-live="polite">Une seule pile&nbsp;: tout repose sur vous.</p>
+          <p class="exemple">Exemple&nbsp;: six tâches d'une petite agence.</p>
+        </div>
+
+        <div class="scene" id="scene" data-preuve data-demo>
+          <div class="colonnes">
+            <div class="colonne" data-qui="camille">
+              <p class="tete-col"><span class="nom">Camille</span> <span class="compte" data-compte="2">0</span></p>
+              <ul class="liste" aria-label="Tâches de Camille"></ul>
+            </div>
+            <div class="colonne" data-qui="malik">
+              <p class="tete-col"><span class="nom">Malik</span> <span class="compte" data-compte="2">0</span></p>
+              <ul class="liste" aria-label="Tâches de Malik"></ul>
+            </div>
+            <div class="colonne" data-qui="ines">
+              <p class="tete-col"><span class="nom">Inès</span> <span class="compte" data-compte="2">0</span></p>
+              <ul class="liste" aria-label="Tâches d'Inès"></ul>
+            </div>
+          </div>
+          <div class="pile">
+            <p class="pile-titre">Vous · <span class="compte-pile">6</span> tâches</p>
+            <ul class="liste-pile" aria-label="Toutes les tâches">
+              <li class="fiche" data-qui="camille"><span class="fiche-titre">Devis de l'atelier Morel</span><span class="pastille">C</span></li>
+              <li class="fiche" data-qui="malik"><span class="fiche-titre">Maquette de l'accueil</span><span class="pastille">M</span></li>
+              <li class="fiche" data-qui="ines"><span class="fiche-titre">Relance du client Arnal</span><span class="pastille">I</span></li>
+              <li class="fiche" data-qui="camille"><span class="fiche-titre">Facture de mars</span><span class="pastille">C</span></li>
+              <li class="fiche" data-qui="malik"><span class="fiche-titre">Textes de la page tarifs</span><span class="pastille">M</span></li>
+              <li class="fiche" data-qui="ines"><span class="fiche-titre">Point d'équipe de lundi</span><span class="pastille">I</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapitre 02 : fonctionnalités, défilement horizontal -->
+    <section class="chapitre-deux" id="fonctionnalites" aria-labelledby="titre-ch2">
+      <div class="ch2-entete cadre">
+        <p class="num-chap" aria-hidden="true">02</p>
+        <h2 id="titre-ch2">Ce que fait TaskFlow.</h2>
+      </div>
+      <div class="piste-fenetre">
+        <div class="piste">
+          <article class="carte-f carte-rapide">
+            <svg class="illu" viewBox="0 0 200 200" aria-hidden="true">
+              <rect x="34" y="34" width="132" height="132" rx="22" class="illu-cadre"/>
+              <path class="illu-coche" d="M64 102l26 26 48-56" pathLength="1"/>
+            </svg>
+            <div class="carte-texte">
+              <h3>Rapide</h3>
+              <p>Ajouter, trier et cocher une tâche se fait sans attendre.</p>
+            </div>
+          </article>
+          <article class="carte-f carte-securise">
+            <svg class="illu" viewBox="0 0 200 200" aria-hidden="true">
+              <path class="illu-anse" d="M68 96V72a32 32 0 0 1 64 0v24" />
+              <rect x="50" y="94" width="100" height="78" rx="14" class="illu-corps"/>
+              <circle cx="100" cy="128" r="9" class="illu-trou"/>
+              <path d="M100 136v14" class="illu-trait"/>
+            </svg>
+            <div class="carte-texte">
+              <h3>Sécurisé</h3>
+              <p>Vos données sont protégées en permanence.</p>
+            </div>
+          </article>
+          <article class="carte-f carte-ia">
+            <svg class="illu" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="66" class="illu-cadran"/>
+              <g class="illu-graduations">
+                <path d="M100 40v12M100 148v12M40 100h12M148 100h12"/>
+              </g>
+              <path class="illu-aiguille-h" d="M100 100V70"/>
+              <path class="illu-aiguille-m" d="M100 100h38"/>
+              <circle cx="100" cy="100" r="6" class="illu-centre"/>
+            </svg>
+            <div class="carte-texte">
+              <h3>Assisté par l'IA</h3>
+              <p>Une IA qui travaille pour vous, 24&nbsp;heures sur&nbsp;24.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ruban de tâches -->
+    <div class="ruban" aria-hidden="true">
+      <div class="ruban-piste">
+        <span>Relancer le devis</span><span>Préparer la réunion</span><span>Envoyer la facture</span><span>Relire la présentation</span><span>Répartir les tickets</span><span>Ranger les fichiers</span>
+        <span>Relancer le devis</span><span>Préparer la réunion</span><span>Envoyer la facture</span><span>Relire la présentation</span><span>Répartir les tickets</span><span>Ranger les fichiers</span>
+      </div>
+    </div>
+
+    <!-- Chapitre 03 : tarifs -->
+    <section class="chapitre-trois" id="tarifs" aria-labelledby="titre-ch3">
+      <div class="cadre">
+        <p class="num-chap" aria-hidden="true">03</p>
+        <h2 id="titre-ch3">Tarifs.</h2>
+        <div class="tarifs">
+          <article class="carte-t">
+            <h3>Gratuit</h3>
+            <p class="prix"><span class="montant" data-valeur="0">0</span>&nbsp;€</p>
+            <p class="pour">Pour découvrir</p>
+            <button class="btn btn-contour" onclick="choosePlan('free')">Choisir</button>
+          </article>
+          <article class="carte-t carte-pro">
+            <svg class="bordure" aria-hidden="true" preserveAspectRatio="none"><rect x="1" y="1" width="10" height="10" rx="17" pathLength="100"/></svg>
+            <h3>Pro <span class="etiquette">Conseillée seul</span></h3>
+            <p class="prix"><span class="montant" data-valeur="19">19</span>&nbsp;€<span class="par">/mois</span></p>
+            <p class="pour">Pour les pros</p>
+            <button class="btn btn-plein" onclick="choosePlan('pro')">Choisir</button>
+          </article>
+          <article class="carte-t">
+            <h3>Équipe</h3>
+            <p class="prix"><span class="montant" data-valeur="49">49</span>&nbsp;€<span class="par">/mois</span></p>
+            <p class="pour">Pour les équipes</p>
+            <button class="btn btn-contour" onclick="choosePlan('team')">Choisir</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapitre 04 : contact -->
+    <section class="chapitre-quatre" id="contact" aria-labelledby="titre-ch4">
+      <div class="cadre contact-grille">
+        <div>
+          <p class="num-chap" aria-hidden="true">04</p>
+          <h2 id="titre-ch4">Contactez-nous.</h2>
+          <p class="contact-intro">Une question sur les formules ou sur l'équipe&nbsp;? Écrivez-nous.</p>
+        </div>
+        <form id="contact-form" onsubmit="return sendForm(event)" novalidate>
+          <div class="champ">
+            <input id="champ-nom" type="text" name="nom" placeholder=" " autocomplete="name">
+            <label for="champ-nom">Nom</label>
+            <span class="trait" aria-hidden="true"></span>
+          </div>
+          <div class="champ">
+            <input id="champ-email" type="email" name="email" placeholder=" " autocomplete="email" inputmode="email" spellcheck="false">
+            <label for="champ-email">Email</label>
+            <span class="trait" aria-hidden="true"></span>
+          </div>
+          <div class="champ champ-long">
+            <textarea id="champ-message" name="message" placeholder=" " rows="4"></textarea>
+            <label for="champ-message">Message</label>
+            <span class="trait" aria-hidden="true"></span>
+          </div>
+          <button class="btn btn-plein" type="submit">Envoyer</button>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p class="pied-marque" aria-hidden="true">TaskFlow</p>
+    <p class="pied-mention">© 2026 TaskFlow AI. Tous droits réservés.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "nom": "demo",
+  "id": "a3",
+  "date": "2026-11-15T03:24:27.723Z",
+  "signature": {
+    "nom": "La semaine se range",
+    "declencheur": "toucher « Trier ma semaine » (ou attraper une tâche et la lancer vers sa colonne)",
+    "role": "montrer en un geste que TaskFlow classe les tâches par échéance",
+    "etatFinal": "les 6 tâches rangées dans Aujourd'hui, Demain et Plus tard ; Aujourd'hui s'éclaire, le compteur passe à « 6 rangées »"
+  },
+  "mobile": {
+    "reponseMs": 14,
+    "cls": 0,
+    "images": 87,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "bouton": "Remettre en vrac",
+      "compteur": "6 rangées",
+      "couloirs": [
+        "aujourdhui:2",
+        "demain:2",
+        "plustard:2"
+      ]
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 16,
+    "cls": 0,
+    "images": 87,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "bouton": "Remettre en vrac",
+      "compteur": "6 rangées",
+      "couloirs": [
+        "aujourdhui:2",
+        "demain:2",
+        "plustard:2"
+      ]
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 21,
+    "cls": 0,
+    "images": 87,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "bouton": "Remettre en vrac",
+      "compteur": "6 rangées",
+      "couloirs": [
+        "aujourdhui:2",
+        "demain:2",
+        "plustard:2"
+      ]
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

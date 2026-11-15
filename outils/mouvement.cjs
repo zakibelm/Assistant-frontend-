@@ -32,7 +32,8 @@ const SEUILS = { reponseMs: 100, cls: 0.02, p95Ms: 34 };
 async function instrumenter(page) {
   await page.evaluate(() => {
     window.__mv = { cls: 0, evenements: [], frames: [] };
-    new PerformanceObserver((l) => l.getEntries().forEach((e) => { window.__mv.cls += e.value; })).observe({ type: 'layout-shift', buffered: false });
+    // Comme le CLS standard : les décalages qui suivent un geste (hadRecentInput, < 500 ms) sont exclus.
+    new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__mv.cls += e.value; })).observe({ type: 'layout-shift', buffered: false });
     try {
       new PerformanceObserver((l) => l.getEntries().forEach((e) => {
         if (['pointerdown', 'pointerup', 'click', 'touchstart', 'keydown', 'mousedown'].includes(e.name)) window.__mv.evenements.push({ nom: e.name, duree: e.duration, traitement: e.processingEnd - e.processingStart, attente: e.processingStart - e.startTime });
@@ -50,7 +51,7 @@ async function jouerUneFois(navigateur, url, sig, dossier, prefixe, options) {
   page.setDefaultTimeout(8000);
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
   await attendrePret(page);
   const cible = page.locator(sig.cible || 'body').first();
   await cible.evaluate((el) => el.scrollIntoView({ block: 'center' })).catch(() => {});

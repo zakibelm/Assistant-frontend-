@@ -1,0 +1,138 @@
+{
+  "nom": "demo",
+  "id": "b3",
+  "date": "2026-11-15T03:29:20.887Z",
+  "signature": {
+    "nom": "La pile se distribue",
+    "declencheur": "toucher « En équipe » (ou, sur ordinateur, faire défiler le chapitre 01)",
+    "role": "faire voir la relation entre travailler seul et en équipe : la même pile de six tâches se distribue en trois colonnes, une par personne, et la formule conseillée passe de Pro à Équipe",
+    "etatFinal": "trois colonnes Camille 2, Malik 2, Inès 2 ; « Formule adaptée : Équipe, 49 € par mois » ; légende « Trois colonnes : chacun voit ce qui lui revient. »"
+  },
+  "mobile": {
+    "reponseMs": 30,
+    "cls": 0,
+    "images": 80,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "vue": "equipe",
+      "equipePressee": "true",
+      "colonnes": [
+        {
+          "nom": "Camille",
+          "compte": "2",
+          "fiches": [
+            "Devis de l'atelier Morel",
+            "Facture de mars"
+          ]
+        },
+        {
+          "nom": "Malik",
+          "compte": "2",
+          "fiches": [
+            "Maquette de l'accueil",
+            "Textes de la page tarifs"
+          ]
+        },
+        {
+          "nom": "Inès",
+          "compte": "2",
+          "fiches": [
+            "Relance du client Arnal",
+            "Point d'équipe de lundi"
+          ]
+        }
+      ],
+      "formule": "Équipe, 49 € par mois",
+      "legende": "Trois colonnes : chacun voit ce qui lui revient."
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 2,
+    "cls": 0,
+    "images": 80,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "vue": "equipe",
+      "equipePressee": "true",
+      "colonnes": [
+        {
+          "nom": "Camille",
+          "compte": "2",
+          "fiches": [
+            "Devis de l'atelier Morel",
+            "Facture de mars"
+          ]
+        },
+        {
+          "nom": "Malik",
+          "compte": "2",
+          "fiches": [
+            "Maquette de l'accueil",
+            "Textes de la page tarifs"
+          ]
+        },
+        {
+          "nom": "Inès",
+          "compte": "2",
+          "fiches": [
+            "Relance du client Arnal",
+            "Point d'équipe de lundi"
+          ]
+        }
+      ],
+      "formule": "Équipe, 49 € par mois",
+      "legende": "Trois colonnes : chacun voit ce qui lui revient."
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 17,
+    "cls": 0,
+    "images": 80,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "vue": "equipe",
+      "equipePressee": "true",
+      "colonnes": [
+        {
+          "nom": "Camille",
+          "compte": "2",
+          "fiches": [
+            "Devis de l'atelier Morel",
+            "Facture de mars"
+          ]
+        },
+        {
+          "nom": "Malik",
+          "compte": "2",
+          "fiches": [
+            "Maquette de l'accueil",
+            "Textes de la page tarifs"
+          ]
+        },
+        {
+          "nom": "Inès",
+          "compte": "2",
+          "fiches": [
+            "Relance du client Arnal",
+            "Point d'équipe de lundi"
+          ]
+        }
+      ],
+      "formule": "Équipe, 49 € par mois",
+      "legende": "Trois colonnes : chacun voit ce qui lui revient."
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

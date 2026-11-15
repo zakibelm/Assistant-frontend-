@@ -1,0 +1,129 @@
+{
+  "tour": 2,
+  "historique": "Tour 1 (variantes a et b, propositions-tour-1.json) : a approuvée et livrée. Il échoue à la nouvelle revue des silhouettes (1 axe distinct sur 4). Ce second tour propose deux expériences réellement distinctes ; a et b ne sont pas modifiées.",
+  "recommandation": "Variante A2, « Le tri d'abord », parce que le brief vise un essai gratuit chez des indépendants qui découvrent la page sur mobile : A2 met le produit dans la main dès le premier écran (un geste, et la semaine se range) au lieu de le décrire. Les boutons d'essai sont juste en dessous de la preuve. B2 est plus calme et plus mémorable par sa typographie, mais sa preuve n'arrive qu'au deuxième écran.",
+  "variantes": [
+    {
+      "id": "a2",
+      "titre": "Le tri d'abord",
+      "recommandee": true,
+      "resume": "Une page outil, dense et nette : la démonstration occupe le premier écran, on la manipule avant de lire. Geist et Geist Mono, aplats gris clair, encre presque noire, vert sapin pour « aujourd'hui ».",
+      "concept": "La page s'ouvre sur une semaine de tâches notées en vrac et un seul bouton : « Trier ma semaine ».",
+      "premierEcran": {
+        "comprendre": "TaskFlow range des tâches éparses par échéance, en un geste.",
+        "voir": "Mobile : un titre court, puis la liste en vrac de l'exemple sur 55 % de l'écran et son bouton. Bureau : titre et chapo sur une ligne, puis une fenêtre d'application (vues à gauche, liste à droite) sur toute la largeur, et les deux boutons d'essai juste dessous.",
+        "faire": "Toucher « Trier ma semaine », puis « Commencer gratuitement » (visible sous la démonstration, sans défiler au bureau)."
+      },
+      "axes": {
+        "composition": "Un bloc dominant : la fenêtre de démonstration pleine largeur, le texte réduit à une bande au-dessus. Silhouette « capture produit ».",
+        "hierarchie": "La démonstration se lit en premier ; le titre (26 px en mobile, 40 px au bureau) n'est qu'une légende.",
+        "preuve": "Dans le premier écran, au centre : la liste qui se range sous les yeux, compteurs des vues mis à jour.",
+        "premiereInteraction": "Un bouton de démonstration, « Trier ma semaine », pleine largeur en mobile, avant les boutons d'essai."
+      },
+      "signature": "Les cinq tâches de travers se redressent et rejoignent leur échéance (Aujourd'hui, Demain, Plus tard), les en-têtes de groupe apparaissent, le groupe « Aujourd'hui » s'éclaire une fois.",
+      "geste": "Sur le téléphone, toucher le grand bouton « Trier ma semaine » sous la liste ; le toucher à nouveau pour remettre en vrac.",
+      "degrade": null,
+      "references": [
+        {
+          "source": "DESIGN.md « Linear » (collection VoltAgent/awesome-design-md, getdesign.md/linear.app), mon choix, principes seulement",
+          "principe": "La capture produit est le protagoniste de la page ; l'habillage reste minimal",
+          "ou": "Premier écran : la fenêtre de démonstration (data-demo) prend 55 % de l'écran mobile et toute la largeur au bureau",
+          "apport": "Le produit prouve ce qu'il fait avant que le texte le dise"
+        },
+        {
+          "source": "DESIGN.md « Linear »",
+          "principe": "Rythme de 4 px, rayons 8 / 12 / 16 (boutons, cartes, fenêtre), boutons non arrondis en pilule",
+          "ou": "style.css : --r-s, --r-m, --r-l ; .btn ; .demo",
+          "apport": "Une densité d'outil de travail, crédible pour des indépendants, loin du « template SaaS »"
+        },
+        {
+          "source": "DESIGN.md « Linear »",
+          "principe": "Mono réservé aux jetons de statut et aux compteurs",
+          "ou": "Échéances (« aujourd'hui », « demain »), compteur « 5 en vrac / 5 triées », chiffres des vues et des prix",
+          "apport": "Les données se distinguent du texte courant et se comparent d'un coup d'œil (chiffres tabulaires)"
+        },
+        {
+          "source": "skill motion-design",
+          "principe": "Mouvement court et décalé (40 ms par élément), courbe de sortie, amplitude réduite sur mobile",
+          "ou": ".tache : 520 ms au bureau, 440 ms et amplitude 0,55 sur mobile",
+          "apport": "Le tri se lit comme une seule action, sans spectacle"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "titre": "Une pile, puis trois colonnes",
+      "resume": "Une page éditoriale, aérée : un très grand titre, un sommaire, puis des chapitres numérotés qui se révèlent à la lecture. Newsreader léger pour les titres, Instrument Sans pour le texte, aplats crème et encre brune.",
+      "concept": "La page se lit comme un court article : seul ou à plusieurs, la même liste de tâches change de forme.",
+      "premierEcran": {
+        "comprendre": "TaskFlow sert aussi bien à l'indépendant qu'à la petite équipe.",
+        "voir": "Mobile : le titre en grand sur près de la moitié de l'écran, le chapo, le bouton d'essai, puis le sommaire. Bureau : le titre sur dix colonnes, le chapo et les boutons à gauche, le sommaire numéroté en bas à droite.",
+        "faire": "Toucher « Commencer gratuitement », ou suivre le sommaire jusqu'au chapitre 01."
+      },
+      "axes": {
+        "composition": "Typographique et asymétrique : un grand bloc de texte, beaucoup d'air, un sommaire en marge ; aucune image dans le premier écran.",
+        "hierarchie": "Le titre se lit en premier, par son échelle (46 px en mobile, 96 px au bureau, graisse légère).",
+        "preuve": "Au chapitre 01, sous le premier écran : la pile de six tâches qui se distribue en trois colonnes, et la formule conseillée qui suit.",
+        "premiereInteraction": "« Commencer gratuitement » directement sous le chapo ; la démonstration vient ensuite, au fil de la lecture."
+      },
+      "signature": "La pile de six fiches se distribue en trois colonnes (Camille, Malik, Inès), chaque fiche prend l'initiale de sa personne, et la formule conseillée passe de Pro à Équipe.",
+      "geste": "Sur le téléphone, faire défiler jusqu'au chapitre 01 et toucher « En équipe » ; « Seul » rassemble la pile.",
+      "degrade": null,
+      "references": [
+        {
+          "source": "DESIGN.md « Oura » (collection VoltAgent/awesome-design-md, getdesign.md/oura), mon choix, principes seulement",
+          "principe": "La hiérarchie vient de l'échelle, pas de la graisse : serif léger en très grand",
+          "ou": "h1 en Newsreader 300, 46 px en mobile et 96 px au bureau ; h2 de chapitre en 36 / 52 px",
+          "apport": "Une page posée, mémorable par sa typographie, sans effet décoratif"
+        },
+        {
+          "source": "DESIGN.md « Oura »",
+          "principe": "L'espace vide comme structure : grands écarts entre chapitres",
+          "ou": ".chapitre : 72 px en mobile, 112 px au bureau ; colonne de texte collante à gauche",
+          "apport": "On lit un chapitre à la fois ; la preuve arrive quand on y est prêt"
+        },
+        {
+          "source": "DESIGN.md « Oura »",
+          "principe": "Cibles tactiles d'au moins 44 px, boutons en pilule",
+          "ou": "Bascule « Seul / En équipe », boutons d'essai, liens du sommaire",
+          "apport": "Une démonstration agréable au pouce"
+        },
+        {
+          "source": "skill motion-design",
+          "principe": "Décalage de 55 ms par fiche, courbe douce, les en-têtes n'apparaissent qu'après le mouvement",
+          "ou": ".fiche : 640 ms au bureau, 480 ms sur mobile",
+          "apport": "Le regard suit la distribution, puis lit qui fait quoi"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Quelle expérience retenir ?",
+      "options": [
+        { "id": "A", "texte": "A2, « Le tri d'abord » : la démonstration est le premier écran" },
+        { "id": "B", "texte": "B2, « Une pile, puis trois colonnes » : page éditoriale, la démonstration au chapitre 01" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief veut lancer un essai chez des visiteurs qui découvrent la page sur mobile : prouver d'abord, par un geste, convertit mieux qu'un titre, et les boutons d'essai sont juste sous la preuve."
+    },
+    {
+      "question": "Les exemples des démonstrations (tri par échéance dans A2, répartition entre personnes dans B2) correspondent-ils à ce que fait vraiment TaskFlow ?",
+      "options": [
+        { "id": "A", "texte": "Oui, on garde ces exemples, marqués « Exemple »" },
+        { "id": "B", "texte": "Non : je précise ce que fait le produit et l'exemple est adapté" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief dit que TaskFlow « organise les tâches d'une personne ou d'une équipe » : trier par échéance et répartir entre personnes en sont les deux cas les plus simples. Les démonstrations sont marquées comme exemples et n'ajoutent ni chiffre ni promesse ; si le produit fait autre chose, l'exemple se change sans toucher à la composition."
+    },
+    {
+      "question": "Le second bouton d'essai (« Voir la démo » dans l'original) lance l'essai gratuit, pas une démo : quel libellé ?",
+      "options": [
+        { "id": "A", "texte": "Un libellé fidèle à l'action : « Essayer avec mes tâches » (A2) ou « Démarrer avec la formule Gratuit » (B2)" },
+        { "id": "B", "texte": "Garder « Voir la démo »" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La démonstration est désormais dans la page ; un bouton « Voir la démo » qui ouvre l'essai tromperait l'utilisateur (constat 10 de la revue du code). L'action, startTrial(), ne change pas."
+    }
+  ]
+}
