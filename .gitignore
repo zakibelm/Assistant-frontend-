@@ -39,3 +39,6 @@ Thumbs.db
 
 # Réglages Claude personnels (hooks d'impeccable posés par son installateur)
 .claude/settings.local.json
+
+# Cache du hook impeccable
+.impeccable/
