@@ -1,6 +1,6 @@
 {
   "nom": "demo",
-  "date": "2026-11-15T03:31:15.777Z",
+  "date": "2026-11-15T04:18:58.510Z",
   "seuil": 0.85,
   "variantes": {
     "original": {
@@ -53,82 +53,115 @@
         "capture": "references/demo/silhouettes/original-bureau.png"
       }
     },
-    "a3": {
+    "a4": {
       "mobile": {
         "titre": {
-          "texte": "Votre semaine en vrac. Rangée en un geste.",
+          "texte": "Écrivez la tâche. TaskFlow la range.",
           "zone": {
             "x": 4,
-            "y": 10,
+            "y": 11,
             "l": 92,
-            "h": 20
+            "h": 14
           }
         },
         "premiereAction": {
-          "texte": "démonstration : Marquer « Préparer la réunion d'équipe » comme faite",
+          "texte": "démonstration : Ranger",
           "element": "button",
           "zone": {
-            "x": 11,
-            "y": 86,
-            "l": 10,
+            "x": 63,
+            "y": 59,
+            "l": 29,
+            "h": 6
+          }
+        },
+        "preuve": {
+          "element": "div",
+          "zone": {
+            "x": 4,
+            "y": 42,
+            "l": 92,
+            "h": 92
+          },
+          "partEcran": 84
+        },
+        "actionsVisibles": 9,
+        "capture": "references/demo/silhouettes/a4-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Écrivez la tâche. TaskFlow la range.",
+          "zone": {
+            "x": 21,
+            "y": 15,
+            "l": 59,
+            "h": 13
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : Ranger",
+          "element": "button",
+          "zone": {
+            "x": 70,
+            "y": 64,
+            "l": 8,
             "h": 5
           }
         },
         "preuve": {
           "element": "div",
           "zone": {
-            "x": 4,
-            "y": 74,
-            "l": 92,
-            "h": 95
+            "x": 21,
+            "y": 44,
+            "l": 59,
+            "h": 78
           },
-          "partEcran": 88
+          "partEcran": 46
         },
-        "actionsVisibles": 8,
-        "capture": "references/demo/silhouettes/a3-mobile.png"
-      },
-      "bureau": {
+        "actionsVisibles": 10,
+        "capture": "references/demo/silhouettes/a4-bureau.png"
+      }
+    },
+    "b4": {
+      "mobile": {
         "titre": {
-          "texte": "Votre semaine en vrac. Rangée en un geste.",
+          "texte": "Vous discutez.La semainese remplit.",
           "zone": {
-            "x": 6,
-            "y": 13,
-            "l": 39,
-            "h": 34
+            "x": 4,
+            "y": 16,
+            "l": 92,
+            "h": 12
           }
         },
         "premiereAction": {
-          "texte": "démonstration : Marquer « Préparer la réunion d'équipe » comme faite",
+          "texte": "Commencer gratuitement",
           "element": "button",
           "zone": {
-            "x": 52,
-            "y": 23,
-            "l": 3,
-            "h": 4
+            "x": 4,
+            "y": 50,
+            "l": 64,
+            "h": 6
           }
         },
         "preuve": {
-          "element": "div",
+          "element": "aside",
           "zone": {
-            "x": 49,
-            "y": 11,
-            "l": 46,
-            "h": 65
+            "x": 0,
+            "y": 87,
+            "l": 100,
+            "h": 13
           },
-          "partEcran": 30
+          "partEcran": 13
         },
-        "actionsVisibles": 14,
-        "capture": "references/demo/silhouettes/a3-bureau.png"
-      }
-    },
-    "b3": {
-      "mobile": {
+        "actionsVisibles": 6,
+        "capture": "references/demo/silhouettes/b4-mobile.png"
+      },
+      "bureau": {
         "titre": {
-          "texte": "Une piledevientun plan.",
+          "texte": "Vous discutez.La semainese remplit.",
           "zone": {
-            "x": 3,
-            "y": 14,
-            "l": 93,
+            "x": 8,
+            "y": 19,
+            "l": 50,
             "h": 21
           }
         },
@@ -136,48 +169,33 @@
           "texte": "Commencer gratuitement",
           "element": "button",
           "zone": {
-            "x": 4,
-            "y": 58,
-            "l": 64,
-            "h": 6
-          }
-        },
-        "preuve": null,
-        "actionsVisibles": 11,
-        "capture": "references/demo/silhouettes/b3-mobile.png"
-      },
-      "bureau": {
-        "titre": {
-          "texte": "Une piledevientun plan.",
-          "zone": {
-            "x": 7,
-            "y": 14,
-            "l": 84,
-            "h": 72
-          }
-        },
-        "premiereAction": {
-          "texte": "Commencer gratuitement",
-          "element": "button",
-          "zone": {
-            "x": 56,
-            "y": 96,
+            "x": 8,
+            "y": 56,
             "l": 17,
-            "h": 6
+            "h": 5
           }
         },
-        "preuve": null,
+        "preuve": {
+          "element": "aside",
+          "zone": {
+            "x": 63,
+            "y": 15,
+            "l": 29,
+            "h": 66
+          },
+          "partEcran": 19
+        },
         "actionsVisibles": 7,
-        "capture": "references/demo/silhouettes/b3-bureau.png"
+        "capture": "references/demo/silhouettes/b4-bureau.png"
       }
     }
   },
   "paires": [
     {
-      "a": "a3",
-      "b": "b3",
-      "mobile": 0.58,
-      "bureau": 0.65,
+      "a": "a4",
+      "b": "b4",
+      "mobile": 0.65,
+      "bureau": 0.56,
       "axes": {
         "mobile": {
           "composition": true,

@@ -1,0 +1,80 @@
+{
+  "nom": "demo",
+  "etat": "apres",
+  "date": "2026-11-15T04:15:44.673Z",
+  "clavier": {
+    "arrets": 20,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "a « TaskFlow AI, retour en haut »",
+      "a « Comment »",
+      "a « Fonctions »",
+      "a « Tarifs »",
+      "a « Contact »",
+      "textarea « Facture Dupont vendredi @Inès #Compta »",
+      "button « Ranger »",
+      "button « Relancer le devis Martin demain @Malik »",
+      "button « Préparer la réunion lundi @Camille #Équipe »",
+      "button « Commander les badges jeudi @Inès »",
+      "button « Commencer gratuitement »",
+      "button « Essayer avec mes tâches »",
+      "button « Choisir Gratuit »",
+      "button « Choisir Pro »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "formulaire-refuse",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/a4-formulaire-refuse-mobile.png"
+    },
+    {
+      "etat": "formulaire-refuse",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/a4-formulaire-refuse-bureau.png"
+    },
+    {
+      "etat": "formulaire-envoye",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/a4-formulaire-envoye-mobile.png"
+    },
+    {
+      "etat": "formulaire-envoye",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/a4-formulaire-envoye-bureau.png"
+    },
+    {
+      "etat": "survol-formule-pro",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/a4-survol-formule-pro-mobile.png"
+    },
+    {
+      "etat": "survol-formule-pro",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/a4-survol-formule-pro-bureau.png"
+    }
+  ]
+}

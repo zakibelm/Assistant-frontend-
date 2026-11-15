@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>TaskFlow AI</title>
+  <meta name="description" content="TaskFlow AI lit le fil de votre équipe, repère qui fait quoi et pour quel jour, et range chaque tâche dans la semaine. Gratuit pour découvrir, Pro à 19 € par mois, Équipe à 49 € par mois.">
+  <meta name="theme-color" content="#e7efec">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2622'/%3E%3Cpath d='M8 11h16M8 16h10M8 21h6' stroke='%23e7efec' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='21' r='3.2' fill='%23b8361d'/%3E%3C/svg%3E">
+  <script>
+    // Évite l'éclair d'un tableau déjà rempli avant que la chorégraphie le vide (filet : 2,5 s).
+    (function () {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var h = document.documentElement;
+        h.classList.add('fil-attente');
+        setTimeout(function () { h.classList.remove('fil-attente'); }, 2500);
+      } catch (e) { /* rien */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="barre">
+    <div class="barre-int">
+      <a class="logo" href="#accueil" aria-label="TaskFlow AI, retour en haut">TaskFlow <span>AI</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a class="nav-large" href="#fil">Le fil</a>
+        <a class="nav-large" href="#fonctionnalites">Ce qu'il fait</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <!-- Le fil : la page entière en est l'ouverture. À gauche le fil, à droite (ou en bas) la semaine. -->
+    <section class="scene-fil" id="accueil" aria-labelledby="titre-principal">
+      <div class="colonne-fil">
+        <div class="ouverture">
+          <p class="surtitre">Pour les indépendants et les petites équipes</p>
+          <h1 id="titre-principal" class="titre">Vous discutez.<br>La semaine<br>se <em>remplit.</em></h1>
+          <p class="chapo">TaskFlow AI lit le fil de votre équipe, repère qui fait quoi et pour quel jour, et range chaque tâche dans la semaine. Faites défiler&nbsp;: le fil d'une petite agence se lit sous vos yeux.</p>
+          <div class="actions">
+            <button class="btn btn-plein" onclick="startTrial()">Commencer gratuitement</button>
+            <p class="actions-note">Formule Gratuit à 0&nbsp;€. Pro à 19&nbsp;€ par mois.</p>
+          </div>
+        </div>
+
+        <div class="fil" id="fil" role="log" aria-label="Exemple de fil d'équipe">
+          <p class="fil-tete">
+            <span class="canal"># agence-ruelle</span>
+            <span class="exemple">Exemple</span>
+            <span class="fil-date">lundi 17 novembre</span>
+          </p>
+
+          <article class="msg" data-msg="1" data-qui="camille">
+            <span class="av av-camille" aria-hidden="true">C</span>
+            <div class="bulle">
+              <p class="msg-tete"><span class="auteur">Camille</span> <span class="heure">9&nbsp;h&nbsp;02</span></p>
+              <p class="msg-texte"><span class="mot reconnu" data-type="qui">@Malik</span>, la facture Dupont doit partir <span class="mot reconnu" data-type="jour">lundi</span>, le client attend.</p>
+              <div class="msg-slot" data-slot="1">
+                <p class="trace"><span aria-hidden="true">↳</span> Rangée lundi, pour Malik</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="msg" data-msg="2" data-qui="malik">
+            <span class="av av-malik" aria-hidden="true">M</span>
+            <div class="bulle">
+              <p class="msg-tete"><span class="auteur">Malik</span> <span class="heure">9&nbsp;h&nbsp;05</span></p>
+              <p class="msg-texte">Noté. <span class="mot reconnu" data-type="qui">@Inès</span>, tu peux relancer le devis Martin <span class="mot reconnu" data-type="jour">jeudi</span>&nbsp;?</p>
+              <div class="msg-slot" data-slot="2">
+                <p class="trace"><span aria-hidden="true">↳</span> Rangée jeudi, pour Inès</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="msg msg-sans" data-msg="3" data-qui="ines">
+            <span class="av av-ines" aria-hidden="true">I</span>
+            <div class="bulle">
+              <p class="msg-tete"><span class="auteur">Inès</span> <span class="heure">9&nbsp;h&nbsp;07</span></p>
+              <p class="msg-texte">Oui. Quelqu'un veut un café&nbsp;?</p>
+              <div class="msg-slot msg-slot-court">
+                <p class="trace trace-neutre">Pas une tâche&nbsp;: rien à ranger.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="msg" data-msg="4" data-qui="ines">
+            <span class="av av-ines" aria-hidden="true">I</span>
+            <div class="bulle">
+              <p class="msg-tete"><span class="auteur">Inès</span> <span class="heure">9&nbsp;h&nbsp;11</span></p>
+              <p class="msg-texte"><span class="mot reconnu" data-type="qui">@Camille</span>, tu relis la présentation client <span class="mot reconnu" data-type="jour">mardi</span>&nbsp;?</p>
+              <div class="msg-slot" data-slot="4">
+                <p class="trace"><span aria-hidden="true">↳</span> Rangée mardi, pour Camille</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="msg" data-msg="5" data-qui="camille">
+            <span class="av av-camille" aria-hidden="true">C</span>
+            <div class="bulle">
+              <p class="msg-tete"><span class="auteur">Camille</span> <span class="heure">9&nbsp;h&nbsp;14</span></p>
+              <p class="msg-texte">D'accord. <span class="mot reconnu" data-type="qui">@Inès</span>, appelle l'atelier Morel <span class="mot reconnu" data-type="jour">vendredi</span> pour la livraison.</p>
+              <div class="msg-slot" data-slot="5">
+                <p class="trace"><span aria-hidden="true">↳</span> Rangée vendredi, pour Inès</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="msg" data-msg="6" data-qui="malik">
+            <span class="av av-malik" aria-hidden="true">M</span>
+            <div class="bulle">
+              <p class="msg-tete"><span class="auteur">Malik</span> <span class="heure">9&nbsp;h&nbsp;20</span></p>
+              <p class="msg-texte"><span class="mot reconnu" data-type="qui">@Camille</span>, on valide les textes de la page tarifs <span class="mot reconnu" data-type="jour">mercredi</span>&nbsp;?</p>
+              <div class="msg-slot" data-slot="6">
+                <p class="trace"><span aria-hidden="true">↳</span> Rangée mercredi, pour Camille</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="msg msg-outil">
+            <span class="av av-outil" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18"><path d="M4 6h12M4 10h8M4 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="14" r="2.4" fill="currentColor"/></svg>
+            </span>
+            <div class="bulle bulle-outil">
+              <p class="msg-tete"><span class="auteur">TaskFlow AI</span> <span class="heure">9&nbsp;h&nbsp;20</span></p>
+              <p class="bilan">5 tâches, 3 personnes, rien d'oublié.</p>
+              <p class="bilan-sous">Le café, lui, n'est pas devenu une tâche.</p>
+              <button class="btn btn-plein" onclick="startTrial()">Démarrer avec la formule Gratuit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- La preuve : la semaine qui se remplit au fil de la lecture. -->
+      <aside class="tableau" id="tableau" data-preuve aria-labelledby="titre-semaine">
+        <div class="tableau-barre">
+          <h2 class="tableau-titre" id="titre-semaine">Semaine du 17 novembre <span class="exemple">Exemple</span></h2>
+          <button type="button" class="deplier" id="deplier" aria-expanded="false" aria-controls="semaine">
+            <span class="deplier-texte">Cette semaine</span>
+            <span class="deplier-total"><span id="total">5</span>&nbsp;<span id="total-mot">tâches</span></span>
+            <svg class="chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="rejouer" id="rejouer">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Rejouer<span class="rejouer-long"> le fil</span></span>
+          </button>
+        </div>
+
+        <ol class="semaine" id="semaine">
+          <li class="jour" data-jour="lun">
+            <p class="jour-tete"><span class="jour-nom">Lun<span class="jour-date">&nbsp;17</span></span><span class="compte" data-valeur="1">1</span></p>
+            <ul class="jour-liste" aria-label="Lundi">
+              <li class="tache" data-msg="1" data-jour="lun" data-qui="malik"><span class="tache-titre">Facture Dupont</span><span class="tache-meta"><span class="tag tag-jour">Lun</span><span class="tag tag-qui"><span class="mini av-malik" aria-hidden="true">M</span>Malik</span></span></li>
+            </ul>
+            <span class="jour-flash" aria-hidden="true"></span>
+          </li>
+          <li class="jour" data-jour="mar">
+            <p class="jour-tete"><span class="jour-nom">Mar<span class="jour-date">&nbsp;18</span></span><span class="compte" data-valeur="1">1</span></p>
+            <ul class="jour-liste" aria-label="Mardi">
+              <li class="tache" data-msg="4" data-jour="mar" data-qui="camille"><span class="tache-titre">Relire la présentation client</span><span class="tache-meta"><span class="tag tag-jour">Mar</span><span class="tag tag-qui"><span class="mini av-camille" aria-hidden="true">C</span>Camille</span></span></li>
+            </ul>
+            <span class="jour-flash" aria-hidden="true"></span>
+          </li>
+          <li class="jour" data-jour="mer">
+            <p class="jour-tete"><span class="jour-nom">Mer<span class="jour-date">&nbsp;19</span></span><span class="compte" data-valeur="1">1</span></p>
+            <ul class="jour-liste" aria-label="Mercredi">
+              <li class="tache" data-msg="6" data-jour="mer" data-qui="camille"><span class="tache-titre">Valider les textes tarifs</span><span class="tache-meta"><span class="tag tag-jour">Mer</span><span class="tag tag-qui"><span class="mini av-camille" aria-hidden="true">C</span>Camille</span></span></li>
+            </ul>
+            <span class="jour-flash" aria-hidden="true"></span>
+          </li>
+          <li class="jour" data-jour="jeu">
+            <p class="jour-tete"><span class="jour-nom">Jeu<span class="jour-date">&nbsp;20</span></span><span class="compte" data-valeur="1">1</span></p>
+            <ul class="jour-liste" aria-label="Jeudi">
+              <li class="tache" data-msg="2" data-jour="jeu" data-qui="ines"><span class="tache-titre">Relancer le devis Martin</span><span class="tache-meta"><span class="tag tag-jour">Jeu</span><span class="tag tag-qui"><span class="mini av-ines" aria-hidden="true">I</span>Inès</span></span></li>
+            </ul>
+            <span class="jour-flash" aria-hidden="true"></span>
+          </li>
+          <li class="jour" data-jour="ven">
+            <p class="jour-tete"><span class="jour-nom">Ven<span class="jour-date">&nbsp;21</span></span><span class="compte" data-valeur="1">1</span></p>
+            <ul class="jour-liste" aria-label="Vendredi">
+              <li class="tache" data-msg="5" data-jour="ven" data-qui="ines"><span class="tache-titre">Appeler l'atelier Morel</span><span class="tache-meta"><span class="tag tag-jour">Ven</span><span class="tag tag-qui"><span class="mini av-ines" aria-hidden="true">I</span>Inès</span></span></li>
+            </ul>
+            <span class="jour-flash" aria-hidden="true"></span>
+          </li>
+        </ol>
+
+        <p class="synthese" id="synthese" aria-live="polite">5 tâches, 3 personnes, rien d'oublié.</p>
+      </aside>
+    </section>
+
+    <!-- Ce que fait TaskFlow -->
+    <section class="section fonctions" id="fonctionnalites" aria-labelledby="titre-fonctions">
+      <div class="cadre">
+        <h2 id="titre-fonctions" class="titre-section">Ce qu'il fait, sans bruit.</h2>
+        <ol class="liste-fonctions">
+          <li class="fonction">
+            <span class="fonction-num" aria-hidden="true">01</span>
+            <span class="fonction-trait" aria-hidden="true"></span>
+            <h3>Il lit le fil.</h3>
+            <p>Les jours et les @personnes d'un message deviennent une tâche, rangée au bon jour, pour la bonne personne.</p>
+          </li>
+          <li class="fonction">
+            <span class="fonction-num" aria-hidden="true">02</span>
+            <span class="fonction-trait" aria-hidden="true"></span>
+            <h3>Il va vite.</h3>
+            <p>Ajouter, trier et cocher une tâche se fait sans attendre.</p>
+          </li>
+          <li class="fonction">
+            <span class="fonction-num" aria-hidden="true">03</span>
+            <span class="fonction-trait" aria-hidden="true"></span>
+            <h3>Il garde tout pour vous.</h3>
+            <p>Vos données sont protégées en permanence.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section class="section tarifs" id="tarifs" aria-labelledby="titre-tarifs">
+      <div class="cadre">
+        <h2 id="titre-tarifs" class="titre-section">Trois formules. Le fil reste le même.</h2>
+        <ul class="liste-tarifs">
+          <li class="tarif">
+            <h3 class="tarif-nom">Gratuit</h3>
+            <p class="tarif-pour">Pour découvrir</p>
+            <p class="tarif-prix"><span class="montant" data-valeur="0">0</span>&nbsp;€</p>
+            <button class="btn btn-contour" onclick="choosePlan('free')" aria-label="Choisir la formule Gratuit">Choisir</button>
+          </li>
+          <li class="tarif tarif-pro">
+            <span class="tarif-barre" aria-hidden="true"></span>
+            <h3 class="tarif-nom">Pro</h3>
+            <p class="tarif-pour">Pour les pros</p>
+            <p class="tarif-prix"><span class="montant" data-valeur="19">19</span>&nbsp;€<span class="par">&nbsp;/&nbsp;mois</span></p>
+            <button class="btn btn-plein" onclick="choosePlan('pro')" aria-label="Choisir la formule Pro">Choisir</button>
+          </li>
+          <li class="tarif">
+            <h3 class="tarif-nom">Équipe</h3>
+            <p class="tarif-pour">Pour les équipes, comme Camille, Malik et Inès</p>
+            <p class="tarif-prix"><span class="montant" data-valeur="49">49</span>&nbsp;€<span class="par">&nbsp;/&nbsp;mois</span></p>
+            <button class="btn btn-contour" onclick="choosePlan('team')" aria-label="Choisir la formule Équipe">Choisir</button>
+          </li>
+        </ul>
+        <p class="formule-notee" id="formule-notee" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="titre-contact">
+      <div class="cadre contact-grille">
+        <div>
+          <h2 id="titre-contact" class="titre-section">Une question&nbsp;? Écrivez-nous.</h2>
+          <p class="contact-intro">Sur les formules, sur l'équipe, ou sur ce que TaskFlow comprend d'un message.</p>
+        </div>
+        <form id="contact-form" onsubmit="return sendForm(event)" novalidate>
+          <div class="champ">
+            <label for="champ-nom">Nom</label>
+            <input id="champ-nom" type="text" name="nom" autocomplete="name">
+          </div>
+          <div class="champ">
+            <label for="champ-email">Email</label>
+            <input id="champ-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false">
+          </div>
+          <div class="champ">
+            <label for="champ-message">Message</label>
+            <textarea id="champ-message" name="message" rows="4"></textarea>
+          </div>
+          <button class="btn btn-plein" type="submit">Envoyer</button>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p class="pied-marque" aria-hidden="true">TaskFlow</p>
+    <p class="pied-mention">© 2026 TaskFlow AI. Tous droits réservés.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

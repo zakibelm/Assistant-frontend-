@@ -1,0 +1,66 @@
+{
+  "nom": "demo",
+  "id": "a4",
+  "date": "2026-11-15T04:17:46.613Z",
+  "signature": {
+    "nom": "La phrase se décompose",
+    "declencheur": "toucher une suggestion sous le champ (ou taper sa phrase et valider)",
+    "role": "rendre visible ce que TaskFlow comprend d'une phrase : le jour, la personne et le projet deviennent des étiquettes, puis une tâche rangée",
+    "etatFinal": "la tâche rangée dans « Cette semaine » avec son jour et son avatar ; le champ et la carte de nouveau vides"
+  },
+  "mobile": {
+    "reponseMs": 5,
+    "cls": 0,
+    "images": 168,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "cartes": 3,
+      "compteur": "3",
+      "titre": "Relancer le devis Martin",
+      "date": "Demain",
+      "personne": "Malik",
+      "champ": ""
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 5,
+    "cls": 0,
+    "images": 168,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "cartes": 3,
+      "compteur": "3",
+      "titre": "Relancer le devis Martin",
+      "date": "Demain",
+      "personne": "Malik",
+      "champ": ""
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 12,
+    "cls": 0,
+    "images": 157,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "cartes": 3,
+      "compteur": "3",
+      "titre": "Relancer le devis Martin",
+      "date": "Demain",
+      "personne": "Malik",
+      "champ": ""
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

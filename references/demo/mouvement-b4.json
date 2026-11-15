@@ -1,0 +1,168 @@
+{
+  "nom": "demo",
+  "id": "b4",
+  "date": "2026-11-15T04:18:14.432Z",
+  "signature": {
+    "nom": "Le fil se range",
+    "declencheur": "faire défiler le fil (chaque message qui arrive se décompose), ou toucher « Rejouer le fil » dans la semaine",
+    "role": "montrer ce que l'outil comprend d'un message : le jour et la @personne se surlignent en brique, rejoignent la carte de la tâche, et la carte s'envole vers le bon jour de la semaine",
+    "etatFinal": "lundi 1, mardi 1, mercredi 1, jeudi 1, vendredi 1 ; « 5 tâches, 3 personnes, rien d'oublié. » ; le message du café n'a rien rangé"
+  },
+  "mobile": {
+    "reponseMs": 40,
+    "cls": 0,
+    "images": 212,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "jours": [
+        {
+          "jour": "lun",
+          "compte": 1,
+          "cartes": [
+            "Facture Dupont"
+          ]
+        },
+        {
+          "jour": "mar",
+          "compte": 1,
+          "cartes": [
+            "Relire la présentation client"
+          ]
+        },
+        {
+          "jour": "mer",
+          "compte": 1,
+          "cartes": [
+            "Valider les textes tarifs"
+          ]
+        },
+        {
+          "jour": "jeu",
+          "compte": 1,
+          "cartes": [
+            "Relancer le devis Martin"
+          ]
+        },
+        {
+          "jour": "ven",
+          "compte": 1,
+          "cartes": [
+            "Appeler l'atelier Morel"
+          ]
+        }
+      ],
+      "total": "5",
+      "synthese": "5 tâches, 3 personnes, rien d'oublié.",
+      "motsReconnus": 10
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 9,
+    "cls": 0,
+    "images": 212,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "jours": [
+        {
+          "jour": "lun",
+          "compte": 1,
+          "cartes": [
+            "Facture Dupont"
+          ]
+        },
+        {
+          "jour": "mar",
+          "compte": 1,
+          "cartes": [
+            "Relire la présentation client"
+          ]
+        },
+        {
+          "jour": "mer",
+          "compte": 1,
+          "cartes": [
+            "Valider les textes tarifs"
+          ]
+        },
+        {
+          "jour": "jeu",
+          "compte": 1,
+          "cartes": [
+            "Relancer le devis Martin"
+          ]
+        },
+        {
+          "jour": "ven",
+          "compte": 1,
+          "cartes": [
+            "Appeler l'atelier Morel"
+          ]
+        }
+      ],
+      "total": "5",
+      "synthese": "5 tâches, 3 personnes, rien d'oublié.",
+      "motsReconnus": 10
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 17,
+    "cls": 0,
+    "images": 170,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "jours": [
+        {
+          "jour": "lun",
+          "compte": 1,
+          "cartes": [
+            "Facture Dupont"
+          ]
+        },
+        {
+          "jour": "mar",
+          "compte": 1,
+          "cartes": [
+            "Relire la présentation client"
+          ]
+        },
+        {
+          "jour": "mer",
+          "compte": 1,
+          "cartes": [
+            "Valider les textes tarifs"
+          ]
+        },
+        {
+          "jour": "jeu",
+          "compte": 1,
+          "cartes": [
+            "Relancer le devis Martin"
+          ]
+        },
+        {
+          "jour": "ven",
+          "compte": 1,
+          "cartes": [
+            "Appeler l'atelier Morel"
+          ]
+        }
+      ],
+      "total": "5",
+      "synthese": "5 tâches, 3 personnes, rien d'oublié.",
+      "motsReconnus": 10
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

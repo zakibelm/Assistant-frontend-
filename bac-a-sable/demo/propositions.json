@@ -1,52 +1,83 @@
 {
-  "tour": 3,
-  "recommandation": "Variante A3, « Le bureau » : le brief vise l'essai gratuit chez des indépendants qui découvrent la page sur mobile, et A3 leur met le produit dans les mains dès le premier écran (on attrape, on lance, on trie). B3 est la plus mémorable par sa typographie et son récit, mais sa preuve n'arrive qu'au chapitre 01.",
+  "tour": 4,
+  "direction": "3",
+  "recommandation": "Variante A4, « La phrase » : c'est la direction validée telle quelle, et le visiteur mobile prouve lui-même ce que fait l'IA en un toucher dès le premier écran, juste au-dessus des boutons d'essai. B4 raconte mieux le travail d'équipe, mais sa preuve se construit au fil de la lecture.",
   "variantes": [
     {
-      "id": "a3",
-      "titre": "Le bureau",
+      "id": "a4",
+      "titre": "La phrase",
       "recommandee": true,
-      "concept": "Un premier écran plein, cobalt, occupé par un bureau de tâches qu'on manipule au doigt avant même de lire.",
+      "concept": "On écrit une tâche comme on la dit, et la page la décompose sous nos yeux : le « AI » du nom devient une preuve qu'on déclenche soi-même.",
       "premierEcran": {
-        "comprendre": "TaskFlow range une semaine en vrac par échéance, seul ou en équipe.",
-        "voir": "Six tâches tombées en vrac sur un bureau, trois colonnes vides (Aujourd'hui, Demain, Plus tard), un champ de points qui réagit au doigt.",
-        "faire": "Attraper une tâche et la lancer vers sa colonne, toucher « Trier ma semaine », cocher une tâche, ou commencer l'essai."
+        "comprendre": "TaskFlow transforme une phrase ordinaire en tâche rangée : il repère le jour, la personne (@) et le projet (#).",
+        "voir": "Un titre centré, un grand champ qui contient déjà « Facture Dupont vendredi @Inès #Compta » avec les mots compris surlignés en brique, trois suggestions, la carte en aperçu et la liste « Cette semaine » avec ses places libres.",
+        "faire": "Toucher une suggestion, ou taper sa propre phrase et appuyer sur Ranger ; les deux boutons d'essai suivent juste en dessous."
       },
       "axes": {
-        "composition": "Écran divisé : titre à gauche, démonstration manipulable à droite (au-dessous sur mobile), qui occupe la moitié de l'écran.",
-        "hierarchie": "Le geste avant le texte : la démonstration est l'élément le plus grand et le plus contrasté ; le titre la commente.",
-        "preuve": "Dans le premier écran : le produit lui-même, manipulable, avec son résultat (« Tout est rangé. 2 tâches pour aujourd'hui. »).",
-        "premiereInteraction": "Toucher ou glisser : attraper une tâche, ou « Trier ma semaine »."
+        "composition": "Une colonne centrée autour d'un champ de saisie : titre, champ, suggestions, puis la carte et la semaine, puis les actions.",
+        "hierarchie": "La promesse (« Écrivez la tâche. TaskFlow la range. ») puis la phrase dont les mots compris sont en brique.",
+        "preuve": "Interactive et immédiate, dans le premier écran : l'analyse fonctionne sur ce qu'on tape vraiment.",
+        "premiereInteraction": "Toucher une phrase d'exemple (un seul geste, sans clavier) ou écrire la sienne."
       },
-      "signature": "Au toucher de « Trier ma semaine », les six tâches quittent le vrac et volent vers leur colonne, le champ de points ondule à chaque atterrissage, puis une coche se dessine : « Tout est rangé ».",
-      "geste": "Toucher « Trier ma semaine » sous les tâches, ou attraper une tâche du doigt et la lancer vers Aujourd'hui ; toucher encore pour tout remettre en vrac.",
+      "signature": "La phrase se décompose : chaque mot rejoint sa place dans une carte (Flip), le jour, la personne et le projet deviennent des étiquettes brique, puis la carte se range dans « Cette semaine » et le champ se vide.",
+      "geste": "Sur téléphone, touchez « Relancer le devis Martin demain @Malik » sous le champ, ou tapez « Payer l'URSSAF lundi @Camille #Compta » puis Ranger.",
       "references": [
-        { "source": "skill motion-site (GSAP Flip, Draggable + InertiaPlugin)", "principe": "réorganiser une liste avec Flip et la rendre physique (glisser, lancer, inertie)", "ou": "le bureau du premier écran", "apport": "la démonstration se sent sous le doigt au lieu de se regarder" },
-        { "source": "skill motion-site (SplitText, ScrollTrigger, Lenis)", "principe": "entrée chorégraphiée du titre, récit épinglé et lié au défilement, défilement fluide sur ordinateur", "ou": "titre du hero, section « Comment TaskFlow range pour vous », toute la page", "apport": "la page vit à chaque défilement sans gadget" },
-        { "source": "DESIGN.md de Linear (VoltAgent/awesome-design-md, tour 2)", "principe": "la capture produit au centre, grille de 4 px", "ou": "le bureau et la section « Comment »", "apport": "la preuve est le produit, pas une illustration" }
+        {
+          "source": "Saisie en langage naturel des gestionnaires de tâches (principe, pas une marque)",
+          "principe": "une ligne de texte libre analysée en champs structurés, avec un retour pendant la frappe",
+          "ou": "le champ surligné en direct et l'aperçu de la carte",
+          "apport": "un premier geste naturel sur mobile et une preuve immédiate de l'intelligence promise"
+        },
+        {
+          "source": "skill motion-design (chorégraphie)",
+          "principe": "décomposer une transformation en étapes qui guident le regard",
+          "ou": "les mots qui quittent la phrase pour la carte, puis la carte qui rejoint la semaine",
+          "apport": "on comprend la relation phrase → tâche → semaine"
+        },
+        {
+          "source": "skill motion-site (ScrollTrigger épinglé et scrub, SplitText, Lenis)",
+          "principe": "un moment épinglé qui rejoue la démonstration au ralenti au défilement",
+          "ou": "la section « Au ralenti »",
+          "apport": "la page se raconte au défilement, sans texte de plus"
+        }
       ]
     },
     {
-      "id": "b3",
-      "titre": "Le récit",
-      "concept": "Une page éditoriale en chapitres, à grands titres condensés, où la preuve se construit pendant qu'on fait défiler.",
+      "id": "b4",
+      "titre": "Le fil",
+      "concept": "La page est le fil de messages d'une petite équipe : on le lit en faisant défiler, et chaque message se décompose sous nos yeux pour remplir la semaine.",
       "premierEcran": {
-        "comprendre": "Une pile de tâches devient un plan partagé quand l'équipe arrive.",
-        "voir": "Un titre géant « Une pile devient un plan. », le sommaire des chapitres, une jauge de lecture.",
-        "faire": "Faire défiler (le récit avance), ou commencer l'essai."
+        "comprendre": "TaskFlow AI lit les messages de l'équipe et range chaque tâche au bon jour, pour la bonne personne.",
+        "voir": "Le titre « Vous discutez. La semaine se remplit. », le premier message de Camille et la semaine lun → ven encore vide (colonne collante à droite sur ordinateur, bandeau en bas sur mobile).",
+        "faire": "Faire défiler pour lire le fil, ou « Commencer gratuitement »."
       },
       "axes": {
-        "composition": "Page de texte asymétrique en chapitres numérotés, sections figées pendant le défilement, fonctionnalités en défilement horizontal.",
-        "hierarchie": "Le titre d'abord : la typographie porte la page ; les démonstrations arrivent chapitre après chapitre.",
-        "preuve": "Au chapitre 01 : la pile qui se distribue entre Camille, Malik et Inès, et la formule conseillée qui change.",
-        "premiereInteraction": "Le défilement (sur mobile, toucher « En équipe » au chapitre 01)."
+        "composition": "Asymétrique : le fil à gauche (plein écran sur mobile), le tableau de la semaine collant à droite ; sur mobile, un bandeau collé en bas, dépliable au toucher.",
+        "hierarchie": "Le titre éditorial et le premier message d'abord ; la semaine comme compteur de ce qui a été compris.",
+        "preuve": "Le tableau qui se remplit au fil de la lecture, depuis les messages qui ont dit chaque tâche (et pas le message du café).",
+        "premiereInteraction": "Le défilement ; ensuite « Rejouer le fil »."
       },
-      "signature": "Au chapitre 01, le défilement fige la scène et distribue la pile de six fiches en trois colonnes (Camille, Malik, Inès), les compteurs roulent et la formule conseillée passe de Pro à Équipe.",
-      "geste": "Faire défiler jusqu'au chapitre 01 ; sur téléphone, toucher « En équipe » pour voir la pile se distribuer.",
+      "signature": "À l'arrivée de chaque message, le jour et la @personne se surlignent en brique et rejoignent la carte de la tâche, qui s'envole vers son jour ; le compteur roule jusqu'à « 5 tâches, 3 personnes, rien d'oublié ».",
+      "geste": "Faire défiler le fil du pouce, puis toucher « Rejouer » dans le bandeau du bas (et le bandeau lui-même pour déplier la semaine).",
       "references": [
-        { "source": "skill motion-site (ScrollTrigger pin + scrub, Flip, SplitText)", "principe": "une section figée dont le défilement pilote la démonstration ; titres révélés ligne par ligne", "ou": "chapitre 01 et titres de chapitre", "apport": "le lecteur fait avancer la preuve à son rythme" },
-        { "source": "skill motion-site (défilement horizontal épinglé)", "principe": "un chapitre qui défile à l'horizontale pendant qu'on descend", "ou": "chapitre 02, fonctionnalités", "apport": "trois idées en grand, une à la fois, sans liste de cartes" },
-        { "source": "DESIGN.md d'Oura (VoltAgent/awesome-design-md, tour 2)", "principe": "hiérarchie par la taille du texte, espace vide comme structure", "ou": "titres de chapitre et tarifs", "apport": "une page mémorable sans décor" }
+        {
+          "source": "Messageries d'équipe (principe, pas une marque)",
+          "principe": "un fil chronologique de bulles avec avatar, nom et heure",
+          "ou": "toute la colonne du fil",
+          "apport": "le produit se montre dans son contexte réel, et le geste de lecture devient la démonstration"
+        },
+        {
+          "source": "Saisie en langage naturel (direction 3)",
+          "principe": "une phrase libre analysée en champs structurés",
+          "ou": "les mots surlignés et les étiquettes qui partent vers la carte",
+          "apport": "le « AI » du nom devient une preuve, mot par mot"
+        },
+        {
+          "source": "skill motion-site (Flip, ScrollTrigger, SplitText, Lenis)",
+          "principe": "un même élément qui change de place avec Flip ; révélations au défilement depuis un état visible",
+          "ou": "la carte qui quitte le message pour le tableau, les points du bandeau qui redeviennent des cartes",
+          "apport": "une page vivante sans décalage de mise en page"
+        }
       ]
     }
   ],
@@ -54,29 +85,32 @@
     {
       "question": "Quelle expérience retenir ?",
       "options": [
-        { "id": "A", "texte": "A3, « Le bureau » : le produit manipulable dès le premier écran" },
-        { "id": "B", "texte": "B3, « Le récit » : la page éditoriale dont la preuve arrive au défilement" }
+        {
+          "id": "A",
+          "texte": "A4, « La phrase » : on tape ou touche une phrase, elle devient une tâche"
+        },
+        {
+          "id": "B",
+          "texte": "B4, « Le fil » : on lit le fil de l'équipe, la semaine se remplit"
+        }
       ],
       "recommandation": "A",
-      "pourquoi": "Pour l'essai gratuit sur mobile, prouver par un geste dès le premier écran convainc plus vite qu'un titre, même très fort."
+      "pourquoi": "Pour l'essai gratuit sur mobile, un geste dans le premier écran prouve plus vite qu'un récit."
     },
     {
-      "question": "Les exemples des démonstrations (tri par échéance dans A3, répartition entre personnes dans B3) correspondent-ils à ce que fait TaskFlow ?",
+      "question": "Les libellés des boutons de tarifs passent de « Choisir » à « Choisir Gratuit / Pro / Équipe » (A4). On garde ?",
       "options": [
-        { "id": "A", "texte": "Oui, on les garde, marqués « Exemple »" },
-        { "id": "B", "texte": "Non : vous précisez ce que fait le produit et l'exemple est adapté" }
+        {
+          "id": "A",
+          "texte": "Oui : chaque bouton dit ce qu'il choisit (plus clair pour les lecteurs d'écran)"
+        },
+        {
+          "id": "B",
+          "texte": "Non : garder « Choisir »"
+        }
       ],
       "recommandation": "A",
-      "pourquoi": "Le brief dit que TaskFlow « organise les tâches d'une personne ou d'une équipe » ; ce sont les deux cas les plus simples, sans chiffre ni promesse ajoutés."
-    },
-    {
-      "question": "Le second bouton d'essai disait « Voir la démo » mais lance l'essai. Quel libellé ?",
-      "options": [
-        { "id": "A", "texte": "Un libellé fidèle à l'action (« Essayer avec mes tâches » en A3, « Démarrer avec la formule Gratuit » en B3)" },
-        { "id": "B", "texte": "Garder « Voir la démo »" }
-      ],
-      "recommandation": "A",
-      "pourquoi": "La démonstration est maintenant dans la page : un bouton « Voir la démo » qui ouvre l'essai tromperait. startTrial() ne change pas."
+      "pourquoi": "Trois boutons identiques « Choisir » sont ambigus hors contexte ; choosePlan() ne change pas."
     }
   ]
 }

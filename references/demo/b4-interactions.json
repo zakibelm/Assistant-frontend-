@@ -1,0 +1,80 @@
+{
+  "nom": "demo",
+  "etat": "apres",
+  "date": "2026-11-15T04:15:40.409Z",
+  "clavier": {
+    "arrets": 16,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "a « TaskFlow AI, retour en haut »",
+      "a « Le fil »",
+      "a « Ce qu'il fait »",
+      "a « Tarifs »",
+      "a « Contact »",
+      "button « Commencer gratuitement »",
+      "button « Démarrer avec la formule Gratuit »",
+      "button « Rejouer le fil »",
+      "button « Choisir la formule Gratuit »",
+      "button « Choisir la formule Pro »",
+      "button « Choisir la formule Équipe »",
+      "input « nom »",
+      "input « email »",
+      "textarea « message »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "formulaire-refuse",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/b4-formulaire-refuse-mobile.png"
+    },
+    {
+      "etat": "formulaire-refuse",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/b4-formulaire-refuse-bureau.png"
+    },
+    {
+      "etat": "formulaire-envoye",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/b4-formulaire-envoye-mobile.png"
+    },
+    {
+      "etat": "formulaire-envoye",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/b4-formulaire-envoye-bureau.png"
+    },
+    {
+      "etat": "survol-formule-pro",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/b4-survol-formule-pro-mobile.png"
+    },
+    {
+      "etat": "survol-formule-pro",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/b4-survol-formule-pro-bureau.png"
+    }
+  ]
+}

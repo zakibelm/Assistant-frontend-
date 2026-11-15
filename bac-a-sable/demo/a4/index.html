@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI</title>
+  <meta name="description" content="Écrivez une tâche comme vous la dites : TaskFlow AI repère le jour, la personne et le projet, puis la range dans votre semaine. Gratuit pour découvrir, Pro à 19&nbsp;€ par mois, Équipe à 49&nbsp;€ par mois.">
+  <meta name="theme-color" content="#e7efec">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#accueil" aria-label="TaskFlow AI, retour en haut">
+      <span class="logo-marque" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>TaskFlow AI</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#comment">Comment</a>
+      <a href="#features">Fonctions</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="titre">
+      <h1 id="titre">Écrivez la tâche. TaskFlow&nbsp;la&nbsp;range.</h1>
+      <p class="chapo">Tapez une phrase comme vous la diriez à un collègue. TaskFlow AI repère le jour, la personne et le projet, puis range la tâche dans votre semaine.</p>
+
+      <div class="demo" id="demo" data-demo data-preuve role="region" aria-label="Démonstration : transformer une phrase en tâche">
+        <form class="saisie" id="phrase-form" autocomplete="off">
+          <div class="saisie-tete">
+            <label for="phrase">Votre tâche, en une phrase</label>
+            <span class="badge-exemple">Exemple</span>
+          </div>
+          <div class="champ-phrase">
+            <div class="miroir" id="miroir" aria-hidden="true"></div>
+            <textarea id="phrase" rows="2" maxlength="80" spellcheck="false" enterkeyhint="done" aria-describedby="phrase-aide" placeholder="Ex. Relancer Malik demain #Devis">Facture Dupont vendredi @Inès #Compta</textarea>
+          </div>
+          <div class="saisie-pied">
+            <p class="aide" id="phrase-aide">Un jour, <b>@une personne</b>, <b>#un projet</b>. Entrée pour ranger.</p>
+            <button class="btn accent ranger" id="ranger" type="submit">Ranger</button>
+          </div>
+          <div class="suggestions" role="group" aria-label="Phrases d'exemple">
+            <button class="suggestion" type="button" data-phrase="Relancer le devis Martin demain @Malik">Relancer le devis Martin demain @Malik</button>
+            <button class="suggestion" type="button" data-phrase="Préparer la réunion lundi @Camille #Équipe">Préparer la réunion lundi @Camille #Équipe</button>
+            <button class="suggestion" type="button" data-phrase="Commander les badges jeudi @Inès">Commander les badges jeudi @Inès</button>
+          </div>
+        </form>
+
+        <div class="resultat">
+          <div class="carte" id="carte" aria-hidden="true">
+            <p class="carte-etiquette">Ce que TaskFlow comprend</p>
+            <p class="carte-titre" id="carte-titre"><span class="vide-texte">Le titre de la tâche</span></p>
+            <div class="carte-tags">
+              <span class="tag tag-date" id="tag-date"><span class="tag-fond"></span><span class="tag-texte">Jour</span></span>
+              <span class="tag tag-personne" id="tag-personne"><span class="tag-fond"></span><span class="tag-av" aria-hidden="true">?</span><span class="tag-texte">Personne</span></span>
+              <span class="tag tag-projet" id="tag-projet"><span class="tag-fond"></span><span class="tag-texte">Projet</span></span>
+            </div>
+          </div>
+
+          <div class="semaine">
+            <div class="semaine-tete">
+              <h2 class="semaine-titre">Cette semaine</h2>
+              <p class="semaine-n"><span id="semaine-n">2</span>&nbsp;tâches</p>
+            </div>
+            <ul class="lignes" id="semaine">
+              <li class="ligne exemple"><span class="jour">Mardi</span><span class="ligne-titre">Valider la maquette</span><span class="av" title="Malik">M</span></li>
+              <li class="ligne exemple"><span class="jour">Mercredi</span><span class="ligne-titre">Appeler le comptable</span><span class="av" title="Camille">C</span></li>
+              <li class="ligne libre"><span class="libre-texte">Place libre</span></li>
+              <li class="ligne libre"><span class="libre-texte">Place libre</span></li>
+              <li class="ligne libre"><span class="libre-texte">Place libre</span></li>
+            </ul>
+            <p class="semaine-note">Exemple&nbsp;: Camille, Malik et Inès, une petite équipe.</p>
+          </div>
+        </div>
+        <p class="sr-only" id="annonce" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="actions">
+        <button class="btn accent" type="button" onclick="startTrial()">Commencer gratuitement</button>
+        <button class="btn contour" type="button" onclick="startTrial()">Essayer avec mes tâches</button>
+      </div>
+      <p class="mention">Formule Gratuit&nbsp;: 0&nbsp;€, pour découvrir.</p>
+    </section>
+
+    <section class="comment" id="comment" aria-labelledby="titre-comment">
+      <div class="comment-int">
+        <div class="comment-texte">
+          <p class="surtitre">Au ralenti</p>
+          <h2 id="titre-comment">Une phrase, trois gestes, zéro formulaire</h2>
+          <ol class="etapes">
+            <li class="etape" data-etape="0"><span class="etape-n">1</span><div><h3>Vous écrivez</h3><p>Comme à un collègue, dans l'ordre qui vous vient.</p></div></li>
+            <li class="etape" data-etape="1"><span class="etape-n">2</span><div><h3>TaskFlow repère</h3><p>Le jour, la personne après @, le projet après #. Ce qu'il a compris est surligné.</p></div></li>
+            <li class="etape" data-etape="2"><span class="etape-n">3</span><div><h3>La tâche se range</h3><p>Au bon jour, chez la bonne personne. Vous pouvez toujours la déplacer.</p></div></li>
+          </ol>
+          <div class="progression" aria-hidden="true"><span id="progression"></span></div>
+        </div>
+
+        <div class="scene" id="scene" aria-hidden="true">
+          <p class="scene-phrase" id="scene-phrase"><span class="sp-mot">Appeler</span> <span class="sp-mot">le</span> <span class="sp-mot">comptable</span> <span class="sp-mot sp-tag" data-legende="jour">jeudi<i class="sp-trait"></i></span> <span class="sp-mot sp-tag" data-legende="personne">@Malik<i class="sp-trait"></i></span> <span class="sp-mot sp-tag" data-legende="projet">#Bilan<i class="sp-trait"></i></span></p>
+          <div class="scene-legendes"><span class="leg">jour</span><span class="leg">personne</span><span class="leg">projet</span></div>
+          <div class="grille">
+            <div class="col"><span class="col-j">Lun</span></div>
+            <div class="col"><span class="col-j">Mar</span><span class="mini neutre">Maquette</span></div>
+            <div class="col"><span class="col-j">Mer</span></div>
+            <div class="col col-cible"><span class="col-j">Jeu</span><span class="mini" id="mini">Appeler le comptable<b>M</b></span></div>
+            <div class="col"><span class="col-j">Ven</span><span class="mini neutre">Facture</span></div>
+          </div>
+          <p class="scene-note">Exemple</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="titre-features">
+      <div class="section-int">
+        <h2 id="titre-features" data-revele>Ce que TaskFlow fait pour vous</h2>
+        <div class="cards">
+          <article class="card" data-revele>
+            <div class="illu illu-rapide" aria-hidden="true">
+              <span class="ir-ligne"><span class="ir-case"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span class="ir-t">Facture Dupont</span></span>
+              <span class="ir-ligne"><span class="ir-case"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span class="ir-t">Devis Martin</span></span>
+            </div>
+            <h3>Rapide</h3>
+            <p>Une phrase suffit pour créer une tâche. Cocher, déplacer, retrouver&nbsp;: tout répond sans attendre.</p>
+          </article>
+          <article class="card" data-revele>
+            <div class="illu illu-securise" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="anse" d="M21 30v-8a11 11 0 0 1 22 0v8"/><rect x="15" y="30" width="34" height="25" rx="6"/><circle cx="32" cy="42.5" r="3.2"/></svg></div>
+            <h3>Sécurisé</h3>
+            <p>Vos tâches et celles de l'équipe sont protégées en permanence.</p>
+          </article>
+          <article class="card" data-revele>
+            <div class="illu illu-ia" aria-hidden="true"><span class="ia-phrase">Payer le loyer <span class="ia-tag">lundi</span></span><span class="ia-h">à toute heure</span></div>
+            <h3>Assisté par l'IA</h3>
+            <p>L'IA lit ce que vous écrivez et propose l'échéance, la personne et le projet, 24&nbsp;heures sur&nbsp;24.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="ruban" aria-hidden="true">
+      <div class="ruban-piste" id="ruban">
+        <span>Facture Dupont <b>vendredi</b> <b>@Inès</b></span><span>Relancer le devis Martin <b>demain</b></span><span>Préparer la réunion <b>lundi</b> <b>#Équipe</b></span><span>Commander les badges <b>jeudi</b></span><span>Appeler le comptable <b>@Malik</b></span>
+        <span>Facture Dupont <b>vendredi</b> <b>@Inès</b></span><span>Relancer le devis Martin <b>demain</b></span><span>Préparer la réunion <b>lundi</b> <b>#Équipe</b></span><span>Commander les badges <b>jeudi</b></span><span>Appeler le comptable <b>@Malik</b></span>
+      </div>
+    </div>
+
+    <section class="pricing" id="pricing" aria-labelledby="titre-pricing">
+      <div class="section-int">
+        <h2 id="titre-pricing" data-revele>Tarifs</h2>
+        <p class="sous-titre" data-revele>Commencez gratuitement, changez de formule quand l'équipe grandit.</p>
+        <div class="cards tarifs">
+          <article class="card tarif" data-revele>
+            <h3>Gratuit</h3>
+            <p class="price"><span class="montant" data-valeur="0">0</span>&nbsp;€</p>
+            <p class="tarif-pour">Pour découvrir</p>
+            <button class="btn contour choisir" type="button" onclick="choosePlan('free')">Choisir Gratuit</button>
+            <p class="choisie" aria-live="polite"></p>
+          </article>
+          <article class="card tarif popular" data-revele>
+            <h3>Pro</h3>
+            <p class="price"><span class="montant" data-valeur="19">19</span>&nbsp;€<span class="par">/mois</span></p>
+            <p class="tarif-pour">Pour les pros</p>
+            <button class="btn accent choisir" type="button" onclick="choosePlan('pro')">Choisir Pro</button>
+            <p class="choisie" aria-live="polite"></p>
+          </article>
+          <article class="card tarif" data-revele>
+            <h3>Équipe</h3>
+            <p class="price"><span class="montant" data-valeur="49">49</span>&nbsp;€<span class="par">/mois</span></p>
+            <p class="tarif-pour">Pour les équipes</p>
+            <button class="btn contour choisir" type="button" onclick="choosePlan('team')">Choisir Équipe</button>
+            <p class="choisie" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="titre-contact">
+      <div class="section-int contact-int">
+        <div data-revele>
+          <h2 id="titre-contact">Une question&nbsp;? Écrivez-nous.</h2>
+          <p class="sous-titre">Réponse par email, en français.</p>
+        </div>
+        <div class="formulaire" data-revele>
+          <form id="contact-form" onsubmit="return sendForm(event)" novalidate>
+            <div class="champ"><label for="f-nom">Nom</label><input id="f-nom" type="text" name="nom" autocomplete="name"></div>
+            <div class="champ"><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" inputmode="email"></div>
+            <div class="champ"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="4"></textarea></div>
+            <button class="btn sombre envoyer" type="submit">Envoyer</button>
+          </form>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><p>© 2026 TaskFlow AI. Tous droits réservés.</p></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
