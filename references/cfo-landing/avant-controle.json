@@ -1,0 +1,48 @@
+{
+  "nom": "cfo-landing",
+  "etat": "avant",
+  "date": "2026-11-15T01:56:44.933Z",
+  "url": "entrees/cfo-landing/index.html",
+  "tailles": {
+    "mobile": {
+      "capture": "references/cfo-landing/avant-mobile.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 390,
+      "largeurEcran": 390,
+      "console": [
+        "error : Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "requête échouée : http://127.0.0.1:40349/hero-video.mp4",
+        "requête échouée : http://127.0.0.1:40349/hero-video.mp4",
+        "requête échouée : http://127.0.0.1:40349/hero-video.mp4",
+        "warning : GSAP target #bannerFrame not found. https://gsap.com",
+        "warning : GSAP target  not found. https://gsap.com"
+      ]
+    },
+    "tablette": {
+      "capture": "references/cfo-landing/avant-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "console": [
+        "error : Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "requête échouée : http://127.0.0.1:40349/hero-video.mp4",
+        "requête échouée : http://127.0.0.1:40349/hero-video.mp4",
+        "warning : GSAP target #bannerFrame not found. https://gsap.com",
+        "warning : GSAP target  not found. https://gsap.com"
+      ]
+    },
+    "bureau": {
+      "capture": "references/cfo-landing/avant-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "console": [
+        "error : Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "requête échouée : http://127.0.0.1:40349/hero-video.mp4",
+        "requête échouée : http://127.0.0.1:40349/hero-video.mp4",
+        "warning : GSAP target #bannerFrame not found. https://gsap.com",
+        "warning : GSAP target  not found. https://gsap.com"
+      ]
+    }
+  }
+}

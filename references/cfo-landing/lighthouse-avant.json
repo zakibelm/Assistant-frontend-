@@ -1,0 +1,36 @@
+{
+  "nom": "cfo-landing",
+  "etat": "avant",
+  "date": "2026-11-15T01:56:56.696Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 62,
+        "accessibilite": 93,
+        "bonnesPratiques": 96,
+        "seo": 91
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Heading elements are not in a sequentially-descending order",
+        "Links are not crawlable"
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 82,
+        "accessibilite": 88,
+        "bonnesPratiques": 96,
+        "seo": 91
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Heading elements are not in a sequentially-descending order",
+        "Touch targets do not have sufficient size or spacing.",
+        "Links are not crawlable"
+      ]
+    }
+  }
+}
