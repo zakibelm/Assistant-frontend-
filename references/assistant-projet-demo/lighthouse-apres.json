@@ -1,0 +1,25 @@
+{
+  "nom": "assistant-projet-demo",
+  "etat": "apres",
+  "date": "2026-11-15T05:43:39.640Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 99,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 100
+      },
+      "echecs": []
+    },
+    "bureau": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 100
+      },
+      "echecs": []
+    }
+  }
+}

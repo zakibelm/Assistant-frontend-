@@ -1,0 +1,36 @@
+{
+  "nom": "assistant-projet-demo",
+  "date": "2026-11-15T05:36:29.366Z",
+  "regressions": [
+    {
+      "description": "l'attribut data-act des cartes du point du jour est renommé (« Ou demander à l'assistant » ne fait plus rien)",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "erreurs : scénario interrompu : locator.click: Timeout 8000ms exceeded."
+    },
+    {
+      "description": "la case « Validé » d'une note est ouverte à un non-chef de projet (case active et garde du gestionnaire retirée), dans l'original ET la refonte",
+      "cote": "les-deux",
+      "bloquee": true,
+      "raison": "samiValidation : la validation est réservée au chef de projet : toutes les cases désactivées pour Sami (obtenu [{\"coche\":true,\"desactive\":false},{\"coche\":false"
+    },
+    {
+      "description": "la clé OpenRouter n'est plus vérifiée (préfixe « sk-or- » et longueur)",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "cleRefusee : attendu true, obtenu false"
+    },
+    {
+      "description": "« Annuler » ne rétablit plus le point réglé (le toast « Annulé. » s'affiche quand même)",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "erreurs : scénario interrompu : locator.click: Timeout 8000ms exceeded."
+    },
+    {
+      "description": "« Plus tard » ne masque plus le point jusqu'à demain",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "erreurs : scénario interrompu : locator.click: Timeout 8000ms exceeded."
+    }
+  ]
+}
