@@ -1,0 +1,34 @@
+{
+  "nom": "demo",
+  "etat": "avant",
+  "date": "2026-11-15T01:34:07.240Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 83,
+        "bonnesPratiques": 96,
+        "seo": 90
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Touch targets do not have sufficient size or spacing.",
+        "Document does not have a meta description"
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 91,
+        "bonnesPratiques": 96,
+        "seo": 90
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Document does not have a meta description"
+      ]
+    }
+  }
+}

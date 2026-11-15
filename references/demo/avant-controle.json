@@ -1,0 +1,29 @@
+{
+  "nom": "demo",
+  "etat": "avant",
+  "url": "entrees/demo/index.html",
+  "date": "2026-11-15T01:28:42.006Z",
+  "tailles": {
+    "mobile": {
+      "capture": "references/demo/avant-mobile.png",
+      "debordementHorizontal": true,
+      "largeurContenu": 488,
+      "largeurEcran": 390,
+      "console": []
+    },
+    "tablette": {
+      "capture": "references/demo/avant-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "console": []
+    },
+    "bureau": {
+      "capture": "references/demo/avant-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "console": []
+    }
+  }
+}

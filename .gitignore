@@ -42,3 +42,6 @@ Thumbs.db
 
 # Cache du hook impeccable
 .impeccable/
+
+# Résultats régénérés par outils/logique.cjs
+tests/*/resultat-*.json

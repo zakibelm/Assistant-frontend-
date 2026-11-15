@@ -1,0 +1,17 @@
+{
+  "name": "atelier-refonte-frontend",
+  "private": true,
+  "description": "Atelier de refonte d'interfaces : outils de contrôle (captures, Lighthouse, logique métier, avant/après).",
+  "scripts": {
+    "captures": "node outils/captures.cjs",
+    "lighthouse": "node outils/lighthouse.cjs",
+    "logique": "node outils/logique.cjs",
+    "comparaison": "node outils/comparaison.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
