@@ -1,0 +1,25 @@
+{
+  "nom": "demo",
+  "etat": "apres",
+  "date": "2026-11-15T02:00:39.947Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 100
+      },
+      "echecs": []
+    },
+    "bureau": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 100
+      },
+      "echecs": []
+    }
+  }
+}

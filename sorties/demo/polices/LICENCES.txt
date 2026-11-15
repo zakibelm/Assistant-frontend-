@@ -1,0 +1,8 @@
+Polices hébergées avec la page (sous-ensemble latin, fichiers woff2 servis par Google Fonts)
+
+- Atkinson Hyperlegible Next : Braille Institute of America. Licence SIL Open Font License 1.1.
+  https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next
+- Literata : TypeTogether pour Google. Licence SIL Open Font License 1.1.
+  https://fonts.google.com/specimen/Literata
+
+Texte de la licence : https://openfontlicense.org/open-font-license-official-text/

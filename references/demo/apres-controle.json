@@ -1,0 +1,29 @@
+{
+  "nom": "demo",
+  "etat": "apres",
+  "date": "2026-11-15T02:01:18.985Z",
+  "url": "sorties/demo/index.html",
+  "tailles": {
+    "mobile": {
+      "capture": "references/demo/apres-mobile.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 390,
+      "largeurEcran": 390,
+      "console": []
+    },
+    "tablette": {
+      "capture": "references/demo/apres-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "console": []
+    },
+    "bureau": {
+      "capture": "references/demo/apres-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "console": []
+    }
+  }
+}
