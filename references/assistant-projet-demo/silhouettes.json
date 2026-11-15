@@ -1,0 +1,200 @@
+{
+  "nom": "assistant-projet-demo",
+  "date": "2026-11-15T05:13:51.841Z",
+  "seuil": 0.85,
+  "variantes": {
+    "original": {
+      "mobile": {
+        "titre": {
+          "texte": "Bonjour Zaki.",
+          "zone": {
+            "x": 14,
+            "y": 69,
+            "l": 73,
+            "h": 3
+          }
+        },
+        "premiereAction": {
+          "texte": "Zaki · chef de projetSami · développeurInès · communication",
+          "element": "select",
+          "zone": {
+            "x": 53,
+            "y": 13,
+            "l": 41,
+            "h": 3
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 14,
+        "capture": "references/assistant-projet-demo/silhouettes/original-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Bonjour Zaki.",
+          "zone": {
+            "x": 10,
+            "y": 22,
+            "l": 80,
+            "h": 5
+          }
+        },
+        "premiereAction": {
+          "texte": "Zaki · chef de projetSami · développeurInès · communication",
+          "element": "select",
+          "zone": {
+            "x": 13,
+            "y": 5,
+            "l": 11,
+            "h": 3
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 23,
+        "capture": "references/assistant-projet-demo/silhouettes/original-bureau.png"
+      }
+    },
+    "a": {
+      "mobile": {
+        "titre": {
+          "texte": "Bonjour Zaki.",
+          "zone": {
+            "x": 4,
+            "y": 27,
+            "l": 44,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "Zaki · chef de projetSami · développeurInès · communication",
+          "element": "select",
+          "zone": {
+            "x": 45,
+            "y": 5,
+            "l": 40,
+            "h": 5
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 4,
+            "y": 37,
+            "l": 92,
+            "h": 108
+          },
+          "partEcran": 92
+        },
+        "actionsVisibles": 17,
+        "capture": "references/assistant-projet-demo/silhouettes/a-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Bonjour Zaki.",
+          "zone": {
+            "x": 18,
+            "y": 11,
+            "l": 12,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "Zaki · chef de projetSami · développeurInès · communication",
+          "element": "select",
+          "zone": {
+            "x": 77,
+            "y": 1,
+            "l": 12,
+            "h": 4
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 18,
+            "y": 20,
+            "l": 55,
+            "h": 73
+          },
+          "partEcran": 40
+        },
+        "actionsVisibles": 30,
+        "capture": "references/assistant-projet-demo/silhouettes/a-bureau.png"
+      }
+    },
+    "b": {
+      "mobile": {
+        "titre": {
+          "texte": "Bonjour Zaki.",
+          "zone": {
+            "x": 4,
+            "y": 27,
+            "l": 92,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "Zaki · chef de projetSami · développeurInès · communication",
+          "element": "select",
+          "zone": {
+            "x": 32,
+            "y": 0,
+            "l": 38,
+            "h": 5
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 19,
+        "capture": "references/assistant-projet-demo/silhouettes/b-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Bonjour Zaki.",
+          "zone": {
+            "x": 7,
+            "y": 28,
+            "l": 18,
+            "h": 3
+          }
+        },
+        "premiereAction": {
+          "texte": "Zaki · chef de projetSami · développeurInès · communication",
+          "element": "select",
+          "zone": {
+            "x": 74,
+            "y": 0,
+            "l": 11,
+            "h": 4
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 25,
+        "capture": "references/assistant-projet-demo/silhouettes/b-bureau.png"
+      }
+    }
+  },
+  "paires": [
+    {
+      "a": "a",
+      "b": "b",
+      "mobile": 0.76,
+      "bureau": 0.54,
+      "axes": {
+        "mobile": {
+          "composition": true,
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": false,
+          "distincts": 3
+        },
+        "bureau": {
+          "composition": true,
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": false,
+          "distincts": 3
+        }
+      },
+      "tropProches": false
+    }
+  ]
+}

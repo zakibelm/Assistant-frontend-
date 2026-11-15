@@ -1,0 +1,140 @@
+{
+  "nom": "assistant-projet-demo",
+  "etat": "apres",
+  "date": "2026-11-15T05:09:35.182Z",
+  "clavier": {
+    "arrets": 25,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "select « Zaki · chef de projetSami · développeurInès · comm »",
+      "button « Recommencer »",
+      "button « Aujourd'hui »",
+      "button « Lancement du site webexemple »",
+      "button « Migration du CRMexemple »",
+      "button « Leçons apprises »",
+      "button « + Nouveau projet »",
+      "button « Paramètres »",
+      "button « Lancement du site webEn retard 1/845 % du rythme »",
+      "button « Migration du CRMÀ surveiller 1/576 % du rythme »",
+      "button « Poser une question »",
+      "button « Je m'en occupe »",
+      "button « C'est débloqué »",
+      "button « Nouvelle date »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "point-resolu",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-point-resolu-mobile.png"
+    },
+    {
+      "etat": "point-resolu",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-point-resolu-bureau.png"
+    },
+    {
+      "etat": "nouvelle-date",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-nouvelle-date-mobile.png"
+    },
+    {
+      "etat": "nouvelle-date",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-nouvelle-date-bureau.png"
+    },
+    {
+      "etat": "reequilibrage",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-reequilibrage-mobile.png"
+    },
+    {
+      "etat": "reequilibrage",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-reequilibrage-bureau.png"
+    },
+    {
+      "etat": "projet-assistant",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-projet-assistant-mobile.png"
+    },
+    {
+      "etat": "projet-assistant",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-projet-assistant-bureau.png"
+    },
+    {
+      "etat": "panneau-note",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-panneau-note-mobile.png"
+    },
+    {
+      "etat": "panneau-note",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-panneau-note-bureau.png"
+    },
+    {
+      "etat": "voir-comme-sami",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-voir-comme-sami-mobile.png"
+    },
+    {
+      "etat": "voir-comme-sami",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-voir-comme-sami-bureau.png"
+    },
+    {
+      "etat": "lecons",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-lecons-mobile.png"
+    },
+    {
+      "etat": "lecons",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-lecons-bureau.png"
+    },
+    {
+      "etat": "nouveau-projet-plan",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-nouveau-projet-plan-mobile.png"
+    },
+    {
+      "etat": "nouveau-projet-plan",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-nouveau-projet-plan-bureau.png"
+    },
+    {
+      "etat": "cle-refusee",
+      "taille": "mobile",
+      "capture": "references/assistant-projet-demo/interactions/b-cle-refusee-mobile.png"
+    },
+    {
+      "etat": "cle-refusee",
+      "taille": "bureau",
+      "capture": "references/assistant-projet-demo/interactions/b-cle-refusee-bureau.png"
+    }
+  ]
+}

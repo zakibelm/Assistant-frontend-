@@ -10,11 +10,14 @@
   const tactileMQ = matchMedia('(pointer: coarse)');
   const reduit = () => reduitMQ.matches;
   const avecGsap = typeof window.gsap !== 'undefined';
+  if (avecGsap) gsap.config({ nullTargetWarn: false });
   if (avecGsap) gsap.registerPlugin(...[window.Flip, window.Draggable, window.InertiaPlugin, window.ScrollTrigger].filter(Boolean));
 
   /* ---------------------------------------------------------------- visite guidée : sa hauteur réservée en variable CSS */
-  const majTour = () => racine.style.setProperty('--tour-h', `${Math.ceil(tour.getBoundingClientRect().height)}px`);
+  // Barre ouverte : sa hauteur est réservée ; bouton « Visite guidée » seul : rien (il se pose au-dessus des tiroirs).
+  const majTour = () => { const box = tour.querySelector('.box'); racine.style.setProperty('--tour-h', `${box ? Math.ceil(tour.getBoundingClientRect().height) : 0}px`); };
   new ResizeObserver(majTour).observe(tour);
+  new MutationObserver(majTour).observe(tour, { childList: true });
   majTour();
   // Sur téléphone, le titre de l'étape déplie le détail (le gestionnaire de la visite écoute le paragraphe).
   tour.addEventListener('click', (e) => { if (e.target.closest('h4')) tour.querySelector('.box p')?.click(); });
@@ -42,7 +45,9 @@
 
   /* ---------------------------------------------------------------- après chaque rendu */
   let derniereVue = null, triggers = [], nbMsgs = 0;
-  new MutationObserver(() => apresRendu()).observe(main, { childList: true });
+  // GSAP insère parfois un élément de mesure temporaire (sans classe) : ce n'est pas un rendu.
+  const estRendu = (recs) => recs.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1 && (n.className || n.id)));
+  new MutationObserver((recs) => { if (estRendu(recs)) apresRendu(); }).observe(main, { childList: true });
 
   function apresRendu() {
     const vue = vueCourante();
@@ -52,6 +57,9 @@
     if (vue !== 'today') delete corps.dataset.feuille;
     synchroniserTiroirs(vue, changeVue, frais);
     preparerGeste();
+    // La navigation garde l'onglet courant visible (défilement horizontal de la barre seulement).
+    const nav = doc.getElementById('nav'), actif = nav?.querySelector('[aria-current="page"]');
+    if (actif && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: actif.offsetLeft - nav.clientWidth / 2 + actif.offsetWidth / 2, behavior: reduit() ? 'auto' : 'smooth' });
     if (avecGsap) {
       if (changeVue) entree(vue, derniereVue === null);
       else if (frais && vue === 'today') transitionJour();
