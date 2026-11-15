@@ -1,7 +1,7 @@
 {
   "nom": "assistant-projet-demo",
   "etat": "apres",
-  "date": "2026-11-15T05:42:21.193Z",
+  "date": "2026-11-15T05:51:14.240Z",
   "url": "sorties/assistant-projet-demo/",
   "pages": {
     "/": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 1076,
+          "ms": 1080,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -23,7 +23,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 156,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +35,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 1234,
+          "ms": 1225,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -50,7 +50,7 @@
       "largeurContenu": 390,
       "largeurEcran": 390,
       "pret": {
-        "ms": 1076,
+        "ms": 1080,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -62,7 +62,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 156,
+        "ms": 157,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -74,7 +74,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 1234,
+        "ms": 1225,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
