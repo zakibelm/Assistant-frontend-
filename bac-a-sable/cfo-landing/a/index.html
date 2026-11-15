@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Z12 AI CFO Suite — Anticipez. Analysez. Décidez. Performez.</title>
+<meta name="theme-color" content="#111210" />
+<meta name="description" content="Z12 AI CFO Suite — Bureau CPA virtuel propulsé par 9 spécialistes IA (CPA, CFA, DPO) pour PME québécoises. Fiscalité, audit, trésorerie, M&A, conformité Loi 25. Hébergé au Québec." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+/* Bac à sable cfo-landing : feuille commune aux variantes (structure).
+   Les jetons de couleur et de typographie sont définis par chaque variante dans :root. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fond);color:var(--texte);font-family:var(--police-texte);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+strong{font-weight:500;color:var(--texte)}
+em{font-style:normal}
+.mono{font-family:var(--police-chiffres);font-variant-numeric:tabular-nums}
+.serif{font-family:inherit}
+.italic-serif{font-style:normal}
+
+.conteneur,.stats-inner,.trust-inner,.showcase-wrap,.diff-grid,.pledge-inner,.how-grid,.price-grid,.faq-grid,.cta-inner,.foot-inner,.foot-bot,.section-head{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+
+/* ===== Navigation ===== */
+.nav{position:fixed;inset:0 0 auto;z-index:100;background:var(--nav-fond);border-bottom:1px solid var(--filet)}
+.nav-inner{max-width:1200px;margin:0 auto;height:64px;padding-inline:clamp(16px,4vw,32px);display:flex;align-items:center;gap:24px}
+.nav-brand{display:flex;align-items:center;flex:0 0 auto;border-radius:6px}
+.nav-logo{height:36px;width:auto}
+.nav-links{display:flex;gap:4px;margin-left:8px;font-size:14px;color:var(--texte-2)}
+.nav-links a{padding:8px 10px;border-radius:8px;transition:color .15s var(--courbe),background-color .15s var(--courbe)}
+.nav-links a:hover{color:var(--texte);background:var(--releve)}
+.nav-login{margin-left:auto;font-size:14px;font-weight:500;color:var(--texte-2);padding:8px 4px;transition:color .15s var(--courbe)}
+.nav-login:hover{color:var(--texte)}
+.nav-cta{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:8px;background:var(--bouton-fond);color:var(--bouton-texte);font-size:14px;font-weight:500;transition:background-color .15s var(--courbe)}
+.nav-cta:hover{background:var(--bouton-survol)}
+
+/* ===== Indicateur de section (bureau large seulement) ===== */
+.section-indicator{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:2px}
+.sec-dot{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:24px;font-size:12px;color:transparent;transition:color .15s var(--courbe)}
+.sec-dot::after{content:"";width:12px;height:1px;background:var(--texte-3);transition:width .2s var(--courbe),background-color .2s var(--courbe)}
+.sec-dot:hover,.sec-dot:focus-visible{color:var(--texte-2)}
+.sec-dot.on::after{width:24px;background:var(--accent)}
+@media (max-width:1320px){.section-indicator{display:none}}
+
+/* ===== Boutons ===== */
+.cta-primary{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:10px;background:var(--bouton-fond);color:var(--bouton-texte);font-size:15px;font-weight:500;transition:background-color .15s var(--courbe),transform .12s var(--courbe)}
+.cta-primary:hover{background:var(--bouton-survol)}
+.cta-primary:active{transform:scale(.98)}
+.cta-secondary{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--filet-fort);background:var(--surface);color:var(--texte);font-size:15px;font-weight:500;transition:border-color .15s var(--courbe),background-color .15s var(--courbe)}
+.cta-secondary:hover{background:var(--releve)}
+.lien-discret{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--texte-2);text-decoration:underline;text-decoration-color:var(--filet-fort);text-underline-offset:4px;transition:color .15s var(--courbe)}
+.lien-discret:hover{color:var(--texte)}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding-top:64px;min-height:min(100svh,880px);display:grid;align-items:center;overflow:hidden}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:64px clamp(16px,4vw,32px)}
+.hero-texte{max-width:600px}
+.hero-meta{font-size:14px;color:var(--texte-2);margin-bottom:24px}
+h1.hero-title{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:clamp(40px,5.2vw,68px);line-height:1.04;letter-spacing:-.03em;color:var(--texte)}
+.title-line{display:block}
+.hero-sub{margin-top:24px;font-size:18px;line-height:1.6;color:var(--texte-2);max-width:36rem}
+.hero-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-pied{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
+.hero-video{object-fit:cover}
+
+/* ===== Chiffres ===== */
+.stats{padding:64px 0;border-bottom:1px solid var(--filet)}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.stat-num{font-family:var(--police-chiffres);font-variant-numeric:tabular-nums;font-size:40px;line-height:1;font-weight:500;letter-spacing:-.02em;color:var(--texte);display:flex;align-items:baseline;gap:2px}
+.stat-num .suf{font-size:24px;color:var(--texte-2)}
+.stat-label{margin-top:16px;font-size:15px;font-weight:500;color:var(--texte)}
+.stat-desc{margin-top:4px;font-size:14px;line-height:1.5;color:var(--texte-2)}
+/* Signature : double soulignement comptable, réservé aux totaux et prix clés */
+.total{text-decoration:underline double var(--accent);text-decoration-thickness:1px;text-underline-offset:10px}
+
+.trust{padding:24px 0;border-bottom:1px solid var(--filet)}
+.trust-inner{font-size:14px;color:var(--texte-2)}
+.trust-logos{display:none}
+
+/* ===== Sections ===== */
+section{position:relative}
+.agents,.showcase,.diff,.pledge,.how,.pricing,.faq{padding:96px 0}
+.section-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:48px}
+.section-head>div{display:flex;flex-direction:column;gap:16px}
+.section-tag{font-size:14px;font-weight:500;color:var(--accent-texte)}
+h2.section-title{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:clamp(32px,3.6vw,48px);line-height:1.1;letter-spacing:-.025em;color:var(--texte);max-width:22ch}
+.section-desc{font-size:17px;line-height:1.6;color:var(--texte-2);max-width:60ch}
+
+/* ===== Équipe : carrousel ===== */
+.agents{overflow:clip}
+.carousel{position:relative;max-width:1200px;margin:0 auto;padding:0 72px;display:flex;align-items:center;justify-content:center}
+.car-stage{position:relative;width:100%;height:340px}
+.car-card{position:absolute;top:50%;left:50%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;overflow:hidden;cursor:pointer;background:var(--releve);box-shadow:0 0 0 1px var(--filet-fort);transition:transform .5s var(--courbe),opacity .5s var(--courbe);will-change:transform,opacity}
+.car-card img{width:100%;height:100%;object-fit:cover}
+.car-card.pos-0{transform:scale(1.15);opacity:1;z-index:5;box-shadow:0 0 0 2px var(--fond),0 0 0 3px var(--agent-color,var(--accent))}
+.car-card.pos-1,.car-card.pos--1{z-index:4;opacity:.7}
+.car-card.pos-1{transform:translateX(200px) scale(.78)}
+.car-card.pos--1{transform:translateX(-200px) scale(.78)}
+.car-card.pos-2,.car-card.pos--2{z-index:3;opacity:.35}
+.car-card.pos-2{transform:translateX(350px) scale(.58)}
+.car-card.pos--2{transform:translateX(-350px) scale(.58)}
+.car-card.pos-hidden{opacity:0;transform:scale(.4);pointer-events:none;z-index:1}
+.car-card:not(.pos-0):hover{opacity:1}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--filet-fort);color:var(--texte-2);display:grid;place-items:center;transition:background-color .15s var(--courbe),color .15s var(--courbe)}
+.car-arrow:hover{background:var(--releve);color:var(--texte)}
+.car-prev{left:8px}.car-next{right:8px}
+.car-info{text-align:center;margin-top:24px;min-height:112px;display:flex;flex-direction:column;align-items:center;padding-inline:16px}
+.car-info-name{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:28px;line-height:1.15;letter-spacing:-.02em}
+.car-info-title{margin-top:4px;font-size:14px;font-weight:500}
+.car-info-domain{margin-top:8px;font-size:15px;color:var(--texte-2);max-width:56ch}
+.car-dots{display:flex;justify-content:center;gap:0;margin-top:16px}
+.car-dot{position:relative;width:24px;height:24px;border-radius:50%}
+.car-dot::before{content:"";position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--texte-3);transition:background-color .15s var(--courbe),transform .15s var(--courbe)}
+.car-dot.on::before{background:var(--accent);transform:scale(1.25)}
+
+/* ===== Orchestration : l'effet fort ===== */
+.showcase-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.showcase-left{display:flex;flex-direction:column}
+.showcase-step{padding:24px 0;border-top:1px solid var(--filet)}
+.showcase-step:last-child{border-bottom:1px solid var(--filet)}
+.showcase-step-num{font-family:var(--police-chiffres);font-variant-numeric:tabular-nums;font-size:13px;color:var(--texte-3);text-transform:lowercase;margin-bottom:8px}
+.showcase-step-num::first-letter{text-transform:uppercase}
+.showcase-step-title{font-size:20px;line-height:1.3;font-weight:500;letter-spacing:-.01em;margin-bottom:8px}
+.showcase-step-body{font-size:15px;color:var(--texte-2);max-width:52ch}
+.showcase-visual{position:sticky;top:96px;aspect-ratio:600/560;background:var(--surface);border:1px solid var(--filet);border-radius:16px;overflow:hidden}
+.wf-entete{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;font-family:var(--police-chiffres);font-size:13px;color:var(--texte-3);font-variant-numeric:tabular-nums}
+.wf-entete-titre{display:inline-flex;align-items:center;gap:8px}
+.wf-entete-titre::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.workflow-svg{position:absolute;inset:40px 0 0;width:100%;height:calc(100% - 40px)}
+.wf-node-bg{fill:var(--releve);stroke:var(--filet-fort);stroke-width:1;transition:stroke .3s var(--courbe)}
+.wf-node.active .wf-node-bg{stroke:var(--accent);stroke-width:1.5}
+.wf-node text{font-family:var(--police-chiffres);font-size:12px;fill:var(--texte-2)}
+.wf-node.active text{fill:var(--texte)}
+.wf-path{fill:none;stroke:var(--filet-fort);stroke-width:1.5}
+.wf-path.lit{stroke:var(--accent)}
+.anime .wf-path{stroke-dasharray:1000;stroke-dashoffset:1000}
+
+/* ===== Différence ===== */
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.diff-card{position:relative;padding:24px;background:var(--surface);border:1px solid var(--filet);border-radius:16px;display:flex;flex-direction:column;gap:16px}
+.diff-icon{color:var(--texte-2)}
+.diff-icon svg{width:20px;height:20px}
+.diff-num{font-size:14px;font-weight:500;color:var(--accent-texte);margin-bottom:8px}
+.diff-title{font-size:20px;line-height:1.3;font-weight:500;letter-spacing:-.01em;margin-bottom:8px}
+.diff-body{font-size:15px;color:var(--texte-2)}
+.diff-tags{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:16px;font-family:var(--police-chiffres);font-size:13px;color:var(--texte-3)}
+
+/* ===== Engagement Loi 25 ===== */
+.pledge{background:var(--fond-2);border-block:1px solid var(--filet)}
+.pledge-bg{display:none}
+.pledge-head{margin-bottom:48px;display:flex;flex-direction:column;gap:16px;max-width:760px}
+.pledge-lead{font-size:17px;color:var(--texte-2);max-width:60ch}
+.pledge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.pledge-card{padding:24px;background:var(--surface);border:1px solid var(--filet);border-radius:16px;display:flex;flex-direction:column}
+.pledge-card.highlight{border-top:2px solid var(--accent)}
+.pledge-flag{color:var(--texte-2);margin-bottom:16px}
+.pledge-tag{font-family:var(--police-chiffres);font-size:13px;color:var(--texte-3);margin-bottom:4px}
+.pledge-card h3{font-size:22px;font-weight:500;letter-spacing:-.015em;margin-bottom:12px}
+.pledge-card p{font-size:15px;color:var(--texte-2);flex:1}
+.pledge-stat{margin-top:20px;padding-top:16px;border-top:1px solid var(--filet)}
+.pledge-stat span{display:block;font-family:var(--police-chiffres);font-variant-numeric:tabular-nums;font-size:24px;font-weight:500;color:var(--texte)}
+.pledge-stat small{display:block;margin-top:4px;font-size:13px;color:var(--texte-3)}
+.pledge-commitments{padding:32px;background:var(--surface);border:1px solid var(--filet);border-radius:16px;margin-bottom:16px}
+.pc-title{font-size:22px;font-weight:500;letter-spacing:-.015em;margin-bottom:16px}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.pc-row{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--filet)}
+.pc-num{flex:0 0 24px;font-family:var(--police-chiffres);font-size:14px;color:var(--accent-texte);line-height:1.6}
+.pc-row div{font-size:15px;color:var(--texte-2)}
+.pledge-sign{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 32px;border:1px solid var(--filet);border-radius:16px}
+.pledge-sig-text p{font-size:18px;line-height:1.55;color:var(--texte);max-width:56ch;margin-bottom:12px}
+.pledge-sig-name{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:500}
+.pledge-sig-role{font-size:13px;font-weight:400;color:var(--texte-3)}
+.pledge-doc{display:flex;align-items:center;gap:12px;padding:16px 20px;border:1px solid var(--filet-fort);border-radius:12px;background:var(--surface);flex:0 0 auto;transition:background-color .15s var(--courbe)}
+.pledge-doc:hover{background:var(--releve)}
+.pledge-doc-ic{color:var(--texte-2)}
+.pledge-doc-t{font-size:15px;font-weight:500}
+.pledge-doc-s{font-family:var(--police-chiffres);font-size:13px;color:var(--texte-3)}
+
+/* ===== Trois gestes ===== */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how-step{padding:24px;border-top:1px solid var(--filet-fort)}
+.how-step-n{font-family:var(--police-chiffres);font-size:14px;color:var(--accent-texte);margin-bottom:12px}
+.how-step h3{font-size:18px;font-weight:500;margin-bottom:8px}
+.how-step p{font-size:15px;color:var(--texte-2)}
+.how-arrow{display:none}
+
+/* ===== Tarifs ===== */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.price-card{position:relative;padding:32px 24px;background:var(--surface);border:1px solid var(--filet);border-radius:16px;display:flex;flex-direction:column}
+.price-card.featured{background:var(--releve);border-color:var(--accent)}
+.price-badge{position:absolute;top:24px;right:24px;font-size:13px;font-weight:500;color:var(--accent-texte)}
+.price-name{font-size:15px;font-weight:500;color:var(--texte-2)}
+.price-amt{margin:16px 0 8px;font-family:var(--police-chiffres);font-variant-numeric:tabular-nums;font-size:44px;line-height:1.1;font-weight:500;letter-spacing:-.02em;display:flex;align-items:baseline;gap:4px}
+.price-amt .cur{font-size:24px}
+.price-amt .per{font-family:var(--police-texte);font-size:14px;font-weight:400;color:var(--texte-3);letter-spacing:0;margin-left:4px}
+.price-amt.sur-mesure{font-family:var(--police-titre);font-size:32px}
+.price-tagline{font-size:15px;color:var(--texte-2);margin-bottom:24px;min-height:48px}
+.price-feats{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;flex:1}
+.price-feat{display:flex;gap:10px;font-size:15px;color:var(--texte-2)}
+.price-feat svg{flex:0 0 16px;margin-top:5px;color:var(--accent-texte)}
+.price-cta{display:flex;align-items:center;justify-content:center;height:44px;border-radius:10px;border:1px solid var(--filet-fort);font-size:15px;font-weight:500;transition:background-color .15s var(--courbe)}
+.price-cta:hover{background:var(--releve)}
+.price-cta.primary{background:var(--bouton-fond);color:var(--bouton-texte);border-color:transparent}
+.price-cta.primary:hover{background:var(--bouton-survol)}
+.price-note{margin-top:24px;text-align:center;font-size:14px;color:var(--texte-3)}
+
+/* ===== FAQ ===== */
+.faq-grid{max-width:840px}
+.faq-item{border-top:1px solid var(--filet)}
+.faq-item:last-child{border-bottom:1px solid var(--filet)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;font-weight:500;text-align:left}
+.faq-q svg{flex:0 0 18px;color:var(--texte-3);transition:transform .2s var(--courbe)}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s var(--courbe)}
+.faq-a-inner{padding-bottom:20px;font-size:16px;color:var(--texte-2);max-width:68ch}
+
+/* ===== Appel final ===== */
+.cta{padding:112px 0;border-top:1px solid var(--filet)}
+.cta-title{font-family:var(--police-titre);font-weight:var(--graisse-titre);font-size:clamp(36px,4.4vw,60px);line-height:1.06;letter-spacing:-.03em;max-width:18ch}
+.cta-sub{margin-top:24px;font-size:18px;color:var(--texte-2);max-width:40rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* ===== Pied ===== */
+footer{padding:64px 0 32px;border-top:1px solid var(--filet);background:var(--fond-2)}
+.foot-inner{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.foot-logo{height:64px;width:auto;margin-bottom:16px}
+.foot-tagline{font-size:14px;color:var(--texte-2);max-width:32ch}
+.foot-col h3{font-size:14px;font-weight:500;color:var(--texte);margin-bottom:8px}
+.foot-col a{display:block;padding:6px 0;font-size:14px;color:var(--texte-2);transition:color .15s var(--courbe)}
+.foot-col a:hover{color:var(--texte)}
+.foot-bot{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:24px;border-top:1px solid var(--filet);font-family:var(--police-chiffres);font-size:13px;color:var(--texte-3)}
+.foot-bot,.foot-inner{padding-inline:clamp(16px,4vw,32px)}
+
+/* ===== Adaptatif ===== */
+@media (max-width:980px){
+  .nav-links{display:none}
+  .stats-inner{grid-template-columns:1fr 1fr;gap:32px 24px}
+  .showcase-grid{grid-template-columns:1fr}
+  .showcase-visual{position:relative;top:auto;order:-1}
+  .diff-grid,.pledge-grid,.how-grid,.price-grid{grid-template-columns:1fr}
+  .pc-grid{grid-template-columns:1fr}
+  .pledge-sign{flex-direction:column;align-items:flex-start}
+  .price-card.featured{order:-1}
+  .foot-inner{grid-template-columns:1fr 1fr}
+  .agents,.showcase,.diff,.pledge,.how,.pricing,.faq{padding:72px 0}
+}
+@media (max-width:640px){
+  .nav-inner{gap:12px}
+  .nav-logo{height:32px}
+  .nav-cta{padding:0 12px}
+  .stats-inner{grid-template-columns:1fr}
+  .stat-num{font-size:36px}
+  .carousel{padding:0 52px}
+  .car-stage{height:260px}
+  .car-card{width:160px;height:160px;margin:-80px 0 0 -80px}
+  .car-card.pos-1{transform:translateX(120px) scale(.7)}
+  .car-card.pos--1{transform:translateX(-120px) scale(.7)}
+  .car-card.pos-2,.car-card.pos--2{opacity:0}
+  .car-arrow{width:44px;height:44px}
+  .car-prev{left:0}.car-next{right:0}
+  .car-info-name{font-size:24px}
+  .pledge-commitments{padding:24px 20px}
+  .pledge-sign{padding:24px 20px}
+  .pledge-doc{width:100%}
+  .hero-cta-row a{flex:1 1 100%;justify-content:center}
+  .cta-row a{flex:1 1 100%;justify-content:center}
+  .foot-inner{grid-template-columns:1fr 1fr}
+  .foot-inner>div:first-child{grid-column:1/-1}
+  .foot-bot{flex-direction:column}
+  .agents,.showcase,.diff,.pledge,.how,.pricing,.faq{padding:64px 0}
+  .cta{padding:80px 0}
+}
+
+/* ===== Mouvement réduit ===== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+.lien-muet{font-size:14px;color:var(--texte-3)}
+
+/* Variante A · Registre de nuit : graphite chaud, vert de marque rare, Geist + Geist Mono */
+:root{
+  --fond:#111210;--fond-2:#0c0d0b;--surface:#171815;--releve:#1f201c;
+  --filet:rgba(236,234,226,.09);--filet-fort:rgba(236,234,226,.17);
+  --texte:#eceae2;--texte-2:#ada99d;--texte-3:#8c887c;
+  --accent:#2ebd78;--accent-texte:#3cc67f;--focus:#3cc67f;
+  --bouton-fond:#eceae2;--bouton-texte:#111210;--bouton-survol:#ffffff;
+  --nav-fond:rgba(17,18,16,.94);
+  --police-texte:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --police-titre:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --police-chiffres:"Geist Mono",ui-monospace,monospace;
+  --graisse-titre:500;
+  --courbe:cubic-bezier(.22,1,.36,1);
+  /* alias lus par les styles en ligne du SVG */
+  --bg:var(--fond);--ink:var(--texte);--ink-2:var(--texte-2);--ink-3:var(--texte-3);
+  color-scheme:dark;
+}
+/* Hero : vidéo à droite, fondue dans le fond ; texte sur l'espace calme à gauche */
+.hero-video{position:absolute;top:64px;right:0;width:64%;height:calc(100% - 64px);z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.hero-video-overlay{position:absolute;inset:auto 0 0 0;height:160px;z-index:1;background:linear-gradient(0deg,var(--fond),transparent)}
+.hero-texte{max-width:560px}
+@media (max-width:980px){
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .hero-inner{order:1;padding-top:48px;padding-bottom:32px}
+  .hero-video{order:2;position:relative;top:auto;width:100%;height:auto;aspect-ratio:16/9;-webkit-mask-image:none;mask-image:none}
+  .hero-video-overlay{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== WOW : scroll progress + section indicator ===== -->
+<nav class="section-indicator" id="secInd" aria-label="Sections de la page">
+  <a class="sec-dot" href="#hero" data-sec="hero"><span>L'intro</span></a>
+  <a class="sec-dot" href="#stats" data-sec="stats"><span>Chiffres</span></a>
+  <a class="sec-dot" href="#agents" data-sec="agents"><span>L'équipe</span></a>
+  <a class="sec-dot" href="#orchestration" data-sec="orchestration"><span>Orchestration</span></a>
+  <a class="sec-dot" href="#difference" data-sec="difference"><span>Différence</span></a>
+  <a class="sec-dot" href="#pledge" data-sec="pledge"><span>Loi 25 / C-27</span></a>
+  <a class="sec-dot" href="#pricing" data-sec="pricing"><span>Tarifs</span></a>
+  <a class="sec-dot" href="#cta" data-sec="cta"><span>Lancer</span></a>
+</nav>
+
+
+
+
+
+<!-- ===== NAV ===== -->
+<nav class="nav" aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#hero">
+      <img class="nav-logo" src="z12-marque.png" width="98" height="72" alt="Z12 AI CFO Suite" />
+    </a>
+    <div class="nav-links">
+      <a href="#agents">Équipe</a>
+      <a href="#orchestration">Orchestration</a>
+      <a href="#difference">Différence</a>
+      <a href="#pledge">Loi 25 / C-27</a>
+      <a href="#pricing">Tarifs</a>
+    </div>
+    <a class="nav-login" href="/login" id="navLogin">Se connecter</a>
+    <a class="nav-cta" href="/register" id="navCtaApp">S'inscrire</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <video class="hero-video" autoplay muted playsinline preload="auto" poster="hero-poster.jpg" id="heroVideo" aria-hidden="true">
+    <source src="hero-video.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-video-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-texte">
+      <p class="hero-meta entree">Anticipez. Analysez. Décidez. Performez.</p>
+      <h1 class="hero-title entree">Le bureau CPA virtuel des PME québécoises</h1>
+      <p class="hero-sub entree">Un orchestrateur multi-agents mobilise 9 spécialistes virtuels (fiscalité, audit, trésorerie, M&amp;A) et livre des décisions financières en secondes, pas en semaines.</p>
+      <div class="hero-cta-row entree">
+        <a class="cta-primary" id="ctaMag" href="/register"><span>Démarrer une analyse</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="cta-secondary" href="#orchestration">Voir l'orchestrateur en action</a>
+      </div>
+      <p class="hero-pied entree">
+        <a class="lien-discret" href="#pledge">Loi 25 / C-27 · notre engagement</a>
+        <span class="lien-muet mono">v3.3 · hébergé au Québec</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats" id="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num"><span class="stat-count" data-to="9">9</span></div>
+      <div class="stat-label">Spécialistes virtuels</div>
+      <div class="stat-desc">CPA, CFA, CTP, DPO — équipe complète de la fiscalité au M&amp;A.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="stat-count" data-to="38">38</span><span class="suf">s</span></div>
+      <div class="stat-label">Délai moyen workflow</div>
+      <div class="stat-desc">D'une question complexe à une synthèse exécutive priorisée.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="stat-count" data-to="27">27</span></div>
+      <div class="stat-label">Modèles disponibles</div>
+      <div class="stat-desc">OpenRouter · Claude, GPT, Gemini, DeepSeek — override par agent.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="stat-count" data-to="99.8" data-decimals="1">99.8</span><span class="suf">%</span></div>
+      <div class="stat-label">Conformité Loi 25</div>
+      <div class="stat-desc">Hébergement instance dédiée · audit trail SHA-256 · EFVP intégrée.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST BAND ===== -->
+<section class="trust">
+  <div class="trust-inner">
+    <span class="trust-label">Conçu avec et pour des cabinets CPA québécois</span>
+    <div class="trust-logos">
+      
+      
+      
+      
+    </div>
+  </div>
+</section>
+
+<!-- ===== AGENTS · CAROUSEL ===== -->
+<section class="agents" id="agents">
+  <div class="section-head">
+    <div class="section-tag">L'équipe</div>
+    <h2 class="section-title">9 expertises. <em>Une seule conversation.</em></h2>
+    <p class="section-desc">Chaque agent porte un nom, un titre, une expertise réelle. L'orchestrateur les invoque selon votre question.</p>
+  </div>
+
+  <div class="carousel" id="carousel">
+    <button class="car-arrow car-prev" id="carPrev" aria-label="Précédent">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="car-stage" id="carStage">
+      <!-- cards injected via JS -->
+    </div>
+    <button class="car-arrow car-next" id="carNext" aria-label="Suivant">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="car-info" id="carInfo">
+    <div class="car-info-name" id="carName">Sophie Mercier</div>
+    <div class="car-info-title" id="carTitle">Fiscaliste · CPA, M.Fisc.</div>
+    <div class="car-info-domain" id="carDomain"></div>
+  </div>
+
+  <div class="car-dots" id="carDots"></div>
+</section>
+
+<section style="display:none" id="hScrollLegacy"><div id="hScrollTrack"></div><span id="hScrollIdx"></span><div id="agentsGrid"></div></section>
+
+<!-- ===== PINNED SHOWCASE ===== -->
+<section class="showcase" id="orchestration">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">Orchestration</div>
+      <h2 class="section-title">Du document brut à la <em>décision exécutive,</em> en trois phases.</h2>
+    </div>
+    <p class="section-desc">Pas un chatbot — un cabinet virtuel. L'orchestrateur lit votre question, planifie un workflow, et fait travailler les bons spécialistes en parallèle ou en séquence.</p>
+  </div>
+
+  <div class="showcase-wrap">
+    <div class="showcase-grid">
+      <div class="showcase-left">
+        <div class="showcase-step" data-step="1">
+          <div class="showcase-step-num">PHASE 1 · 1.4s</div>
+          <h3 class="showcase-step-title">JF Lebel <em>extrait</em> vos documents</h3>
+          <p class="showcase-step-body">PDF scanné, T4, RL-1, factures, bilans Excel. Validation arithmétique TPS/TVQ croisée, confidence scoring par champ, signalement des zones illisibles. Aucune donnée inventée.</p>
+        </div>
+        <div class="showcase-step" data-step="2">
+          <div class="showcase-step-num">PHASE 2 · 8.4s · parallèle</div>
+          <h3 class="showcase-step-title">Quatre experts <em>analysent en parallèle</em></h3>
+          <p class="showcase-step-body">Marc normalise le BAIIA, Sarah triangule la valeur (DCF + comparables + CCA), Natalie audite le BFR et les covenants, Patrick repère les subventions cumulables. Tous citent leurs sources.</p>
+        </div>
+        <div class="showcase-step" data-step="3">
+          <div class="showcase-step-num">PHASE 3 · 3.2s · synthèse</div>
+          <h3 class="showcase-step-title">Sophie <em>scelle</em> la stratégie fiscale</h3>
+          <p class="showcase-step-body">Diagnostic CDAE, structuration roulement art. 85 LIR, validation Loi 25 par Isabelle. Synthèse exécutive priorisée P1/P2/P3 — prête à présenter au client.</p>
+        </div>
+      </div>
+
+      <div class="showcase-visual" id="showcaseVisual">
+        <svg class="workflow-svg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schéma : la question passe par l'orchestrateur, quatre spécialistes travaillent en parallèle, puis une synthèse exécutive">
+          <!-- Connecting paths -->
+          <path class="wf-path" id="p1" d="M 300 90 L 300 170" />
+          <path class="wf-path" id="p2a" d="M 300 230 Q 200 270 150 320" />
+          <path class="wf-path" id="p2b" d="M 300 230 Q 250 270 250 320" />
+          <path class="wf-path" id="p2c" d="M 300 230 Q 350 270 350 320" />
+          <path class="wf-path" id="p2d" d="M 300 230 Q 400 270 450 320" />
+          <path class="wf-path" id="p3a" d="M 150 380 Q 300 420 300 440" />
+          <path class="wf-path" id="p3b" d="M 250 380 L 300 440" />
+          <path class="wf-path" id="p3c" d="M 350 380 L 300 440" />
+          <path class="wf-path" id="p3d" d="M 450 380 Q 300 420 300 440" />
+
+          <!-- User question -->
+          <g class="wf-node" id="n0" transform="translate(300, 60)">
+            <rect class="wf-node-bg" x="-90" y="-22" width="180" height="44" rx="22"/>
+            <text x="0" y="4" text-anchor="middle">Q · Évaluer PME Québec</text>
+          </g>
+
+          <!-- Orchestrator -->
+          <g class="wf-node" id="n1" transform="translate(300, 200)">
+            <circle class="wf-node-bg" cx="0" cy="0" r="32"/>
+            <text x="0" y="-2" text-anchor="middle">Orch.</text>
+            <text x="0" y="10" text-anchor="middle" style="font-size:10px">plan</text>
+          </g>
+
+          <!-- Phase 2 parallel agents -->
+          <g class="wf-node" id="n-jf" transform="translate(150, 350)">
+            <circle class="wf-node-bg" cx="0" cy="0" r="26" fill="oklch(0.74 0.13 50)"/>
+            <text x="0" y="3" text-anchor="middle" style="font-weight:600;fill:#0a0a0a">JF</text>
+          </g>
+          <g class="wf-node" id="n-marc" transform="translate(250, 350)">
+            <circle class="wf-node-bg" cx="0" cy="0" r="26" fill="oklch(0.74 0.13 200)"/>
+            <text x="0" y="3" text-anchor="middle" style="font-weight:600;fill:#0a0a0a">MT</text>
+          </g>
+          <g class="wf-node" id="n-sarah" transform="translate(350, 350)">
+            <circle class="wf-node-bg" cx="0" cy="0" r="26" fill="oklch(0.74 0.13 0)"/>
+            <text x="0" y="3" text-anchor="middle" style="font-weight:600;fill:#0a0a0a">SB</text>
+          </g>
+          <g class="wf-node" id="n-natalie" transform="translate(450, 350)">
+            <circle class="wf-node-bg" cx="0" cy="0" r="26" fill="oklch(0.74 0.13 290)"/>
+            <text x="0" y="3" text-anchor="middle" style="font-weight:600;fill:#0a0a0a">NC</text>
+          </g>
+
+          <!-- Synthesis -->
+          <g class="wf-node" id="n-final" transform="translate(300, 470)">
+            <rect class="wf-node-bg" x="-110" y="-22" width="220" height="44" rx="10"/>
+            <text x="0" y="-2" text-anchor="middle" style="fill:var(--accent);font-weight:600">SYNTHÈSE EXÉCUTIVE</text>
+            <text x="0" y="12" text-anchor="middle" style="font-size:10px">EV 5,5 – 7,2 M$ · 3 risques</text>
+          </g>
+
+          <!-- floating data tokens -->
+          <g id="tokens"></g>
+        </svg>
+
+        <div class="wf-entete" aria-hidden="true"><span class="wf-entete-titre">Workflow live · #4521</span><span id="wfTimer">00.0s</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIFFERENTIATORS ===== -->
+<section class="diff" id="difference">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">La différence Z12</div>
+      <h2 class="section-title">Trois choses qu'un <em>chatbot générique</em> ne peut pas faire.</h2>
+    </div>
+    <p class="section-desc">Z12 n'est pas un GPT au-dessus de vos PDF. C'est une architecture pensée pour la fiscalité et l'audit canadiens.</p>
+  </div>
+
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/><circle cx="14" cy="12" r="1.5" fill="currentColor"/><circle cx="9" cy="18" r="1.5" fill="currentColor"/></svg></div>
+      <div>
+        <div class="diff-num">RAG bilingue</div>
+        <h3 class="diff-title">Vos documents, <em>vraiment</em> lus.</h3>
+        <p class="diff-body">Pipeline Bronze → Silver → Gold → Ready. Extraction PDF, DOCX, XLSX, OCR factures. Embeddings 1024 dims sur pgvector, hébergé VPS dédié par cabinet.</p>
+        <div class="diff-tags">
+          <span class="diff-tag">pgvector</span>
+          <span class="diff-tag">e5-large</span>
+          <span class="diff-tag">FR + EN</span>
+          <span class="diff-tag">412 docs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.5L11 16M16.5 7.5L13 16M8 6h8"/></svg></div>
+      <div>
+        <div class="diff-num">Orchestration adaptative</div>
+        <h3 class="diff-title">Le bon expert, <em>au bon moment.</em></h3>
+        <p class="diff-body">L'orchestrateur (Haiku) lit la question, choisit le mode — single, parallèle, séquentiel, hybride — et invoque les spécialistes (Sonnet). Citations croisées entre agents.</p>
+        <div class="diff-tags">
+          <span class="diff-tag">9 agents</span>
+          <span class="diff-tag">4 modes</span>
+          <span class="diff-tag">streaming SSE</span>
+          <span class="diff-tag">cost-aware</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V6z"/><path d="M9 11l2 2 4-4"/></svg></div>
+      <div>
+        <div class="diff-num">Conformité Loi 25</div>
+        <h3 class="diff-title">Souverain. <em>Auditable.</em> Québécois.</h3>
+        <p class="diff-body">Hébergement instance dédiée. CPO nommé. Registre d'incidents PI-1. Journal d'accès immutable SHA-256. EFVP intégrée. Conforme PIPEDA + CASL.</p>
+        <div class="diff-tags">
+          <span class="diff-tag">Loi 25 · QC</span>
+          <span class="diff-tag">PIPEDA</span>
+          <span class="diff-tag">CASL</span>
+          <span class="diff-tag">SOC 2 ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRIVACY PLEDGE ===== -->
+<section class="pledge" id="pledge">
+  <div class="pledge-bg"></div>
+  <div class="pledge-inner">
+    <div class="pledge-head">
+      <div class="section-tag">Notre engagement</div>
+      <h2 class="section-title">Vos données restent <em>chez vous.</em></h2>
+      <p class="pledge-lead">Z12 est conçu au Québec, pour le Québec. Conforme à la <strong>Loi 25</strong> (provinciale) et au <strong>Projet de loi C‑ 27</strong> (fédéral, LPVPC + LIAD) — pas par rattrapage, mais par architecture.</p>
+    </div>
+
+    <div class="pledge-grid">
+      <div class="pledge-card">
+        <div class="pledge-flag">
+          <svg viewBox="0 0 16 16" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5 2v4c0 3-2.2 5.4-5 6-2.8-.6-5-3-5-6v-4z"/><path d="M5.5 8l2 2 3-3.5"/></svg>
+        </div>
+        <div class="pledge-tag">L.Q. 2021, c. 25</div>
+        <h3>Loi 25</h3>
+        <p>Protection des renseignements personnels dans le secteur privé. <strong>CPO nommé</strong>, registre d'incidents <strong>PI‑1</strong>, évaluation des facteurs relatifs à la vie privée <strong>(EFVP)</strong> intégrée à chaque nouveau traitement, consentement granulaire, droit à la portabilité et à la désindexation.</p>
+        <div class="pledge-stat"><span>25 M$</span><small>plafond sanctions CAI · ou 4% du CA mondial</small></div>
+      </div>
+
+      <div class="pledge-card highlight">
+        <div class="pledge-flag">
+          <svg viewBox="0 0 16 16" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>
+        </div>
+        <div class="pledge-tag">C‑27 · LPVPC + LIAD</div>
+        <h3>Principes C-27</h3>
+        <p>Suivi actif du Projet de loi C‑27 (Loi sur la protection de la vie privée des consommateurs et Loi sur l'intelligence artificielle et les données). <strong>Documentation des décisions automatisées</strong>, registre d'usage IA, droit à l'explication, biais et impacts évalués à chaque modèle.</p>
+        <div class="pledge-stat"><span>10 M$</span><small>plafond sanctions LIAD · ou 3% des recettes globales</small></div>
+      </div>
+
+      <div class="pledge-card">
+        <div class="pledge-flag">
+          <svg viewBox="0 0 16 16" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M5 7h6M5 9.5h4"/></svg>
+        </div>
+        <div class="pledge-tag">PIPEDA + CASL</div>
+        <h3>Cadre fédéral</h3>
+        <p>Conformité aux 10 Principes équitables de la LPRPDE, notification d'atteinte selon DORS/2018‑64, consentement exprès <strong>CASL</strong> documenté, désabonnement &lt; 10 jours. Tous les courriels marketing tracés 36 mois.</p>
+        <div class="pledge-stat"><span>SHA‑256</span><small>journal d'audit immutable · horodatage cryptographique</small></div>
+      </div>
+    </div>
+
+    <div class="pledge-commitments">
+      <div class="pc-title">Nos sept engagements concrets</div>
+      <div class="pc-grid">
+        <div class="pc-row"><span class="pc-num">01</span><div><strong>Hébergement souverain.</strong> Vos documents restent dans l’instance dédiée contrôlée par votre cabinet, sur VPS dédié. Aucune sortie vers un cloud tiers — ni pour calcul, ni pour stockage, ni pour sauvegarde.</div></div>
+        <div class="pc-row"><span class="pc-num">02</span><div><strong>Chiffrement bout en bout.</strong> AES‑256 au repos, TLS 1.3 en transit. Chiffrement disque VPS, secrets d’instance isolés, rotation planifiée des clés (90 jours).</div></div>
+        <div class="pc-row"><span class="pc-num">03</span><div><strong>Pas d'entraînement sur vos données.</strong> Aucune information client n'est utilisée pour entraîner un modèle — ni le nôtre, ni celui des fournisseurs (Anthropic, OpenAI). Contrats DPA signés.</div></div>
+        <div class="pc-row"><span class="pc-num">04</span><div><strong>Minimisation par défaut.</strong> L'orchestrateur n'envoie aux agents que les segments strictement nécessaires — jamais le document entier. Pseudonymisation des identifiants.</div></div>
+        <div class="pc-row"><span class="pc-num">05</span><div><strong>Traçabilité totale.</strong> Chaque accès à un renseignement personnel est journalisé (SHA‑256), horodaté et associé à un agent. Export du journal sur demande.</div></div>
+        <div class="pc-row"><span class="pc-num">06</span><div><strong>Droit d'effacement honoré en 30 jours.</strong> Suppression réelle (pas seulement masquage) y compris dans les sauvegardes — conforme à l'art. 28.1 Loi 25.</div></div>
+        <div class="pc-row"><span class="pc-num">07</span><div><strong>Décisions IA explicables.</strong> Pour toute analyse, l'agent cite ses sources, ses calculs et son raisonnement. Conforme à l'art. 12.1 Loi 25 et anticipation LIAD.</div></div>
+      </div>
+    </div>
+
+    <div class="pledge-sign">
+      <div class="pledge-sig-text">
+        <p>«&nbsp;La confidentialité n'est pas une fonctionnalité que nous avons ajoutée. C'est l'architecture même du système. Si demain une réglementation devient plus stricte, nous y sommes déjà.&nbsp;»</p>
+        <div class="pledge-sig-name">
+          <span class="serif">Z12 Zakaria</span>
+          <span class="pledge-sig-role">CPA · Fondateur · CPO désigné</span>
+        </div>
+      </div>
+      <a class="pledge-doc" href="#">
+        <div class="pledge-doc-ic">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3M6 9h4M6 11.5h3"/></svg>
+        </div>
+        <div>
+          <div class="pledge-doc-t">Politique de confidentialité + EFVP</div>
+          <div class="pledge-doc-s">PDF · 24 pages · v3.2 · mai 2026</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how" id="how">
+  <div class="section-head">
+    <div class="section-tag">Simple comme bonjour</div>
+    <h2 class="section-title">Trois gestes. <em>Une décision.</em></h2>
+    <p class="section-desc">Pas besoin d'être technicien. Déposez, demandez, décidez.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-step-n">1</div>
+      <h3>Déposez vos documents</h3>
+      <p>États financiers, T4, factures, contrats — PDF, Excel ou scans. Tout reste chiffré, au Québec.</p>
+      <svg class="how-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+    <div class="how-step">
+      <div class="how-step-n">2</div>
+      <h3>Posez votre question</h3>
+      <p>En français ou en anglais, en langage courant. L'orchestrateur mobilise les bons spécialistes.</p>
+      <svg class="how-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+    <div class="how-step">
+      <div class="how-step-n">3</div>
+      <h3>Recevez la synthèse</h3>
+      <p>Une réponse sourcée, chiffrée, priorisée P1/P2/P3 — prête à présenter à votre client.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" id="pricing">
+  <div class="section-head">
+    <div class="section-tag">Tarifs</div>
+    <h2 class="section-title">Un cabinet virtuel, <em>au prix d'un logiciel.</em></h2>
+    <p class="section-desc">Sans engagement. Essai 14 jours, aucune carte requise. Tarifs à valider.</p>
+  </div>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-name">Essai</div>
+      <div class="price-amt"><span class="cur">$</span>0<span class="per">/ 14 jours</span></div>
+      <div class="price-tagline">Pour découvrir l'orchestrateur sur vos propres dossiers.</div>
+      <div class="price-feats">
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>3 spécialistes au choix</div>
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>50 documents indexés</div>
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>Hébergement Québec</div>
+      </div>
+      <a class="price-cta" href="#cta">Commencer gratuitement</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-badge">Le plus choisi</div>
+      <div class="price-name">Cabinet</div>
+      <div class="price-amt"><span class="total"><span class="cur">$</span>349</span><span class="per">/ mois</span></div>
+      <div class="price-tagline">Pour un cabinet CPA ou un CFO qui veut toute l'équipe.</div>
+      <div class="price-feats">
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg><strong>Les 9 spécialistes</strong> + orchestrateur</div>
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>Documents illimités · RAG dédié</div>
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>Veille & subventions temps réel</div>
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>Journal d'audit Loi 25 / C-27</div>
+      </div>
+      <a class="price-cta primary" href="#cta">Demander un accès bêta</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-name">Entreprise</div>
+      <div class="price-amt sur-mesure">Sur mesure</div>
+      <div class="price-tagline">Pour les groupes multi-entités et les firmes établies.</div>
+      <div class="price-feats">
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>SSO · rôles · multi-cabinets</div>
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>Prompts d'agents personnalisés</div>
+        <div class="price-feat"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7.5"/></svg>DPA dédié · SLA · accompagnement</div>
+      </div>
+      <a class="price-cta" href="#cta">Parler à l'équipe</a>
+    </div>
+  </div>
+  <div class="price-note">Tarifs indicatifs · à valider avant publication</div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="section-head">
+    <div class="section-tag">Questions fréquentes</div>
+    <h2 class="section-title">Ce que <em>tout le monde</em> nous demande.</h2>
+  </div>
+  <div class="faq-grid" id="faqGrid">
+    <div class="faq-item">
+      <button class="faq-q">Mes données sont-elles vraiment privées ?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4v10M4 9h10"/></svg></button>
+      <div class="faq-a"><div class="faq-a-inner">Oui. Tous vos documents sont chiffrés (AES-256) et hébergés dans votre instance Z12 dédiée (VPS par cabinet). Les documents restent dans votre environnement — rien n'est envoyé à un stockage tiers, et aucune information client n'est utilisée pour entraîner les modèles. Chaque accès est journalisé (SHA-256), conforme Loi 25 et inspiré des principes de gouvernance C-27.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Est-ce que Z12 remplace mon comptable ou mon CPA ?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4v10M4 9h10"/></svg></button>
+      <div class="faq-a"><div class="faq-a-inner">Non — Z12 amplifie votre expertise, il ne la remplace pas. C'est un assistant qui prépare, calcule, repère et synthétise en secondes ce qui prendrait des heures. La décision finale et la signature professionnelle restent toujours entre vos mains.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Et si l'IA se trompe dans un calcul ou une référence ?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4v10M4 9h10"/></svg></button>
+      <div class="faq-a"><div class="faq-a-inner">Chaque agent cite ses sources (article de loi, formulaire CRA/RQ, page du document) et montre ses calculs. Vous pouvez vérifier chaque affirmation. L'agent d'extraction effectue des validations arithmétiques croisées (TPS/TVQ) et signale toute zone illisible plutôt que d'inventer une donnée.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Faut-il être technicien pour l'utiliser ?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4v10M4 9h10"/></svg></button>
+      <div class="faq-a"><div class="faq-a-inner">Aucunement. Vous déposez un document et vous posez votre question en français courant. L'orchestrateur s'occupe de mobiliser les bons spécialistes et de coordonner leur travail. C'est aussi simple qu'une conversation.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Quels modèles d'IA sont utilisés ?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4v10M4 9h10"/></svg></button>
+      <div class="faq-a"><div class="faq-a-inner">Z12 s'appuie sur les meilleurs modèles via OpenRouter — Claude, GPT, Gemini, DeepSeek et d'autres (27 au total). Chaque agent peut être assigné au modèle le mieux adapté à sa tâche, et vous gardez le contrôle de ce choix.</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===== CTA ===== -->
+<section class="cta" id="cta">
+  <div class="cta-inner">
+    <h2 class="cta-title">
+      <span class="title-line"><span class="title-word" data-text="Votre prochaine">Votre prochaine</span></span>
+      <span class="title-line"><span class="title-word italic-serif" data-text="décision financière">décision financière</span></span>
+      <span class="title-line"><span class="title-word accent italic-serif" data-text="commence ici.">commence ici.</span></span>
+    </h2>
+    <p class="cta-sub">14 jours d'essai. Aucune carte de crédit. Vos documents restent chez vous — chiffrés, au Québec.</p>
+    <div class="cta-row">
+      <a class="cta-primary" href="/register"><span>Démarrer mon accès bêta</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="cta-secondary" href="/login">Se connecter</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <img class="foot-logo" src="z12-marque.png" width="87" height="64" alt="Z12 AI CFO Suite" loading="lazy" />
+      <p class="foot-tagline">L'intelligence artificielle au service de vos décisions financières. Hébergé au Québec, conforme Loi 25.</p>
+    </div>
+    <div class="foot-col">
+      <h3>Produit</h3>
+      <a href="/login">Studio</a>
+      <a href="#orchestration">Orchestration</a>
+      <a href="#agents">L'équipe CPA</a>
+    </div>
+    <div class="foot-col">
+      <h3>Cabinet</h3>
+      <a href="#hero">À propos</a>
+      <!-- Cas clients à venir -->
+      <a href="#pricing">Tarifs</a>
+      <a href="#pledge">Sécurité</a>
+    </div>
+    <div class="foot-col">
+      <h3>Légal</h3>
+      <a href="#pledge">Conformité Loi 25</a>
+      <a href="#pledge">Politique vie privée</a>
+      <!-- CGU à venir -->
+      <!-- Statut à venir -->
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Z12 AI CFO Suite</span>
+    <span>v3.3 · instance dédiée</span>
+  </div>
+</footer>
+
+<script>
+/* ========================================================
+   DÉMARRAGE — sans écran de chargement
+   Le contenu est visible sans JavaScript ; GSAP n'ajoute que l'entrée
+   du hero et l'effet fort (le schéma d'orchestration).
+======================================================== */
+const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const avecGsap = !!(window.gsap && window.ScrollTrigger);
+if (avecGsap && !mouvementReduit) document.documentElement.classList.add('anime');
+if (avecGsap) gsap.registerPlugin(ScrollTrigger);
+
+/* ========================================================
+   AGENT DATA + GRID INJECTION
+======================================================== */
+const AGENTS = [
+  { id:"sophie",  s:"SM", name:"Sophie Mercier",      title:"Fiscaliste · CPA, M.Fisc.", domain:"T1/T2 · TPS/TVQ · RS&DE · Planification successorale · CRA & Revenu Québec.", color:"oklch(0.74 0.18 152)" },
+  { id:"alex",    s:"AB", name:"Alexandre Bouchard",  title:"Auditeur senior · CPA-CA",  domain:"NCA 200-810 · IFRS · ASPE · Contrôles internes · Matérialité.",            color:"oklch(0.74 0.16 232)" },
+  { id:"natalie", s:"NC", name:"Natalie Chen",        title:"Trésorerie · CTP",          domain:"Rolling forecast 13 sem. · BFR · DSO/DPO · Covenants bancaires.",          color:"oklch(0.74 0.16 290)" },
+  { id:"isabelle",s:"IR", name:"Isabelle Roy",        title:"Conformité · LL.M., DPO",   domain:"Loi 25 · CASL · PIPEDA · EFVP · Registre incidents CAI.",                  color:"oklch(0.78 0.15 78)"  },
+  { id:"marc",    s:"MT", name:"Marc Tremblay",       title:"Analyse financière · CFA",  domain:"Ratios · BAIIA normalisé · Benchmarks SCIAN · Tableau de bord CFO.",       color:"oklch(0.74 0.14 200)" },
+  { id:"sarah",   s:"SB", name:"Sarah Blackwell",     title:"M&A · CFA, MBA",            domain:"DCF · LBO · TRI/VAN/MOIC · QoE · Due diligence financière.",               color:"oklch(0.72 0.18 0)"   },
+  { id:"jf",      s:"JF", name:"Jean-François Lebel", title:"Extraction documentaire",   domain:"OCR factures · T4/RL-1 · Validation arithmétique · Confidence scoring.",   color:"oklch(0.74 0.16 50)"  },
+  { id:"emilie",  s:"EC", name:"Émilie Côté",         title:"Veille réglementaire 🌐",   domain:"ARC · IFRS · CAI · CPA Canada · Banque du Canada · Temps réel.",          color:"oklch(0.74 0.14 175)" },
+  { id:"patrick", s:"PG", name:"Patrick Gagnon",      title:"Subventions publiques 🌐",  domain:"RS&DE · IRAP · Investissement Québec · CDAE · BDC · Accélérateurs.",       color:"oklch(0.74 0.16 320)" },
+];
+const grid = document.getElementById('agentsGrid');
+
+/* ===== 3D Coverflow Carousel ===== */
+const carStage = document.getElementById('carStage');
+const carName = document.getElementById('carName');
+const carTitle = document.getElementById('carTitle');
+const carDomain = document.getElementById('carDomain');
+const carDots = document.getElementById('carDots');
+let carIndex = 0, carTimer = null;
+
+AGENTS.forEach((a, i) => {
+  const card = document.createElement('div');
+  card.className = 'car-card';
+  card.style.setProperty('--agent-color', a.color);
+  card.style.setProperty('--agent-glow', a.color.replace(')', ' / .45)'));
+  card.innerHTML = `<img src="team-member-${i+1}.jpg" alt="${a.name}" loading="lazy" onerror="this.style.background='${a.color}';this.style.display='block'"/>`;
+  card.addEventListener('click', () => { goTo(i); });
+  carStage.appendChild(card);
+
+  const dot = document.createElement('button');
+  dot.className = 'car-dot';
+  dot.setAttribute('aria-label', a.name);
+  dot.addEventListener('click', () => { goTo(i); });
+  carDots.appendChild(dot);
+});
+const carCards = [...carStage.children];
+const carDotEls = [...carDots.children];
+
+function renderCarousel() {
+  const n = AGENTS.length;
+  carCards.forEach((card, i) => {
+    let off = i - carIndex;
+    if (off > n / 2) off -= n;
+    if (off < -n / 2) off += n;
+    card.className = 'car-card';
+    if (off === 0) card.classList.add('pos-0');
+    else if (off === 1) card.classList.add('pos-1');
+    else if (off === -1) card.classList.add('pos--1');
+    else if (off === 2) card.classList.add('pos-2');
+    else if (off === -2) card.classList.add('pos--2');
+    else card.classList.add('pos-hidden');
+  });
+  carDotEls.forEach((d, i) => d.classList.toggle('on', i === carIndex));
+
+  const a = AGENTS[carIndex];
+  const web = a.title.includes('🌐');
+  carName.textContent = a.name;
+  carName.style.color = 'var(--ink)';
+  carTitle.textContent = a.title.replace(' 🌐', '');
+  carTitle.style.color = a.color;
+  carDomain.textContent = a.domain;
+  carStage.style.setProperty('--agent-color', a.color);
+}
+
+function goTo(i) {
+  carIndex = (i + AGENTS.length) % AGENTS.length;
+  renderCarousel();
+  resetCarTimer();
+}
+function carNext() { goTo(carIndex + 1); }
+function carPrev() { goTo(carIndex - 1); }
+let carPause = mouvementReduit;
+function resetCarTimer() {
+  clearInterval(carTimer);
+  if (carPause) return;
+  carTimer = setInterval(carNext, 3200);
+}
+
+document.getElementById('carNext').onclick = carNext;
+document.getElementById('carPrev').onclick = carPrev;
+
+// Pause on hover
+document.getElementById('carousel').addEventListener('mouseenter', () => clearInterval(carTimer));
+document.getElementById('carousel').addEventListener('mouseleave', resetCarTimer);
+['carousel', 'carDots'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('focusin', () => { carPause = true; clearInterval(carTimer); });
+  el.addEventListener('focusout', () => { carPause = mouvementReduit; resetCarTimer(); });
+});
+
+// Keyboard
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') carNext();
+  if (e.key === 'ArrowLeft') carPrev();
+});
+
+renderCarousel();
+resetCarTimer();
+
+/* ===== FAQ accordion ===== */
+document.querySelectorAll('.faq-item .faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const ans = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-item').forEach(it => {
+      it.classList.remove('open');
+      it.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+  });
+});
+
+/* Horizontal scroll cards (WOW) */
+const hTrack = document.getElementById('hScrollTrack');
+AGENTS.forEach((a, i) => {
+  const card = document.createElement('div');
+  card.className = 'h-scroll-card';
+  card.style.setProperty('--agent-color', a.color);
+  card.style.setProperty('--agent-glow', a.color.replace(')',' / .45)'));
+  const num = String(i + 1).padStart(2, '0');
+  const web = a.title.includes('🌐');
+  const titleClean = a.title.replace(' 🌐','');
+  const [first, ...rest] = a.name.split(' ');
+  card.innerHTML = `
+    <div class="hs-portrait"><img src="team-member-${i+1}.jpg" alt="${a.name}" onerror="this.parentNode.style.background='${a.color}'"/></div>
+    <div>
+      <div class="hs-num">/ ${num} — AGENT</div>
+      <div class="hs-name">${first} <em>${rest.join(' ')}</em></div>
+      <div class="hs-title">${titleClean}</div>
+    </div>
+    <div>
+      <div class="hs-domain">${a.domain}</div>
+      <div class="hs-foot">
+        <span class="hs-tag"><span class="hs-dot"></span> ${web ? 'sonnet-4-5 + web' : 'sonnet-4-5'}</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--agent-color)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  `;
+  hTrack.appendChild(card);
+});
+
+
+
+/* ========================================================
+   HERO INTRO ANIMATION
+======================================================== */
+function splitWords(){
+  document.querySelectorAll('.title-word').forEach(w => {
+    const text = w.dataset.text || w.textContent;
+    w.innerHTML = '';
+    [...text].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'title-char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      span.style.display = 'inline-block';
+      w.appendChild(span);
+    });
+  });
+}
+
+function introAnim(){
+  startHeroVideoFreeze();
+  if (avecGsap && !mouvementReduit) {
+    gsap.from('.hero .entree', { y: 12, opacity: 0, duration: 0.5, stagger: 0.06, ease: 'expo.out', clearProps: 'all' });
+    startShowcase();
+  } else {
+    showcaseStatique();
+  }
+  if (avecGsap) wowEffects();
+}
+
+/* Schéma d'orchestration sans animation : état final affiché d'emblée */
+function showcaseStatique(){
+  document.querySelectorAll('.wf-node').forEach(n => n.classList.add('active'));
+  document.querySelectorAll('.wf-path').forEach(p => p.classList.add('lit'));
+  const t = document.getElementById('wfTimer');
+  if (t) t.textContent = '38.0s';
+}
+introAnim();
+
+/* ========================================================
+   WORD ROTATOR
+======================================================== */
+function startRotator(){
+  const items = document.querySelectorAll('.hero-rotate-words span');
+  let i = 0;
+  gsap.set(items, { yPercent: 100 });
+  gsap.set(items[0], { yPercent: 0 });
+  setInterval(() => {
+    const cur = items[i]; const next = items[(i + 1) % items.length];
+    gsap.to(cur, { yPercent: -110, duration: 0.6, ease: 'expo.in' });
+    gsap.fromTo(next, { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: 'expo.out' });
+    i = (i + 1) % items.length;
+  }, 2200);
+}
+
+/* ========================================================
+   STAT COUNTERS
+======================================================== */
+function startStatCounters(){
+  document.querySelectorAll('.stat-count').forEach(el => {
+    const to = parseFloat(el.dataset.to);
+    const dec = parseInt(el.dataset.decimals || '0');
+    const obj = { v: 0 };
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.to(obj, {
+          v: to, duration: 1.6, ease: 'expo.out',
+          onUpdate: () => { el.textContent = obj.v.toFixed(dec); }
+        });
+      }
+    });
+  });
+}
+
+/* ========================================================
+   HERO VIDEO — play once, freeze on last frame
+======================================================== */
+function startHeroVideoFreeze(){
+  const v = document.getElementById('heroVideo');
+  if (!v) return;
+  v.addEventListener('ended', () => {
+    // Freeze on the final frame; do not loop. Replays only on page refresh.
+    v.pause();
+    try { v.currentTime = Math.max(0, v.duration - 0.05); } catch(e){}
+  });
+}
+
+/* ========================================================
+   WATERMARK PARALLAX + MOUSE TILT
+======================================================== */
+function startWatermarkParallax(){
+  const wm = document.querySelector('.hero-watermark');
+  if (!wm) return;
+  gsap.fromTo(wm, { opacity: 0, scale: 0.85 }, { opacity: 0.08, scale: 1, duration: 1.8, ease: 'expo.out', delay: 0.3 });
+  let tx = 0, ty = 0, cx = 0, cy = 0, scrollY = 0;
+  window.addEventListener('mousemove', e => {
+    tx = (e.clientX / window.innerWidth - 0.5) * 18;
+    ty = (e.clientY / window.innerHeight - 0.5) * 12;
+  });
+  window.addEventListener('scroll', () => { scrollY = window.scrollY * 0.15; }, { passive: true });
+  gsap.ticker.add(() => {
+    cx += (tx - cx) * 0.05; cy += (ty - cy) * 0.05;
+    wm.style.transform = `translate(${cx}px, calc(-50% + ${cy - scrollY}px)) rotate(-6deg)`;
+  });
+}
+
+/* ========================================================
+   BANNER PARALLAX
+======================================================== */
+function startBannerParallax(){
+  const frame = document.getElementById('bannerFrame');
+  if (!frame) return;
+  gsap.to(frame, {
+    yPercent: -8, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+  });
+}
+
+/* ========================================================
+   MAGNETIC CTA
+======================================================== */
+function startMagneticCTA(){
+  document.querySelectorAll('.cta-primary').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      btn.style.setProperty('--mx', (mx/r.width*100)+'%');
+      btn.style.setProperty('--my', (my/r.height*100)+'%');
+      gsap.to(btn, { x: (mx - r.width/2) * 0.15, y: (my - r.height/2) * 0.25, duration: 0.4, ease: 'power3.out' });
+    });
+    btn.addEventListener('mouseleave', () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1,0.4)' });
+    });
+  });
+}
+
+/* ========================================================
+   CUSTOM CURSOR
+======================================================== */
+function startCursor(){
+  const cur = document.getElementById('cursor');
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  gsap.ticker.add(() => {
+    cx += (mx - cx) * 0.18;
+    cy += (my - cy) * 0.18;
+    cur.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+  });
+  document.querySelectorAll('a, button, .car-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('lg'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('lg'));
+  });
+}
+
+/* ========================================================
+   GENERIC REVEALS
+======================================================== */
+function scrollReveals(){
+  gsap.utils.toArray('.section-head').forEach(head => {
+    gsap.from(head.querySelectorAll('.section-tag, h2, .section-desc'), {
+      scrollTrigger: { trigger: head, start: 'top 90%', once: true },
+      y: 20, stagger: 0.06, duration: 0.7, ease: 'expo.out', clearProps: 'all'
+    });
+  });
+  gsap.from('.carousel, .car-info, .car-dots', {
+    scrollTrigger: { trigger: '.carousel', start: 'top 90%', once: true },
+    y: 24, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.diff-card', {
+    scrollTrigger: { trigger: '.diff-grid', start: 'top 92%', once: true },
+    y: 20, stagger: 0.08, duration: 0.7, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.how-step', {
+    scrollTrigger: { trigger: '.how-grid', start: 'top 90%', once: true },
+    y: 24, opacity: 0, stagger: 0.1, duration: 0.7, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.price-card', {
+    scrollTrigger: { trigger: '.price-grid', start: 'top 88%', once: true },
+    y: 30, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.faq-item', {
+    scrollTrigger: { trigger: '.faq-grid', start: 'top 90%', once: true },
+    y: 16, opacity: 0, stagger: 0.06, duration: 0.6, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.trust-logo', {
+    scrollTrigger: { trigger: '.trust', start: 'top 92%', once: true },
+    y: 12, opacity: 0, stagger: 0.08, duration: 0.6, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.stat', {
+    scrollTrigger: { trigger: '.stats', start: 'top 92%', once: true },
+    y: 16, stagger: 0.06, duration: 0.6, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.pledge-card', {
+    scrollTrigger: { trigger: '.pledge-grid', start: 'top 92%', once: true },
+    y: 20, stagger: 0.08, duration: 0.7, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.pc-row', {
+    scrollTrigger: { trigger: '.pledge-commitments', start: 'top 92%', once: true },
+    y: 12, stagger: 0.03, duration: 0.5, ease: 'expo.out', clearProps: 'all'
+  });
+  gsap.from('.cta-title .title-char', {
+    scrollTrigger: { trigger: '.cta', start: 'top 80%', once: true },
+    yPercent: 110, stagger: 0.012, duration: 0.8, ease: 'expo.out', clearProps: 'all'
+  });
+}
+
+/* ========================================================
+   SHOWCASE — pinned workflow
+======================================================== */
+function startShowcase(){
+  const steps = gsap.utils.toArray('.showcase-step');
+  const nodes = {
+    n0:    document.getElementById('n0'),
+    n1:    document.getElementById('n1'),
+    jf:    document.getElementById('n-jf'),
+    marc:  document.getElementById('n-marc'),
+    sarah: document.getElementById('n-sarah'),
+    natalie:document.getElementById('n-natalie'),
+    final: document.getElementById('n-final'),
+  };
+  const paths = ['p1','p2a','p2b','p2c','p2d','p3a','p3b','p3c','p3d'].map(id => document.getElementById(id));
+  const timer = document.getElementById('wfTimer');
+
+  // Initial state — only Q lit
+  Object.values(nodes).forEach(n => n.classList.remove('active'));
+  nodes.n0.classList.add('active');
+
+  steps.forEach((step, i) => {
+    ScrollTrigger.create({
+      trigger: step,
+      start: 'top 65%',
+      end: 'bottom 35%',
+      onEnter: () => activatePhase(i + 1),
+      onEnterBack: () => activatePhase(i + 1),
+    });
+  });
+
+  function activatePhase(phase){
+    // Reset
+    Object.values(nodes).forEach(n => n.classList.remove('active'));
+    paths.forEach(p => { p.classList.remove('lit'); gsap.set(p, { strokeDashoffset: 1000 }); });
+    nodes.n0.classList.add('active');
+
+    if (phase >= 1) {
+      gsap.to(paths[0], { strokeDashoffset: 0, duration: 0.6, ease: 'expo.out', onStart:()=>paths[0].classList.add('lit') });
+      gsap.delayedCall(0.4, () => nodes.n1.classList.add('active'));
+      gsap.delayedCall(0.7, () => { nodes.jf.classList.add('active'); paths[1].classList.add('lit'); gsap.to(paths[1], { strokeDashoffset: 0, duration: 0.6, ease: 'expo.out' }); });
+      animateTimer(1.4);
+    }
+    if (phase >= 2) {
+      ['marc','sarah','natalie'].forEach((id, k) => {
+        gsap.delayedCall(0.2 + k * 0.18, () => {
+          nodes[id].classList.add('active');
+          const p = paths[2 + k]; p.classList.add('lit');
+          gsap.to(p, { strokeDashoffset: 0, duration: 0.6, ease: 'expo.out' });
+        });
+      });
+      animateTimer(8.4);
+    }
+    if (phase >= 3) {
+      gsap.delayedCall(0.3, () => {
+        ['p3a','p3b','p3c','p3d'].forEach((id, k) => {
+          const p = document.getElementById(id);
+          p.classList.add('lit');
+          gsap.to(p, { strokeDashoffset: 0, duration: 0.6, ease: 'expo.out', delay: k * 0.08 });
+        });
+      });
+      gsap.delayedCall(0.9, () => nodes.final.classList.add('active'));
+      animateTimer(38.0);
+    }
+  }
+
+  function animateTimer(to){
+    const obj = { v: parseFloat(timer.textContent) || 0 };
+    gsap.to(obj, { v: to, duration: 1.6, ease: 'power2.out', onUpdate: () => { timer.textContent = obj.v.toFixed(1) + 's'; } });
+  }
+
+  activatePhase(1);
+}
+
+/* ========================================================
+   BACKGROUND CANVAS — drifting nodes
+======================================================== */
+function startBgCanvas(){
+  const c = document.getElementById('bgCanvas');
+  const ctx = c.getContext('2d');
+  let W, H, dots;
+  function resize(){
+    W = c.width = window.innerWidth * devicePixelRatio;
+    H = c.height = window.innerHeight * devicePixelRatio;
+    c.style.width = window.innerWidth + 'px';
+    c.style.height = window.innerHeight + 'px';
+    const count = Math.min(80, Math.floor(window.innerWidth / 18));
+    dots = Array.from({length: count}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.18 * devicePixelRatio,
+      vy: (Math.random() - 0.5) * 0.18 * devicePixelRatio,
+      r: (Math.random() * 1.4 + 0.4) * devicePixelRatio,
+      hot: Math.random() > 0.88
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', e => { mx = e.clientX * devicePixelRatio; my = e.clientY * devicePixelRatio; });
+
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+      // mouse attraction
+      const dx = d.x - mx, dy = d.y - my, dist = Math.hypot(dx, dy);
+      if (dist < 140 * devicePixelRatio) {
+        d.x += dx / dist * 0.5; d.y += dy / dist * 0.5;
+      }
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = d.hot ? 'rgba(120,220,160,0.85)' : 'rgba(180,175,160,0.35)';
+      if (d.hot) ctx.shadowColor = 'rgba(120,220,160,0.7)', ctx.shadowBlur = 10 * devicePixelRatio;
+      else ctx.shadowBlur = 0;
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    // connect close dots
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const a = dots[i], b = dots[j];
+        const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+        if (d < 100 * devicePixelRatio) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(120,220,160,${(1 - d / (100*devicePixelRatio)) * 0.12})`;
+          ctx.lineWidth = 0.5 * devicePixelRatio;
+          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+/* ========================================================
+   MARQUEE — pause on hover, accelerate on scroll
+======================================================== */
+function startMarqueeReact(){
+  const track = document.querySelector('.marquee-track');
+  if (!track) return;
+  let speed = 1;
+  ScrollTrigger.create({
+    trigger: '.marquee',
+    start: 'top bottom', end: 'bottom top',
+    onUpdate: self => {
+      speed = 1 + Math.abs(self.getVelocity()) / 4000;
+      track.style.animationDuration = (40 / Math.min(speed, 3)) + 's';
+    }
+  });
+}
+
+/* ========================================================
+   ✨ WOW EFFECTS — restrained, tasteful scroll reveals
+======================================================== */
+function wowEffects(){
+  /* Indicateur de section : état actif */
+  const dots = document.querySelectorAll('.sec-dot');
+  ['hero','stats','agents','orchestration','difference','pledge','pricing','cta'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    ScrollTrigger.create({
+      trigger: el, start: 'top 50%', end: 'bottom 50%',
+      onToggle: self => {
+        if (self.isActive) dots.forEach(d => d.classList.toggle('on', d.dataset.sec === id));
+      }
+    });
+  });
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+}
+
+/* ========================================================
+   ACCESSIBILITÉ — ajouts sans changer le comportement
+======================================================== */
+// FAQ : l'état ouvert/fermé est aussi annoncé (aria-expanded), synchronisé après le gestionnaire d'origine.
+document.querySelectorAll('#faqGrid button').forEach(btn => {
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#faqGrid button').forEach(b =>
+      b.setAttribute('aria-expanded', String(b.parentElement.classList.contains('open'))));
+  });
+});
+// Vidéo du hero : pas de lecture automatique si l'utilisateur limite le mouvement.
+if (mouvementReduit) { const v = document.getElementById('heroVideo'); if (v) { v.removeAttribute('autoplay'); v.pause(); } }
+</script>
+</body>
+</html>

@@ -270,3 +270,4 @@ footer{padding:64px 0 32px;border-top:1px solid var(--filet);background:var(--fo
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
 }
+.lien-muet{font-size:14px;color:var(--texte-3)}
