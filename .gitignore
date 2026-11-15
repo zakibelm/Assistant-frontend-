@@ -41,7 +41,7 @@ Thumbs.db
 .claude/settings.local.json
 
 # Cache du hook impeccable
-.impeccable/
+/.impeccable/
 
 # Résultats régénérés par outils/logique.cjs
 tests/*/resultat-*.json

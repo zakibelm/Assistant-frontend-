@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T02:08:24+00:00",
+  "title": "Design System: TaskFlow AI",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Crayon brique",
+        "canonical": "#b03c0d",
+        "tonalRamp": [
+          "#210000",
+          "#480900",
+          "#712000",
+          "#9e3710",
+          "#c55731",
+          "#e18161",
+          "#fdae94",
+          "#ffdfcb"
+        ]
+      },
+      "accent-fort": {
+        "role": "primary",
+        "displayName": "Brique appuyée",
+        "canonical": "#8c300a",
+        "tonalRamp": [
+          "#1e0100",
+          "#421101",
+          "#6a2811",
+          "#944124",
+          "#bb6041",
+          "#d7876c",
+          "#f4b29c",
+          "#ffe2d1"
+        ]
+      },
+      "sur-accent": {
+        "role": "primary",
+        "displayName": "Blanc sur brique",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "selection": {
+        "role": "primary",
+        "displayName": "Brique éclaircie",
+        "canonical": "#f2d3c4",
+        "tonalRamp": [
+          "#120905",
+          "#2e211a",
+          "#4e3b32",
+          "#6f584c",
+          "#91776a",
+          "#b0998e",
+          "#d3c0b6",
+          "#faebe4"
+        ]
+      },
+      "fond": {
+        "role": "neutral",
+        "displayName": "Papier gris de bureau",
+        "canonical": "#f1f2ef",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242423",
+          "#3f403e",
+          "#5d5e5c",
+          "#7d7e7b",
+          "#9e9f9c",
+          "#c4c4c2",
+          "#eeefed"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Feuille",
+        "canonical": "#fafaf8",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403f",
+          "#5e5e5c",
+          "#7d7d7c",
+          "#9e9e9d",
+          "#c4c4c3",
+          "#eeeeed"
+        ]
+      },
+      "texte": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "#1b1d1c",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232424",
+          "#3e403f",
+          "#5c5e5d",
+          "#7b7e7d",
+          "#9d9f9e",
+          "#c3c4c4",
+          "#edefee"
+        ]
+      },
+      "secondaire": {
+        "role": "neutral",
+        "displayName": "Encre diluée",
+        "canonical": "#50565a",
+        "tonalRamp": [
+          "#090b0d",
+          "#212427",
+          "#3c4043",
+          "#595e62",
+          "#787e82",
+          "#9a9fa3",
+          "#c0c5c8",
+          "#eceff1"
+        ]
+      },
+      "attenue": {
+        "role": "neutral",
+        "displayName": "Mine claire",
+        "canonical": "#656b6e",
+        "tonalRamp": [
+          "#090b0c",
+          "#212526",
+          "#3c4043",
+          "#595f61",
+          "#787e81",
+          "#9a9fa2",
+          "#c1c5c7",
+          "#eceff1"
+        ]
+      },
+      "trait": {
+        "role": "neutral",
+        "displayName": "Filet",
+        "canonical": "#dcdfdc",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232423",
+          "#3e403e",
+          "#5c5e5c",
+          "#7b7e7b",
+          "#9d9f9d",
+          "#c3c5c3",
+          "#edefed"
+        ]
+      },
+      "bord-champ": {
+        "role": "neutral",
+        "displayName": "Bord de champ",
+        "canonical": "#80878a",
+        "tonalRamp": [
+          "#090c0d",
+          "#212526",
+          "#3c4143",
+          "#595f61",
+          "#787e81",
+          "#9a9fa2",
+          "#c0c5c7",
+          "#eceff1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Titre du hero",
+        "purpose": "Le seul titre du hero, en Literata ; aucun autre usage."
+      },
+      "headline": {
+        "displayName": "Titre de section",
+        "purpose": "Titres de section (h2)."
+      },
+      "price": {
+        "displayName": "Prix",
+        "purpose": "Montant des formules, chiffres tabulaires."
+      },
+      "title": {
+        "displayName": "Titre de carte",
+        "purpose": "Titres de cartes et nom du produit."
+      },
+      "lead": {
+        "displayName": "Chapô",
+        "purpose": "Chapô du hero, 46ch maximum."
+      },
+      "body": {
+        "displayName": "Texte",
+        "purpose": "Texte courant ; boutons en 500."
+      },
+      "label": {
+        "displayName": "Étiquette",
+        "purpose": "Étiquettes de champs ; liens de navigation à la même taille en 400."
+      },
+      "small": {
+        "displayName": "Mention",
+        "purpose": "Compteur de l'aperçu, pied de page."
+      }
+    },
+    "shadows": [
+      {
+        "name": "fiche-posee",
+        "value": "0 1px 0 #dcdfdc, 0 12px 32px -20px rgba(27, 29, 28, 0.25)",
+        "purpose": "Aperçu de tâches du hero, seul usage."
+      },
+      {
+        "name": "anneau-pro",
+        "value": "0 0 0 1px #b03c0d",
+        "purpose": "Double le bord brique de la carte Pro."
+      },
+      {
+        "name": "focus",
+        "value": "outline: 2px solid #b03c0d; outline-offset: 3px (1px sur les champs)",
+        "purpose": "Anneau de focus de tous les éléments interactifs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duree-etat",
+        "value": "150ms ease",
+        "purpose": "Changements de couleur des boutons au survol."
+      },
+      {
+        "name": "courbe-dessin",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Tracé des coches de l'aperçu (420ms)."
+      },
+      {
+        "name": "cadence-coches",
+        "value": "départ 600ms, puis +550ms par coche ; case 200ms ease-out ; barré 300ms ease-out à +300ms",
+        "purpose": "Effet fort unique, joué une fois ; état final direct sous prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablette",
+        "value": "720px"
+      },
+      {
+        "name": "bureau",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'action principale d'une zone ; un seul par zone.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Commencer gratuitement</button>",
+      "css": ":host{--fond:#f1f2ef;--surface:#fafaf8;--texte:#1b1d1c;--secondaire:#50565a;--attenue:#656b6e;--accent:#b03c0d;--accent-fort:#8c300a;--trait:#dcdfdc;--bord-champ:#80878a;--sur-accent:#ffffff;--sans:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Literata',Georgia,'Times New Roman',serif;} .ds-btn{font-family:var(--sans);font-weight:500;font-size:1rem;line-height:1;padding:12px 20px;min-height:44px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--sur-accent);cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease;} .ds-btn:hover{background:var(--accent-fort);border-color:var(--accent-fort);} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;} .ds-btn:active{transform:translateY(1px);} @media (prefers-reduced-motion: reduce){.ds-btn{transition:none;} .ds-btn:active{transform:none;}}"
+    },
+    {
+      "name": "Bouton secondaire",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "L'action concurrente : contour Bord de champ, fond Feuille au survol.",
+      "html": "<button class=\"ds-btn ds-btn-secondaire\" type=\"button\">Voir la démo</button>",
+      "css": ":host{--fond:#f1f2ef;--surface:#fafaf8;--texte:#1b1d1c;--secondaire:#50565a;--attenue:#656b6e;--accent:#b03c0d;--accent-fort:#8c300a;--trait:#dcdfdc;--bord-champ:#80878a;--sur-accent:#ffffff;--sans:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Literata',Georgia,'Times New Roman',serif;} .ds-btn{font-family:var(--sans);font-weight:500;font-size:1rem;line-height:1;padding:12px 20px;min-height:44px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--sur-accent);cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease;} .ds-btn:hover{background:var(--accent-fort);border-color:var(--accent-fort);} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;} .ds-btn:active{transform:translateY(1px);} @media (prefers-reduced-motion: reduce){.ds-btn{transition:none;} .ds-btn:active{transform:none;}} .ds-btn-secondaire{background:transparent;color:var(--texte);border-color:var(--bord-champ);} .ds-btn-secondaire:hover{background:var(--surface);border-color:var(--texte);color:var(--texte);}"
+    },
+    {
+      "name": "Champ de saisie",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ sur Feuille avec étiquette visible ; bord et anneau brique au focus.",
+      "html": "<div class=\"ds-champ\"><label class=\"ds-etiquette\" for=\"ds-email\">Email</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\" placeholder=\"Email\"></div>",
+      "css": ":host{--fond:#f1f2ef;--surface:#fafaf8;--texte:#1b1d1c;--secondaire:#50565a;--attenue:#656b6e;--accent:#b03c0d;--accent-fort:#8c300a;--trait:#dcdfdc;--bord-champ:#80878a;--sur-accent:#ffffff;--sans:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Literata',Georgia,'Times New Roman',serif;} .ds-champ{display:grid;gap:4px;max-width:360px;font-family:var(--sans);} .ds-etiquette{font-weight:500;font-size:0.9375rem;color:var(--texte);} .ds-input{font:inherit;font-size:1rem;padding:12px 16px;min-height:44px;border-radius:8px;border:1px solid var(--bord-champ);background:var(--surface);color:var(--texte);caret-color:var(--accent);} .ds-input::placeholder{color:var(--attenue);} .ds-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Nom du produit à gauche, liens en Encre diluée soulignés au survol, filet en bas.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\">TaskFlow AI</a><nav class=\"ds-liens\"><a href=\"#\">Accueil</a><a href=\"#\">Fonctionnalités</a><a href=\"#\">Tarifs</a><a href=\"#\">Contact</a></nav></header>",
+      "css": ":host{--fond:#f1f2ef;--surface:#fafaf8;--texte:#1b1d1c;--secondaire:#50565a;--attenue:#656b6e;--accent:#b03c0d;--accent-fort:#8c300a;--trait:#dcdfdc;--bord-champ:#80878a;--sur-accent:#ffffff;--sans:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Literata',Georgia,'Times New Roman',serif;} .ds-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:16px;background:var(--fond);border-bottom:1px solid var(--trait);font-family:var(--sans);} .ds-logo{font-weight:600;font-size:1.125rem;letter-spacing:-0.01em;color:var(--texte);text-decoration:none;} .ds-liens{display:flex;flex-wrap:wrap;gap:4px 20px;} .ds-liens a{font-size:0.9375rem;padding:4px 0;color:var(--secondaire);text-decoration:none;} .ds-liens a:hover{color:var(--texte);text-decoration:underline;text-underline-offset:4px;} .ds-liens a:focus-visible,.ds-logo:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}"
+    },
+    {
+      "name": "Carte de tarif",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Feuille à coins de 12px et filet de 1px ; la variante Pro prend le bord brique et l'anneau Pro.",
+      "html": "<div class=\"ds-cartes\"><article class=\"ds-carte\"><h3>Gratuit</h3><p class=\"ds-prix\">0&nbsp;€</p><p>Pour découvrir</p></article><article class=\"ds-carte ds-carte-pro\"><h3>Pro</h3><p class=\"ds-prix\">19&nbsp;€<span>/mois</span></p><p>Pour les pros</p></article></div>",
+      "css": ":host{--fond:#f1f2ef;--surface:#fafaf8;--texte:#1b1d1c;--secondaire:#50565a;--attenue:#656b6e;--accent:#b03c0d;--accent-fort:#8c300a;--trait:#dcdfdc;--bord-champ:#80878a;--sur-accent:#ffffff;--sans:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Literata',Georgia,'Times New Roman',serif;} .ds-cartes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;font-family:var(--sans);background:var(--fond);padding:16px;} .ds-carte{padding:24px;border-radius:12px;background:var(--surface);border:1px solid var(--trait);color:var(--texte);} .ds-carte h3{margin:0;font-size:1.125rem;font-weight:600;line-height:1.15;} .ds-carte p{margin:8px 0 0;color:var(--secondaire);line-height:1.6;} .ds-carte .ds-prix{font-size:2.25rem;font-weight:600;color:var(--texte);letter-spacing:-0.02em;font-variant-numeric:tabular-nums;margin-top:12px;} .ds-prix span{font-size:1rem;font-weight:400;color:var(--attenue);letter-spacing:0;} .ds-carte-pro{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}"
+    },
+    {
+      "name": "Fonctionnalité en filet",
+      "kind": "custom",
+      "refersTo": "feature-ruled",
+      "description": "Filet d'encre de 2px, puis titre et description, sans fond ni coin.",
+      "html": "<article class=\"ds-fonction\"><h3>Rapide</h3><p>Pensé pour ajouter, trier et cocher une tâche sans attendre.</p></article>",
+      "css": ":host{--fond:#f1f2ef;--surface:#fafaf8;--texte:#1b1d1c;--secondaire:#50565a;--attenue:#656b6e;--accent:#b03c0d;--accent-fort:#8c300a;--trait:#dcdfdc;--bord-champ:#80878a;--sur-accent:#ffffff;--sans:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Literata',Georgia,'Times New Roman',serif;} .ds-fonction{max-width:320px;padding:16px 0 0;border-top:2px solid var(--texte);font-family:var(--sans);color:var(--texte);} .ds-fonction h3{margin:0;font-size:1.125rem;font-weight:600;line-height:1.15;} .ds-fonction p{margin:8px 0 0;color:var(--secondaire);line-height:1.6;}"
+    },
+    {
+      "name": "Aperçu de tâches",
+      "kind": "custom",
+      "refersTo": "task-preview",
+      "description": "Composant signature : fiche posée, coches SVG tracées une fois, état final direct sous mouvement réduit.",
+      "html": "<div class=\"ds-apercu\"><div class=\"ds-apercu-tete\"><span class=\"ds-apercu-titre\">Aujourd'hui</span><span class=\"ds-apercu-compte\">2 tâches</span></div><ul class=\"ds-taches\"><li class=\"ds-tache ds-fait\" style=\"--i:0\"><svg class=\"ds-case\" viewBox=\"0 0 20 20\"><rect x=\"1\" y=\"1\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M5.5 10.5l3 3 6-7\"/></svg><span>Envoyer le devis</span></li><li class=\"ds-tache\"><svg class=\"ds-case\" viewBox=\"0 0 20 20\"><rect x=\"1\" y=\"1\" width=\"18\" height=\"18\" rx=\"4\"/></svg><span>Préparer la réunion d'équipe</span></li></ul></div>",
+      "css": ":host{--fond:#f1f2ef;--surface:#fafaf8;--texte:#1b1d1c;--secondaire:#50565a;--attenue:#656b6e;--accent:#b03c0d;--accent-fort:#8c300a;--trait:#dcdfdc;--bord-champ:#80878a;--sur-accent:#ffffff;--sans:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:'Literata',Georgia,'Times New Roman',serif;} .ds-apercu{max-width:440px;padding:20px;border-radius:12px;background:var(--surface);border:1px solid var(--trait);box-shadow:0 1px 0 var(--trait),0 12px 32px -20px rgba(27,29,28,0.25);font-family:var(--sans);color:var(--texte);line-height:1.6;} .ds-apercu-tete{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--trait);} .ds-apercu-titre{font-weight:600;} .ds-apercu-compte{font-size:0.875rem;color:var(--attenue);font-variant-numeric:tabular-nums;} .ds-taches{list-style:none;margin:0;padding:0;} .ds-tache{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--trait);} .ds-tache:last-child{border-bottom:0;} .ds-case{width:20px;height:20px;flex:none;fill:none;stroke-linecap:round;stroke-linejoin:round;} .ds-case rect{stroke:var(--bord-champ);stroke-width:1.5;} .ds-case path{stroke:var(--accent);stroke-width:2.25;} .ds-fait rect{stroke:var(--accent);} .ds-fait span{color:var(--attenue);text-decoration:line-through;text-decoration-color:var(--bord-champ);} @media (prefers-reduced-motion: no-preference){.ds-fait path{stroke-dasharray:16;stroke-dashoffset:16;animation:ds-coche 420ms cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:calc(600ms + var(--i) * 550ms);} .ds-fait rect{stroke:var(--bord-champ);animation:ds-case 200ms ease-out forwards;animation-delay:calc(600ms + var(--i) * 550ms);} .ds-fait span{color:var(--texte);text-decoration-color:transparent;animation:ds-barre 300ms ease-out forwards;animation-delay:calc(900ms + var(--i) * 550ms);}} @keyframes ds-coche{to{stroke-dashoffset:0;}} @keyframes ds-case{to{stroke:var(--accent);}} @keyframes ds-barre{to{color:var(--attenue);text-decoration-color:var(--bord-champ);}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le carnet de planification",
+    "overview": "La page se lit comme un carnet posé sur un bureau : un papier gris légèrement froid, une feuille un peu plus claire pour ce qu'on consulte, de l'encre presque noire pour le texte, et un seul crayon brique qu'on ne sort que pour marquer ce qui compte. Le ton est calme, précis et crédible ; rien ne cherche à impressionner, tout cherche à être lu.\n\nLa densité est modérée, la mise en page large et aérée, structurée par des filets fins plutôt que par des boîtes. Une seule voix serif (Literata) ouvre la page dans le titre du hero, puis la police de lecture (Atkinson Hyperlegible Next) prend tout le reste. Le seul moment de spectacle est sobre : trois coches qui se tracent au crayon dans l'aperçu de tâches, une seule fois.\n\nL'anti-référence confirmée par le brief est l'aspect « template SaaS généré » : pas de dégradés, pas de halos, pas de cartes flottantes à grosse ombre, pas de multiplication des accents.",
+    "keyCharacteristics": [
+      "Papier, feuille, encre : trois neutres qui portent toute la page.",
+      "Un accent brique unique et rare, réservé à l'action et à la coche.",
+      "Filets de 1px pour séparer, filet d'encre de 2px pour ouvrir un point.",
+      "Serif pour le seul titre du hero, sans-serif hyperlisible partout ailleurs.",
+      "Un seul effet marquant, avec un état final direct sous mouvement réduit."
+    ],
+    "rules": [
+      {
+        "name": "La règle du crayon unique",
+        "body": "La brique est la seule couleur saturée de la page. Elle marque l'action principale, la formule Pro et les coches, plus les états fonctionnels (focus, saisie) ; elle n'habille jamais un titre, une icône décorative ou un fond de section.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle des deux filets",
+        "body": "Un filet séparateur en Filet (1px) ne porte jamais seul une limite interactive ; dès qu'un bord doit être vu pour être utilisé (champ, bouton secondaire, case), il passe en Bord de champ.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle d'une seule voix serif",
+        "body": "Literata n'apparaît que dans le titre du hero. Tout autre titre, y compris les prix, reste en Atkinson Hyperlegible Next.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de la casse de phrase",
+        "body": "Aucun texte en capitales espacées : titres, boutons et étiquettes s'écrivent en casse normale.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de la fiche unique",
+        "body": "Une seule surface porte une ombre à la fois : l'aperçu du hero. Les cartes de tarifs et les champs restent à plat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** réserver le Crayon brique à l'action principale, à la formule Pro, aux coches et aux états de focus et de saisie.",
+      "**Do** poser les contenus consultables sur la Feuille avec un filet de 1px, et séparer les sections par un filet plutôt que par un fond.",
+      "**Do** garder les boutons et les champs à 44px minimum, coins de 8px.",
+      "**Do** donner à tout effet de mouvement un état final direct sous `prefers-reduced-motion: reduce`.",
+      "**Do** utiliser les chiffres tabulaires pour les prix et les compteurs."
+    ],
+    "donts": [
+      "**Don't** introduire une deuxième couleur d'accent ni teinter un fond de section.",
+      "**Don't** utiliser Literata ailleurs que dans le titre du hero.",
+      "**Don't** ajouter un second effet marquant : les coches de l'aperçu sont le seul (le brief en autorise un au plus).",
+      "**Don't** utiliser le Filet comme seul bord d'un élément interactif.",
+      "**Don't** reproduire l'aspect « template SaaS généré » : dégradés, halos, grosses ombres flottantes, capitales espacées."
+    ]
+  }
+}
