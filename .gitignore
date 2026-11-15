@@ -45,3 +45,6 @@ Thumbs.db
 
 # Résultats régénérés par outils/logique.cjs
 tests/*/resultat-*.json
+
+# Copies préparées pour la publication (outils/publier.cjs)
+/.publication/

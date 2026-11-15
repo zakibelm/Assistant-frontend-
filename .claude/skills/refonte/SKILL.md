@@ -34,9 +34,10 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
    - `references/<nom>/apercu.html` existe, et chaque variante de `propositions.json` a `concept`, `premierEcran`, `axes`, `references`, `signature` et `geste` ;
    - chaque question du rapport a une option recommandée.
    Si un point échoue, renvoie-le à l'agent (SendMessage) et revérifie.
-3. **Montre l'aperçu** : lance `node outils/serveur.cjs <nom>` en arrière-plan et donne l'adresse (dans une session cloud, signale aussi le port 4173 avec l'outil d'aperçu de port s'il existe, pour l'aperçu intégré de l'application). Montre les captures mobile **et** bureau de chaque variante (`references/<nom>/apercu-<id>-mobile.png`, `-bureau.png`). Pour chaque variante, en une phrase chacun : le concept, l'animation signature, et le geste qui permet de l'essayer.
-4. Montre son rapport à l'utilisateur **en entier**, avec les notes Lighthouse d'avant. La section « Ma recommandation / Décisions à prendre / Pour valider » doit apparaître telle quelle, à la fin.
-5. **Arrête-toi.** Ne lance pas la phase 2 sans réponse explicite.
+3. **Publie chaque variante en page interactive** : l'utilisateur juge en manipulant, pas sur une image, et souvent depuis son téléphone, où le serveur local du conteneur n'est pas joignable. Pour chaque variante : `node outils/publier.cjs <nom> <id>` (copie sans squelette dans `.publication/`, contrôle des ressources autorisées), donne un `<title>` distinct à la copie (ex. « TaskFlow A2 Tri d'abord »), puis publie-la avec l'outil Artifact (`file_path` = son index.html, `files` = ses autres fichiers). Vérifie la copie publiée en rejouant sa signature (aucune erreur, l'état change). Donne les liens en tête de ton message. Signale que `alert()` ne s'affiche pas sur la plateforme si la logique métier en utilise.
+4. **Montre aussi l'aperçu local** : lance `node outils/serveur.cjs <nom>` en arrière-plan et donne l'adresse (dans une session cloud, signale aussi le port 4173 avec l'outil d'aperçu de port s'il existe, pour l'aperçu intégré de l'application). Montre les captures mobile **et** bureau de chaque variante (`references/<nom>/apercu-<id>-mobile.png`, `-bureau.png`). Pour chaque variante, en une phrase chacun : le concept, l'animation signature, et le geste qui permet de l'essayer.
+5. Montre son rapport à l'utilisateur **en entier**, avec les notes Lighthouse d'avant. La section « Ma recommandation / Décisions à prendre / Pour valider » doit apparaître telle quelle, à la fin.
+6. **Arrête-toi.** Ne lance pas la phase 2 sans réponse explicite.
 
 ## Phase 2 : refonte, contrôle, relecture, documentation
 
