@@ -1,0 +1,57 @@
+{
+  "nom": "assistant-projet-demo",
+  "id": "a",
+  "date": "2026-11-15T04:56:52.930Z",
+  "signature": {
+    "nom": "Le point du jour se règle",
+    "declencheur": "toucher « Je m'en occupe » sur la carte bloquée",
+    "role": "montrer que le point du jour est recalculé à chaque geste : le problème se replie en « ✓ Réglé », le compteur descend, et la conséquence (la surcharge de Zaki) apparaît dans « À surveiller »",
+    "etatFinal": "la carte réglée en une ligne avec « Annuler », « 0 décision » dans l'en-tête, la carte « Surcharge » de Zaki à sa place, brièvement surlignée"
+  },
+  "mobile": {
+    "reponseMs": 22,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "entete": "Lundi 2 novembre · date de la démo Bonjour Zaki. 0 décision Rien d'urgent. 2 point(s) à surveiller cette semaine.",
+      "regle": true,
+      "surchargeZaki": true
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 20,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "entete": "Lundi 2 novembre · date de la démo Bonjour Zaki. 0 décision Rien d'urgent. 2 point(s) à surveiller cette semaine.",
+      "regle": true,
+      "surchargeZaki": true
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 15,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "entete": "Lundi 2 novembre · date de la démo Bonjour Zaki. 0 décision Rien d'urgent. 2 point(s) à surveiller cette semaine.",
+      "regle": true,
+      "surchargeZaki": true
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}
