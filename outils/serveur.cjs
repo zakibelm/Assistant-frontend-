@@ -5,14 +5,8 @@
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
-const { RACINE, lireArguments } = require('./commun.cjs');
+const { RACINE, lireArguments, envoyerFichier } = require('./commun.cjs');
 
-const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.woff2': 'font/woff2',
-  '.woff': 'font/woff', '.ttf': 'font/ttf', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.webm': 'video/webm',
-};
 const INTERDITS = ['.git', '.claude', 'node_modules', '.impeccable'];
 
 const { pos, opts } = lireArguments();
@@ -29,8 +23,7 @@ http.createServer((req, res) => {
       || !fs.existsSync(fichier) || fs.statSync(fichier).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Introuvable'); return;
   }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(fichier).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-  fs.createReadStream(fichier).pipe(res);
+  envoyerFichier(req, res, fichier, { 'Cache-Control': 'no-store' });
 }).listen(port, '127.0.0.1', () => {
   const base = `http://localhost:${port}`;
   console.log(`Atelier servi sur ${base}`);
