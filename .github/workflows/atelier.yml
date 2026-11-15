@@ -1,0 +1,43 @@
+name: Contrôles de l'atelier
+
+# Rejoue, à chaque commit, le test de logique de chaque interface et, pour celles qui ont une
+# sortie, les captures, Lighthouse avant/après et les seuils de qualité. Les captures, rapports
+# et pages de comparaison sont publiés en artefact du commit.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances (versions figées par package-lock.json)
+        run: npm ci
+
+      - name: Installer Chromium pour Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Rejouer les contrôles
+        run: node outils/ci.cjs
+
+      - name: Publier les captures et rapports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: controles-${{ github.sha }}
+          path: |
+            references/
+            tests/*/resultat-*.json
+          retention-days: 30

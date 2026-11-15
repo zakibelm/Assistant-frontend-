@@ -42,7 +42,7 @@ Aucun fichier de `entrees/` ni de `sorties/` n'est modifié à cette étape. Tu 
 1. **Mesures d'avant** :
    - `node outils/captures.cjs <nom> avant`
    - `node outils/lighthouse.cjs <nom> avant`
-   - **Scénario de logique** : écris `tests/<nom>/scenario.cjs` (le format est décrit en tête de `outils/logique.cjs` ; exemple : `tests/demo/scenario.cjs`). Il clique sur chaque action, remplit chaque formulaire (cas invalide puis valide) et renvoie ce qu'on peut observer : textes de retour, `localStorage`, URL, requêtes, valeurs des champs. N'utilise que des sélecteurs que la refonte ne changera pas : ids, `name`, attributs d'événement, routes. Jamais de classes ni de textes décoratifs. Lance ensuite `node outils/logique.cjs <nom>` : la référence doit passer sans erreur.
+   - **Scénario de logique** : écris `tests/<nom>/scenario.cjs` (le format est décrit en tête de `outils/logique.cjs` ; exemple : `tests/demo/scenario.cjs`). Il clique sur chaque action, remplit chaque formulaire (cas invalide puis valide) et renvoie ce qu'on peut observer : textes de retour, `localStorage`, URL, requêtes, valeurs des champs. **Il contient obligatoirement un bloc `attentes`** qui écrit en clair chaque parcours critique (ex. « un formulaire incomplet est refusé avec tel message », « 3 liens vers /register ») : sans lui, deux versions qui ont le même bogue passeraient la comparaison. N'utilise que des sélecteurs que la refonte ne changera pas : ids, `name`, attributs d'événement, routes. Jamais de classes ni de textes décoratifs. Lance ensuite `node outils/logique.cjs <nom>` : la référence doit passer sans erreur.
 2. **Audit** avec **unslop** (étapes Audit, Decide et Direction) ou **hallmark** (`audit <chemin>`), appuyé sur les captures, les notes Lighthouse et le détecteur d'impeccable.
 
 Rends un rapport qui contient :
@@ -59,7 +59,7 @@ Rends un rapport qui contient :
 
 3. **Bac à sable : montrer au lieu de décrire.** L'utilisateur doit voir la direction avant de la valider.
    - Construis **2 variantes** jouables : `bac-a-sable/<nom>/a/` (ta recommandation) et `bac-a-sable/<nom>/b/` (une alternative franche, pas une nuance de la première : autre palette, autre typo, ou autre effet fort). Une 3e variante seulement si une décision majeure l'exige.
-   - Chaque variante est une copie de `entrees/<nom>/` (sans `BRIEF.md`) où tu appliques la direction proposée : palette, typographie, espacement principal, effet fort, et les corrections des 5 défauts. C'est une maquette fidèle, pas la refonte finale : pas de commits par passe, pas de finition de détail.
+   - Chaque variante est une copie de `entrees/<nom>/` (sans `BRIEF.md`) où tu appliques la direction proposée : palette, typographie, espacement principal, **mouvement réel** (effet signature, entrées, micro-interactions, vidéos : l'utilisateur doit sentir la page vivre dans l'aperçu), et les corrections des 5 défauts. C'est une maquette fidèle, pas la refonte finale : pas de commits par passe, pas de finition de détail.
    - **Les mêmes règles s'appliquent** : logique métier intacte (`app.js`, ids, `name`, événements identiques), `prefers-reduced-motion`, contraste AA, aucune erreur console, pas de débordement. Si une proposition textuelle dépend d'une question (ex. réécriture des textes), applique ta recommandation dans la variante A et garde les textes d'origine dans la variante B, pour que la différence soit visible.
    - Écris `bac-a-sable/<nom>/propositions.json` (format en tête de `outils/apercu.cjs`) : la recommandation globale, les variantes (`recommandee: true` sur la tienne), et chaque question avec ses options, **l'option recommandée** et pourquoi.
    - Lance `node outils/apercu.cjs <nom>` : il capture et contrôle chaque variante (corrige si débordement ou erreur console) et génère `references/<nom>/apercu.html`.
@@ -99,7 +99,7 @@ Copie ensuite `entrees/<nom>/` vers `sorties/<nom>/`, sans `BRIEF.md` (l'origina
 1. **Hiérarchie et typographie** : titres, échelle, graisses, longueur de ligne, ordre de lecture.
 2. **Espacement** : grille de 4 px, rythme vertical, marges, alignements.
 3. **Couleurs** : palette validée, états (survol, focus, désactivé), contraste.
-4. **Mouvement** : transitions, l'effet fort, `prefers-reduced-motion`.
+4. **Mouvement** : lis d'abord `.claude/skills/motion-design/SKILL.md`. Puis l'effet signature, les entrées au défilement, les micro-interactions (survol, focus, appui), les transitions d'état, les vidéos, et `prefers-reduced-motion`. Voir la règle « Une page vivante ».
 
 Après **chaque** passe, lance `node outils/logique.cjs <nom>` : si la logique a changé, corrige avant de commiter. Un commit par passe, message en français, par exemple `refonte(demo): passe 1 – hiérarchie et typographie`. Ne mélange pas deux passes dans un même commit.
 
@@ -107,7 +107,8 @@ Après **chaque** passe, lance `node outils/logique.cjs <nom>` : si la logique a
 
 1. **Chrome DevTools** (ou `node outils/captures.cjs <nom> apres` à défaut) : mobile, tablette et bureau. À chaque taille : pas de défilement horizontal, textes lisibles, aucune erreur ni avertissement de la page dans la console, focus clavier visible.
 2. `node outils/lighthouse.cjs <nom> apres` : l'accessibilité et les bonnes pratiques ne doivent baisser ni en mobile ni en bureau. Vise 95 ou plus en accessibilité. Une baisse doit être corrigée ou justifiée dans les points restants.
-3. `node outils/logique.cjs <nom>` : doit afficher « logique métier identique ».
+3. `node outils/logique.cjs <nom>` : doit afficher « logique métier identique » et toutes les attentes respectées.
+   Puis `node outils/seuils.cjs <nom>` (aucune note en baisse, accessibilité ≥ 95, ni débordement ni console) et, avant la livraison, `npm run ci` sur ton interface : `node outils/ci.cjs <nom>`.
 4. Corrige ce qui ne va pas (commit `refonte(<nom>): corrections responsive`), puis refais les contrôles.
 5. Prépare la relecture : `node outils/captures.cjs <nom> apres --revue`. Rends ensuite un compte rendu court à `/refonte` : commits, mesures d'après, points douteux.
 
@@ -118,8 +119,10 @@ Après **chaque** passe, lance `node outils/logique.cjs <nom>` : si la logique a
 # Règles
 
 - **Ne jamais toucher à la logique métier** : gestionnaires d'événements, appels réseau, état, validation, routes, noms de champs, ids utilisés par le script, textes produits par le script, textes juridiques. Tu peux changer le balisage pour l'accessibilité et le style, pas le comportement. Le scénario de `tests/<nom>/` en est la preuve. En cas de doute, ne touche pas et signale-le.
-- **Un seul effet fort par page.** Tout le reste reste sobre.
-- **Respecter `prefers-reduced-motion`** : sous `reduce`, plus d'animation de déplacement ni de parallaxe ; seuls des fondus courts sont permis, ou rien.
+- **Une page vivante, un seul effet signature.** L'effet signature est le moment marquant de la page (un schéma qui se trace, un aperçu produit animé…) : il n'y en a qu'un. Mais le reste de la page **n'est pas immobile** : entrées orchestrées au défilement (GSAP + ScrollTrigger, ou Motion), micro-interactions au survol, au focus et à l'appui, transitions d'état, vidéos qui jouent (muettes, en boucle, `playsinline`), compteurs qui s'animent. Ce qu'on retire, ce sont les effets gadgets qui se disputent l'attention ou cachent le contenu (curseur personnalisé, bouton magnétique, écran de chargement, texte découpé lettre par lettre, halos), pas le mouvement lui-même.
+- **Jamais plus statique que l'original sans accord.** Si l'original utilise GSAP, Motion, des vidéos ou du défilement animé, la refonte les garde et les maîtrise : moins d'effets, mieux orchestrés, plus fluides. Retirer une animation ou une vidéo est une décision à soumettre à l'utilisateur, avec une alternative animée recommandée par défaut.
+- **Contenu visible au repos.** Tout ce qui doit être lu est visible sans JavaScript et sans défilement : une entrée part d'un état visible (léger décalage, opacité partielle) et ne laisse jamais un bloc à `opacity: 0` en attendant un observateur. Un compteur affiche sa valeur finale dans le HTML, et le script l'anime.
+- **Respecter `prefers-reduced-motion`** : sous `reduce`, plus d'animation de déplacement ni de parallaxe, vidéos en pause sur leur poster ; seuls des fondus courts sont permis, ou rien. C'est une variante d'accessibilité, pas le mode par défaut : la page normale reste animée.
 - **Contraste lisible** : au minimum WCAG AA (4,5:1 pour le texte courant, 3:1 pour le grand texte et les composants d'interface). Focus clavier toujours visible.
 - **Aucune erreur dans la console.**
 - **Bibliothèques** : n'en installe une que si elle est vraiment utilisée dans le livrable, par `npm`, après avoir lu son README (installation, import, licence). Pour une page statique sans `package.json`, préfère d'abord du CSS ou du JavaScript natif ; si une bibliothèque s'impose, crée un `package.json` dans `sorties/<nom>/` et dis-le. Note chaque paquet ajouté et sa licence.

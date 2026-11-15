@@ -34,4 +34,21 @@ module.exports = {
 
     return obs;
   },
+
+  // Comportements attendus, vérifiés sur l'original ET sur la refonte.
+  attentes: {
+    // Les deux boutons d'essai lancent l'essai gratuit (une alerte chacun).
+    boutonsEssai: 2,
+    dialogues: (d) => (d.length === 2 && d.every((m) => m === 'alert : Essai gratuit lancé !')) || 'deux alertes « Essai gratuit lancé ! » attendues',
+    // Chaque formule enregistre son propre code.
+    formules: ['free', 'pro', 'team'],
+    // Le formulaire garde ses trois champs.
+    champs: ['email', 'message', 'nom'],
+    // Un formulaire incomplet (sans email ni message) est refusé avec un message clair.
+    statutIncomplet: "Merci de remplir l'email et le message.",
+    // Un formulaire complet est accepté, avec le nom saisi dans la confirmation…
+    statutEnvoye: 'Message envoyé, merci Alice !',
+    // …et les champs sont vidés après l'envoi.
+    champsApresEnvoi: (v) => (Array.isArray(v) && v.length === 3 && v.every((x) => x === '')) || 'les trois champs doivent être vidés après envoi',
+  },
 };

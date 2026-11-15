@@ -91,4 +91,39 @@ module.exports = {
 
     return obs;
   },
+
+  // Comportements attendus, vérifiés sur l'original ET sur la refonte.
+  attentes: {
+    // Les routes du compte sont toujours là : 3 accès à /login, 3 à /register, dont la nav et l'appel du hero.
+    liensLogin: 3,
+    liensRegister: 3,
+    navLogin: '/login',
+    navInscription: '/register',
+    ctaHero: '/register',
+    // Aucune ancre ne pointe dans le vide.
+    ancresValides: (v) => (v.length > 0 && v.every((x) => x.endsWith(':true'))) || 'une ancre pointe vers une section absente',
+    // Les 9 spécialistes, dans l'ordre, avec leurs photos.
+    cartesEquipe: 9,
+    pointsEquipe: 9,
+    nomsEquipe: ['Sophie Mercier', 'Alexandre Bouchard', 'Natalie Chen', 'Isabelle Roy', 'Marc Tremblay',
+      'Sarah Blackwell', 'Jean-François Lebel', 'Émilie Côté', 'Patrick Gagnon'],
+    photosEquipe: (v) => (v.length === 9 && v.every((f, i) => f === `team-member-${i + 1}.jpg`)) || 'photos team-member-1 à 9 attendues, dans l\'ordre',
+    // Carrousel : suivant avance, précédent recule, une carte cliquée devient active, le clavier navigue,
+    // et « précédent » depuis le premier revient au dernier.
+    carrousel: (c) => {
+      const i = Object.fromEntries(c.map(([etape, e]) => [etape, e.index]));
+      const attendu = { 'point 1': 0, 'suivant': 2, 'précédent': 1, 'carte 6': 5, 'flèche droite': 6, 'flèche gauche ×2': 4, 'précédent depuis 1 (bouclage)': 8 };
+      const faux = Object.entries(attendu).filter(([k, v]) => i[k] !== v).map(([k, v]) => `${k} → ${i[k]} au lieu de ${v}`);
+      return faux.length === 0 || `navigation du carrousel incorrecte : ${faux.join(', ')}`;
+    },
+    // FAQ : une seule question ouverte à la fois, et un second clic referme.
+    faqApresQ1: [true, false, false, false, false],
+    faqApresQ3: [false, false, true, false, false],
+    faqApresQ3Bis: [false, false, false, false, false],
+    // Les chiffres clés et les prix ne bougent pas.
+    compteurs: ['9/0', '38/0', '27/0', '99.8/1'],
+    chiffres: (c) => (JSON.stringify(c.prix) === JSON.stringify(['$0/14 jours', '$349/mois']) && c.surMesure) || 'prix attendus : $0/14 jours, $349/mois et « Sur mesure »',
+    // La vidéo du hero est conservée.
+    videoHero: 'hero-video.mp4',
+  },
 };

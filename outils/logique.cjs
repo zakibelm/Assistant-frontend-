@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Test de non-régression de la logique métier.
-// Joue tests/<nom>/scenario.cjs sur entrees/<nom> (référence) puis sur sorties/<nom> s'il existe,
-// et vérifie que les deux donnent exactement les mêmes observations.
+// Test de non-régression de la logique métier, en deux contrôles :
+//   1. ATTENTES : chaque version (avant ET après) doit respecter les comportements attendus
+//      écrits dans le scénario (ex. « un formulaire incomplet est refusé »). Sans elles, deux
+//      versions qui ont le même bogue passeraient la comparaison.
+//   2. COMPARAISON : l'après donne exactement les mêmes observations que l'avant.
+// Joue tests/<nom>/scenario.cjs sur entrees/<nom> (référence) puis sur sorties/<nom> s'il existe.
 // Usage : node outils/logique.cjs <nom> [--url-avant URL] [--url-apres URL]
 //
 // Format de tests/<nom>/scenario.cjs :
@@ -11,6 +14,11 @@
 //       await page.click('[onclick="startTrial()"]');
 //       return { cle: valeur, ... };      // observations comparées entre avant et après
 //     },
+//     attentes: {                        // OBLIGATOIRE : les parcours critiques, écrits en clair
+//       statut: "Merci de remplir…",      //   valeur attendue (comparée en JSON)
+//       champs: (v) => v.every((x) => x === '') || 'les champs doivent être vidés',
+//       dialogues: (d) => d.length === 2 || 'deux alertes attendues',  // clé spéciale : les dialogues
+//     },                                  //   une fonction renvoie true, ou un message d'échec
 //   };
 // Les boîtes de dialogue (alert, confirm) sont acceptées et enregistrées automatiquement.
 // Sélecteurs à utiliser : ceux que la refonte ne doit pas changer (ids, name, onclick, routes),
@@ -38,6 +46,23 @@ async function jouer(url, scenario) {
   return { observations, dialogues, erreurs };
 }
 
+// Vérifie les attentes du scénario sur un résultat ; renvoie la liste des échecs.
+function verifierAttentes(scenario, resultat) {
+  const echecs = [];
+  const obs = resultat.observations || {};
+  for (const [cle, attendu] of Object.entries(scenario.attentes || {})) {
+    const valeur = cle === 'dialogues' && !(cle in obs) ? resultat.dialogues : obs[cle];
+    if (typeof attendu === 'function') {
+      let r;
+      try { r = attendu(valeur, obs); } catch (e) { r = `exception : ${e.message}`; }
+      if (r !== true) echecs.push(`${cle} : ${typeof r === 'string' ? r : 'attente non respectée'} (obtenu ${JSON.stringify(valeur)})`);
+    } else if (JSON.stringify(valeur) !== JSON.stringify(attendu)) {
+      echecs.push(`${cle} : attendu ${JSON.stringify(attendu)}, obtenu ${JSON.stringify(valeur)}`);
+    }
+  }
+  return echecs;
+}
+
 async function lancer(nom, etat, url, scenario) {
   let serveur = null;
   if (!url) { serveur = await servir(dossierDe(nom, etat)); url = serveur.url; }
@@ -59,7 +84,15 @@ async function lancer(nom, etat, url, scenario) {
     console.log(`avant : ✗ ${avant.erreurs.join(' ; ')}`);
     arreter('le scénario échoue déjà sur l\'interface d\'origine : corrigez tests/' + nom + '/scenario.cjs avant de comparer.');
   }
-  console.log('avant : ✓ référence enregistrée');
+  const nbAttentes = Object.keys(scenario.attentes || {}).length;
+  if (!nbAttentes) console.log('⚠ aucune attente dans le scénario : seule la comparaison avant/après est faite. Ajoutez un bloc « attentes ».');
+  const echecsAvant = verifierAttentes(scenario, avant);
+  if (echecsAvant.length) {
+    console.log('avant : ✗ l\'original ne respecte pas les attentes :');
+    echecsAvant.forEach((e) => console.log('  ' + e));
+    arreter('corrigez les attentes de tests/' + nom + '/scenario.cjs (ou signalez le bogue de l\'original) avant de comparer.');
+  }
+  console.log(`avant : ✓ référence enregistrée${nbAttentes ? `, ${nbAttentes} attente(s) respectée(s)` : ''}`);
 
   const aSortie = opts['url-apres'] || fs.existsSync(path.join(dossierDe(nom, 'apres'), 'index.html'));
   if (!aSortie) { console.log('apres : pas encore de sorties/' + nom + ', seule la référence est enregistrée.'); return; }
@@ -67,9 +100,18 @@ async function lancer(nom, etat, url, scenario) {
   const apres = await lancer(nom, 'apres', opts['url-apres'], scenario);
   fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-apres.json'), JSON.stringify(apres, null, 2));
 
+  const echecsApres = verifierAttentes(scenario, apres);
+  if (echecsApres.length) {
+    console.log('apres : ✗ ATTENTES NON RESPECTÉES');
+    echecsApres.forEach((e) => console.log('  ' + e));
+  }
   const a = JSON.stringify({ o: avant.observations, d: avant.dialogues });
   const b = JSON.stringify({ o: apres.observations, d: apres.dialogues });
-  if (a === b && !apres.erreurs.length) { console.log('apres : ✓ logique métier identique'); return; }
+  if (a === b && !apres.erreurs.length && !echecsApres.length) {
+    console.log(`apres : ✓ logique métier identique${nbAttentes ? `, ${nbAttentes} attente(s) respectée(s)` : ''}`);
+    return;
+  }
+  if (a === b && !apres.erreurs.length) process.exit(2);
 
   console.log('apres : ✗ LA LOGIQUE MÉTIER A CHANGÉ');
   if (apres.erreurs.length) console.log('  erreurs : ' + apres.erreurs.join(' ; '));

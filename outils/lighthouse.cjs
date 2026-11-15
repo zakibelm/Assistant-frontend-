@@ -2,7 +2,8 @@
 // Notes Lighthouse (performance, accessibilité, bonnes pratiques, SEO) en mobile et bureau.
 // Usage : node outils/lighthouse.cjs <nom> <avant|apres> [--url http://localhost:5173]
 // Écrit references/<nom>/lighthouse-<etat>.json (notes + audits en échec).
-// Lighthouse est lancé par npx (téléchargé au premier usage) avec le Chromium de Playwright.
+// Lighthouse est celui de package.json (version figée, `npm ci`), lancé avec le Chromium de Playwright.
+// À défaut d'installation locale, npx télécharge la même version exacte.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -12,6 +13,9 @@ const { promisify } = require('util');
 const executer = promisify(execFile);
 const { chromium } = require('playwright');
 const { RACINE, lireArguments, dossierReferences, arreter, cible } = require('./commun.cjs');
+
+const VERSION_LIGHTHOUSE = require('../package.json').devDependencies.lighthouse;
+const LOCAL = path.join(__dirname, '..', 'node_modules', '.bin', 'lighthouse');
 
 const CATEGORIES = { performance: 'performance', accessibility: 'accessibilite', 'best-practices': 'bonnesPratiques', seo: 'seo' };
 
@@ -28,11 +32,12 @@ const CATEGORIES = { performance: 'performance', accessibility: 'accessibilite',
   try {
     for (const appareil of ['mobile', 'bureau']) {
       const sortie = path.join(tmp, `${appareil}.json`);
-      const args = ['-y', 'lighthouse@12', url, '--quiet', '--output=json', `--output-path=${sortie}`,
+      const args = [url, '--quiet', '--output=json', `--output-path=${sortie}`,
         `--only-categories=${Object.keys(CATEGORIES).join(',')}`, '--chrome-flags=--headless=new --no-sandbox'];
       if (appareil === 'bureau') args.push('--preset=desktop');
       process.stdout.write(`Lighthouse ${appareil}… `);
-      await executer('npx', args, { env, maxBuffer: 64 * 1024 * 1024, timeout: 240000 });
+      const [cmd, avantArgs] = fs.existsSync(LOCAL) ? [LOCAL, []] : ['npx', ['-y', `lighthouse@${VERSION_LIGHTHOUSE}`]];
+      await executer(cmd, [...avantArgs, ...args], { env, maxBuffer: 64 * 1024 * 1024, timeout: 240000 });
       const r = JSON.parse(fs.readFileSync(sortie, 'utf8'));
       const notes = {};
       for (const [cle, fr] of Object.entries(CATEGORIES)) notes[fr] = Math.round((r.categories[cle]?.score ?? 0) * 100);
