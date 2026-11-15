@@ -1,0 +1,27 @@
+{
+  "nom": "assistant-projet-demo",
+  "date": "2026-11-15T05:24:58.530Z",
+  "commit": "1e7b596",
+  "texte": "A « Le poste » ; pousser sur une branche du produit ; intégrer le logo et le favicon fournis",
+  "variante": {
+    "id": "a",
+    "empreinte": "90404b823b1faacf5a3a3820c7f27033bf44b57f4688915199de8480a367de9a",
+    "fichiers": {
+      "index.html": "8369ba7be9c083cdc4259a9e3575625ee7f2ee2d501af3c374bb311de481e605",
+      "poste.js": "eaf6a0ffa30647d27667aa2143bcbf1b17b056c1eafb9b5b40a67f0aa2acfc5d",
+      "signature.cjs": "e6ba24d7658aa9e69fce9e1724f953f9432416a1c291eea4e7d59ad69f8cf8c5"
+    }
+  },
+  "options": [
+    "1A",
+    "2A"
+  ],
+  "remarques": "Intégrer le logo et le favicon fournis (references/assistant-projet-demo/marque/) ; livrer un index.html autonome pour demo/ de mon-project-assistant-ai, sur une branche (pas main).",
+  "entree": {
+    "empreinte": "1fcd36397d7307e9ec153ead7fe19ddc6509ef11fdaa1f63177b52f292e206bb",
+    "fichiers": {
+      "index.html": "601128d6de6e2ecc853b5e76f9d858f01b0ff96182d822a7a4a7cad6ec22a7e3"
+    }
+  },
+  "exceptions": []
+}
