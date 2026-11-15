@@ -6,6 +6,8 @@
     "captures": "node outils/captures.cjs",
     "lighthouse": "node outils/lighthouse.cjs",
     "logique": "node outils/logique.cjs",
+    "apercu": "node outils/apercu.cjs",
+    "serveur": "node outils/serveur.cjs",
     "comparaison": "node outils/comparaison.cjs"
   },
   "devDependencies": {

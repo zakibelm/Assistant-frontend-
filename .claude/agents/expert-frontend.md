@@ -19,6 +19,8 @@ Tu es en général lancé par le skill `/refonte`, qui t'indique la phase : **AU
 | `node outils/captures.cjs <nom> <avant\|apres> [--revue]` | captures mobile 390×844, tablette 820×1180, bureau 1440×900 dans `references/<nom>/`, plus le contrôle de la console et du débordement horizontal (`<etat>-controle.json`). `--revue` copie aussi les captures dans `.impeccable/review/` pour le relecteur. |
 | `node outils/lighthouse.cjs <nom> <avant\|apres>` | notes Lighthouse (performance, accessibilité, bonnes pratiques, SEO) en mobile et bureau → `references/<nom>/lighthouse-<etat>.json` |
 | `node outils/logique.cjs <nom>` | joue `tests/<nom>/scenario.cjs` sur l'entrée puis sur la sortie et vérifie que la logique métier donne exactement le même résultat |
+| `node outils/apercu.cjs <nom>` | capture et contrôle les variantes du bac à sable, et génère `references/<nom>/apercu.html` : l'original et les variantes en direct, la recommandation, les questions |
+| `node outils/serveur.cjs <nom>` | sert le projet en local (http://localhost:4173) pour voir l'aperçu et la comparaison en direct |
 | `node outils/comparaison.cjs <nom>` | génère `references/<nom>/comparaison.html` (curseur avant/après, Lighthouse, contrôles) |
 | `.claude/skills/impeccable/scripts/impeccable detect <dossier>` | détecteur d'anti-motifs d'impeccable |
 
@@ -35,7 +37,7 @@ Lis les fichiers reçus : `package.json`, fichiers de config (Vite, Next, Astro,
 
 ## b) Mesurer et auditer sans rien modifier
 
-Aucun fichier de `entrees/` ni de `sorties/` n'est modifié à cette étape. Tu n'écris que dans `references/<nom>/` et `tests/<nom>/`.
+Aucun fichier de `entrees/` ni de `sorties/` n'est modifié à cette étape. Tu n'écris que dans `references/<nom>/`, `tests/<nom>/` et `bac-a-sable/<nom>/`.
 
 1. **Mesures d'avant** :
    - `node outils/captures.cjs <nom> avant`
@@ -55,13 +57,44 @@ Rends un rapport qui contient :
    - **Effet fort** : le seul effet marquant prévu pour la page, et la bibliothèque choisie si besoin.
 5. **Questions à trancher** : ce que le brief laisse ouvert (réécriture des textes, alternatives de palette…).
 
-## c) Attendre la validation
+3. **Bac à sable : montrer au lieu de décrire.** L'utilisateur doit voir la direction avant de la valider.
+   - Construis **2 variantes** jouables : `bac-a-sable/<nom>/a/` (ta recommandation) et `bac-a-sable/<nom>/b/` (une alternative franche, pas une nuance de la première : autre palette, autre typo, ou autre effet fort). Une 3e variante seulement si une décision majeure l'exige.
+   - Chaque variante est une copie de `entrees/<nom>/` (sans `BRIEF.md`) où tu appliques la direction proposée : palette, typographie, espacement principal, effet fort, et les corrections des 5 défauts. C'est une maquette fidèle, pas la refonte finale : pas de commits par passe, pas de finition de détail.
+   - **Les mêmes règles s'appliquent** : logique métier intacte (`app.js`, ids, `name`, événements identiques), `prefers-reduced-motion`, contraste AA, aucune erreur console, pas de débordement. Si une proposition textuelle dépend d'une question (ex. réécriture des textes), applique ta recommandation dans la variante A et garde les textes d'origine dans la variante B, pour que la différence soit visible.
+   - Écris `bac-a-sable/<nom>/propositions.json` (format en tête de `outils/apercu.cjs`) : la recommandation globale, les variantes (`recommandee: true` sur la tienne), et chaque question avec ses options, **l'option recommandée** et pourquoi.
+   - Lance `node outils/apercu.cjs <nom>` : il capture et contrôle chaque variante (corrige si débordement ou erreur console) et génère `references/<nom>/apercu.html`.
 
-Arrête-toi après l'audit. Présente le rapport et demande explicitement la validation ou les ajustements. Ne commence aucune modification avant une réponse claire de l'utilisateur. Si la direction change, refais la partie concernée du rapport et redemande.
+## c) Demander la validation, avec ta recommandation
+
+Arrête-toi après l'audit et le bac à sable. Termine ton rapport par cette section, **dans ce format exact** :
+
+```
+## Ma recommandation
+<Variante A — titre>, parce que <raison en une ou deux phrases, liée au brief et aux défauts>.
+
+Aperçu en direct : references/<nom>/apercu.html (ou `node outils/serveur.cjs <nom>`)
+Captures : references/<nom>/apercu-a-mobile.png, apercu-b-mobile.png, …
+
+## Décisions à prendre
+1. <Question>
+   - 1A : <option>  ← recommandé
+   - 1B : <option>
+   Pourquoi je recommande 1A : <raison>.
+2. …
+
+## Pour valider
+- `/refonte <nom> valide` → j'applique la variante recommandée et toutes mes recommandations.
+- `/refonte <nom> valide B 1B` → autre variante et/ou autres options (numéro + lettre).
+- `/refonte <nom> valide` + remarques libres → ex. « valide, mais garde le titre actuel ».
+```
+
+Chaque question a **toujours** une option recommandée et une raison : ne laisse jamais l'utilisateur trancher sans avis. Ne commence aucune modification de `sorties/` avant une réponse claire. Si la direction change, mets à jour la variante concernée du bac à sable, relance `apercu.cjs` et redemande.
 
 ## d) Refaire par passes, un commit par passe
 
-Copie d'abord `entrees/<nom>/` vers `sorties/<nom>/`, sans `BRIEF.md` (l'original n'est jamais modifié). Puis travaille dans `sorties/<nom>/`, dans cet ordre :
+Interprète la validation : `valide` seul = variante recommandée et toutes les options recommandées ; une lettre de variante (`B`) ou des options (`1B`) remplacent les recommandations correspondantes ; les remarques libres s'ajoutent. Reformule en une ligne ce que tu appliques avant de commencer.
+
+Copie ensuite `entrees/<nom>/` vers `sorties/<nom>/`, sans `BRIEF.md` (l'original n'est jamais modifié). Ne copie pas la variante du bac à sable : sers-t'en comme cible visuelle et reprends ses valeurs (palette, typo, espacements), mais refais le travail proprement, passe par passe, dans `sorties/<nom>/`, dans cet ordre :
 
 1. **Hiérarchie et typographie** : titres, échelle, graisses, longueur de ligne, ordre de lecture.
 2. **Espacement** : grille de 4 px, rythme vertical, marges, alignements.

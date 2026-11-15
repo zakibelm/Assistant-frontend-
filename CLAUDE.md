@@ -7,15 +7,20 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ## Mode d'emploi
 
 1. **Déposer** l'interface dans `entrees/<nom>/` et copier `modeles/BRIEF.md` dans `entrees/<nom>/BRIEF.md`, à remplir (même partiellement).
-2. **Taper `/refonte <nom>`**. L'agent `expert-frontend` mesure l'existant (captures, Lighthouse, scénario de logique), fait l'audit (5 défauts majeurs, direction visuelle, questions) et s'arrête.
-3. **Répondre** : `/refonte <nom> valide`, avec vos ajustements éventuels (« accent bleu », « ne touche pas aux textes »…).
-4. Le circuit continue tout seul :
+2. **Taper `/refonte <nom>`**. L'agent `expert-frontend` mesure l'existant (captures, Lighthouse, scénario de logique), fait l'audit (5 défauts majeurs, direction visuelle) et construit un **bac à sable** : 2 variantes réelles et cliquables de la page (sa recommandation et une alternative), dans `bac-a-sable/<nom>/`. Il s'arrête là : `entrees/` et `sorties/` ne sont pas touchés.
+3. **Regarder l'aperçu** : `references/<nom>/apercu.html` (ou `npm run serveur <nom>` puis http://localhost:4173) montre l'original et les variantes côte à côte en mobile, tablette et bureau, avec la recommandation de l'agent et chaque décision à prendre, option recommandée en tête.
+4. **Répondre** :
+   - `/refonte <nom> valide` → la variante recommandée et toutes les recommandations ;
+   - `/refonte <nom> valide B 1B` → une autre variante ou d'autres options ;
+   - `/refonte <nom> valide` + remarques libres (« garde le titre actuel ») ;
+   - `/refonte <nom> variante …` → demander une autre variante avant de choisir.
+5. Le circuit continue tout seul :
    1. refonte en 4 passes, un commit par passe, avec le test de logique après chaque passe ;
    2. contrôles en mobile, tablette et bureau, Lighthouse après ;
    3. relecture par `impeccable-finish-reviewer`, corrections (2 tours au plus) ;
    4. `DESIGN.md` écrit par `impeccable-documenter` ;
    5. `LIVRAISON.md` et la page de comparaison.
-5. **Ouvrir `references/<nom>/comparaison.html`** dans le navigateur : curseur avant/après pour chaque taille, notes Lighthouse avant → après, contrôles.
+6. **Ouvrir `references/<nom>/comparaison.html`** dans le navigateur : curseur avant/après pour chaque taille, notes Lighthouse avant → après, contrôles.
 
 ## Arborescence
 
@@ -24,14 +29,15 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── CLAUDE.md              ce fichier
 ├── LICENCES.md            licence et provenance de chaque skill
 ├── .mcp.json              serveur MCP chrome-devtools (contrôle visuel)
-├── package.json           scripts npm des outils (npm run captures | lighthouse | logique | comparaison)
+├── package.json           scripts npm des outils (npm run captures | lighthouse | logique | apercu | serveur | comparaison)
 ├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design)
 ├── entrees/<nom>/         interfaces déposées + BRIEF.md (jamais modifiées par l'agent)
+├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
 ├── sorties/<nom>/         versions refaites + LIVRAISON.md + DESIGN.md
-├── references/<nom>/      captures avant/après, *-controle.json, lighthouse-*.json, comparaison.html
+├── references/<nom>/      captures, *-controle.json, lighthouse-*.json, apercu.html (décision), comparaison.html (livraison)
 ├── tests/<nom>/           scenario.cjs : test de non-régression de la logique métier
 ├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
-├── outils/                captures.cjs, lighthouse.cjs, logique.cjs, comparaison.cjs, commun.cjs
+├── outils/                captures, lighthouse, logique, apercu, serveur, comparaison (.cjs) + commun.cjs
 └── .claude/
     ├── agents/
     │   ├── expert-frontend.md               audite et refait (le seul qui modifie les sorties)
@@ -52,7 +58,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 
 - **Toute demande de refonte, d'audit ou de polissage d'interface passe par `/refonte`**, qui lance l'agent `expert-frontend` puis le relecteur et le documenteur. Ne pas refaire une interface directement dans la conversation principale.
 - **L'orchestration se fait dans la conversation principale** : un sous-agent ne peut pas en lancer un autre. C'est `/refonte` qui enchaîne `expert-frontend` → `impeccable-finish-reviewer` → `expert-frontend` (corrections) → `impeccable-documenter` → `expert-frontend` (livraison).
-- **Rien ne se modifie avant la validation de l'utilisateur.**
+- **Rien ne se modifie dans `sorties/` avant la validation de l'utilisateur**, et toute demande de validation donne la recommandation de l'agent pour chaque décision.
 - **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte.
 
 ## Langue

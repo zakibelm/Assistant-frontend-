@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, cible } = require('./commun.cjs');
+const { RACINE, lireArguments, dossierReferences, arreter, cible, capturerTailles, afficherBilan } = require('./commun.cjs');
 
 (async () => {
   const { pos, opts } = lireArguments();
@@ -15,35 +15,16 @@ const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, cible } = re
   const refs = dossierReferences(nom);
   const { url, fermer } = await cible(nom, etat, opts);
   const navigateur = await chromium.launch();
-  const rapport = { nom, etat, url: opts.url || `${etat === 'avant' ? 'entrees' : 'sorties'}/${nom}/index.html`, date: new Date().toISOString(), tailles: {} };
-
-  for (const [taille, viewport] of Object.entries(TAILLES)) {
-    const contexte = await navigateur.newContext({ viewport, deviceScaleFactor: 1 });
-    const page = await contexte.newPage();
-    const console_ = [];
-    page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console_.push(`${m.type()} : ${m.text()}`); });
-    page.on('pageerror', (e) => console_.push(`exception : ${e.message}`));
-    page.on('requestfailed', (r) => console_.push(`requête échouée : ${r.url()}`));
-    await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(1500); // laisse finir les animations d'entrée
-    const mesure = await page.evaluate(() => ({
-      largeurContenu: document.documentElement.scrollWidth,
-      largeurEcran: document.documentElement.clientWidth,
-    }));
-    const fichier = path.join(refs, `${etat}-${taille}.png`);
-    await page.screenshot({ path: fichier, fullPage: true });
-    rapport.tailles[taille] = {
-      capture: path.relative(RACINE, fichier),
-      debordementHorizontal: mesure.largeurContenu > mesure.largeurEcran,
-      ...mesure,
-      console: console_,
-    };
-    await contexte.close();
-  }
+  const rapport = {
+    nom, etat, date: new Date().toISOString(),
+    url: opts.url || `${etat === 'avant' ? 'entrees' : 'sorties'}/${nom}/index.html`,
+    tailles: await capturerTailles(navigateur, url, refs, etat),
+  };
   await navigateur.close();
   await fermer();
 
-  fs.writeFileSync(path.join(refs, `${etat}-controle.json`), JSON.stringify(rapport, null, 2));
+  const fichierRapport = path.join(refs, `${etat}-controle.json`);
+  fs.writeFileSync(fichierRapport, JSON.stringify(rapport, null, 2));
 
   if (opts.revue) {
     const revue = path.join(RACINE, '.impeccable', 'review');
@@ -53,14 +34,7 @@ const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, cible } = re
     fs.copyFileSync(path.join(refs, `${etat}-tablette.png`), path.join(revue, 'tablet.png'));
   }
 
-  let probleme = false;
-  for (const [taille, r] of Object.entries(rapport.tailles)) {
-    const etatTaille = [];
-    if (r.debordementHorizontal) { etatTaille.push(`DÉBORDEMENT ${r.largeurContenu}px > ${r.largeurEcran}px`); probleme = true; }
-    if (r.console.length) { etatTaille.push(`${r.console.length} message(s) console`); probleme = true; }
-    console.log(`${taille.padEnd(9)} ${r.capture}  ${etatTaille.length ? '✗ ' + etatTaille.join(', ') : '✓'}`);
-    r.console.forEach((m) => console.log(`          ${m}`));
-  }
-  console.log(`Rapport : ${path.relative(RACINE, path.join(refs, `${etat}-controle.json`))}`);
+  const probleme = afficherBilan(rapport.tailles);
+  console.log(`Rapport : ${path.relative(RACINE, fichierRapport)}`);
   process.exit(probleme && etat === 'apres' ? 2 : 0);
 })().catch((e) => arreter(e.message));

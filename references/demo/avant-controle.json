@@ -1,8 +1,8 @@
 {
   "nom": "demo",
   "etat": "avant",
+  "date": "2026-11-15T01:45:50.389Z",
   "url": "entrees/demo/index.html",
-  "date": "2026-11-15T01:28:42.006Z",
   "tailles": {
     "mobile": {
       "capture": "references/demo/avant-mobile.png",

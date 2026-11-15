@@ -81,4 +81,47 @@ async function cible(nom, etat, opts) {
   return servir(dossierDe(nom, etat));
 }
 
-module.exports = { RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible };
+// Capture une URL aux trois tailles et contrôle console + débordement horizontal.
+// Écrit <dossier>/<prefixe>-<taille>.png et renvoie le détail par taille.
+async function capturerTailles(navigateur, url, dossier, prefixe) {
+  const tailles = {};
+  for (const [taille, viewport] of Object.entries(TAILLES)) {
+    const contexte = await navigateur.newContext({ viewport, deviceScaleFactor: 1 });
+    const page = await contexte.newPage();
+    const console_ = [];
+    page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console_.push(`${m.type()} : ${m.text()}`); });
+    page.on('pageerror', (e) => console_.push(`exception : ${e.message}`));
+    page.on('requestfailed', (r) => console_.push(`requête échouée : ${r.url()}`));
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1500); // laisse finir les animations d'entrée
+    const mesure = await page.evaluate(() => ({
+      largeurContenu: document.documentElement.scrollWidth,
+      largeurEcran: document.documentElement.clientWidth,
+    }));
+    const fichier = path.join(dossier, `${prefixe}-${taille}.png`);
+    await page.screenshot({ path: fichier, fullPage: true });
+    tailles[taille] = {
+      capture: path.relative(RACINE, fichier),
+      debordementHorizontal: mesure.largeurContenu > mesure.largeurEcran,
+      ...mesure,
+      console: console_,
+    };
+    await contexte.close();
+  }
+  return tailles;
+}
+
+// Affiche une ligne de bilan par taille ; renvoie true s'il y a un problème.
+function afficherBilan(tailles) {
+  let probleme = false;
+  for (const [taille, r] of Object.entries(tailles)) {
+    const pb = [];
+    if (r.debordementHorizontal) { pb.push(`DÉBORDEMENT ${r.largeurContenu}px > ${r.largeurEcran}px`); probleme = true; }
+    if (r.console.length) { pb.push(`${r.console.length} message(s) console`); probleme = true; }
+    console.log(`${taille.padEnd(9)} ${r.capture}  ${pb.length ? '✗ ' + pb.join(', ') : '✓'}`);
+    r.console.forEach((m) => console.log(`          ${m}`));
+  }
+  return probleme;
+}
+
+module.exports = { RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan };

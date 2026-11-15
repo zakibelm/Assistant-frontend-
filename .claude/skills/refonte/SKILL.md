@@ -11,20 +11,27 @@ Ce skill s'exécute dans la **conversation principale**, parce qu'un sous-agent 
 Arguments : `$ARGUMENTS`
 
 - `/refonte <nom>` → **phase 1, audit**.
-- `/refonte <nom> valide …` (ou l'utilisateur répond « validé », « go », ajuste la direction…) → **phase 2, refonte**. Tout ce qui suit `valide` est un ajustement à transmettre tel quel.
+- `/refonte <nom> valide …` (ou l'utilisateur répond « validé », « go », ajuste la direction…) → **phase 2, refonte**.
+  - `valide` seul = la variante recommandée **et** toutes les options recommandées.
+  - Une lettre de variante (`B`) ou des codes d'options (`1B 3A`) remplacent les recommandations correspondantes.
+  - Le reste est une remarque libre, transmise mot pour mot.
+  - Avant de lancer la phase 2, résume en 2 ou 3 lignes ce qui va être appliqué (variante, options, remarques), puis lance-la sans redemander.
+- `/refonte <nom> variante …` (l'utilisateur veut voir autre chose avant de choisir) → renvoie la demande à `expert-frontend` pour modifier ou ajouter une variante du bac à sable, relance `apercu.cjs`, remontre.
 - Sans nom : liste les dossiers de `entrees/` et demande lequel traiter.
 
 Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
 
 ## Phase 1 : audit (rien n'est modifié)
 
-1. Lance l'agent **`expert-frontend`** avec cette consigne : « Phase AUDIT sur `entrees/<nom>/`. Applique les étapes a) et b) de ta méthode, y compris les mesures d'avant (captures, Lighthouse, scénario de logique), puis arrête-toi à c) et rends le rapport. »
-2. Montre son rapport à l'utilisateur **en entier**, avec les notes Lighthouse d'avant et les questions à trancher.
-3. **Arrête-toi.** Demande la validation ou les ajustements. Ne lance pas la phase 2 sans réponse explicite.
+1. Lance l'agent **`expert-frontend`** avec cette consigne : « Phase AUDIT sur `entrees/<nom>/`. Applique les étapes a) et b) de ta méthode, y compris les mesures d'avant (captures, Lighthouse, scénario de logique) et le bac à sable (2 variantes + propositions.json + `node outils/apercu.cjs <nom>`), puis arrête-toi à c) et rends le rapport avec la section de validation au format exact. »
+2. Vérifie que `references/<nom>/apercu.html` existe et que chaque question du rapport a une option recommandée. Sinon, renvoie-lui la consigne.
+3. **Montre l'aperçu** : lance `node outils/serveur.cjs <nom>` en arrière-plan et donne l'adresse (dans une session cloud, signale aussi le port 4173 avec l'outil d'aperçu de port s'il existe). Montre une capture mobile de chaque variante (`references/<nom>/apercu-<id>-mobile.png`) si l'interface le permet.
+4. Montre son rapport à l'utilisateur **en entier**, avec les notes Lighthouse d'avant. La section « Ma recommandation / Décisions à prendre / Pour valider » doit apparaître telle quelle, à la fin.
+5. **Arrête-toi.** Ne lance pas la phase 2 sans réponse explicite.
 
 ## Phase 2 : refonte, contrôle, relecture, documentation
 
-1. **Refonte** : lance `expert-frontend` avec : « Phase REFONTE sur `<nom>`. Direction validée par l'utilisateur : <réponses et ajustements, mot pour mot>. Applique les étapes d) et e) de ta méthode, jusqu'au contrôle inclus, sans écrire LIVRAISON.md. Prépare les captures pour la relecture (`node outils/captures.cjs <nom> apres --revue`). » Garde son identifiant d'agent pour lui renvoyer des corrections.
+1. **Refonte** : lance `expert-frontend` avec : « Phase REFONTE sur `<nom>`. Validation de l'utilisateur, mot pour mot : <sa réponse>. Ce qui en découle : variante <X> du bac à sable, options <…>, remarques <…>. Applique les étapes d) et e) de ta méthode, jusqu'au contrôle inclus, sans écrire LIVRAISON.md. Prépare les captures pour la relecture (`node outils/captures.cjs <nom> apres --revue`). » Garde son identifiant d'agent pour lui renvoyer des corrections.
 2. **Relecture indépendante** : lance **`impeccable-finish-reviewer`** (il ne peut rien modifier) avec :
    - la demande d'origine et la direction validée (palette, typo, ton, effet fort) ;
    - le chemin de l'artefact `sorties/<nom>/` et du brief `entrees/<nom>/BRIEF.md` (à la place de PRODUCT.md) ;
