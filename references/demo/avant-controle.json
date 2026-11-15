@@ -1,14 +1,59 @@
 {
   "nom": "demo",
   "etat": "avant",
-  "date": "2026-11-15T01:45:50.389Z",
-  "url": "entrees/demo/index.html",
+  "date": "2026-11-15T02:41:39.220Z",
+  "url": "entrees/demo/",
+  "pages": {
+    "/": {
+      "mobile": {
+        "capture": "references/demo/avant-mobile.png",
+        "debordementHorizontal": true,
+        "largeurContenu": 488,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 165,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/demo/avant-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 159,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/demo/avant-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 161,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    }
+  },
   "tailles": {
     "mobile": {
       "capture": "references/demo/avant-mobile.png",
       "debordementHorizontal": true,
       "largeurContenu": 488,
       "largeurEcran": 390,
+      "pret": {
+        "ms": 165,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
       "console": []
     },
     "tablette": {
@@ -16,6 +61,11 @@
       "debordementHorizontal": false,
       "largeurContenu": 820,
       "largeurEcran": 820,
+      "pret": {
+        "ms": 159,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
       "console": []
     },
     "bureau": {
@@ -23,6 +73,11 @@
       "debordementHorizontal": false,
       "largeurContenu": 1440,
       "largeurEcran": 1440,
+      "pret": {
+        "ms": 161,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
       "console": []
     }
   }

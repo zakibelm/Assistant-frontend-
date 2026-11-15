@@ -101,6 +101,8 @@ Copie ensuite `entrees/<nom>/` vers `sorties/<nom>/`, sans `BRIEF.md` (l'origina
 3. **Couleurs** : palette validée, états (survol, focus, désactivé), contraste.
 4. **Mouvement** : lis d'abord `.claude/skills/motion-design/SKILL.md`. Puis l'effet signature, les entrées au défilement, les micro-interactions (survol, focus, appui), les transitions d'état, les vidéos, et `prefers-reduced-motion`. Voir la règle « Une page vivante ».
 
+Avant la première passe, vérifie l'approbation : `node outils/approbation.cjs verifier <nom>`. Si elle est invalide (variante modifiée après validation), arrête-toi et signale-le.
+
 Après **chaque** passe, lance `node outils/logique.cjs <nom>` : si la logique a changé, corrige avant de commiter. Un commit par passe, message en français, par exemple `refonte(demo): passe 1 – hiérarchie et typographie`. Ne mélange pas deux passes dans un même commit.
 
 ## e) Contrôler, corriger, préparer la relecture
@@ -110,7 +112,9 @@ Après **chaque** passe, lance `node outils/logique.cjs <nom>` : si la logique a
 3. `node outils/logique.cjs <nom>` : doit afficher « logique métier identique » et toutes les attentes respectées.
    Puis `node outils/seuils.cjs <nom>` (aucune note en baisse, accessibilité ≥ 95, ni débordement ni console) et, avant la livraison, `npm run ci` sur ton interface : `node outils/ci.cjs <nom>`.
 4. Corrige ce qui ne va pas (commit `refonte(<nom>): corrections responsive`), puis refais les contrôles.
-5. Prépare la relecture : `node outils/captures.cjs <nom> apres --revue`. Rends ensuite un compte rendu court à `/refonte` : commits, mesures d'après, points douteux.
+5. **Régressions volontaires** : écris `tests/<nom>/regressions.cjs` (format en tête de `outils/preuve-regressions.cjs`, exemple `tests/demo/regressions.cjs`), avec au moins 4 régressions réalistes sur les parcours critiques, dont une injectée des deux côtés (`cote: 'les-deux'`). Lance `node outils/preuve-regressions.cjs <nom>` : toutes doivent être bloquées. Sinon, renforce les attentes du scénario.
+6. **Interactions** : `node outils/interactions.cjs <nom> apres` (clavier, focus, zoom 200 % et 400 %, mouvement réduit, états du scénario). Ajoute au scénario les `etats` qu'une capture initiale ne montre pas (menu ouvert, erreur de formulaire, chargement…) et, pour une application à plusieurs routes, la liste `pages`.
+7. Prépare la relecture : `node outils/captures.cjs <nom> apres --revue`. Rends ensuite un compte rendu court à `/refonte` : commits, mesures d'après, points douteux.
 
 **Retours du relecteur** (`impeccable-finish-reviewer`) : applique chaque point de `material_fixes`, dans l'ordre. Recontrôle (logique, captures avec `--revue`) et fais un commit `refonte(<nom>): corrections de relecture`. Si un point contredit la direction validée ou la règle sur la logique métier, ne l'applique pas et explique pourquoi.
 

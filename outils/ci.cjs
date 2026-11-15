@@ -4,18 +4,23 @@
 //
 // Pour chaque interface :
 //   - toujours : test de logique (attentes + comparaison si une sortie existe) ;
-//   - si sorties/<nom>/ existe : captures et Lighthouse avant ET après, refaits dans le même
-//     environnement pour que les notes soient comparables, puis seuils de qualité et page de comparaison.
-// Écrit un résumé dans $GITHUB_STEP_SUMMARY quand il tourne dans GitHub Actions.
-// Code de sortie : 0 si tout passe, 1 sinon.
+//   - si sorties/<nom>/ existe (une livraison) :
+//       approbation liée à la variante et sources intactes, preuve que les régressions volontaires
+//       sont bloquées, captures, interactions et Lighthouse avant ET après (refaits dans le même
+//       environnement pour être comparables), seuils de qualité, décision de livraison enregistrée,
+//       page de comparaison.
+// Écrit references/<nom>/ci.json (statut de chaque étape, commit) et un résumé dans
+// $GITHUB_STEP_SUMMARY quand il tourne dans GitHub Actions. Code de sortie : 0 si tout passe, 1 sinon.
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawnSync, execSync } = require('child_process');
 const { RACINE } = require('./commun.cjs');
 
 const noms = process.argv.slice(2).length
   ? process.argv.slice(2)
   : fs.readdirSync(path.join(RACINE, 'tests')).filter((n) => fs.existsSync(path.join(RACINE, 'tests', n, 'scenario.cjs'))).sort();
+let commit = null;
+try { commit = execSync('git rev-parse --short HEAD', { cwd: RACINE }).toString().trim(); } catch { /* hors git */ }
 
 function etape(titre, script, args) {
   console.log(`\n▶ ${titre}`);
@@ -23,29 +28,34 @@ function etape(titre, script, args) {
   return r.status === 0;
 }
 
-const lignes = ['| Interface | Logique | Captures | Lighthouse | Seuils |', '| --- | --- | --- | --- | --- |'];
+const COLONNES = ['logique', 'approbation', 'regressions', 'captures', 'interactions', 'lighthouse', 'seuils', 'decision'];
+const lignes = [`| Interface | ${COLONNES.join(' | ')} |`, `| --- |${COLONNES.map(() => ' --- |').join('')}`];
 let toutPasse = true;
-const ok = (b) => (b === null ? '—' : b ? '✓' : '✗');
+const ok = (b) => (b === undefined ? '—' : b ? '✓' : '✗');
 
 for (const nom of noms) {
   console.log(`\n══════ ${nom} ══════`);
-  const logique = etape('Logique métier', 'logique.cjs', [nom]);
-  let captures = null; let lighthouse = null; let seuils = null;
-  if (fs.existsSync(path.join(RACINE, 'sorties', nom, 'index.html'))) {
-    captures = etape('Captures avant', 'captures.cjs', [nom, 'avant'])
-      & etape('Captures après', 'captures.cjs', [nom, 'apres']);
-    captures = !!captures;
-    lighthouse = !!(etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant'])
-      & etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres']));
-    seuils = lighthouse && etape('Seuils de qualité', 'seuils.cjs', [nom]);
+  const r = { logique: etape('Logique métier', 'logique.cjs', [nom]) };
+  const sortie = path.join(RACINE, 'sorties', nom);
+  if (fs.existsSync(path.join(sortie, 'index.html')) || fs.existsSync(path.join(sortie, 'atelier.json'))) {
+    r.approbation = etape('Approbation liée à la variante', 'approbation.cjs', ['verifier', nom]);
+    if (fs.existsSync(path.join(RACINE, 'tests', nom, 'regressions.cjs'))) r.regressions = etape('Preuve : les régressions sont bloquées', 'preuve-regressions.cjs', [nom]);
+    r.captures = etape('Captures avant', 'captures.cjs', [nom, 'avant']) & etape('Captures après', 'captures.cjs', [nom, 'apres']);
+    r.interactions = etape('Interactions avant', 'interactions.cjs', [nom, 'avant']) & etape('Interactions après', 'interactions.cjs', [nom, 'apres']);
+    r.lighthouse = etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant']) & etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres']);
+    for (const k of ['captures', 'interactions', 'lighthouse']) r[k] = !!r[k];
+    r.seuils = r.lighthouse && etape('Seuils de qualité', 'seuils.cjs', [nom]);
+    r.decision = etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
     etape('Page de comparaison', 'comparaison.cjs', [nom]);
   }
-  const passe = [logique, captures, lighthouse, seuils].every((b) => b !== false);
+  const passe = Object.values(r).every(Boolean);
   if (!passe) toutPasse = false;
-  lignes.push(`| ${nom} | ${ok(logique)} | ${ok(captures)} | ${ok(lighthouse)} | ${ok(seuils)} |`);
+  fs.mkdirSync(path.join(RACINE, 'references', nom), { recursive: true });
+  fs.writeFileSync(path.join(RACINE, 'references', nom, 'ci.json'), JSON.stringify({ nom, commit, date: new Date().toISOString(), passe, etapes: r }, null, 2));
+  lignes.push(`| ${nom} | ${COLONNES.map((c) => ok(r[c])).join(' | ')} |`);
 }
 
-const resume = `## Contrôles de l'atelier\n\n${lignes.join('\n')}\n\n${toutPasse ? 'Tout passe.' : 'Au moins un contrôle échoue : voir le journal de l\'étape.'}\n`;
+const resume = `## Contrôles de l'atelier${commit ? ` · ${commit}` : ''}\n\n${lignes.join('\n')}\n\n${toutPasse ? 'Tout passe.' : 'Au moins un contrôle échoue : voir le journal de l\'étape.'}\n`;
 console.log(`\n${resume}`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resume);
 process.exit(toutPasse ? 0 : 1);

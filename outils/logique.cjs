@@ -5,7 +5,8 @@
 //      versions qui ont le même bogue passeraient la comparaison.
 //   2. COMPARAISON : l'après donne exactement les mêmes observations que l'avant.
 // Joue tests/<nom>/scenario.cjs sur entrees/<nom> (référence) puis sur sorties/<nom> s'il existe.
-// Usage : node outils/logique.cjs <nom> [--url-avant URL] [--url-apres URL]
+// Usage : node outils/logique.cjs <nom> [--url-avant URL] [--url-apres URL] [--sans-ecriture]
+//   --sans-ecriture : n'enregistre pas tests/<nom>/resultat-*.json (utilisé par preuve-regressions.cjs).
 //
 // Format de tests/<nom>/scenario.cjs :
 //   module.exports = {
@@ -31,6 +32,7 @@ const { RACINE, TAILLES, lireArguments, dossierDe, arreter, servir } = require('
 async function jouer(url, scenario) {
   const navigateur = await chromium.launch();
   const page = await navigateur.newPage({ viewport: TAILLES.bureau });
+  page.setDefaultTimeout(8000); // un élément introuvable doit échouer vite, pas au bout de 30 s
   const dialogues = [];
   const erreurs = [];
   page.on('dialog', async (d) => { dialogues.push(`${d.type()} : ${d.message()}`); await d.accept(); });
@@ -79,7 +81,7 @@ async function lancer(nom, etat, url, scenario) {
 
   console.log(`Scénario : ${scenario.description || nom}`);
   const avant = await lancer(nom, 'avant', opts['url-avant'], scenario);
-  fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-avant.json'), JSON.stringify(avant, null, 2));
+  if (!opts['sans-ecriture']) fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-avant.json'), JSON.stringify(avant, null, 2));
   if (avant.erreurs.length) {
     console.log(`avant : ✗ ${avant.erreurs.join(' ; ')}`);
     arreter('le scénario échoue déjà sur l\'interface d\'origine : corrigez tests/' + nom + '/scenario.cjs avant de comparer.');
@@ -98,27 +100,30 @@ async function lancer(nom, etat, url, scenario) {
   if (!aSortie) { console.log('apres : pas encore de sorties/' + nom + ', seule la référence est enregistrée.'); return; }
 
   const apres = await lancer(nom, 'apres', opts['url-apres'], scenario);
-  fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-apres.json'), JSON.stringify(apres, null, 2));
+  if (!opts['sans-ecriture']) fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-apres.json'), JSON.stringify(apres, null, 2));
 
   const echecsApres = verifierAttentes(scenario, apres);
   if (echecsApres.length) {
     console.log('apres : ✗ ATTENTES NON RESPECTÉES');
     echecsApres.forEach((e) => console.log('  ' + e));
   }
-  const a = JSON.stringify({ o: avant.observations, d: avant.dialogues });
-  const b = JSON.stringify({ o: apres.observations, d: apres.dialogues });
-  if (a === b && !apres.erreurs.length && !echecsApres.length) {
-    console.log(`apres : ✓ logique métier identique${nbAttentes ? `, ${nbAttentes} attente(s) respectée(s)` : ''}`);
+  // Écarts approuvés par l'utilisateur (approbations/<nom>.json → exceptions) : non comparés, attentes toujours vérifiées.
+  let exceptions = [];
+  try { exceptions = JSON.parse(fs.readFileSync(path.join(RACINE, 'approbations', `${nom}.json`), 'utf8')).exceptions || []; } catch { /* pas d'approbation */ }
+  const exclues = new Set(exceptions.map((e) => e.observation));
+  const oa = { ...(avant.observations || {}), dialogues: avant.dialogues };
+  const ob = { ...(apres.observations || {}), dialogues: apres.dialogues };
+  const ecarts = [...new Set([...Object.keys(oa), ...Object.keys(ob)])].filter((k) => JSON.stringify(oa[k]) !== JSON.stringify(ob[k]));
+  const approuves = ecarts.filter((k) => exclues.has(k));
+  const nonApprouves = ecarts.filter((k) => !exclues.has(k));
+  approuves.forEach((k) => console.log(`  écart approuvé « ${k} » : ${exceptions.find((e) => e.observation === k).raison}`));
+
+  if (!nonApprouves.length && !apres.erreurs.length && !echecsApres.length) {
+    console.log(`apres : ✓ logique métier identique${approuves.length ? ` (hors ${approuves.length} écart(s) approuvé(s))` : ''}${nbAttentes ? `, ${nbAttentes} attente(s) respectée(s)` : ''}`);
     return;
   }
-  if (a === b && !apres.erreurs.length) process.exit(2);
-
-  console.log('apres : ✗ LA LOGIQUE MÉTIER A CHANGÉ');
+  if (nonApprouves.length || apres.erreurs.length) console.log('apres : ✗ LA LOGIQUE MÉTIER A CHANGÉ');
   if (apres.erreurs.length) console.log('  erreurs : ' + apres.erreurs.join(' ; '));
-  const oa = avant.observations || {}; const ob = apres.observations || {};
-  for (const k of new Set([...Object.keys(oa), ...Object.keys(ob)])) {
-    if (JSON.stringify(oa[k]) !== JSON.stringify(ob[k])) console.log(`  ${k} : avant ${JSON.stringify(oa[k])} → après ${JSON.stringify(ob[k])}`);
-  }
-  if (JSON.stringify(avant.dialogues) !== JSON.stringify(apres.dialogues)) console.log(`  dialogues : ${JSON.stringify(avant.dialogues)} → ${JSON.stringify(apres.dialogues)}`);
+  nonApprouves.forEach((k) => console.log(`  ${k} : avant ${JSON.stringify(oa[k])} → après ${JSON.stringify(ob[k])}`));
   process.exit(2);
 })().catch((e) => arreter(e.message));

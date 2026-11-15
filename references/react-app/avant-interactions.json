@@ -1,0 +1,100 @@
+{
+  "nom": "react-app",
+  "etat": "avant",
+  "date": "2026-11-15T02:33:01.602Z",
+  "clavier": {
+    "arrets": 4,
+    "sansFocusVisible": [
+      "a « Accueil »",
+      "a « Dépenses »",
+      "a « Nouvelle dépense »",
+      "a « Voir mes dépenses 👉 »"
+    ],
+    "piege": false,
+    "ordre": [
+      "a « Accueil »",
+      "a « Dépenses »",
+      "a « Nouvelle dépense »",
+      "a « Voir mes dépenses 👉 »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": true,
+      "largeurContenu": 405
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [
+          "tourner sur div"
+        ],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/depenses": {
+        "animationsEnBoucle": [
+          "tourner sur div"
+        ],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/depenses/nouvelle": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/depenses/d2": {
+        "animationsEnBoucle": [
+          "tourner sur div"
+        ],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/nimporte": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "liste-chargement",
+      "taille": "mobile",
+      "capture": "references/react-app/interactions/avant-liste-chargement-mobile.png"
+    },
+    {
+      "etat": "liste-chargement",
+      "taille": "bureau",
+      "capture": "references/react-app/interactions/avant-liste-chargement-bureau.png"
+    },
+    {
+      "etat": "liste-erreur",
+      "taille": "mobile",
+      "capture": "references/react-app/interactions/avant-liste-erreur-mobile.png"
+    },
+    {
+      "etat": "liste-erreur",
+      "taille": "bureau",
+      "capture": "references/react-app/interactions/avant-liste-erreur-bureau.png"
+    },
+    {
+      "etat": "formulaire-refuse",
+      "taille": "mobile",
+      "capture": "references/react-app/interactions/avant-formulaire-refuse-mobile.png"
+    },
+    {
+      "etat": "formulaire-refuse",
+      "taille": "bureau",
+      "capture": "references/react-app/interactions/avant-formulaire-refuse-bureau.png"
+    }
+  ]
+}

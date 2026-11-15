@@ -1,0 +1,80 @@
+{
+  "nom": "demo",
+  "etat": "apres",
+  "date": "2026-11-15T02:42:01.579Z",
+  "clavier": {
+    "arrets": 15,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "a « TaskFlow AI »",
+      "a « Accueil »",
+      "a « Fonctionnalités »",
+      "a « Tarifs »",
+      "a « Contact »",
+      "button « Commencer gratuitement »",
+      "button « Voir la démo »",
+      "button « Choisir »",
+      "button « Choisir »",
+      "button « Choisir »",
+      "input « nom »",
+      "input « email »",
+      "textarea « message »",
+      "button « Envoyer »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "formulaire-refuse",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/apres-formulaire-refuse-mobile.png"
+    },
+    {
+      "etat": "formulaire-refuse",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/apres-formulaire-refuse-bureau.png"
+    },
+    {
+      "etat": "formulaire-envoye",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/apres-formulaire-envoye-mobile.png"
+    },
+    {
+      "etat": "formulaire-envoye",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/apres-formulaire-envoye-bureau.png"
+    },
+    {
+      "etat": "survol-formule-pro",
+      "taille": "mobile",
+      "capture": "references/demo/interactions/apres-survol-formule-pro-mobile.png"
+    },
+    {
+      "etat": "survol-formule-pro",
+      "taille": "bureau",
+      "capture": "references/demo/interactions/apres-survol-formule-pro-bureau.png"
+    }
+  ]
+}

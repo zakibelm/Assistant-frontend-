@@ -15,7 +15,11 @@ Arguments : `$ARGUMENTS`
   - `valide` seul = la variante recommandée **et** toutes les options recommandées.
   - Une lettre de variante (`B`) ou des codes d'options (`1B 3A`) remplacent les recommandations correspondantes.
   - Le reste est une remarque libre, transmise mot pour mot.
-  - Avant de lancer la phase 2, résume en 2 ou 3 lignes ce qui va être appliqué (variante, options, remarques), puis lance-la sans redemander.
+  - Avant de lancer la phase 2, résume en 2 ou 3 lignes ce qui va être appliqué (variante, options, remarques), puis **enregistre l'approbation** :
+    `node outils/approbation.cjs enregistrer <nom> --variante <x> --options "<…>" --remarques "<…>" --texte "<la réponse de l'utilisateur, mot pour mot>"`.
+    Elle fige l'empreinte de la variante validée et des sources de l'entrée. Puis lance la phase 2 sans redemander.
+  - Si l'utilisateur approuve un changement que le scénario de logique observe (ex. un texte réécrit), déclare-le :
+    `node outils/approbation.cjs exception <nom> <observation> --raison "<ce qu'il a approuvé>"`. N'en déclare jamais sans son accord explicite.
 - `/refonte <nom> variante …` (l'utilisateur veut voir autre chose avant de choisir) → renvoie la demande à `expert-frontend` pour modifier ou ajouter une variante du bac à sable, relance `apercu.cjs`, remontre.
 - Sans nom : liste les dossiers de `entrees/` et demande lequel traiter.
 
@@ -40,11 +44,18 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
    - cette précision : « Ce n'est pas un build Impeccable : il n'y a ni comp, ni state.json, ni seed, ni direction contract au format THESIS/OWN-WORLD. Ne compte pas leur absence comme défaut. Juge la fidélité à la direction validée ci-dessus, le plafond de qualité et le plancher (craft-floor). »
 3. **Corrections** : si la disposition est `fix`, `rebuild` ou `recapture`, renvoie la liste `material_fixes` à `expert-frontend` (SendMessage vers son identifiant). Il corrige, recontrôle, recapture avec `--revue` et fait un commit `refonte(<nom>): corrections de relecture`. Puis relance le relecteur en **passe de verdict** (mêmes chemins de captures). Au plus **2 tours** : au-delà, garde les points ouverts pour « Points restants ». Rapporte le mot de disposition tel quel, sans l'adoucir.
 4. **Documentation** : lance **`impeccable-documenter`** avec la racine `sorties/<nom>/` comme frontière d'écriture, la direction validée, le brief à la place de PRODUCT.md et le chemin `.claude/skills/impeccable/reference/document.md`. Il écrit `sorties/<nom>/DESIGN.md`.
-5. **Livraison** : renvoie à `expert-frontend` : « Finalise la livraison : `node outils/comparaison.cjs <nom>`, remplis `sorties/<nom>/LIVRAISON.md` d'après `modeles/LIVRAISON.md` (avec la disposition du relecteur et le lien vers DESIGN.md), puis fais le commit `refonte(<nom>): livraison`. »
-6. **Rapport final à l'utilisateur** : les notes Lighthouse avant → après, la logique métier (identique ou non), la disposition du relecteur, les paquets ajoutés, les points restants, et le chemin de `references/<nom>/comparaison.html` à ouvrir dans le navigateur.
+5. **Contrôles et décision** :
+   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, Lighthouse et seuils ;
+   - s'il échoue, renvoie le problème à `expert-frontend` ;
+   - s'il passe, enregistre la décision avec le mot exact du relecteur :
+     `node outils/decision.cjs enregistrer <nom> --relecture <ship|fix|…> --tours <n>`.
+   - La décision fige l'empreinte du livrable. Toute retouche ultérieure de `sorties/<nom>/` demande une nouvelle relecture et une nouvelle décision.
+6. **Livraison** : renvoie à `expert-frontend` : « Finalise la livraison : `node outils/comparaison.cjs <nom>`, remplis `sorties/<nom>/LIVRAISON.md` d'après `modeles/LIVRAISON.md` (avec la disposition du relecteur et le lien vers DESIGN.md), puis fais le commit `refonte(<nom>): livraison`. »
+7. **Rapport final à l'utilisateur** : les notes Lighthouse avant → après, la logique métier (identique ou non), la disposition du relecteur, les paquets ajoutés, les points restants, et le chemin de `references/<nom>/comparaison.html` à ouvrir dans le navigateur.
 
 ## Garde-fous
 
 - Ne passe jamais à l'étape suivante si `npm run logique <nom>` signale un changement de logique : renvoie d'abord le problème à `expert-frontend`.
+- Pas de livraison sans approbation valide (`node outils/approbation.cjs verifier <nom>`) ni décision « ship » (`node outils/decision.cjs verifier <nom>`).
 - Les fichiers de `entrees/` ne sont jamais modifiés.
 - Tout se dit en français, les messages de commit aussi.

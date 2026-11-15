@@ -73,16 +73,48 @@ function envoyerFichier(req, res, fichier, entetes = {}) {
   fs.createReadStream(fichier).pipe(res);
 }
 
-// Petit serveur statique pour une interface sans build. Renvoie { url, fermer }.
-function servir(dossier) {
-  if (!fs.existsSync(path.join(dossier, 'index.html'))) {
-    arreter(`${path.relative(RACINE, dossier)}/index.html introuvable. Pour une interface avec build (Vite, Next…), lancez son serveur de dev et passez --url http://localhost:PORT.`);
+// Construit un projet avec build s'il contient atelier.json, et renvoie le dossier à servir.
+//   atelier.json : { "installation": "npm ci", "build": "npm run build", "dist": "dist", "spa": true }
+// L'installation n'est lancée que si node_modules manque ; le build, que si dist manque ou est plus
+// ancien qu'un fichier source (hors node_modules et dist). Renvoie { racine, spa }.
+function preparer(dossier) {
+  const fichierConfig = path.join(dossier, 'atelier.json');
+  if (!fs.existsSync(fichierConfig)) return { racine: dossier, spa: false };
+  const config = JSON.parse(fs.readFileSync(fichierConfig, 'utf8'));
+  const dist = path.join(dossier, config.dist || 'dist');
+  const executer = (commande, quoi) => {
+    console.log(`  ${quoi} : ${commande} (${path.relative(RACINE, dossier)})`);
+    try { require('child_process').execSync(commande, { cwd: dossier, stdio: ['ignore', 'ignore', 'pipe'] }); }
+    catch (e) { arreter(`${quoi} en échec dans ${path.relative(RACINE, dossier)} : ${(e.stderr || '').toString().slice(-600)}`); }
+  };
+  if (config.installation && !fs.existsSync(path.join(dossier, 'node_modules'))) executer(config.installation, 'installation');
+  const plusRecent = (d) => {
+    let max = 0;
+    for (const n of fs.readdirSync(d)) {
+      if (['node_modules', '.git', path.basename(dist)].includes(n)) continue;
+      const c = path.join(d, n); const st = fs.statSync(c);
+      max = Math.max(max, st.isDirectory() ? plusRecent(c) : st.mtimeMs);
+    }
+    return max;
+  };
+  const distAJour = fs.existsSync(path.join(dist, 'index.html')) && fs.statSync(path.join(dist, 'index.html')).mtimeMs >= plusRecent(dossier);
+  if (config.build && !distAJour) executer(config.build, 'build');
+  return { racine: dist, spa: !!config.spa };
+}
+
+// Petit serveur statique. Pour un projet avec build (atelier.json), construit puis sert le dossier
+// produit, avec repli SPA : une route sans extension renvoie index.html. Renvoie { url, fermer }.
+function servir(dossierSource) {
+  if (!fs.existsSync(path.join(dossierSource, 'index.html')) && !fs.existsSync(path.join(dossierSource, 'atelier.json'))) {
+    arreter(`${path.relative(RACINE, dossierSource)}/index.html introuvable. Pour un projet avec build, ajoutez un atelier.json (voir modeles/atelier.json), ou lancez son serveur et passez --url http://localhost:PORT.`);
   }
+  const { racine: dossier, spa } = preparer(dossierSource);
   const serveur = http.createServer((req, res) => {
     let chemin = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (chemin.endsWith('/')) chemin += 'index.html';
     const fichier = path.join(dossier, path.normalize(chemin));
     if (!fichier.startsWith(dossier) || !fs.existsSync(fichier) || fs.statSync(fichier).isDirectory()) {
+      if (spa && !path.extname(chemin)) { envoyerFichier(req, res, path.join(dossier, 'index.html')); return; }
       res.writeHead(404); res.end('Introuvable'); return;
     }
     envoyerFichier(req, res, fichier);
@@ -98,6 +130,43 @@ function servir(dossier) {
 async function cible(nom, etat, opts) {
   if (opts.url) return { url: opts.url, fermer: async () => {} };
   return servir(dossierDe(nom, etat));
+}
+
+// Attend que la page soit réellement prête, au lieu d'un délai fixe :
+//   1. polices chargées (document.fonts.ready) et images décodées ;
+//   2. promesse window.atelierPret si la page en déclare une (signal explicite, optionnel) ;
+//   3. plus aucun indicateur de chargement : [aria-busy="true"] ou [data-etat="chargement"] ;
+//   4. plus aucune animation finie en cours : animations et transitions CSS (Web Animations API)
+//      et tweens GSAP (les animations en boucle infinie sont ignorées : elles ne finissent jamais).
+// Deux relevés calmes consécutifs = prête. Plafond de sécurité : `limite` ms (noté dans le rapport).
+async function attendrePret(page, limite = 10000) {
+  const debut = Date.now();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; })));
+    if (window.atelierPret && typeof window.atelierPret.then === 'function') await window.atelierPret;
+  }).catch(() => {});
+  let calmes = 0; let enCours = 0;
+  while (Date.now() - debut < limite) {
+    enCours = await page.evaluate(() => {
+      const css = document.getAnimations().filter((a) => {
+        if (a.playState !== 'running') return false;
+        const fin = a.effect && a.effect.getComputedTiming().endTime;
+        return Number.isFinite(fin);
+      }).length;
+      let gsap = 0;
+      if (window.gsap && window.gsap.globalTimeline) {
+        gsap = window.gsap.globalTimeline.getChildren(true, true, false)
+          .filter((t) => t.isActive() && t.repeat() !== -1).length;
+      }
+      const chargement = document.querySelectorAll('[aria-busy="true"], [data-etat="chargement"]').length;
+      return css + gsap + chargement;
+    }).catch(() => 0);
+    calmes = enCours === 0 ? calmes + 1 : 0;
+    if (calmes >= 2) break;
+    await page.waitForTimeout(150);
+  }
+  return { ms: Date.now() - debut, limiteAtteinte: calmes < 2, animationsEnCours: enCours };
 }
 
 // Capture une URL aux trois tailles et contrôle console + débordement horizontal.
@@ -116,7 +185,7 @@ async function capturerTailles(navigateur, url, dossier, prefixe) {
       if (!motif.includes('ERR_ABORTED')) console_.push(`requête échouée : ${r.url()} (${motif})`);
     });
     await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(3000); // laisse finir les animations d'entrée (une entrée dure rarement plus de 2,5 s)
+    const pret = await attendrePret(page);
     const mesure = await page.evaluate(() => ({
       largeurContenu: document.documentElement.scrollWidth,
       largeurEcran: document.documentElement.clientWidth,
@@ -127,6 +196,7 @@ async function capturerTailles(navigateur, url, dossier, prefixe) {
       capture: path.relative(RACINE, fichier),
       debordementHorizontal: mesure.largeurContenu > mesure.largeurEcran,
       ...mesure,
+      pret,
       console: console_,
     };
     await contexte.close();
@@ -147,4 +217,34 @@ function afficherBilan(tailles) {
   return probleme;
 }
 
-module.exports = { RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, envoyerFichier };
+// Nom de fichier pour une route : '/depenses/nouvelle' → 'depenses-nouvelle', '/' → 'accueil'.
+function slugRoute(route) {
+  return route.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase() || 'accueil';
+}
+
+const crypto = require('crypto');
+const IGNORES = new Set(['node_modules', 'dist', '.git', '.vite', '.cache', '.impeccable']);
+
+
+// Empreinte de chaque fichier d'un dossier (les liens symboliques sont suivis : on lie le contenu réel).
+function empreintes(dossier, horsSource = ['BRIEF.md']) {
+  const HORS_SOURCE = new Set(horsSource);
+  const fichiers = {};
+  (function parcourir(d) {
+    for (const nom of fs.readdirSync(d).sort()) {
+      if (IGNORES.has(nom)) continue;
+      const chemin = path.join(d, nom);
+      const stat = fs.statSync(chemin);
+      if (stat.isDirectory()) parcourir(chemin);
+      else {
+        const relatif = path.relative(dossier, chemin).split(path.sep).join('/');
+        if (!HORS_SOURCE.has(relatif)) fichiers[relatif] = crypto.createHash('sha256').update(fs.readFileSync(chemin)).digest('hex');
+      }
+    }
+  })(dossier);
+  const global = crypto.createHash('sha256').update(JSON.stringify(fichiers)).digest('hex');
+  return { empreinte: global, fichiers };
+}
+
+
+module.exports = { empreintes, slugRoute, attendrePret, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, envoyerFichier };

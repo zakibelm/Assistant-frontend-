@@ -35,7 +35,8 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
 ├── sorties/<nom>/         versions refaites + LIVRAISON.md + DESIGN.md
 ├── references/<nom>/      captures, *-controle.json, lighthouse-*.json, apercu.html (décision), comparaison.html (livraison)
-├── tests/<nom>/           scenario.cjs : test de non-régression de la logique métier
+├── tests/<nom>/           scenario.cjs (attentes, pages, états) et regressions.cjs (régressions volontaires à bloquer)
+├── approbations/<nom>.json  validation liée à une variante précise (empreintes)
 ├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
 ├── outils/                captures, lighthouse, logique, apercu, serveur, comparaison (.cjs) + commun.cjs
 └── .claude/
@@ -60,6 +61,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 - **L'orchestration se fait dans la conversation principale** : un sous-agent ne peut pas en lancer un autre. C'est `/refonte` qui enchaîne `expert-frontend` → `impeccable-finish-reviewer` → `expert-frontend` (corrections) → `impeccable-documenter` → `expert-frontend` (livraison).
 - **Rien ne se modifie dans `sorties/` avant la validation de l'utilisateur**, et toute demande de validation donne la recommandation de l'agent pour chaque décision.
 - **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte. Chaque scénario de `tests/<nom>/` contient un bloc `attentes` qui écrit en clair les parcours critiques (formulaire incomplet refusé, liens d'inscription…) : ils sont vérifiés sur l'original ET sur la refonte.
+- **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
 - **Contrôles reproductibles** : `npm run ci` rejoue tout (logique, captures, Lighthouse avant/après, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
 
 ## Langue

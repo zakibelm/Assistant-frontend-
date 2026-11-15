@@ -1,0 +1,16 @@
+{
+  "nom": "demo",
+  "commit": "27c51e3",
+  "date": "2026-11-15T02:43:14.107Z",
+  "passe": true,
+  "etapes": {
+    "logique": true,
+    "approbation": true,
+    "regressions": true,
+    "captures": true,
+    "interactions": true,
+    "lighthouse": true,
+    "seuils": true,
+    "decision": true
+  }
+}

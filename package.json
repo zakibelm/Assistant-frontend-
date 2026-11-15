@@ -10,13 +10,17 @@
     "serveur": "node outils/serveur.cjs",
     "comparaison": "node outils/comparaison.cjs",
     "seuils": "node outils/seuils.cjs",
-    "ci": "node outils/ci.cjs"
+    "ci": "node outils/ci.cjs",
+    "approbation": "node outils/approbation.cjs",
+    "decision": "node outils/decision.cjs",
+    "interactions": "node outils/interactions.cjs",
+    "preuve": "node outils/preuve-regressions.cjs"
   },
   "devDependencies": {
     "lighthouse": "12.8.2",
     "playwright": "1.63.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }

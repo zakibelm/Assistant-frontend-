@@ -1,0 +1,39 @@
+{
+  "nom": "demo",
+  "date": "2026-11-15T02:40:38.279Z",
+  "commit": "27c51e3",
+  "livrable": true,
+  "relecture": {
+    "disposition": "ship",
+    "tours": 2
+  },
+  "approbation": {
+    "date": "2026-11-15T02:29:21.215Z",
+    "texte": "/refonte demo valide https://cfo.optigenius.pro/landing.html",
+    "variante": "a",
+    "empreinteVariante": "e3eff1c0f581e05aa6a532011f3796941b0ccf0611d1637b5e7d2dcc41a98605",
+    "empreinteEntree": "1298a3a30079fc4abfe8e6b26061c44ca723a803dfbed5c269c4edd2db5503b8",
+    "options": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "remarques": "L'adresse jointe concernait une nouvelle interface (cfo-landing), pas la démo.",
+    "exceptions": []
+  },
+  "livrable_empreinte": "ac18f505d0483245006ac98e51320b1a414e23cd032a38bdfb38253c05346545",
+  "controles": {
+    "commit": "27c51e3",
+    "date": "2026-11-15T02:40:05.906Z",
+    "etapes": {
+      "logique": true,
+      "approbation": true,
+      "regressions": true,
+      "captures": true,
+      "interactions": true,
+      "lighthouse": true,
+      "seuils": true
+    }
+  },
+  "note": "Relecture : « fix » au 1er tour (6 corrections, commit 04e315e), « ship » au verdict ; ce « ship » couvre les 6 corrections notées, pas une nouvelle relecture complète."
+}

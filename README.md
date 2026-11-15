@@ -4,7 +4,7 @@ Un atelier pour refaire des interfaces existantes avec Claude Code. On dépose u
 
 ## Démarrer
 
-Prérequis : Node 18 ou plus récent, et [Claude Code](https://code.claude.com).
+Prérequis : Node 22 (version exacte dans `.nvmrc`), et [Claude Code](https://code.claude.com).
 
 ```bash
 git clone <ce dépôt> && cd Assistant-frontend-
@@ -31,6 +31,10 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 | `npm run captures <nom> avant\|apres` | Captures mobile, tablette, bureau ; débordement horizontal ; messages de la console. |
 | `npm run lighthouse <nom> avant\|apres` | Performance, accessibilité, bonnes pratiques, SEO, en mobile et bureau. |
 | `npm run seuils <nom>` | Aucune note en baisse, accessibilité ≥ 95, ni débordement ni console après la refonte. |
+| `npm run interactions <nom> avant\|apres` | Clavier et focus visible, zoom 200 % et 400 %, mouvement réduit, états interactifs du scénario (formulaire refusé, chargement…). |
+| `npm run preuve <nom>` | Injecte les régressions de `tests/<nom>/regressions.cjs` dans des copies jetables : chacune doit être bloquée. |
+| `npm run approbation verifier <nom>` | La variante validée et les sources de l'entrée n'ont pas changé depuis la validation. |
+| `npm run decision verifier <nom>` | Une décision « ship » existe et porte sur ce livrable exact et cette approbation. |
 | `npm run ci` | Tout ce qui précède, pour chaque interface de `tests/`. |
 
 **Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit et publie captures, rapports et pages de comparaison en artefact du commit.
@@ -39,7 +43,8 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 
 | Dossier | Contenu |
 | --- | --- |
-| `entrees/` | Interfaces déposées (jamais modifiées) |
+| `entrees/` | Interfaces déposées (jamais modifiées) ; un projet avec build ajoute un `atelier.json` (modèle dans `modeles/`) |
+| `approbations/` | Validations liées à une variante précise |
 | `bac-a-sable/` | Variantes proposées pendant l'audit |
 | `sorties/` | Versions refaites, avec `LIVRAISON.md` et `DESIGN.md` |
 | `references/` | Captures, rapports Lighthouse, pages d'aperçu et de comparaison |
@@ -52,5 +57,6 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 
 | Interface | État |
 | --- | --- |
-| `demo` (TaskFlow, page de test) | Livrée : accessibilité mobile 83 → 100, débordement mobile 98 px → 0, logique identique, relecture « ship » |
+| `demo` (TaskFlow, HTML statique) | Livrée, cycle complet en CI : approbation liée à la variante A, 5 régressions volontaires bloquées, accessibilité mobile 83 → 100, débordement mobile 98 px → 0, clavier, zoom et mouvement réduit conformes, relecture « ship » |
+| `react-app` (Frais+, React + Vite, 5 routes) | Déposée : build automatique (`atelier.json`), 19 attentes ; audit à faire |
 | `cfo-landing` (Z12 AI CFO Suite) | Audit et variantes faits, en attente de validation |

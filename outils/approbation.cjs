@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// Approbation traçable : lie la validation de l'utilisateur à une variante précise et à une entrée précise.
+//
+//   node outils/approbation.cjs enregistrer <nom> --variante a [--options "1A 2A 3A"]
+//        [--remarques "…"] [--texte "validation mot pour mot"] [--note "…"]
+//   node outils/approbation.cjs verifier <nom>
+//   node outils/approbation.cjs exception <nom> <cle-observation> --raison "…"
+//
+// « enregistrer » écrit approbations/<nom>.json : date, commit, empreinte SHA-256 de chaque fichier
+// de l'entrée (entrees/<nom>/, hors BRIEF.md) et de la variante approuvée (bac-a-sable/<nom>/<id>/),
+// options, remarques, texte exact de la validation.
+// « verifier » refait les empreintes et BLOQUE (code 2) si :
+//   - aucune approbation n'existe ;
+//   - un fichier source de l'entrée a changé, disparu ou été ajouté (les sources doivent rester intactes) ;
+//   - la variante approuvée a changé après la validation (il faut une nouvelle approbation).
+// « exception » déclare un écart de logique approuvé par l'utilisateur (ex. un texte réécrit que le
+// scénario observe) : outils/logique.cjs ne compare plus cette observation, mais ses attentes restent vérifiées.
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+const { RACINE, lireArguments, arreter } = require('./commun.cjs');
+
+const { empreintes } = require('./commun.cjs');
+
+function differences(enregistre, actuel) {
+  const diffs = [];
+  for (const [f, h] of Object.entries(enregistre)) {
+    if (!(f in actuel)) diffs.push(`supprimé : ${f}`);
+    else if (actuel[f] !== h) diffs.push(`modifié : ${f}`);
+  }
+  for (const f of Object.keys(actuel)) if (!(f in enregistre)) diffs.push(`ajouté : ${f}`);
+  return diffs;
+}
+
+const fichierApprobation = (nom) => path.join(RACINE, 'approbations', `${nom}.json`);
+const lireApprobation = (nom) => { try { return JSON.parse(fs.readFileSync(fichierApprobation(nom), 'utf8')); } catch { return null; } };
+const commitActuel = () => { try { return execSync('git rev-parse --short HEAD', { cwd: RACINE }).toString().trim(); } catch { return null; } };
+
+const { pos, opts } = lireArguments();
+const [action, nom, cle] = pos;
+if (!action || !nom) arreter('usage : node outils/approbation.cjs <enregistrer|verifier|exception> <nom> …');
+const dossierEntree = path.join(RACINE, 'entrees', nom);
+if (!fs.existsSync(dossierEntree)) arreter(`entrees/${nom}/ introuvable.`);
+
+if (action === 'enregistrer') {
+  const variante = opts.variante;
+  if (!variante || variante === true) arreter('--variante <id> est obligatoire (ex. --variante a).');
+  const dossierVariante = path.join(RACINE, 'bac-a-sable', nom, String(variante).toLowerCase());
+  if (!fs.existsSync(dossierVariante)) arreter(`bac-a-sable/${nom}/${variante}/ introuvable.`);
+  const precedente = lireApprobation(nom);
+  const approbation = {
+    nom,
+    date: new Date().toISOString(),
+    commit: commitActuel(),
+    texte: opts.texte === true ? '' : (opts.texte || ''),
+    variante: { id: String(variante).toLowerCase(), ...empreintes(dossierVariante) },
+    options: opts.options && opts.options !== true ? String(opts.options).split(/[\s,]+/).filter(Boolean) : [],
+    remarques: opts.remarques === true ? '' : (opts.remarques || ''),
+    entree: empreintes(dossierEntree),
+    exceptions: precedente?.exceptions || [],
+    ...(opts.note && opts.note !== true ? { note: opts.note } : {}),
+    ...(precedente ? { remplace: { date: precedente.date, variante: precedente.variante.id, empreinte: precedente.variante.empreinte } } : {}),
+  };
+  fs.mkdirSync(path.dirname(fichierApprobation(nom)), { recursive: true });
+  fs.writeFileSync(fichierApprobation(nom), JSON.stringify(approbation, null, 2) + '\n');
+  console.log(`✓ Approbation enregistrée : approbations/${nom}.json`);
+  console.log(`  variante ${approbation.variante.id} · empreinte ${approbation.variante.empreinte.slice(0, 12)} · ${Object.keys(approbation.variante.fichiers).length} fichier(s)`);
+  console.log(`  entrée · empreinte ${approbation.entree.empreinte.slice(0, 12)} · options ${approbation.options.join(' ') || '(recommandations)'}`);
+} else if (action === 'verifier') {
+  const a = lireApprobation(nom);
+  if (!a) { console.log(`✗ ${nom} : aucune approbation (approbations/${nom}.json). La livraison est bloquée.`); process.exit(2); }
+  const problemes = [];
+  const entree = differences(a.entree.fichiers, empreintes(dossierEntree).fichiers);
+  if (entree.length) problemes.push(`les sources de entrees/${nom}/ ont changé depuis la validation :`, ...entree.map((d) => `  ${d}`));
+  const dossierVariante = path.join(RACINE, 'bac-a-sable', nom, a.variante.id);
+  if (!fs.existsSync(dossierVariante)) problemes.push(`la variante approuvée bac-a-sable/${nom}/${a.variante.id}/ a disparu`);
+  else {
+    const variante = differences(a.variante.fichiers, empreintes(dossierVariante).fichiers);
+    if (variante.length) problemes.push(`la variante ${a.variante.id} a changé après la validation (nouvelle approbation nécessaire) :`, ...variante.map((d) => `  ${d}`));
+  }
+  if (problemes.length) {
+    console.log(`✗ ${nom} : approbation invalide, la livraison est bloquée.`);
+    problemes.forEach((p) => console.log('  ' + p));
+    process.exit(2);
+  }
+  console.log(`✓ ${nom} : approbation valide (variante ${a.variante.id}, ${a.date.slice(0, 10)}${a.options.length ? `, options ${a.options.join(' ')}` : ''}${a.exceptions.length ? `, ${a.exceptions.length} écart(s) approuvé(s)` : ''}) ; sources intactes.`);
+} else if (action === 'exception') {
+  const a = lireApprobation(nom);
+  if (!a) arreter(`aucune approbation pour ${nom} : enregistrez-la d'abord.`);
+  if (!cle) arreter('usage : node outils/approbation.cjs exception <nom> <cle-observation> --raison "…"');
+  if (!opts.raison || opts.raison === true) arreter('--raison est obligatoire : quel changement l\'utilisateur a approuvé.');
+  a.exceptions = a.exceptions.filter((e) => e.observation !== cle).concat({ observation: cle, raison: opts.raison, date: new Date().toISOString() });
+  fs.writeFileSync(fichierApprobation(nom), JSON.stringify(a, null, 2) + '\n');
+  console.log(`✓ Écart approuvé enregistré pour ${nom} : « ${cle} » (${opts.raison})`);
+} else arreter(`action inconnue « ${action} » : enregistrer, verifier ou exception.`);

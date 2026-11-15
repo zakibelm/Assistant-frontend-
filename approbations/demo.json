@@ -1,0 +1,31 @@
+{
+  "nom": "demo",
+  "date": "2026-11-15T02:29:21.215Z",
+  "commit": "27c51e3",
+  "texte": "/refonte demo valide https://cfo.optigenius.pro/landing.html",
+  "variante": {
+    "id": "a",
+    "empreinte": "e3eff1c0f581e05aa6a532011f3796941b0ccf0611d1637b5e7d2dcc41a98605",
+    "fichiers": {
+      "app.js": "99aad97aa3fd4cf671fd77fc4ff6fed80cf81615d1d91ab07f7ace09f96ff3f9",
+      "index.html": "5eab0a81554e73f6348c5a0b54d087ecd629c3589fbf9055352f3d9b08f6b187",
+      "style.css": "fd3861e38450924d5c581c38fa2b2ae6ac40bceb592abc85bc179db6ecbfc4ff"
+    }
+  },
+  "options": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "remarques": "L'adresse jointe concernait une nouvelle interface (cfo-landing), pas la démo.",
+  "entree": {
+    "empreinte": "1298a3a30079fc4abfe8e6b26061c44ca723a803dfbed5c269c4edd2db5503b8",
+    "fichiers": {
+      "app.js": "99aad97aa3fd4cf671fd77fc4ff6fed80cf81615d1d91ab07f7ace09f96ff3f9",
+      "index.html": "15a9770712ec2901ca32d72918218cba9417bb28bedc77f29ed091f2f6b4734f",
+      "style.css": "198e575a3ac220bde6dd907474e6428fd8b9a28e399af840a22601d71d358cdc"
+    }
+  },
+  "exceptions": [],
+  "note": "Enregistrée a posteriori : la validation a eu lieu avant que l'outil existe. Ni la variante a ni les sources de l'entrée n'ont changé depuis e18f82b, le dernier commit antérieur à la validation (vérifié par git)."
+}

@@ -1,0 +1,6 @@
+{
+  "installation": "npm ci",
+  "build": "npm run build",
+  "dist": "dist",
+  "spa": true
+}

@@ -35,6 +35,39 @@ module.exports = {
     return obs;
   },
 
+  // États interactifs à capturer pour la relecture (outils/interactions.cjs), en mobile et en bureau.
+  etats: [
+    {
+      nom: 'formulaire-refuse',
+      async action(page) {
+        const form = page.locator('#contact-form');
+        await form.scrollIntoViewIfNeeded();
+        await form.locator('button[type="submit"], input[type="submit"]').click();
+        await page.locator('#form-status').scrollIntoViewIfNeeded();
+      },
+    },
+    {
+      nom: 'formulaire-envoye',
+      async action(page) {
+        const form = page.locator('#contact-form');
+        await form.scrollIntoViewIfNeeded();
+        await form.locator('[name="nom"]').fill('Alice');
+        await form.locator('[name="email"]').fill('alice@example.com');
+        await form.locator('[name="message"]').fill('Bonjour');
+        await form.locator('button[type="submit"], input[type="submit"]').click();
+        await page.locator('#form-status').scrollIntoViewIfNeeded();
+      },
+    },
+    {
+      nom: 'survol-formule-pro',
+      async action(page) {
+        const pro = page.locator(`[onclick="choosePlan('pro')"]`);
+        await pro.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+        await pro.hover({ force: true }); // force : l'original fait pulser la carte, jamais « stable »
+      },
+    },
+  ],
+
   // Comportements attendus, vérifiés sur l'original ET sur la refonte.
   attentes: {
     // Les deux boutons d'essai lancent l'essai gratuit (une alerte chacun).

@@ -1,0 +1,36 @@
+{
+  "nom": "demo",
+  "date": "2026-11-15T02:41:38.825Z",
+  "regressions": [
+    {
+      "description": "le champ email est renommé (le formulaire n'envoie plus « email »)",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "erreurs : scénario interrompu : locator.fill: Timeout 8000ms exceeded."
+    },
+    {
+      "description": "la formule Pro ne déclenche plus choosePlan()",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "erreurs : scénario interrompu : page.click: Timeout 8000ms exceeded."
+    },
+    {
+      "description": "les champs ne sont plus vidés après l'envoi",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "champsApresEnvoi : les trois champs doivent être vidés après envoi (obtenu [\"Alice\",\"alice@example.com\",\"Bonjour\"])"
+    },
+    {
+      "description": "un formulaire incomplet est accepté, dans l'original ET la refonte",
+      "cote": "les-deux",
+      "bloquee": true,
+      "raison": "statutIncomplet : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\""
+    },
+    {
+      "description": "un bouton d'essai gratuit disparaît",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "boutonsEssai : attendu 2, obtenu 1"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avant / après · demo</title>
+<title>Livraison demo</title>
 <style>
 :root{--fond:#f6f5f2;--surface:#fff;--texte:#1c1b19;--second:#5b5852;--filet:rgba(28,27,25,.12);--mieux:#1f6f43;--moins:#a3361b;--accent:#1c1b19}
 @media (prefers-color-scheme:dark){:root{--fond:#161615;--surface:#1f1f1d;--texte:#ecebe7;--second:#a9a69f;--filet:rgba(236,235,231,.14);--mieux:#6cc497;--moins:#f08a6c;--accent:#ecebe7}}
@@ -13,89 +13,107 @@ main{max-width:1200px;margin:0 auto;padding:32px 16px 64px}
 h1{font-size:28px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
 h2{font-size:18px;font-weight:600;margin:40px 0 12px}
 .sous{color:var(--second);margin:0 0 24px}
-[role=tablist]{display:flex;gap:4px;border-bottom:1px solid var(--filet);margin-bottom:16px}
-[role=tab]{font:inherit;background:none;border:0;border-bottom:2px solid transparent;color:var(--second);padding:8px 12px;cursor:pointer}
-[role=tab][aria-selected=true]{color:var(--texte);border-bottom-color:var(--accent)}
-[role=tab]:focus-visible,input[type=range]:focus-visible+.poignee{outline:2px solid var(--accent);outline-offset:2px}
-.dims,.note{color:var(--second);font-size:14px;margin:0 0 12px}
+.verdict{font-size:20px;font-weight:600;margin:0 0 12px}
+.barre{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.barre button{font:inherit;font-size:14px;background:none;border:1px solid var(--filet);color:var(--second);padding:4px 12px;cursor:pointer}
+.barre button[aria-pressed=true]{color:var(--texte);border-color:var(--accent)}
+button:focus-visible,input[type=range]:focus-visible+.poignee{outline:2px solid var(--accent);outline-offset:2px}
+.dims,.note,.petit{color:var(--second);font-size:14px;margin:0 0 8px}
 .curseur,.seule{position:relative;width:min(100%,var(--largeur));margin:0 auto;border:1px solid var(--filet);background:var(--surface);overflow:hidden;--pos:50%}
 .curseur img,.seule img{display:block;width:100%;height:auto}
 .curseur .avant{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .curseur input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .poignee{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--accent);pointer-events:none}
-.etiquette{position:absolute;top:12px;background:var(--surface);color:var(--texte);border:1px solid var(--filet);font-size:13px;padding:2px 8px;pointer-events:none}
+.etiquette{position:absolute;top:12px;background:var(--surface);border:1px solid var(--filet);font-size:13px;padding:2px 8px;pointer-events:none}
 .etiquette.g{left:12px}.etiquette.d{right:12px}
+.defile{overflow-x:auto}
 table{border-collapse:collapse;width:100%;max-width:640px;background:var(--surface);border:1px solid var(--filet)}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--filet);font-variant-numeric:tabular-nums}
 thead th{font-size:13px;color:var(--second);font-weight:500}
 tbody th{font-weight:400}
 .mieux{color:var(--mieux)}.moins{color:var(--moins)}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0;background:var(--surface);border:1px solid var(--filet);padding:16px;max-width:640px}
-dt{color:var(--second)}dd{margin:0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0;background:var(--surface);border:1px solid var(--filet);padding:16px;max-width:860px}
+dt{color:var(--second)}dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media (max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+.liste{margin:0;padding-left:20px;max-width:860px}
+.etats{display:grid;gap:24px}
+.etat{margin:0;background:var(--surface);border:1px solid var(--filet);padding:16px}
+.etat figcaption{font-weight:600;margin-bottom:8px;text-transform:none}
+.paire{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.paire img{display:block;max-width:100%;max-height:640px;border:1px solid var(--filet);margin-bottom:8px}
 code{font-size:14px}
 </style>
 </head>
 <body>
 <main>
-<h1>demo : avant / après</h1>
-<p class="sous">Faites glisser le curseur sur l'image. Page générée le 15/11/2026 02:09:02.</p>
-<div role="tablist" aria-label="Taille d'écran"><button role="tab" id="o-mobile" aria-controls="p-mobile" aria-selected="false">Mobile</button><button role="tab" id="o-tablette" aria-controls="p-tablette" aria-selected="false">Tablette</button><button role="tab" id="o-bureau" aria-controls="p-bureau" aria-selected="true">Bureau</button></div>
-<section class="panneau" id="p-mobile" role="tabpanel" aria-labelledby="o-mobile" hidden>
-    <p class="dims">390 × 844</p><div class="curseur" style="--largeur:390px">
-      <img src="apres-mobile.png" alt="Après, mobile">
-      <div class="avant"><img src="avant-mobile.png" alt="Avant, mobile"></div>
-      <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Position du curseur avant/après, mobile">
-      <span class="poignee" aria-hidden="true"></span>
-    </div></section>
-<section class="panneau" id="p-tablette" role="tabpanel" aria-labelledby="o-tablette" hidden>
-    <p class="dims">820 × 1180</p><div class="curseur" style="--largeur:820px">
-      <img src="apres-tablette.png" alt="Après, tablette">
-      <div class="avant"><img src="avant-tablette.png" alt="Avant, tablette"></div>
-      <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Position du curseur avant/après, tablette">
-      <span class="poignee" aria-hidden="true"></span>
-    </div></section>
-<section class="panneau" id="p-bureau" role="tabpanel" aria-labelledby="o-bureau">
-    <p class="dims">1440 × 900</p><div class="curseur" style="--largeur:1440px">
-      <img src="apres-bureau.png" alt="Après, bureau">
-      <div class="avant"><img src="avant-bureau.png" alt="Avant, bureau"></div>
-      <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Position du curseur avant/après, bureau">
-      <span class="poignee" aria-hidden="true"></span>
-    </div></section>
+<h1>demo : livraison</h1>
+<p class="sous">Page générée le 15/11/2026 02:43:14 par <code>outils/comparaison.cjs</code>.</p>
+
+<h2>Décision</h2>
+<p class="verdict mieux">Livrable</p><dl><dt>Variante approuvée</dt><dd><strong>A</strong> le 2026-11-15 · options 1A 2A 3A · empreinte <code>e3eff1c0f581</code></dd><dt>Validation (mot pour mot)</dt><dd><code>/refonte demo valide https://cfo.optigenius.pro/landing.html</code></dd><dt>Note</dt><dd>Enregistrée a posteriori : la validation a eu lieu avant que l'outil existe. Ni la variante a ni les sources de l'entrée n'ont changé depuis e18f82b, le dernier commit antérieur à la validation (vérifié par git).</dd><dt>Relecture indépendante</dt><dd class="mieux">« ship » après 2 tour(s)</dd><dt>Contrôles</dt><dd><span class="mieux">✓ logique</span> · <span class="mieux">✓ approbation</span> · <span class="mieux">✓ regressions</span> · <span class="mieux">✓ captures</span> · <span class="mieux">✓ interactions</span> · <span class="mieux">✓ lighthouse</span> · <span class="mieux">✓ seuils</span> · <span class="mieux">✓ decision</span><br><span class="note">commit 27c51e3, 2026-11-15 02:43</span></dd></dl>
+
+<h2>Avant / après</h2>
+
+<div class="barre" role="group" aria-label="Taille d'écran"><button class="t" data-taille="mobile" aria-pressed="false">Mobile</button><button class="t" data-taille="tablette" aria-pressed="false">Tablette</button><button class="t" data-taille="bureau" aria-pressed="true">Bureau</button></div>
+<section class="panneau" data-route="0" data-taille="mobile" hidden><p class="dims">/ · 390 × 844</p><div class="curseur" style="--largeur:390px">
+        <img src="apres-mobile.png" alt="Après, /, mobile" loading="lazy">
+        <div class="avant"><img src="avant-mobile.png" alt="Avant, /, mobile" loading="lazy"></div>
+        <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Curseur avant/après, /, mobile">
+        <span class="poignee" aria-hidden="true"></span></div></section>
+<section class="panneau" data-route="0" data-taille="tablette" hidden><p class="dims">/ · 820 × 1180</p><div class="curseur" style="--largeur:820px">
+        <img src="apres-tablette.png" alt="Après, /, tablette" loading="lazy">
+        <div class="avant"><img src="avant-tablette.png" alt="Avant, /, tablette" loading="lazy"></div>
+        <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Curseur avant/après, /, tablette">
+        <span class="poignee" aria-hidden="true"></span></div></section>
+<section class="panneau" data-route="0" data-taille="bureau" hidden><p class="dims">/ · 1440 × 900</p><div class="curseur" style="--largeur:1440px">
+        <img src="apres-bureau.png" alt="Après, /, bureau" loading="lazy">
+        <div class="avant"><img src="avant-bureau.png" alt="Avant, /, bureau" loading="lazy"></div>
+        <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Curseur avant/après, /, bureau">
+        <span class="poignee" aria-hidden="true"></span></div></section>
+
+<h2>États interactifs</h2>
+<div class="etats"><figure class="etat"><figcaption>formulaire refuse</figcaption>
+    <div class="paire"><div><p class="petit">Avant · mobile</p><img src="interactions/avant-formulaire-refuse-mobile.png" alt="Avant, formulaire-refuse" loading="lazy"></div>
+    <div><p class="petit">Après · mobile</p><img src="interactions/apres-formulaire-refuse-mobile.png" alt="Après, formulaire-refuse" loading="lazy"></div></div></figure><figure class="etat"><figcaption>formulaire envoye</figcaption>
+    <div class="paire"><div><p class="petit">Avant · mobile</p><img src="interactions/avant-formulaire-envoye-mobile.png" alt="Avant, formulaire-envoye" loading="lazy"></div>
+    <div><p class="petit">Après · mobile</p><img src="interactions/apres-formulaire-envoye-mobile.png" alt="Après, formulaire-envoye" loading="lazy"></div></div></figure><figure class="etat"><figcaption>survol formule pro</figcaption>
+    <div class="paire"><div><p class="petit">Avant · mobile</p><img src="interactions/avant-survol-formule-pro-mobile.png" alt="Avant, survol-formule-pro" loading="lazy"></div>
+    <div><p class="petit">Après · mobile</p><img src="interactions/apres-survol-formule-pro-mobile.png" alt="Après, survol-formule-pro" loading="lazy"></div></div></figure><figure class="etat"><figcaption>Focus clavier (3 premiers arrêts au Tab)</figcaption><div class="paire">
+      <div><p class="petit">Avant</p><img src="interactions/avant-focus-1.png" alt="Avant, focus 1" loading="lazy"><img src="interactions/avant-focus-2.png" alt="Avant, focus 2" loading="lazy"><img src="interactions/avant-focus-3.png" alt="Avant, focus 3" loading="lazy"></div>
+      <div><p class="petit">Après</p><img src="interactions/apres-focus-1.png" alt="Après, focus 1" loading="lazy"><img src="interactions/apres-focus-2.png" alt="Après, focus 2" loading="lazy"><img src="interactions/apres-focus-3.png" alt="Après, focus 3" loading="lazy"></div></div></figure></div>
+
 <h2>Notes Lighthouse</h2>
-<table><thead><tr><th scope="col">Note</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Écart</th></tr></thead><tbody><tr><th scope="row">Mobile · Performance</th><td>100</td><td>100</td><td class="">0</td></tr><tr><th scope="row">Mobile · Accessibilité</th><td>83</td><td>100</td><td class="mieux">+17</td></tr><tr><th scope="row">Mobile · Bonnes pratiques</th><td>96</td><td>100</td><td class="mieux">+4</td></tr><tr><th scope="row">Mobile · SEO</th><td>90</td><td>100</td><td class="mieux">+10</td></tr><tr><th scope="row">Bureau · Performance</th><td>100</td><td>100</td><td class="">0</td></tr><tr><th scope="row">Bureau · Accessibilité</th><td>91</td><td>100</td><td class="mieux">+9</td></tr><tr><th scope="row">Bureau · Bonnes pratiques</th><td>96</td><td>100</td><td class="mieux">+4</td></tr><tr><th scope="row">Bureau · SEO</th><td>90</td><td>100</td><td class="mieux">+10</td></tr></tbody></table>
+<div class="defile"><table><thead><tr><th scope="col">Note</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Écart</th></tr></thead><tbody><tr><th scope="row">Mobile · Performance</th><td>100</td><td>100</td><td class="">0</td></tr><tr><th scope="row">Mobile · Accessibilité</th><td>83</td><td>100</td><td class="mieux">+17</td></tr><tr><th scope="row">Mobile · Bonnes pratiques</th><td>96</td><td>100</td><td class="mieux">+4</td></tr><tr><th scope="row">Mobile · SEO</th><td>90</td><td>100</td><td class="mieux">+10</td></tr><tr><th scope="row">Bureau · Performance</th><td>100</td><td>100</td><td class="">0</td></tr><tr><th scope="row">Bureau · Accessibilité</th><td>91</td><td>100</td><td class="mieux">+9</td></tr><tr><th scope="row">Bureau · Bonnes pratiques</th><td>96</td><td>100</td><td class="mieux">+4</td></tr><tr><th scope="row">Bureau · SEO</th><td>90</td><td>100</td><td class="mieux">+10</td></tr></tbody></table></div>
+
 <h2>Contrôles</h2>
 <dl>
-<dt>Avant</dt><dd>Mobile : <span class="moins">débordement (488 px)</span><br>Tablette : <span class="mieux">propre</span><br>Bureau : <span class="mieux">propre</span></dd>
-<dt>Après</dt><dd>Mobile : <span class="mieux">propre</span><br>Tablette : <span class="mieux">propre</span><br>Bureau : <span class="mieux">propre</span></dd>
-<dt>Logique métier</dt><dd><span class="mieux">Identique avant et après</span></dd>
+<dt>Pages avant</dt><dd><span class="moins">Mobile : débordement (488 px)</span></dd>
+<dt>Pages après</dt><dd><span class="mieux">1 page(s) × 3 tailles : propre</span></dd>
+<dt>Interactions avant</dt><dd><span class="mieux">Clavier : 13 arrêt(s), 0 sans focus visible</span><br><span class="mieux">Zoom 200 % : sans débordement</span><br><span class="moins">Zoom 400 % : débordement (453 px)</span><br><span class="moins">Mouvement réduit : 1 animation(s) ou vidéo(s) qui continuent</span></dd>
+<dt>Interactions après</dt><dd><span class="mieux">Clavier : 15 arrêt(s), 0 sans focus visible</span><br><span class="mieux">Zoom 200 % : sans débordement</span><br><span class="mieux">Zoom 400 % : sans débordement</span><br><span class="mieux">Mouvement réduit : respecté</span></dd>
+<dt>Logique métier</dt><dd><span class="mieux">Identique avant et après, 7 attente(s) respectée(s)</span></dd>
 </dl>
+
+<h2>Preuve : les régressions volontaires sont bloquées</h2>
+<ul class="liste"><li class="mieux">✓ bloquée · le champ email est renommé (le formulaire n'envoie plus « email »)</li><li class="mieux">✓ bloquée · la formule Pro ne déclenche plus choosePlan()</li><li class="mieux">✓ bloquée · les champs ne sont plus vidés après l'envoi</li><li class="mieux">✓ bloquée · un formulaire incomplet est accepté, dans l'original ET la refonte <span class="note">(injectée dans l'original ET la refonte)</span></li><li class="mieux">✓ bloquée · un bouton d'essai gratuit disparaît</li></ul>
 </main>
 <script>
 document.querySelectorAll('.curseur').forEach(function (c) {
   var r = c.querySelector('input');
   r.addEventListener('input', function () { c.style.setProperty('--pos', r.value + '%'); });
 });
-var onglets = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
-onglets.forEach(function (o, i) {
-  o.addEventListener('click', function () { choisir(o); });
-  o.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    var n = onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length];
-    choisir(n); n.focus();
-  });
-});
-function choisir(o) {
-  onglets.forEach(function (x) {
-    var actif = x === o;
-    x.setAttribute('aria-selected', actif);
-    x.tabIndex = actif ? 0 : -1;
-    document.getElementById(x.getAttribute('aria-controls')).hidden = !actif;
-  });
+var route = '0', taille = 'bureau';
+function rendre() {
+  document.querySelectorAll('.panneau').forEach(function (p) { p.hidden = !(p.dataset.route === route && p.dataset.taille === taille); });
+  document.querySelectorAll('.barre .r').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.route === route); });
+  document.querySelectorAll('.barre .t').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.taille === taille); });
 }
-choisir(document.querySelector('[aria-selected=true]'));
+document.querySelectorAll('.barre .r').forEach(function (b) { b.addEventListener('click', function () { route = b.dataset.route; rendre(); }); });
+document.querySelectorAll('.barre .t').forEach(function (b) { b.addEventListener('click', function () { taille = b.dataset.taille; rendre(); }); });
+rendre();
 </script>
 </body>
 </html>
