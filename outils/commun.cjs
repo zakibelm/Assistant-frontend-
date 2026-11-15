@@ -93,7 +93,7 @@ async function capturerTailles(navigateur, url, dossier, prefixe) {
     page.on('pageerror', (e) => console_.push(`exception : ${e.message}`));
     page.on('requestfailed', (r) => console_.push(`requête échouée : ${r.url()}`));
     await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(1500); // laisse finir les animations d'entrée
+    await page.waitForTimeout(3000); // laisse finir les animations d'entrée (une entrée dure rarement plus de 2,5 s)
     const mesure = await page.evaluate(() => ({
       largeurContenu: document.documentElement.scrollWidth,
       largeurEcran: document.documentElement.clientWidth,
