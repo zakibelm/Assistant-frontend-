@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T00:00:00Z",
+  "title": "Design System: Assistant Projet",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Gris matin",
+        "canonical": "oklch(95.7% 0.005 248)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#242527",
+          "#404244",
+          "#5F6164",
+          "#808385",
+          "#A3A5A7",
+          "#C7C9CB",
+          "#EDEFF0"
+        ],
+        "dark": "#0E141B",
+        "cssVar": "--bg"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Blanc poste",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ],
+        "dark": "#161E27",
+        "cssVar": "--surface"
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Gris creusé",
+        "canonical": "oklch(93.2% 0.009 248)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#232528",
+          "#3F4245",
+          "#5E6266",
+          "#7F8387",
+          "#A2A5A9",
+          "#C6C9CC",
+          "#ECEFF1"
+        ],
+        "dark": "#1D2732",
+        "cssVar": "--sunken"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Filet",
+        "canonical": "oklch(88.5% 0.012 248)",
+        "tonalRamp": [
+          "#090B0D",
+          "#222529",
+          "#3E4347",
+          "#5C6267",
+          "#7D8389",
+          "#A1A6AB",
+          "#C5CACE",
+          "#EBEFF2"
+        ],
+        "dark": "#2A3644",
+        "cssVar": "--line"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Filet appuyé",
+        "canonical": "oklch(78.1% 0.020 248)",
+        "tonalRamp": [
+          "#080C0F",
+          "#20262B",
+          "#3C434A",
+          "#59626B",
+          "#7A848D",
+          "#9EA6AE",
+          "#C3CAD1",
+          "#EAEFF5"
+        ],
+        "dark": "#3D4B5B",
+        "cssVar": "--line-strong"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "oklch(21.5% 0.023 254)",
+        "tonalRamp": [
+          "#080B10",
+          "#20262C",
+          "#3C434C",
+          "#59626D",
+          "#7A838F",
+          "#9EA6B0",
+          "#C3CAD3",
+          "#EAEFF6"
+        ],
+        "dark": "#E6EBF0",
+        "cssVar": "--ink"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Encre seconde",
+        "canonical": "oklch(46.6% 0.031 254)",
+        "tonalRamp": [
+          "#070C11",
+          "#1F262E",
+          "#39434F",
+          "#566271",
+          "#778493",
+          "#9BA6B4",
+          "#C1CAD6",
+          "#E8EFF8"
+        ],
+        "dark": "#9AA8B7",
+        "cssVar": "--muted"
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Vert canard",
+        "canonical": "oklch(48.8% 0.081 193)",
+        "tonalRamp": [
+          "#00100F",
+          "#002C2C",
+          "#064C4B",
+          "#1E6F6D",
+          "#45918E",
+          "#76B2AF",
+          "#A4D4D2",
+          "#D3F7F5"
+        ],
+        "dark": "#5CC4BF",
+        "cssVar": "--accent"
+      },
+      "primary-press": {
+        "role": "primary",
+        "displayName": "Vert canard appuyé",
+        "canonical": "oklch(42.2% 0.069 196)",
+        "tonalRamp": [
+          "#000F10",
+          "#032B2C",
+          "#184B4B",
+          "#2E6D6D",
+          "#518E8F",
+          "#7DB0B0",
+          "#AAD2D2",
+          "#D7F6F6"
+        ],
+        "dark": "#7FD3CF",
+        "cssVar": "--accent-press"
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "Vert canard voilé",
+        "canonical": "oklch(93.3% 0.018 193)",
+        "tonalRamp": [
+          "#070C0C",
+          "#1F2726",
+          "#3A4444",
+          "#576464",
+          "#778685",
+          "#9CA8A7",
+          "#C1CCCB",
+          "#E8F0F0"
+        ],
+        "dark": "#16383A",
+        "cssVar": "--accent-soft"
+      },
+      "status-todo": {
+        "role": "status",
+        "displayName": "À faire",
+        "canonical": "oklch(52.2% 0.029 252)",
+        "tonalRamp": [
+          "#070C11",
+          "#1F262E",
+          "#3A434E",
+          "#576270",
+          "#778492",
+          "#9BA6B3",
+          "#C1CAD5",
+          "#E8EFF7"
+        ],
+        "dark": "#A9B4C2",
+        "cssVar": "--st-todo"
+      },
+      "status-doing": {
+        "role": "status",
+        "displayName": "En cours / surcharge",
+        "canonical": "oklch(50.8% 0.108 73)",
+        "tonalRamp": [
+          "#170700",
+          "#381E00",
+          "#5C3A00",
+          "#83570D",
+          "#A67837",
+          "#C59D69",
+          "#E4C399",
+          "#FFEACA"
+        ],
+        "dark": "#E5AD52",
+        "cssVar": "--st-doing"
+      },
+      "status-block": {
+        "role": "status",
+        "displayName": "Bloqué / en retard",
+        "canonical": "oklch(50.1% 0.178 29)",
+        "tonalRamp": [
+          "#240000",
+          "#4E0000",
+          "#7B140F",
+          "#AB2C23",
+          "#D35245",
+          "#EF8172",
+          "#FFADA0",
+          "#FFDACF"
+        ],
+        "dark": "#F2958B",
+        "cssVar": "--st-block"
+      },
+      "status-done": {
+        "role": "status",
+        "displayName": "Réglé / terminé",
+        "canonical": "oklch(47.8% 0.104 156)",
+        "tonalRamp": [
+          "#001104",
+          "#002E17",
+          "#134E30",
+          "#29714A",
+          "#4D946A",
+          "#7BB490",
+          "#A8D6B8",
+          "#D5F9E1"
+        ],
+        "dark": "#6BC795",
+        "cssVar": "--st-done"
+      },
+      "soft-doing": {
+        "role": "status",
+        "displayName": "Fond voilé en cours",
+        "canonical": "oklch(94.3% 0.030 84)",
+        "tonalRamp": [
+          "#0E0B05",
+          "#29241B",
+          "#484134",
+          "#69604F",
+          "#8A8170",
+          "#ACA495",
+          "#CFC8BC",
+          "#F3EEE4"
+        ],
+        "dark": "#3A2C12",
+        "cssVar": "--soft-doing"
+      },
+      "soft-block": {
+        "role": "status",
+        "displayName": "Fond voilé bloqué",
+        "canonical": "oklch(93.2% 0.023 24)",
+        "tonalRamp": [
+          "#0F0909",
+          "#2C2222",
+          "#4B3E3D",
+          "#6D5D5B",
+          "#8F7E7C",
+          "#B0A19F",
+          "#D2C6C4",
+          "#F6ECEB"
+        ],
+        "dark": "#3D1F1C",
+        "cssVar": "--soft-block"
+      },
+      "soft-done": {
+        "role": "status",
+        "displayName": "Fond voilé réglé",
+        "canonical": "oklch(93.6% 0.023 162)",
+        "tonalRamp": [
+          "#070D0A",
+          "#1F2723",
+          "#3A453F",
+          "#57655D",
+          "#78877E",
+          "#9CA9A1",
+          "#C1CCC6",
+          "#E8F1EC"
+        ],
+        "dark": "#173326",
+        "cssVar": "--soft-done"
+      },
+      "severity-low": {
+        "role": "status",
+        "displayName": "Sévérité faible",
+        "canonical": "oklch(61.8% 0.027 252)",
+        "tonalRamp": [
+          "#070C10",
+          "#1F262D",
+          "#3A434D",
+          "#576270",
+          "#788491",
+          "#9CA6B2",
+          "#C1CAD4",
+          "#E9EFF7"
+        ],
+        "dark": "#7D8B9A",
+        "cssVar": "--sev1"
+      },
+      "spot": {
+        "role": "attention",
+        "displayName": "Ambre de repère",
+        "canonical": "oklch(68.0% 0.141 76)",
+        "tonalRamp": [
+          "#1A0500",
+          "#3C1C00",
+          "#623700",
+          "#8A5400",
+          "#AE7500",
+          "#CC9B51",
+          "#EAC288",
+          "#FFE9BE"
+        ],
+        "dark": "#E5AD52",
+        "cssVar": "--spot"
+      },
+      "spot-soft": {
+        "role": "attention",
+        "displayName": "Ambre voilé",
+        "canonical": "oklch(95.2% 0.051 93)",
+        "tonalRamp": [
+          "#0F0B02",
+          "#2A2513",
+          "#494229",
+          "#6B6142",
+          "#8C8262",
+          "#AEA589",
+          "#D0C9B2",
+          "#F4EEDD"
+        ],
+        "dark": "#3A2C12",
+        "cssVar": "--spot-soft"
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "Texte sur vert canard",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ],
+        "dark": "#04201F",
+        "cssVar": "--accent-ink"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Un seul par écran : salutation, nom du projet, titre de page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titres de section et de panneau, nom de l'assistant."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titre d'une carte de décision, d'un groupe, d'une leçon."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant, 14 px (15 px sur téléphone)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Métadonnées, badges, en-têtes de tableau ; casse normale."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Chiffres, dates, compteur du jour et identifiants de modèle uniquement."
+      }
+    },
+    "shadows": [
+      {
+        "name": "zone",
+        "value": "0 1px 2px rgb(18 26 36 / .06), 0 8px 24px -12px rgb(18 26 36 / .18)",
+        "dark": "0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -14px rgb(0 0 0 / .6)",
+        "purpose": "Zones collées ou ouvertes par-dessus : assistant, panneau de note, boîte de brief, toast."
+      },
+      {
+        "name": "tour",
+        "value": "0 12px 32px -12px rgb(0 0 0 / .45)",
+        "purpose": "Boîte de visite guidée."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ui",
+        "value": "cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Transitions CSS d'état (échelle à l'appui 0,14 s ; couleurs 0,16 s)."
+      },
+      {
+        "name": "press",
+        "value": "scale .96, 60 ms",
+        "purpose": "Réponse immédiate à l'appui (propriété scale)."
+      },
+      {
+        "name": "ease-enter",
+        "value": "power3.out (GSAP)",
+        "purpose": "Entrées d'écran et de contenu ; révélation au défilement 0,5 s, y 16 px, décalage 60 ms."
+      },
+      {
+        "name": "flip-reflow",
+        "value": "Flip.from, 0.4s, power3.inOut, stagger 0.015",
+        "purpose": "Réarrangement des cartes après une décision."
+      },
+      {
+        "name": "fold",
+        "value": "scaleY 0.4s power3.inOut + contenu 0.24s power3.out stagger 0.04",
+        "purpose": "La carte réglée se replie en « ✓ Réglé »."
+      },
+      {
+        "name": "check",
+        "value": "0.42s back.out(2.4), scale .3 et rotation -20° vers 1 et 0",
+        "purpose": "La coche de « Réglé » se pose."
+      },
+      {
+        "name": "spot",
+        "value": "1.4s, opacité seulement",
+        "purpose": "Surlignage ambre voilé de ce qui vient de changer."
+      },
+      {
+        "name": "reduced",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Animations et transitions ramenées à 0,01 ms, surlignages coupés, défilement instantané."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1099px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "narrow",
+        "value": "360px"
+      }
+    ],
+    "layout": {
+      "rail": "236px",
+      "assistant": "344px",
+      "tap": "40px (44px au tactile et sous 760px)",
+      "pagePadding": "24px / 20px / 16px"
+    }
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale d'une carte ou d'un formulaire ; une seule par carte.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Je m'en occupe</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border-radius:8px;font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:scale .14s cubic-bezier(.2,.7,.2,1),background-color .16s,border-color .16s,color .16s}.ds-btn:active{scale:.96;transition-duration:.06s}.ds-btn:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}.ds-btn-primary{background:var(--accent,#0B6E6C);border:1px solid var(--accent,#0B6E6C);color:var(--accent-ink,#FFFFFF)}.ds-btn-primary:hover{background:var(--accent-press,#09595A);border-color:var(--accent-press,#09595A)}"
+    },
+    {
+      "name": "Bouton secondaire",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Actions de second rang (nouvelle date, réassigner, relancer).",
+      "html": "<button class=\"ds-btn-secondary\">Nouvelle date</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line-strong,#AEB9C4);background:var(--surface,#FFFFFF);color:var(--ink,#121A24);font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:scale .14s cubic-bezier(.2,.7,.2,1),border-color .16s,color .16s}.ds-btn-secondary:hover{border-color:var(--accent,#0B6E6C);color:var(--accent,#0B6E6C)}.ds-btn-secondary:active{scale:.96}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}"
+    },
+    {
+      "name": "Bouton discret",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Action tertiaire (Annuler, Plus tard).",
+      "html": "<button class=\"ds-btn-ghost\">Annuler</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted,#4E5B6B);font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .16s,color .16s}.ds-btn-ghost:hover{background:var(--sunken,#E4E9EE);color:var(--ink,#121A24)}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}"
+    },
+    {
+      "name": "Champ de question",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Champ creusé dans la surface, 16 px pour éviter le zoom sur téléphone.",
+      "html": "<input class=\"ds-input\" placeholder=\"Demander à l'assistant…\">",
+      "css": ".ds-input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line-strong,#AEB9C4);border-radius:8px;background:var(--bg,#EEF1F4);color:var(--ink,#121A24);caret-color:var(--accent,#0B6E6C);font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:16px}.ds-input::placeholder{color:var(--muted,#4E5B6B);opacity:1}.ds-input:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}"
+    },
+    {
+      "name": "Rubrique du rail",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Rubrique du rail des projets ; la courante sur fond vert canard voilé.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-i\" aria-current=\"page\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h16M4 6h16M4 18h10\"/></svg>Aujourd'hui</button><button class=\"ds-nav-i\"><span class=\"ds-dot\"></span>Migration CRM</button></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:2px;width:236px}.ds-nav-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;min-height:40px;padding:8px 12px;border-radius:8px;color:var(--muted,#4E5B6B);font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-weight:500;font-size:14px;cursor:pointer;transition:background-color .16s,color .16s}.ds-nav-i:hover{background:var(--sunken,#E4E9EE);color:var(--ink,#121A24)}.ds-nav-i[aria-current=page]{background:var(--accent-soft,#DCEDEC);color:var(--ink,#121A24);font-weight:600}.ds-nav-i[aria-current=page] .ds-ico{color:var(--accent,#0B6E6C)}.ds-nav-i:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}.ds-ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ds-dot{width:8px;height:8px;border-radius:50%;background:var(--accent,#0B6E6C);margin:0 4px}"
+    },
+    {
+      "name": "Suggestion",
+      "kind": "chip",
+      "refersTo": "chip-suggestion",
+      "description": "Question préparée proposée par l'assistant.",
+      "html": "<button class=\"ds-chip\">Qui est surchargé ?</button>",
+      "css": ".ds-chip{border:1px solid var(--line,#D3DAE1);background:var(--surface,#FFFFFF);border-radius:999px;min-height:32px;padding:4px 12px;font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:13px;color:var(--ink,#121A24);cursor:pointer;transition:border-color .16s,color .16s}.ds-chip:hover{border-color:var(--accent,#0B6E6C);color:var(--accent,#0B6E6C)}.ds-chip:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}"
+    },
+    {
+      "name": "Badge de type",
+      "kind": "chip",
+      "refersTo": "badge-kind-block",
+      "description": "État d'une décision en couple texte foncé + fond voilé.",
+      "html": "<span class=\"ds-kind ds-kind-block\">Bloqué</span> <span class=\"ds-kind ds-kind-doing\">Surcharge</span> <span class=\"ds-kind ds-kind-done\"><svg class=\"ds-ico14\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.2 4.2L19 7\"/></svg>Réglé</span>",
+      "css": ".ds-kind{display:inline-flex;align-items:center;gap:4px;font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:12px;font-weight:600;line-height:20px;padding:0 8px;border-radius:999px;background:var(--sunken,#E4E9EE);color:var(--st-todo,#5E6B7A)}.ds-kind-block{background:var(--soft-block,#F8E3E1);color:var(--st-block,#B3261E)}.ds-kind-doing{background:var(--soft-doing,#F6EBD6);color:var(--st-doing,#8A5A00)}.ds-kind-done{background:var(--soft-done,#DDEFE5);color:var(--st-done,#1A6E44)}.ds-ico14{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Carte de décision",
+      "kind": "card",
+      "refersTo": "card-decision",
+      "description": "Signature : une carte = une décision ; réglée, elle se replie en une ligne « ✓ Réglé » (GSAP Flip).",
+      "html": "<div class=\"ds-stack\"><article class=\"ds-card\"><div class=\"ds-meta\"><span class=\"ds-kind ds-kind-block\">Bloqué</span><span>Migration CRM · échéance <span class=\"ds-mono\">12/11</span></span></div><h3>Export des contacts en attente</h3><p>Karim attend l'accès à l'ancienne base depuis trois jours.</p><div class=\"ds-acts\"><button class=\"ds-b ds-bp\">Je m'en occupe</button><button class=\"ds-b\">Nouvelle date</button></div></article><article class=\"ds-card ds-done\"><span class=\"ds-kind ds-kind-ok\"><svg class=\"ds-ico14\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.2 4.2L19 7\"/></svg>Réglé</span><p class=\"ds-did\">Vous vous en occupez.</p><button class=\"ds-b ds-bg\">Annuler</button></article></div>",
+      "css": ".ds-stack{display:flex;flex-direction:column;gap:8px;font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;color:var(--ink,#121A24)}.ds-card{display:flex;flex-direction:column;gap:12px;background:var(--surface,#FFFFFF);border:1px solid var(--line,#D3DAE1);border-radius:10px;padding:12px 16px}.ds-card h3{margin:0;font-size:16px;font-weight:600;line-height:1.35}.ds-card p{margin:0;font-size:14px;color:var(--muted,#4E5B6B)}.ds-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted,#4E5B6B)}.ds-mono{font-family:'IBM Plex Mono',ui-monospace,monospace}.ds-acts{display:flex;gap:8px;flex-wrap:wrap}.ds-kind{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:20px;padding:0 8px;border-radius:999px}.ds-kind-block{background:var(--soft-block,#F8E3E1);color:var(--st-block,#B3261E)}.ds-kind-ok{background:var(--soft-done,#DDEFE5);color:var(--st-done,#1A6E44)}.ds-ico14{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}.ds-done{flex-direction:row;align-items:center;justify-content:space-between;padding-block:8px}.ds-done .ds-did{flex:1;color:var(--ink,#121A24)}.ds-b{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line-strong,#AEB9C4);background:var(--surface,#FFFFFF);color:var(--ink,#121A24);font:500 14px inherit;cursor:pointer}.ds-b:hover{border-color:var(--accent,#0B6E6C);color:var(--accent,#0B6E6C)}.ds-b:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}.ds-bp{background:var(--accent,#0B6E6C);border-color:var(--accent,#0B6E6C);color:var(--accent-ink,#FFFFFF)}.ds-bp:hover{background:var(--accent-press,#09595A);color:var(--accent-ink,#FFFFFF)}.ds-bg{border-color:transparent;background:transparent;color:var(--muted,#4E5B6B)}.ds-bg:hover{background:var(--sunken,#E4E9EE);border-color:transparent;color:var(--ink,#121A24)}"
+    },
+    {
+      "name": "Compteur du jour",
+      "kind": "custom",
+      "refersTo": "tally",
+      "description": "Décisions restantes, chiffre en Plex Mono ; vert voilé à zéro.",
+      "html": "<span class=\"ds-tally\"><span class=\"ds-n\">3</span> à décider</span> <span class=\"ds-tally ds-zero\"><span class=\"ds-n\">0</span> à décider</span>",
+      "css": ".ds-tally{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;background:var(--soft-block,#F8E3E1);color:var(--st-block,#B3261E);font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:14px;font-weight:600}.ds-zero{background:var(--soft-done,#DDEFE5);color:var(--st-done,#1A6E44)}.ds-n{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Pastille de statut",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Statut d'une tâche, plein, texte blanc ; touchée, elle fait passer au statut suivant.",
+      "html": "<button class=\"ds-pill\" style=\"background:var(--st-doing,#8A5A00)\">En cours</button> <button class=\"ds-pill\" style=\"background:var(--st-block,#B3261E)\">Bloqué</button> <button class=\"ds-pill\" style=\"background:var(--st-done,#1A6E44)\">Terminé</button>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;border:0;color:var(--on-pill,#FFFFFF);border-radius:5px;padding:0 12px;min-height:28px;font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:scale .14s cubic-bezier(.2,.7,.2,1)}.ds-pill:active{scale:.96}.ds-pill:focus-visible{outline:2px solid var(--accent,#0B6E6C);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le poste du matin",
+    "overview": "Un poste de travail que l'on ouvre en arrivant, pas une page que l'on parcourt. Trois zones restent à leur place sur ordinateur : le rail des projets à gauche, les décisions du jour au centre, l'assistant à droite. Ce qui bouge, c'est le contenu des zones, jamais leur emplacement. L'utilisateur doit savoir sans chercher où regarder, où agir et à qui demander.\n\nLe système est celui d'un outil dense et calme. Gris bleutés froids, une seule couleur d'action (le vert canard), quatre couleurs d'état réservées aux états. Le texte courant est petit (14 px) et serré, les titres sont rares et nets. Le ton visuel est précis et sans reproche : un retard se signale par une pastille et une phrase, jamais par une alarme qui envahit l'écran. Le mouvement est celui d'un outil : il explique un changement (une carte réglée qui se replie, un compteur qui descend), il ne décore pas.\n\nThème sombre automatique (`prefers-color-scheme`), avec les mêmes rôles et les mêmes contrastes AA.",
+    "keyCharacteristics": [
+      "Trois zones fixes sur ordinateur ; sur téléphone, l'ordre devient décisions, projets, assistant.",
+      "Une seule teinte d'action, le vert canard ; les états ont leurs propres couleurs, toujours en couple « fond doux + texte foncé ».",
+      "Archivo pour les titres, IBM Plex Sans pour tout le reste, IBM Plex Mono seulement pour les chiffres et les dates.",
+      "Surfaces blanches à filet fin sur un fond gris clair ; ombre réservée aux zones qui flottent.",
+      "Mouvement « outil » : GSAP Flip, transform et opacité seulement, coupé en mouvement réduit."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Color Rule",
+        "body": "Le vert canard est la seule couleur d'action. Un bouton n'est jamais rouge, ambre ou vert d'état : les couleurs d'état décrivent, elles ne commandent pas (seul « Supprimer » prend le texte rouge, sans fond).",
+        "section": "colors"
+      },
+      {
+        "name": "The Pair Rule",
+        "body": "Un état se montre en couple : texte foncé de l'état sur son fond voilé, ou pastille pleine à texte blanc. Jamais une couleur d'état seule sur un grand aplat, jamais une bande latérale colorée sur une carte.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Is Attention Rule",
+        "body": "L'ambre de repère ne sert qu'à montrer où regarder (visite guidée, élément qui vient de changer) et disparaît d'elle-même. Elle ne porte aucun état durable.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is For Numbers Rule",
+        "body": "IBM Plex Mono ne sert qu'aux chiffres, aux dates et aux identifiants techniques (modèle d'IA). Jamais pour un libellé, un titre ou une phrase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Aucune capitale ni espacement élargi sur les libellés : rubriques, badges et en-têtes restent en casse de phrase, en 12 px, et se distinguent par la couleur et la graisse.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Desk Rule",
+        "body": "Sur ordinateur, les trois zones ne bougent jamais : rail et assistant sont collés, seul le centre défile. Une nouvelle vue s'insère dans le centre, elle ne remplace pas le poste.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Card Rule",
+        "body": "Les cartes de décision, de projet et les panneaux restent plats (filet de 1 px, aucune ombre). L'ombre est réservée aux zones qui accompagnent l'utilisateur pendant le défilement ou qui s'ouvrent par-dessus.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** garder les trois zones à leur place sur ordinateur (rail de 236 px, assistant de 344 px) et ne faire défiler que le centre.",
+      "**Do** réserver le vert canard (#0B6E6C) aux actions, au focus et à la position courante, avec au plus une action principale par carte.",
+      "**Do** montrer un état en couple : texte de l'état sur son fond voilé, ou pastille pleine à texte blanc, tous en AA.",
+      "**Do** écrire chiffres et dates en IBM Plex Mono ou en chiffres tabulaires.",
+      "**Do** n'animer que transform et opacité, avec GSAP Flip pour les réarrangements, et couper toute animation sous `prefers-reduced-motion`.",
+      "**Do** donner 44 px à toute cible tactile, et 40 px au moins aux actions au clavier et à la souris.",
+      "**Do** dessiner les icônes en SVG au trait (16 px, trait de 1,75, bouts arrondis)."
+    ],
+    "donts": [
+      "**Don't** mettre de bande latérale colorée sur une carte : l'état se lit sur le badge.",
+      "**Don't** peindre une action dans une couleur d'état, ni un état dans le vert canard.",
+      "**Don't** utiliser l'ambre de repère pour un état durable.",
+      "**Don't** mettre de capitales ni d'espacement élargi sur les libellés, ni de surtitre au-dessus des titres.",
+      "**Don't** ajouter d'ombre aux cartes et aux panneaux posés dans le flux.",
+      "**Don't** employer IBM Plex Mono pour du texte ou des titres."
+    ]
+  }
+}
