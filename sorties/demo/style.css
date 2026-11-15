@@ -44,9 +44,15 @@
   --gouttiere: 16px;
   --rayon: 8px;
   --rayon-carte: 12px;
+
+  /* Mouvement */
+  --duree-etat: 150ms;
+  --courbe-dessin: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -138,7 +144,9 @@ p { margin: 0; }
   background: var(--accent);
   color: var(--sur-accent);
   cursor: pointer;
+  transition: background-color var(--duree-etat) ease, border-color var(--duree-etat) ease, color var(--duree-etat) ease;
 }
+.btn:active { transform: translateY(1px); }
 .btn:hover { background: var(--accent-fort); border-color: var(--accent-fort); }
 .btn-outline {
   background: transparent;
@@ -168,6 +176,31 @@ p { margin: 0; }
 .case path { stroke: var(--accent); stroke-width: 2.25; }
 .tache.fait rect { stroke: var(--accent); }
 .tache.fait span { color: var(--attenue); text-decoration: line-through; text-decoration-color: var(--bord-champ); }
+
+/* L'effet fort de la page : les trois coches se dessinent l'une après l'autre, une seule fois.
+   Sans préférence de mouvement réduit seulement ; sinon l'état final ci-dessus s'affiche tel quel. */
+@media (prefers-reduced-motion: no-preference) {
+  .tache.fait path {
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+    animation: coche 420ms var(--courbe-dessin) forwards;
+    animation-delay: calc(600ms + var(--i) * 550ms);
+  }
+  .tache.fait rect {
+    stroke: var(--bord-champ);
+    animation: case 200ms ease-out forwards;
+    animation-delay: calc(600ms + var(--i) * 550ms);
+  }
+  .tache.fait span {
+    color: var(--texte);
+    text-decoration-color: transparent;
+    animation: barre 300ms ease-out forwards;
+    animation-delay: calc(900ms + var(--i) * 550ms);
+  }
+}
+@keyframes coche { to { stroke-dashoffset: 0; } }
+@keyframes case { to { stroke: var(--accent); } }
+@keyframes barre { to { color: var(--attenue); text-decoration-color: var(--bord-champ); } }
 
 /* Sections */
 h2 { font-size: var(--t-h2); letter-spacing: -0.015em; margin-bottom: var(--e-8); }
@@ -232,4 +265,10 @@ form .btn { justify-self: start; margin-top: var(--e-5); }
 @media (min-width: 1024px) {
   .hero-grille { grid-template-columns: 1.15fr 1fr; gap: var(--e-16); }
   .apercu { justify-self: end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:active { transform: none; }
 }
