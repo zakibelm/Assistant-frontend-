@@ -1,0 +1,28 @@
+/* Variante A · Registre de nuit : graphite chaud, vert de marque rare, Geist + Geist Mono */
+:root{
+  --fond:#111210;--fond-2:#0c0d0b;--surface:#171815;--releve:#1f201c;
+  --filet:rgba(236,234,226,.09);--filet-fort:rgba(236,234,226,.17);
+  --texte:#eceae2;--texte-2:#ada99d;--texte-3:#8c887c;
+  --accent:#2ebd78;--accent-texte:#3cc67f;--focus:#3cc67f;
+  --bouton-fond:#eceae2;--bouton-texte:#111210;--bouton-survol:#ffffff;
+  --nav-fond:rgba(17,18,16,.94);
+  --police-texte:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --police-titre:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --police-chiffres:"Geist Mono",ui-monospace,monospace;
+  --graisse-titre:500;
+  --courbe:cubic-bezier(.22,1,.36,1);
+  /* alias lus par les styles en ligne du SVG */
+  --bg:var(--fond);--ink:var(--texte);--ink-2:var(--texte-2);--ink-3:var(--texte-3);
+  color-scheme:dark;
+}
+/* Hero : vidéo à droite, fondue dans le fond ; texte sur l'espace calme à gauche */
+.hero-video{position:absolute;top:64px;right:0;width:64%;height:calc(100% - 64px);z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.hero-video-overlay{position:absolute;inset:auto 0 0 0;height:160px;z-index:1;background:linear-gradient(0deg,var(--fond),transparent)}
+.hero-texte{max-width:560px}
+@media (max-width:980px){
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .hero-inner{order:1;padding-top:48px;padding-bottom:32px}
+  .hero-video{order:2;position:relative;top:auto;width:100%;height:auto;aspect-ratio:16/9;-webkit-mask-image:none;mask-image:none}
+  .hero-video-overlay{display:none}
+}
