@@ -26,6 +26,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ```
 .
 ├── CLAUDE.md              ce fichier
+├── VEILLE.md              dépôts GitHub repérés, mis de côté pour plus tard
 ├── LICENCES.md            licence et provenance de chaque skill
 ├── .mcp.json              serveur MCP chrome-devtools (contrôle visuel)
 ├── package.json           scripts npm des outils (npm run captures | lighthouse | logique | apercu | serveur | comparaison)
