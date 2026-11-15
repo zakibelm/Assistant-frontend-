@@ -30,6 +30,7 @@
   --trait: #dcdfdc;       /* filets décoratifs */
   --bord-champ: #80878a;  /* bords des champs et boutons secondaires (3:1) */
   --sur-accent: #ffffff;
+  --selection: #f2d3c4;   /* brique éclaircie, pour la sélection de texte */
 
 /* ---------- Typographie ---------- */
   --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -65,12 +66,12 @@
 
   /* Mouvement */
   --duree-etat: 150ms;
-  --courbe-dessin: cubic-bezier(0.65, 0, 0.35, 1);
+  --courbe-dessin: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; accent-color: var(--accent); }
 
 body {
   margin: 0;
@@ -88,8 +89,9 @@ p { margin: 0; }
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
+
+::selection { background: var(--selection); color: var(--texte); }
 
 .conteneur {
   width: 100%;
@@ -232,7 +234,7 @@ h3 { font-size: var(--t-h3); }
   background: var(--surface);
   border: 1px solid var(--trait);
 }
-.card p { margin-top: var(--e-2); color: var(--secondaire); }
+.card p { margin-top: var(--e-2); color: var(--secondaire); text-wrap: pretty; }
 .cards-features .card { padding: var(--e-4) 0 0; border-radius: 0; background: transparent; border: 0; border-top: 2px solid var(--texte); }
 .cards-prix .card { display: flex; flex-direction: column; }
 .cards-prix .btn { align-self: flex-start; margin-top: var(--e-6); }
@@ -245,7 +247,7 @@ h3 { font-size: var(--t-h3); }
   margin-top: var(--e-3);
 }
 .price span { font-size: var(--t-texte); font-weight: 400; color: var(--attenue); letter-spacing: 0; }
-.popular { border: 2px solid var(--accent); }
+.popular { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
 /* Contact */
 #contact-form, #form-status { max-width: 560px; }
@@ -261,6 +263,7 @@ input, textarea {
   border: 1px solid var(--bord-champ);
   background: var(--surface);
   color: var(--texte);
+  caret-color: var(--accent);
 }
 input::placeholder, textarea::placeholder { color: var(--attenue); }
 input:focus-visible, textarea:focus-visible { outline-offset: 1px; border-color: var(--accent); }
