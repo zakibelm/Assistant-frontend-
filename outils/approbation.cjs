@@ -5,6 +5,13 @@
 //        [--remarques "…"] [--texte "validation mot pour mot"] [--note "…"]
 //   node outils/approbation.cjs verifier <nom>
 //   node outils/approbation.cjs exception <nom> <cle-observation> --raison "…"
+//   node outils/approbation.cjs direction <nom> --choix 1 [--options "1A 2B"] [--remarques "…"] [--texte "…"]
+//   node outils/approbation.cjs verifier-direction <nom>
+//
+// « direction » (point de validation 1, AVANT tout code de variante) écrit approbations/<nom>-direction.json :
+// la direction choisie (copie complète), le tour, l'empreinte de bac-a-sable/<nom>/directions.json, les options,
+// les ajustements demandés et le texte exact. « verifier-direction » BLOQUE (code 2) si aucune direction n'est
+// validée pour ce tour, ou si directions.json a changé depuis (il faut redemander la validation).
 //
 // « enregistrer » écrit approbations/<nom>.json : date, commit, empreinte SHA-256 de chaque fichier
 // de l'entrée (entrees/<nom>/, hors BRIEF.md) et de la variante approuvée (bac-a-sable/<nom>/<id>/),
@@ -92,4 +99,35 @@ if (action === 'enregistrer') {
   a.exceptions = a.exceptions.filter((e) => e.observation !== cle).concat({ observation: cle, raison: opts.raison, date: new Date().toISOString() });
   fs.writeFileSync(fichierApprobation(nom), JSON.stringify(a, null, 2) + '\n');
   console.log(`✓ Écart approuvé enregistré pour ${nom} : « ${cle} » (${opts.raison})`);
-} else arreter(`action inconnue « ${action} » : enregistrer, verifier ou exception.`);
+} else if (action === 'direction') {
+  const fDirections = path.join(RACINE, 'bac-a-sable', nom, 'directions.json');
+  if (!fs.existsSync(fDirections)) arreter(`bac-a-sable/${nom}/directions.json introuvable.`);
+  const d = JSON.parse(fs.readFileSync(fDirections, 'utf8'));
+  const choix = opts.choix && opts.choix !== true ? String(opts.choix) : (d.directions.find((x) => x.recommandee) || {}).id;
+  const direction = d.directions.find((x) => String(x.id) === choix);
+  if (!direction) arreter(`direction « ${choix} » introuvable dans directions.json.`);
+  const approbation = {
+    nom, tour: d.tour, date: new Date().toISOString(), commit: commitActuel(),
+    texte: opts.texte === true ? '' : (opts.texte || ''),
+    choix, recommandee: !!direction.recommandee,
+    options: opts.options && opts.options !== true ? String(opts.options).split(/[\s,]+/).filter(Boolean) : [],
+    ajustements: opts.remarques === true ? '' : (opts.remarques || ''),
+    empreinteDirections: require('crypto').createHash('sha256').update(fs.readFileSync(fDirections)).digest('hex'),
+    direction,
+  };
+  const f = path.join(RACINE, 'approbations', `${nom}-direction.json`);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, JSON.stringify(approbation, null, 2) + '\n');
+  console.log(`✓ Direction validée : approbations/${nom}-direction.json (tour ${d.tour}, direction ${choix} « ${direction.titre} »${approbation.ajustements ? `, ajustements : ${approbation.ajustements}` : ''})`);
+} else if (action === 'verifier-direction') {
+  const f = path.join(RACINE, 'approbations', `${nom}-direction.json`);
+  const fDirections = path.join(RACINE, 'bac-a-sable', nom, 'directions.json');
+  let a = null; try { a = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { /* absente */ }
+  if (!a) { console.log(`✗ ${nom} : aucune direction validée (point de validation 1). Présentez les directions et attendez la réponse.`); process.exit(2); }
+  if (!fs.existsSync(fDirections)) { console.log(`✗ ${nom} : directions.json a disparu.`); process.exit(2); }
+  const d = JSON.parse(fs.readFileSync(fDirections, 'utf8'));
+  const empreinte = require('crypto').createHash('sha256').update(fs.readFileSync(fDirections)).digest('hex');
+  if (a.tour !== d.tour) { console.log(`✗ ${nom} : la direction validée est celle du tour ${a.tour}, les directions présentées sont celles du tour ${d.tour}.`); process.exit(2); }
+  if (empreinte !== a.empreinteDirections) { console.log(`✗ ${nom} : directions.json a changé depuis la validation : redemandez-la.`); process.exit(2); }
+  console.log(`✓ ${nom} : direction ${a.choix} « ${a.direction.titre} » validée (tour ${a.tour}, ${a.date.slice(0, 10)})${a.ajustements ? ` ; ajustements : ${a.ajustements}` : ''}.`);
+} else arreter(`action inconnue « ${action} » : enregistrer, verifier, exception, direction ou verifier-direction.`);

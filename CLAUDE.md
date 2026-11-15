@@ -7,13 +7,12 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ## Mode d'emploi
 
 1. **Déposer** l'interface dans `entrees/<nom>/` et copier `modeles/BRIEF.md` dans `entrees/<nom>/BRIEF.md`, à remplir (même partiellement).
-2. **Taper `/refonte <nom>`**. L'agent `expert-frontend` mesure l'existant (captures, Lighthouse, scénario de logique), fait l'audit (5 défauts majeurs, direction visuelle) et construit un **bac à sable** : 2 variantes réelles et cliquables de la page (sa recommandation et une alternative), dans `bac-a-sable/<nom>/`. Il s'arrête là : `entrees/` et `sorties/` ne sont pas touchés.
-3. **Regarder l'aperçu** : `references/<nom>/apercu.html` (ou `npm run serveur <nom>` puis http://localhost:4173) montre l'original et les variantes côte à côte en mobile, tablette et bureau, avec la recommandation de l'agent et chaque décision à prendre, option recommandée en tête.
-4. **Répondre** :
+2. **Taper `/refonte <nom>`**. L'agent `expert-frontend` mesure l'existant (captures, Lighthouse, scénario de logique), fait la revue du code et l'audit, puis propose **2 ou 3 directions** (concept, palette avec contrastes calculés, typographie, ton, croquis de composition, idée d'animation), sans rien coder. Il s'arrête : c'est le **point de validation 1**. La page `references/<nom>/directions.html` est publiée pour être lue sur téléphone.
+3. **Choisir la direction** : `/refonte <nom> direction` (la recommandée), `/refonte <nom> direction 2`, ou avec vos ajustements (« direction 1, mais un accent vert »). Le choix est enregistré dans `approbations/<nom>-direction.json`.
+4. **Les deux variantes** sont alors construites dans cette direction : deux expériences distinctes (composition, hiérarchie, preuve, premier geste), vivantes (skill `motion-site`), publiées en pages interactives. L'agent s'arrête : **point de validation 2**. Répondre :
    - `/refonte <nom> valide` → la variante recommandée et toutes les recommandations ;
    - `/refonte <nom> valide B 1B` → une autre variante ou d'autres options ;
-   - `/refonte <nom> valide` + remarques libres (« garde le titre actuel ») ;
-   - `/refonte <nom> variante …` → demander une autre variante avant de choisir.
+   - `/refonte <nom> valide` + remarques libres.
 5. Le circuit continue tout seul :
    1. refonte en 4 passes, un commit par passe, avec le test de logique après chaque passe ;
    2. contrôles en mobile, tablette et bureau, Lighthouse après ;
@@ -61,7 +60,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 
 - **Toute demande de refonte, d'audit ou de polissage d'interface passe par `/refonte`**, qui lance l'agent `expert-frontend` puis le relecteur et le documenteur. Ne pas refaire une interface directement dans la conversation principale.
 - **L'orchestration se fait dans la conversation principale** : un sous-agent ne peut pas en lancer un autre. C'est `/refonte` qui enchaîne `expert-frontend` → `impeccable-finish-reviewer` → `expert-frontend` (corrections) → `impeccable-documenter` → `expert-frontend` (livraison).
-- **Rien ne se modifie dans `sorties/` avant la validation de l'utilisateur**, et toute demande de validation donne la recommandation de l'agent pour chaque décision.
+- **Deux points de validation, toujours** : la direction (point 1, avant tout code de variante) puis la variante (point 2, avant la refonte). L'agent ne décide jamais seul de l'identité visuelle ; toute demande de validation donne sa recommandation pour chaque décision. `outils/apercu.cjs` refuse de présenter des variantes sans direction validée.
 - **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte. Chaque scénario de `tests/<nom>/` contient un bloc `attentes` qui écrit en clair les parcours critiques (formulaire incomplet refusé, liens d'inscription…) : ils sont vérifiés sur l'original ET sur la refonte.
 - **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
 - **Contrôles reproductibles** : `npm run ci` rejoue tout (logique, captures, Lighthouse avant/après, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.

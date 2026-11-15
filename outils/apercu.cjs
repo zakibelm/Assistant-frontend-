@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Page de décision du bac à sable : l'original et les variantes proposées, EN DIRECT (iframes
 // cliquables) en mobile, tablette et bureau, avec la recommandation et les questions à trancher.
-// Usage : node outils/apercu.cjs <nom> [--sans-captures]
+// Usage : node outils/apercu.cjs <nom> [--sans-captures] [--historique]
+// Refuse de s'exécuter sans direction validée pour ce tour (approbations/<nom>-direction.json, point de
+// validation 1) ; --historique régénère la page d'un tour antérieur à ce point, avec un bandeau qui le dit.
 //
 // Entrées (écrites par l'agent pendant l'audit) :
 //   bac-a-sable/<nom>/<id>/index.html     une variante par dossier (copie de l'entrée restylée)
@@ -42,6 +44,13 @@ const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
   if (!fs.existsSync(fichierProps)) arreter(`bac-a-sable/${nom}/propositions.json introuvable.`);
   let props;
   try { props = JSON.parse(fs.readFileSync(fichierProps, 'utf8')); } catch (e) { arreter(`propositions.json illisible : ${e.message}`); }
+  // Garde-fou : les variantes ne se construisent qu'après la validation de la direction (point 1).
+  const verif = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'approbation.cjs'), 'verifier-direction', nom], { cwd: RACINE, encoding: 'utf8' });
+  let validee = null;
+  try { validee = JSON.parse(fs.readFileSync(path.join(RACINE, 'approbations', `${nom}-direction.json`), 'utf8')); } catch { /* aucune */ }
+  const historique = !!opts.historique;
+  if (verif.status !== 0 && !historique) arreter(`${verif.stdout.trim()}\n  Les variantes ne se présentent qu'après la validation de la direction (outils/directions.cjs, puis /refonte ${nom} direction …).\n  Pour régénérer la page d'un tour antérieur à ce point de validation : --historique.`);
+  if (validee && props.tour != null && validee.tour !== props.tour && !historique) arreter(`propositions.json est du tour ${props.tour}, la direction validée du tour ${validee.tour}.`);
   const variantes = props.variantes || [];
   if (!variantes.length) arreter('propositions.json ne contient aucune variante.');
   for (const v of variantes) {
@@ -196,6 +205,7 @@ h3{margin:16px 0 4px}
 <h1>${echapper(nom)} : propositions à valider</h1>
 <p class="sous">Bac à sable : les variantes ci-dessous sont des pages réelles et cliquables, construites à partir de l'original. Rien n'est encore modifié dans <code>sorties/</code>. Faites défiler et cliquez dans chaque écran.</p>
 
+${historique ? '<p class="note" style="border:1px solid var(--filet);padding:8px 12px;max-width:80ch">Tour antérieur au point de validation de la direction : ces variantes ont été construites sans direction validée au préalable.</p>' : (validee ? `<p class="note">Direction validée : ${echapper(validee.choix)} « ${echapper(validee.direction.titre)} » le ${echapper(validee.date.slice(0, 10))}${validee.ajustements ? ` ; ajustements : ${echapper(validee.ajustements)}` : ''}.</p>` : '')}
 <div class="reco"><p class="titre">Recommandation de l'agent</p><p>${echapper(props.recommandation || (recoVariante ? `Variante ${recoVariante.id.toUpperCase()}.` : ''))}</p></div>
 
 <div role="tablist" aria-label="Taille d'écran">${onglets}</div>

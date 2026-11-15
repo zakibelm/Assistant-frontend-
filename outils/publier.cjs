@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Prépare une variante (ou une sortie) pour la publier en page web interactive (Artifact claude.ai),
 // afin de la manipuler sur téléphone sans serveur local.
-// Usage : node outils/publier.cjs <nom> <id|sortie>
+// Usage : node outils/publier.cjs <nom> <id|sortie|directions>
+//   directions : publie references/<nom>/directions.html (point de validation 1).
 //
 // Copie le dossier dans .publication/<nom>/<id>/ (ignoré par git) en :
 //   - suivant les liens symboliques ;
@@ -23,7 +24,13 @@ const STYLES_OK = /^https:\/\/fonts\.(googleapis|gstatic)\.com/;
 const { pos } = lireArguments();
 const [nom, id] = pos;
 if (!nom || !id) arreter('usage : node outils/publier.cjs <nom> <id|sortie>');
-const source = id === 'sortie' ? path.join(RACINE, 'sorties', nom) : path.join(RACINE, 'bac-a-sable', nom, id);
+let source = id === 'sortie' ? path.join(RACINE, 'sorties', nom) : path.join(RACINE, 'bac-a-sable', nom, id);
+if (id === 'directions') {
+  const page = path.join(RACINE, 'references', nom, 'directions.html');
+  if (!fs.existsSync(page)) arreter(`references/${nom}/directions.html introuvable : lancez outils/directions.cjs.`);
+  source = fs.mkdtempSync(path.join(require('os').tmpdir(), 'directions-'));
+  fs.copyFileSync(page, path.join(source, 'index.html'));
+}
 if (!fs.existsSync(path.join(source, 'index.html'))) arreter(`${path.relative(RACINE, source)}/index.html introuvable (projet avec build : publier son dossier dist).`);
 const dest = path.join(RACINE, '.publication', nom, id);
 fs.rmSync(dest, { recursive: true, force: true });

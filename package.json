@@ -18,7 +18,8 @@
     "silhouettes": "node outils/silhouettes.cjs",
     "mouvement": "node outils/mouvement.cjs",
     "publier": "node outils/publier.cjs",
-    "motion": "node outils/motion-lint.cjs"
+    "motion": "node outils/motion-lint.cjs",
+    "directions": "node outils/directions.cjs"
   },
   "devDependencies": {
     "lighthouse": "12.8.2",

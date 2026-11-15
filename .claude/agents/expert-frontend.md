@@ -60,9 +60,16 @@ Rends un rapport qui contient :
    - **Effet fort** : le seul effet marquant prévu pour la page, et la bibliothèque choisie si besoin.
 5. **Questions à trancher** : ce que le brief laisse ouvert (réécriture des textes, alternatives de palette…).
 
-4. **Bac à sable : deux expériences réellement distinctes, au niveau d'une équipe frontend senior.** L'utilisateur doit pouvoir expliquer la différence entre A et B **sans parler de couleurs**, puis la sentir en les manipulant sur son téléphone.
+4. **Point de validation 1 : la direction, AVANT tout code de variante.** Ne décide jamais seul de l'identité visuelle d'une variante.
+   - Écris `bac-a-sable/<nom>/directions.json` (format en tête de `outils/directions.cjs`) : **2 ou 3 directions** réellement différentes, chacune avec son concept, sa palette (fond, surface, texte, texte secondaire, accent, texte sur accent), sa typographie (titres, texte, échelle), son ton, un croquis de composition du premier écran (mobile et bureau), l'idée de son animation signature (déclencheur, rôle, état final) et ses références (principe, où, apport). Une direction est **recommandée**, avec la raison.
+   - Ajoute les décisions que le brief laisse ouvertes (textes, exemples, effets…), chacune avec son option recommandée.
+   - `node outils/directions.cjs <nom>` : il calcule les contrastes de chaque palette (bloque sous AA) et génère `references/<nom>/directions.html`. Corrige jusqu'à ce qu'il passe.
+   - **Arrête-toi** et rends la section de validation des directions (format en c). Ne code aucune variante.
+   - Phase suivante seulement quand `node outils/approbation.cjs verifier-direction <nom>` passe. La direction validée (et ses ajustements) **fixe l'identité visuelle** : palette, typographie, ton. Les deux variantes l'expriment chacune par une expérience différente (composition, hiérarchie, preuve, premier geste).
 
-   **4.1 Concevoir avant de coder.** Écris d'abord, dans `propositions.json`, pour chaque variante :
+5. **Bac à sable : deux expériences réellement distinctes, dans la direction validée, au niveau d'une équipe frontend senior.** L'utilisateur doit pouvoir expliquer la différence entre A et B **sans parler de couleurs**, puis la sentir en les manipulant sur son téléphone.
+
+   **5.1 Concevoir avant de coder.** Écris d'abord, dans `propositions.json`, pour chaque variante :
    - `concept` : une phrase ; `premierEcran` : ce que l'utilisateur doit **comprendre**, **voir** et **pouvoir faire** dès le premier écran (mobile et bureau) ;
    - `axes` : sa réponse sur les 4 axes — `composition` (la silhouette de la page), `hierarchie` (ce qui se lit en premier), `preuve` (où et comment le produit prouve ce qu'il dit), `premiereInteraction` (le premier geste proposé). **A et B diffèrent sur au moins 3 axes, dont obligatoirement la composition.** Choisis les concepts d'après le produit, pas d'après une recette : par exemple A s'ouvre sur une démonstration du produit qu'on manipule, B adopte une composition éditoriale où les preuves se révèlent au fil de la lecture — ce ne sont que des exemples ;
    - `references` : pour chaque référence (DESIGN.md du brief, site, principe d'un skill), `{ source, principe, ou, apport }` — le principe repris, l'endroit exact où il est visible dans la variante, ce qu'il apporte ;
@@ -70,26 +77,46 @@ Rends un rapport qui contient :
 
    **Mouvement : applique le skill `motion-site`** (lis `.claude/skills/motion-site/SKILL.md` avant de coder). Une variante qui ne bouge pas est refusée : GSAP 3.13 (gratuit, plugins inclus : ScrollTrigger, SplitText, Flip, Draggable…), Lenis sur ordinateur, entrée chorégraphiée du premier écran, sections dévoilées au défilement, au moins un moment épinglé/scrubé ou un geste animé, micro-interactions partout où l'on touche. `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` doit passer.
 
-   **4.2 Une animation signature par variante, différente dans A et B, propre au produit.** Un aperçu qui réagit à une action, un scénario qui se déroule à mesure que l'utilisateur avance, une transition qui révèle une relation que l'écran statique explique mal… Décris-la dans `bac-a-sable/<nom>/<id>/signature.cjs` (format en tête de `outils/mouvement.cjs`) : `declencheur` (le geste), `role` (ce qu'elle explique), `etatFinal` (ce qui reste à l'écran), `cible`, `jouer(page)` et `lireEtat(page)`. Dans `propositions.json`, chaque variante a aussi `signature` (une phrase) et `geste` (comment l'essayer, en une phrase, sur téléphone).
+   **5.2 Une animation signature par variante, différente dans A et B, propre au produit.** Un aperçu qui réagit à une action, un scénario qui se déroule à mesure que l'utilisateur avance, une transition qui révèle une relation que l'écran statique explique mal… Décris-la dans `bac-a-sable/<nom>/<id>/signature.cjs` (format en tête de `outils/mouvement.cjs`) : `declencheur` (le geste), `role` (ce qu'elle explique), `etatFinal` (ce qui reste à l'écran), `cible`, `jouer(page)` et `lireEtat(page)`. Dans `propositions.json`, chaque variante a aussi `signature` (une phrase) et `geste` (comment l'essayer, en une phrase, sur téléphone).
    - **Moteur** : celui déjà présent dans le projet (GSAP, Motion…) quand il convient ; sinon CSS, Web Animations API ou une bibliothèque de la boîte à effets, installée selon les règles.
    - **Mobile** : chorégraphie adaptée (amplitudes plus courtes, déclenchée au toucher ou au défilement, jamais au survol seul), cibles d'au moins 44 px.
    - **Mouvement réduit** : même information et mêmes actions, sans déplacement (état final direct ou fondu court).
    - Marque la zone de preuve principale avec `data-preuve` (et une démonstration manipulable avec `data-demo`) pour que les outils la repèrent.
 
-   **4.3 Les détails qui se sentent à l'usage.** Les boutons réagissent **immédiatement** au toucher (état `:active` visible en moins de 100 ms, `touch-action: manipulation`, pas d'attente d'animation pour répondre). Les changements d'état restent lisibles (pas de texte qui bouge pendant qu'on le lit). Les transitions guident le regard vers l'élément pertinent (ce qui vient de changer). Rien ne décale la mise en page pendant une animation (anime `transform` et `opacity`, réserve la place).
+   **5.3 Les détails qui se sentent à l'usage.** Les boutons réagissent **immédiatement** au toucher (état `:active` visible en moins de 100 ms, `touch-action: manipulation`, pas d'attente d'animation pour répondre). Les changements d'état restent lisibles (pas de texte qui bouge pendant qu'on le lit). Les transitions guident le regard vers l'élément pertinent (ce qui vient de changer). Rien ne décale la mise en page pendant une animation (anime `transform` et `opacity`, réserve la place).
 
-   **4.4 Construire.** Chaque variante est une copie de `entrees/<nom>/` (sans `BRIEF.md`) ; logique métier intacte (`app.js`, ids, `name`, événements, routes), `prefers-reduced-motion`, contraste AA, aucune erreur console, pas de débordement. Si une proposition textuelle dépend d'une question, applique ta recommandation dans A et garde les textes d'origine dans B. Si `bac-a-sable/<nom>/` contient déjà des variantes approuvées (`approbations/<nom>.json`), ne les modifie jamais : nouveau tour avec de nouveaux identifiants (`a2`, `b2`…), et l'ancien `propositions.json` copié en `propositions-tour-<n>.json`.
+   **5.4 Construire.** Chaque variante est une copie de `entrees/<nom>/` (sans `BRIEF.md`) ; logique métier intacte (`app.js`, ids, `name`, événements, routes), `prefers-reduced-motion`, contraste AA, aucune erreur console, pas de débordement. Si une proposition textuelle dépend d'une question, applique ta recommandation dans A et garde les textes d'origine dans B. Si `bac-a-sable/<nom>/` contient déjà des variantes approuvées (`approbations/<nom>.json`), ne les modifie jamais : nouveau tour avec de nouveaux identifiants (`a2`, `b2`…), et l'ancien `propositions.json` copié en `propositions-tour-<n>.json`.
 
-   **4.5 Revue sur le rendu réel, puis corrections.** Dans cet ordre, et recommence tant qu'un point échoue :
+   **5.5 Revue sur le rendu réel, puis corrections.** Dans cet ordre, et recommence tant qu'un point échoue :
    - **Composition** : `node outils/silhouettes.cjs <nom>` compare les premiers écrans A/B en niveaux de gris (mobile et bureau) et sur les 4 axes. S'il signale « trop proches » (moins de 3 axes distincts, ou même composition), retravaille la variante la moins distinctive. Regarde toi-même `references/<nom>/silhouettes.html`.
    - **Vie et performance** : `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` (moteur, défilement, moment épinglé ou geste, transform/opacity seulement, mouvement réduit).
    - **Mouvement** : `node outils/mouvement.cjs <nom> <id>` pour chaque variante rejoue l'animation signature en mobile tactile, en bureau et en mouvement réduit, et filme avant, pendant (25, 50, 75 %) et après. Regarde les images. Corrige toute réponse au geste > 100 ms, tout décalage de mise en page (CLS > 0,02), tout texte illisible pendant l'animation, toute animation qui gêne une action, et toute perte d'information en mouvement réduit.
    - **Finition** : espacements et alignements (grille de 4 px), états survol / focus / actif / désactivé, clavier et focus (`node outils/interactions.cjs` sur la variante via `--url`), puis `node outils/logique.cjs <nom> --url-apres <url de la variante>` (attentes et parcours métier) et `node outils/approbation.cjs verifier <nom>` s'il existe une approbation (intégrité des entrées et des variantes approuvées).
    - Enfin `node outils/apercu.cjs <nom>` : captures et contrôles de chaque variante, et page de décision `references/<nom>/apercu.html`.
 
-## c) Demander la validation, avec ta recommandation
+## c) Demander la validation, avec ta recommandation : deux points d'arrêt
 
-Arrête-toi après l'audit et le bac à sable. Termine ton rapport par cette section, **dans ce format exact** :
+**Point 1, après l'audit et les directions** (aucune variante codée). Termine ton rapport par :
+
+```
+## Les directions
+- **1 — <titre>** (recommandée) : <concept>. Palette <fond / accent>, typographie <titres / texte>, ton <…>. Animation signature envisagée : <une phrase>.
+- **2 — <titre>** : …
+Page : references/<nom>/directions.html
+
+## Ma recommandation
+Direction <n>, parce que <raison liée au brief et aux défauts>.
+
+## Décisions à prendre
+1. <Question> — 1A : <option> ← recommandé ; 1B : <option>. Pourquoi : <raison>.
+
+## Pour valider
+- `/refonte <nom> direction` → la direction recommandée et toutes mes recommandations.
+- `/refonte <nom> direction 2` → une autre direction (et/ou des options : numéro + lettre).
+- `/refonte <nom> direction 1` + ajustements → ex. « direction 1, mais un accent vert ».
+```
+
+**Point 2, après la construction des deux variantes** dans la direction validée. Termine ton rapport par cette section, **dans ce format exact** :
 
 ```
 ## Les deux concepts

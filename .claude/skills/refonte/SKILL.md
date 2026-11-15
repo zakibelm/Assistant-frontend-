@@ -10,8 +10,11 @@ Ce skill s'exécute dans la **conversation principale**, parce qu'un sous-agent 
 
 Arguments : `$ARGUMENTS`
 
-- `/refonte <nom>` → **phase 1, audit**.
-- `/refonte <nom> valide …` (ou l'utilisateur répond « validé », « go », ajuste la direction…) → **phase 2, refonte**.
+- `/refonte <nom>` → **phase 1, audit et directions** : arrêt au **point de validation 1** (la direction), rien n'est codé.
+- `/refonte <nom> direction …` → **phase 1 bis, variantes** dans la direction choisie : arrêt au **point de validation 2** (la variante).
+  - `direction` seul = la direction recommandée et toutes les options recommandées ; `direction 2`, `direction 1 2B` ou des ajustements libres les remplacent.
+  - Enregistre d'abord : `node outils/approbation.cjs direction <nom> --choix <n> --options "<…>" --remarques "<ajustements>" --texte "<réponse mot pour mot>"`.
+- `/refonte <nom> valide …` → **phase 2, refonte** (refusée si `node outils/approbation.cjs verifier-direction <nom>` échoue : on ne valide pas une variante sans direction validée).
   - `valide` seul = la variante recommandée **et** toutes les options recommandées.
   - Une lettre de variante (`B`) ou des codes d'options (`1B 3A`) remplacent les recommandations correspondantes.
   - Le reste est une remarque libre, transmise mot pour mot.
@@ -25,19 +28,27 @@ Arguments : `$ARGUMENTS`
 
 Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
 
-## Phase 1 : audit (rien n'est modifié)
+## Phase 1 : audit et directions (point de validation 1, rien n'est codé)
 
-1. Lance l'agent **`expert-frontend`** avec cette consigne : « Phase AUDIT sur `entrees/<nom>/`. Applique les étapes a) et b) de ta méthode : mesures d'avant (captures, Lighthouse, scénario avec attentes), revue du code selon les Web Interface Guidelines avec constats `fichier:ligne` rejoués dans le navigateur, audit, puis le bac à sable (étapes 4.1 à 4.5 : deux expériences conçues avant d'être codées, distinctes sur au moins 3 axes dont la composition, une animation signature chacune, revue sur le rendu réel). Arrête-toi à c) et rends le rapport avec la section de validation au format exact. »
-2. **Vérifie toi-même, sans croire le rapport sur parole** :
+1. Lance **`expert-frontend`** : « Phase AUDIT sur `entrees/<nom>/`. Étapes a) et b) 1 à 4 de ta méthode : mesures d'avant (captures, Lighthouse, scénario avec attentes), revue du code selon les Web Interface Guidelines avec constats rejoués, audit, puis les **directions** (`directions.json` + `node outils/directions.cjs <nom>`). Ne code aucune variante. Arrête-toi au point 1 et rends la section « Les directions / Ma recommandation / Décisions à prendre / Pour valider ». »
+2. **Vérifie toi-même** : `node outils/directions.cjs <nom>` passe (contrastes AA, champs complets, une direction recommandée, chaque question a son option recommandée), et **aucune variante n'a été créée** dans `bac-a-sable/<nom>/` pour ce tour.
+3. **Publie la page des directions** : `node outils/publier.cjs <nom> directions`, titre distinct (ex. « TaskFlow Directions »), publication avec l'outil Artifact ; donne le lien en tête de ton message.
+4. Montre le rapport, la section de validation telle quelle, et **arrête-toi**.
+
+## Phase 1 bis : variantes dans la direction validée (point de validation 2)
+
+1. Enregistre la direction (voir plus haut), puis résume en 2 lignes ce qui va être construit.
+2. Lance **`expert-frontend`** : « Phase VARIANTES sur `<nom>`. Direction validée : <choix, options, ajustements, mot pour mot>. Étape b) 5 (5.1 à 5.5) : deux expériences distinctes dans cette identité visuelle, skill `motion-site`, revue sur le rendu réel, `apercu.cjs`. Arrête-toi au point 2. »
+3. **Vérifie toi-même, sans croire le rapport sur parole** :
+   - `node outils/approbation.cjs verifier-direction <nom>` passe, et les variantes respectent la palette et la typographie validées ;
    - `node outils/silhouettes.cjs <nom>` : aucune paire « trop proche » ;
    - `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` pour chaque variante : une page statique est refusée ;
    - `node outils/mouvement.cjs <nom> <id>` pour chaque variante : réponse, stabilité, mouvement réduit et absence d'erreur au vert ;
    - `references/<nom>/apercu.html` existe, et chaque variante de `propositions.json` a `concept`, `premierEcran`, `axes`, `references`, `signature` et `geste` ;
    - chaque question du rapport a une option recommandée.
    Si un point échoue, renvoie-le à l'agent (SendMessage) et revérifie.
-3. **Publie chaque variante en page interactive** : l'utilisateur juge en manipulant, pas sur une image, et souvent depuis son téléphone, où le serveur local du conteneur n'est pas joignable. Pour chaque variante : `node outils/publier.cjs <nom> <id>` (copie sans squelette dans `.publication/`, contrôle des ressources autorisées), donne un `<title>` distinct à la copie (ex. « TaskFlow A2 Tri d'abord »), puis publie-la avec l'outil Artifact (`file_path` = son index.html, `files` = ses autres fichiers). Vérifie la copie publiée en rejouant sa signature (aucune erreur, l'état change). Donne les liens en tête de ton message. Signale que `alert()` ne s'affiche pas sur la plateforme si la logique métier en utilise.
-4. **Montre aussi l'aperçu local** : lance `node outils/serveur.cjs <nom>` en arrière-plan et donne l'adresse (dans une session cloud, signale aussi le port 4173 avec l'outil d'aperçu de port s'il existe, pour l'aperçu intégré de l'application). Montre les captures mobile **et** bureau de chaque variante (`references/<nom>/apercu-<id>-mobile.png`, `-bureau.png`). Pour chaque variante, en une phrase chacun : le concept, l'animation signature, et le geste qui permet de l'essayer.
-5. Montre son rapport à l'utilisateur **en entier**, avec les notes Lighthouse d'avant. La section « Ma recommandation / Décisions à prendre / Pour valider » doit apparaître telle quelle, à la fin.
+4. **Publie chaque variante en page interactive** : l'utilisateur juge en manipulant, pas sur une image, et souvent depuis son téléphone, où le serveur local du conteneur n'est pas joignable. Pour chaque variante : `node outils/publier.cjs <nom> <id>`, donne un `<title>` distinct à la copie, publie-la avec l'outil Artifact (`file_path` = son index.html, `files` = ses autres fichiers), et vérifie la copie publiée en rejouant sa signature. Donne les liens en tête de ton message. Signale que `alert()` ne s'affiche pas sur la plateforme si la logique métier en utilise.
+5. Montre le rapport en entier ; la section « Les deux concepts / Ma recommandation / Décisions à prendre / Pour valider » apparaît telle quelle, à la fin.
 6. **Arrête-toi.** Ne lance pas la phase 2 sans réponse explicite.
 
 ## Phase 2 : refonte, contrôle, relecture, documentation
