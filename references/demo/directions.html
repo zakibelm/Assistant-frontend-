@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directions demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600&family=Archivo+Narrow:wght@600;700&family=Source+Sans+3:wght@400;600&family=Unbounded:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--f:#f5f5f3;--s:#fff;--t:#17181b;--d:#55585f;--l:rgba(23,24,27,.12);--ok:#1f6f43;--ko:#a3361b;--a:#17181b}
+@media (prefers-color-scheme:dark){:root{--f:#151617;--s:#1e1f21;--t:#ecebe7;--d:#a9a8a3;--l:rgba(236,235,231,.14);--ok:#6cc497;--ko:#f08a6c;--a:#ecebe7}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1280px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left,0px)) 64px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:24px;margin:2px 0 6px}h3{font-size:14px;margin:22px 0 8px;color:var(--d);font-weight:600}
+.sous{color:var(--d);max-width:70ch;margin:0 0 20px}
+.reco-globale{background:var(--s);border:1px solid var(--l);border-left:3px solid var(--ok);padding:14px 18px;max-width:80ch;margin:0 0 28px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;align-items:start}
+.direction{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:20px;min-width:0}
+.direction.reco{outline:2px solid var(--ok);outline-offset:2px}
+.num{font-size:14px;color:var(--d);margin:0}.concept{margin:0;font-size:17px}
+.pastilles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.pastille{display:grid;gap:2px;font-size:13px}.pastille code{font-size:12px;color:var(--d)}
+.couleur{display:block;height:44px;border-radius:10px;border:1px solid var(--l)}
+.contrastes{list-style:none;padding:0;margin:10px 0 0;font-size:13px}.ok{color:var(--ok)}.ko{color:var(--ko)}
+.specimen{border-radius:12px;padding:18px;border:1px solid var(--l)}
+.spec-titre{font-size:34px;line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}.spec-texte{margin:0 0 14px}
+.spec-bouton span{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px}
+.note{font-size:13px;color:var(--d);margin:8px 0 0}
+.croquis-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:start}
+figure{margin:0}figcaption{font-size:13px;color:var(--d);margin-bottom:4px}
+.croquis{display:grid;gap:6px;padding:8px;border-radius:10px;border:1px solid var(--l);min-height:180px}
+.croquis.mobile{aspect-ratio:9/16;max-width:100%}.croquis.bureau{aspect-ratio:16/10;max-width:100%}
+.bloc{border-radius:6px;font-size:11px;line-height:1.2;padding:6px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed rgba(0,0,0,.18)}
+.bloc.accent{border-style:solid;font-weight:600}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:14px}dt{color:var(--d)}dd{margin:0}
+.refs{padding-left:18px;font-size:14px;margin:0}
+h2.section{font-size:20px;margin:40px 0 12px}
+ol.questions{list-style:none;padding:0;margin:0;max-width:80ch}ol.questions>li{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.q{font-weight:600;margin:0 0 6px}.options{list-style:none;padding:0;margin:0}.options li{padding:3px 0}.options li.choisie{color:var(--ok)}
+.lettre{display:inline-block;min-width:2.4em;color:var(--d)}.choisie .lettre{color:inherit}
+pre{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:12px 16px;overflow-x:auto;font-size:14px;max-width:80ch;white-space:pre-wrap}
+@media (max-width:520px){.croquis-duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>demo : choisir la direction</h1>
+<p class="sous">Point de validation 1 : rien n'est encore codé. Choisissez ou ajustez la direction (concept, couleurs, typographie, composition, animation) ; les deux variantes interactives ne seront construites qu'après votre réponse.</p>
+<div class="reco-globale"><strong>Recommandation de l'agent</strong><p style="margin:4px 0 0">Direction 1, « Le bureau », parce que le brief vise l'essai gratuit chez des indépendants qui découvrent la page sur mobile : un seul toucher sur la démonstration prouve ce que fait TaskFlow avant toute lecture, et c'est la piste que vous avez jugée « une amélioration » au tour 3. Je la reprends, mais affinée (palette moins saturée, ton plus posé). La direction 3 est la meilleure alternative si vous voulez que la preuve porte sur la partie « AI » du nom.</p></div>
+<div class="grille"><article class="direction reco">
+  <header><p class="num">Direction 1 · <strong>recommandée</strong></p><h2>Le bureau</h2><p class="concept">Le produit avant le discours : le premier écran est un petit bureau de tâches en vrac qu'on range d'un geste, et le titre ne fait que le commenter.</p></header>
+  <h3>Palette</h3>
+  <div class="pastilles"><div class="pastille"><span class="couleur" style="background:#edf0f4"></span><span>fond</span><code>#edf0f4</code></div><div class="pastille"><span class="couleur" style="background:#ffffff"></span><span>surface</span><code>#ffffff</code></div><div class="pastille"><span class="couleur" style="background:#11151f"></span><span>texte</span><code>#11151f</code></div><div class="pastille"><span class="couleur" style="background:#4a5263"></span><span>texteSecondaire</span><code>#4a5263</code></div><div class="pastille"><span class="couleur" style="background:#2236d8"></span><span>accent</span><code>#2236d8</code></div><div class="pastille"><span class="couleur" style="background:#ffffff"></span><span>surAccent</span><code>#ffffff</code></div></div>
+  <ul class="contrastes"><li class="ok">✓ texte sur fond : 16:1 (min. 4.5:1)</li><li class="ok">✓ texte sur surface : 18.2:1 (min. 4.5:1)</li><li class="ok">✓ texte secondaire sur fond : 6.9:1 (min. 4.5:1)</li><li class="ok">✓ texte sur accent (boutons) : 8.1:1 (min. 4.5:1)</li><li class="ok">✓ accent sur fond (composants) : 7.1:1 (min. 3:1)</li></ul>
+  <h3>Typographie</h3>
+  <div class="specimen" style="background:#edf0f4;color:#11151f">
+    <p class="spec-titre" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700">Votre semaine, rangée.</p>
+    <p class="spec-texte" style="font-family:'Figtree',sans-serif;font-weight:400;color:#4a5263">Ajoutez, triez et cochez vos tâches, seul ou en équipe. 0123456789 €</p>
+    <p class="spec-bouton"><span style="background:#2236d8;color:#ffffff;font-family:'Figtree',sans-serif">Commencer gratuitement</span></p>
+  </div>
+  <p class="note">Bricolage Grotesque pour les titres, Figtree pour le texte · échelle 14 / 16 / 20 / 28 / 44 px (mobile) · 14 / 17 / 22 / 36 / 64 px (bureau)</p>
+  <h3>Ton</h3><p>Net, concret, rassurant. On montre l'outil en marche plutôt que de le vanter : chaque phrase décrit ce qui se passe sous le doigt.</p>
+  <h3>Composition du premier écran</h3>
+  <div class="croquis-duo"><figure><figcaption>Mobile</figcaption><div class="croquis mobile" style="grid-template-columns:1fr;grid-template-areas:'nav' 'titre' 'demo' 'demo' 'demo' 'actions';background:#edf0f4;">
+    <div class="bloc" style="grid-area:nav;background:#ffffff;color:#11151f;">TaskFlow AI</div><div class="bloc" style="grid-area:titre;background:#ffffff;color:#11151f;">Titre + phrase</div><div class="bloc accent" style="grid-area:demo;background:#2236d8;color:#ffffff;">Bureau : 6 tâches en vrac → 3 colonnes</div><div class="bloc" style="grid-area:actions;background:#ffffff;color:#11151f;">Essai gratuit</div>
+  </div></figure><figure><figcaption>Bureau</figcaption><div class="croquis bureau" style="grid-template-columns:5fr 7fr;grid-template-areas:'nav nav' 'titre demo' 'titre demo' 'actions demo';background:#edf0f4;">
+    <div class="bloc" style="grid-area:nav;background:#ffffff;color:#11151f;">TaskFlow AI</div><div class="bloc" style="grid-area:titre;background:#ffffff;color:#11151f;">Titre + phrase</div><div class="bloc accent" style="grid-area:demo;background:#2236d8;color:#ffffff;">Bureau : 6 tâches en vrac → 3 colonnes</div><div class="bloc" style="grid-area:actions;background:#ffffff;color:#11151f;">Essai gratuit</div>
+  </div></figure></div>
+  <h3>Animation signature (idée)</h3>
+  <dl><dt>Idée</dt><dd>Au toucher de « Trier ma semaine », les six tâches quittent le vrac et glissent chacune vers sa colonne (Aujourd'hui, Demain, Plus tard), dans l'ordre de leurs échéances.</dd><dt>Déclencheur</dt><dd>Toucher le bouton sous les tâches, ou attraper une tâche et la lancer vers une colonne.</dd><dt>Rôle</dt><dd>Montrer en deux secondes ce que fait TaskFlow : transformer une liste en vrac en une semaine rangée par échéance.</dd><dt>État final</dt><dd>Trois colonnes rangées et une ligne de résultat : « Tout est rangé. 2 tâches pour aujourd'hui. »</dd></dl>
+  <h3>Références</h3>
+  <ul class="refs"><li><strong>Tour 3, variante A3 (jugée « une amélioration »)</strong> — la démonstration manipulable comme élément le plus grand du premier écran · où : bloc « demo » du premier écran, mobile et bureau · apport : garde ce qui a plu, la preuve sous le doigt, sans repartir de zéro</li><li><strong>DESIGN.md de Linear (VoltAgent/awesome-design-md)</strong> — le produit au centre, grille de 4 px, peu de couleurs et un seul accent · où : le bureau et les colonnes ; l'accent réservé à l'action et à la colonne Aujourd'hui · apport : une page crédible et calme, loin du gabarit SaaS à dégradés</li><li><strong>skill motion-site (GSAP Flip, Draggable)</strong> — réorganiser une liste avec Flip et la rendre physique · où : l'animation signature du bureau · apport : le tri se sent au lieu de se regarder</li></ul>
+</article><article class="direction">
+  <header><p class="num">Direction 2</p><h2>La semaine en frise</h2><p class="concept">Le temps comme fil conducteur : une frise des sept jours traverse le premier écran, et faire défiler la page fait avancer la semaine en remplissant chaque jour.</p></header>
+  <h3>Palette</h3>
+  <div class="pastilles"><div class="pastille"><span class="couleur" style="background:#12352f"></span><span>fond</span><code>#12352f</code></div><div class="pastille"><span class="couleur" style="background:#1b4740"></span><span>surface</span><code>#1b4740</code></div><div class="pastille"><span class="couleur" style="background:#f2f5f1"></span><span>texte</span><code>#f2f5f1</code></div><div class="pastille"><span class="couleur" style="background:#b9cec6"></span><span>texteSecondaire</span><code>#b9cec6</code></div><div class="pastille"><span class="couleur" style="background:#f2a65a"></span><span>accent</span><code>#f2a65a</code></div><div class="pastille"><span class="couleur" style="background:#12352f"></span><span>surAccent</span><code>#12352f</code></div></div>
+  <ul class="contrastes"><li class="ok">✓ texte sur fond : 12.1:1 (min. 4.5:1)</li><li class="ok">✓ texte sur surface : 9.4:1 (min. 4.5:1)</li><li class="ok">✓ texte secondaire sur fond : 8.1:1 (min. 4.5:1)</li><li class="ok">✓ texte sur accent (boutons) : 6.6:1 (min. 4.5:1)</li><li class="ok">✓ accent sur fond (composants) : 6.6:1 (min. 3:1)</li></ul>
+  <h3>Typographie</h3>
+  <div class="specimen" style="background:#12352f;color:#f2f5f1">
+    <p class="spec-titre" style="font-family:'Archivo Narrow',sans-serif;font-weight:700">Votre semaine, rangée.</p>
+    <p class="spec-texte" style="font-family:'Source Sans 3',sans-serif;font-weight:400;color:#b9cec6">Ajoutez, triez et cochez vos tâches, seul ou en équipe. 0123456789 €</p>
+    <p class="spec-bouton"><span style="background:#f2a65a;color:#12352f;font-family:'Source Sans 3',sans-serif">Commencer gratuitement</span></p>
+  </div>
+  <p class="note">Archivo Narrow pour les titres, Source Sans 3 pour le texte · échelle 15 / 17 / 22 / 34 / 52 px (mobile) · 15 / 18 / 24 / 44 / 88 px (bureau)</p>
+  <h3>Ton</h3><p>Franc, rythmé, chaleureux. Un planning mural d'atelier : de grands titres étroits, des jours bien nommés, des chiffres lisibles d'un coup d'œil.</p>
+  <h3>Composition du premier écran</h3>
+  <div class="croquis-duo"><figure><figcaption>Mobile</figcaption><div class="croquis mobile" style="grid-template-columns:1fr;grid-template-areas:'nav' 'titre' 'frise' 'frise' 'actions';background:#12352f;">
+    <div class="bloc" style="grid-area:nav;background:#1b4740;color:#f2f5f1;">TaskFlow AI</div><div class="bloc" style="grid-area:titre;background:#1b4740;color:#f2f5f1;">Grand titre étroit</div><div class="bloc accent" style="grid-area:frise;background:#f2a65a;color:#12352f;">Frise lun → dim, tâches sur leurs jours</div><div class="bloc" style="grid-area:actions;background:#1b4740;color:#f2f5f1;">Essai gratuit</div>
+  </div></figure><figure><figcaption>Bureau</figcaption><div class="croquis bureau" style="grid-template-columns:1fr 1fr 1fr;grid-template-areas:'nav nav nav' 'titre titre actions' 'frise frise frise' 'frise frise frise';background:#12352f;">
+    <div class="bloc" style="grid-area:nav;background:#1b4740;color:#f2f5f1;">TaskFlow AI</div><div class="bloc" style="grid-area:titre;background:#1b4740;color:#f2f5f1;">Grand titre étroit</div><div class="bloc" style="grid-area:actions;background:#1b4740;color:#f2f5f1;">Essai gratuit</div><div class="bloc accent" style="grid-area:frise;background:#f2a65a;color:#12352f;">Frise lun → dim, tâches sur leurs jours</div>
+  </div></figure></div>
+  <h3>Animation signature (idée)</h3>
+  <dl><dt>Idée</dt><dd>La frise se remplit au rythme du défilement : les tâches se posent sur leurs jours, la jauge de charge de chaque jour monte, puis vendredi déborde et deux tâches glissent d'elles-mêmes vers lundi.</dd><dt>Déclencheur</dt><dd>Faire défiler la page (moment épinglé, lié au défilement) ; sur mobile, faire glisser la frise au doigt.</dd><dt>Rôle</dt><dd>Expliquer la répartition de la charge dans le temps, ce qu'une liste statique montre mal.</dd><dt>État final</dt><dd>Une semaine équilibrée et une ligne : « Vendredi allégé : 2 tâches déplacées à lundi. »</dd></dl>
+  <h3>Références</h3>
+  <ul class="refs"><li><strong>Plannings muraux d'atelier et feuilles de service</strong> — lecture par colonnes de jours, chiffres en grand, couleur réservée à l'alerte · où : la frise du premier écran et sa jauge de charge · apport : une identité née du métier (le temps), pas d'un gabarit web</li><li><strong>skill motion-site (ScrollTrigger épinglé et scrubé)</strong> — un moment épinglé dont le défilement pilote l'avancée · où : la frise, de lundi à dimanche · apport : le défilement devient la démonstration, sans bouton à trouver</li><li><strong>DESIGN.md de Stripe (VoltAgent/awesome-design-md)</strong> — chiffres tabulaires et données mises en scène comme preuve · où : jauges de charge et compteur de tâches par jour · apport : des preuves chiffrées lisibles plutôt que des adjectifs</li></ul>
+</article><article class="direction">
+  <header><p class="num">Direction 3</p><h2>La phrase</h2><p class="concept">On écrit une tâche comme on parle, et la page la décompose sous nos yeux : la partie « AI » du nom devient une preuve concrète au lieu d'une promesse.</p></header>
+  <h3>Palette</h3>
+  <div class="pastilles"><div class="pastille"><span class="couleur" style="background:#e7efec"></span><span>fond</span><code>#e7efec</code></div><div class="pastille"><span class="couleur" style="background:#ffffff"></span><span>surface</span><code>#ffffff</code></div><div class="pastille"><span class="couleur" style="background:#0f2622"></span><span>texte</span><code>#0f2622</code></div><div class="pastille"><span class="couleur" style="background:#3f5a54"></span><span>texteSecondaire</span><code>#3f5a54</code></div><div class="pastille"><span class="couleur" style="background:#b8361d"></span><span>accent</span><code>#b8361d</code></div><div class="pastille"><span class="couleur" style="background:#ffffff"></span><span>surAccent</span><code>#ffffff</code></div></div>
+  <ul class="contrastes"><li class="ok">✓ texte sur fond : 13.6:1 (min. 4.5:1)</li><li class="ok">✓ texte sur surface : 15.9:1 (min. 4.5:1)</li><li class="ok">✓ texte secondaire sur fond : 6.4:1 (min. 4.5:1)</li><li class="ok">✓ texte sur accent (boutons) : 5.9:1 (min. 4.5:1)</li><li class="ok">✓ accent sur fond (composants) : 5:1 (min. 3:1)</li></ul>
+  <h3>Typographie</h3>
+  <div class="specimen" style="background:#e7efec;color:#0f2622">
+    <p class="spec-titre" style="font-family:'Unbounded',sans-serif;font-weight:600">Votre semaine, rangée.</p>
+    <p class="spec-texte" style="font-family:'Work Sans',sans-serif;font-weight:400;color:#3f5a54">Ajoutez, triez et cochez vos tâches, seul ou en équipe. 0123456789 €</p>
+    <p class="spec-bouton"><span style="background:#b8361d;color:#ffffff;font-family:'Work Sans',sans-serif">Commencer gratuitement</span></p>
+  </div>
+  <p class="note">Unbounded pour les titres, Work Sans pour le texte · échelle 14 / 16 / 19 / 26 / 38 px (mobile) · 14 / 17 / 21 / 32 / 56 px (bureau)</p>
+  <h3>Ton</h3><p>Direct, malin, précis. On parle comme un collègue efficace : peu de mots, des exemples réels, et l'outil qui comprend du premier coup.</p>
+  <h3>Composition du premier écran</h3>
+  <div class="croquis-duo"><figure><figcaption>Mobile</figcaption><div class="croquis mobile" style="grid-template-columns:1fr;grid-template-areas:'nav' 'titre' 'saisie' 'carte' 'actions';background:#e7efec;">
+    <div class="bloc" style="grid-area:nav;background:#ffffff;color:#0f2622;">TaskFlow AI</div><div class="bloc" style="grid-area:titre;background:#ffffff;color:#0f2622;">Titre centré</div><div class="bloc accent" style="grid-area:saisie;background:#b8361d;color:#ffffff;">Phrase : « Facture Dupont vendredi @Inès »</div><div class="bloc" style="grid-area:carte;background:#ffffff;color:#0f2622;">Carte construite</div><div class="bloc" style="grid-area:actions;background:#ffffff;color:#0f2622;">Essai gratuit</div>
+  </div></figure><figure><figcaption>Bureau</figcaption><div class="croquis bureau" style="grid-template-columns:1fr 6fr 1fr;grid-template-areas:'. nav .' '. titre .' '. saisie .' '. carte .' '. actions .';background:#e7efec;">
+    <div class="bloc" style="grid-area:nav;background:#ffffff;color:#0f2622;">TaskFlow AI</div><div class="bloc" style="grid-area:titre;background:#ffffff;color:#0f2622;">Titre centré</div><div class="bloc accent" style="grid-area:saisie;background:#b8361d;color:#ffffff;">Phrase : « Facture Dupont vendredi @Inès »</div><div class="bloc" style="grid-area:carte;background:#ffffff;color:#0f2622;">Carte construite</div><div class="bloc" style="grid-area:actions;background:#ffffff;color:#0f2622;">Essai gratuit</div>
+  </div></figure></div>
+  <h3>Animation signature (idée)</h3>
+  <dl><dt>Idée</dt><dd>La phrase tapée (ou une suggestion touchée) se décompose : « vendredi » et « @Inès » se détachent en étiquettes, rejoignent une carte de tâche qui se construit, puis la carte se range dans la liste « Cette semaine ».</dd><dt>Déclencheur</dt><dd>Toucher une des trois suggestions sous le champ, ou taper sa propre phrase et valider.</dd><dt>Rôle</dt><dd>Rendre visible ce que l'outil comprend d'une phrase (échéance, personne, projet) : la preuve de l'« AI » du nom.</dd><dt>État final</dt><dd>La carte rangée dans la liste, avec sa date et son avatar, et le champ de nouveau vide, prêt pour une autre phrase.</dd></dl>
+  <h3>Références</h3>
+  <ul class="refs"><li><strong>Saisie en langage naturel des gestionnaires de tâches (principe, pas une marque)</strong> — une ligne de texte libre analysée en champs structurés · où : le champ et la carte du premier écran · apport : un premier geste naturel sur mobile et une preuve immédiate de l'intelligence promise</li><li><strong>skill motion-design (chorégraphie, mise en scène)</strong> — décomposer une transformation en étapes successives qui guident le regard · où : les étiquettes qui quittent la phrase pour rejoindre la carte · apport : on comprend la relation phrase → tâche, que l'écran statique cache</li><li><strong>Direction « une seule couleur forte » (skill frontend-design)</strong> — un fond teinté calme et un accent unique, brique, réservé à ce qu'on comprend et à l'action · où : les étiquettes détectées et le bouton d'essai · apport : l'œil suit exactement ce que l'outil a reconnu</li></ul>
+</article></div>
+<h2 class="section">Décisions à prendre</h2><ol class="questions"><li><p class="q">Les textes creux de l'original (« Révolutionnez votre productivité », « Une vitesse incroyable », « L'IA qui travaille pour vous ») : on les réécrit ?</p><ul class="options"><li class="choisie"><span class="lettre">1A</span> Réécrire en phrases concrètes, qui décrivent ce que fait l'outil (ex. « Votre semaine, rangée en un geste. »), en gardant le nom « TaskFlow AI » <strong>← recommandé</strong></li><li><span class="lettre">1B</span> Réécrire seulement le titre et les trois fonctionnalités, garder le reste</li><li><span class="lettre">1C</span> Garder tous les textes d'origine</li></ul><p class="note">Pourquoi : Le brief refuse l'aspect « template SaaS généré » et ces formules en sont la marque ; le ton demandé (clair, posé, crédible) suppose des phrases vérifiables. Les textes produits par app.js et les mentions juridiques restent intacts.</p></li><li><p class="q">Quels exemples dans les démonstrations ?</p><ul class="options"><li class="choisie"><span class="lettre">2A</span> Des tâches réalistes d'indépendant et de petite équipe (« Facture Dupont », « Relancer le devis Martin », « Maquette page d'accueil », avec Camille, Malik et Inès) <strong>← recommandé</strong></li><li><span class="lettre">2B</span> Des exemples neutres (« Tâche 1 », « Projet A »)</li><li><span class="lettre">2C</span> Des exemples par métier, au choix du visiteur (graphiste, artisan, agence)</li></ul><p class="note">Pourquoi : Le public se reconnaît dans des tâches crédibles, ce qui rend la preuve convaincante ; C multiplie les écrans à construire pour un gain incertain au premier tour.</p></li><li><p class="q">Le bouton « Voir la démo » lance en réalité l'essai (startTrial()). Quel libellé ?</p><ul class="options"><li class="choisie"><span class="lettre">3A</span> Un libellé fidèle à l'action, par exemple « Essayer avec mes tâches », l'appel startTrial() restant identique <strong>← recommandé</strong></li><li><span class="lettre">3B</span> Garder « Voir la démo »</li><li><span class="lettre">3C</span> En faire un lien vers la démonstration de la page (change l'action : à valider comme une modification de logique)</li></ul><p class="note">Pourquoi : La démonstration sera dans la page : un bouton « Voir la démo » qui ouvre l'essai tromperait (constat de la revue du code). A corrige le mensonge sans toucher à la logique ; C changerait le comportement et le scénario de test.</p></li><li><p class="q">Quel niveau de mouvement ?</p><ul class="options"><li class="choisie"><span class="lettre">4A</span> Un effet marquant (l'animation signature) et une page vivante mais discrète : entrées au défilement, micro-interactions <strong>← recommandé</strong></li><li><span class="lettre">4B</span> Sobre : micro-interactions et transitions d'état seulement, pas d'effet marquant</li><li><span class="lettre">4C</span> Spectaculaire : plusieurs moments forts, défilement très scénarisé</li></ul><p class="note">Pourquoi : Le brief autorise « un effet marquant au plus » ; B rendrait la preuve moins parlante, C contredirait le brief et le ton posé.</p></li></ol>
+<h2 class="section">Pour valider</h2>
+<pre>/refonte demo direction
+    → la direction recommandée (1) et toutes les recommandations
+
+/refonte demo direction 2
+    → une autre direction (et/ou des options : numéro de question + lettre)
+
+/refonte demo direction 1 + vos ajustements
+    → ex. « direction 1, mais un accent vert et une typo plus sobre »</pre>
+</main>
+</body>
+</html>

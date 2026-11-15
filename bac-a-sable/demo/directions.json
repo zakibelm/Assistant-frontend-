@@ -1,0 +1,328 @@
+{
+  "tour": 4,
+  "recommandation": "Direction 1, « Le bureau », parce que le brief vise l'essai gratuit chez des indépendants qui découvrent la page sur mobile : un seul toucher sur la démonstration prouve ce que fait TaskFlow avant toute lecture, et c'est la piste que vous avez jugée « une amélioration » au tour 3. Je la reprends, mais affinée (palette moins saturée, ton plus posé). La direction 3 est la meilleure alternative si vous voulez que la preuve porte sur la partie « AI » du nom.",
+  "directions": [
+    {
+      "id": "1",
+      "titre": "Le bureau",
+      "recommandee": true,
+      "concept": "Le produit avant le discours : le premier écran est un petit bureau de tâches en vrac qu'on range d'un geste, et le titre ne fait que le commenter.",
+      "palette": {
+        "fond": "#edf0f4",
+        "surface": "#ffffff",
+        "texte": "#11151f",
+        "texteSecondaire": "#4a5263",
+        "accent": "#2236d8",
+        "surAccent": "#ffffff"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Bricolage Grotesque",
+          "google": "Bricolage+Grotesque:opsz,wght@12..96,600..800",
+          "graisse": 700
+        },
+        "texte": {
+          "famille": "Figtree",
+          "google": "Figtree:wght@400;500;600",
+          "graisse": 400
+        },
+        "echelle": "14 / 16 / 20 / 28 / 44 px (mobile) · 14 / 17 / 22 / 36 / 64 px (bureau)"
+      },
+      "ton": "Net, concret, rassurant. On montre l'outil en marche plutôt que de le vanter : chaque phrase décrit ce qui se passe sous le doigt.",
+      "composition": {
+        "blocs": {
+          "nav": "TaskFlow AI",
+          "titre": "Titre + phrase",
+          "demo": "Bureau : 6 tâches en vrac → 3 colonnes",
+          "actions": "Essai gratuit"
+        },
+        "accent": "demo",
+        "bureau": {
+          "colonnes": "5fr 7fr",
+          "zones": [
+            "nav nav",
+            "titre demo",
+            "titre demo",
+            "actions demo"
+          ]
+        },
+        "mobile": {
+          "zones": [
+            "nav",
+            "titre",
+            "demo",
+            "demo",
+            "demo",
+            "actions"
+          ]
+        }
+      },
+      "signature": {
+        "idee": "Au toucher de « Trier ma semaine », les six tâches quittent le vrac et glissent chacune vers sa colonne (Aujourd'hui, Demain, Plus tard), dans l'ordre de leurs échéances.",
+        "declencheur": "Toucher le bouton sous les tâches, ou attraper une tâche et la lancer vers une colonne.",
+        "role": "Montrer en deux secondes ce que fait TaskFlow : transformer une liste en vrac en une semaine rangée par échéance.",
+        "etatFinal": "Trois colonnes rangées et une ligne de résultat : « Tout est rangé. 2 tâches pour aujourd'hui. »"
+      },
+      "references": [
+        {
+          "source": "Tour 3, variante A3 (jugée « une amélioration »)",
+          "principe": "la démonstration manipulable comme élément le plus grand du premier écran",
+          "ou": "bloc « demo » du premier écran, mobile et bureau",
+          "apport": "garde ce qui a plu, la preuve sous le doigt, sans repartir de zéro"
+        },
+        {
+          "source": "DESIGN.md de Linear (VoltAgent/awesome-design-md)",
+          "principe": "le produit au centre, grille de 4 px, peu de couleurs et un seul accent",
+          "ou": "le bureau et les colonnes ; l'accent réservé à l'action et à la colonne Aujourd'hui",
+          "apport": "une page crédible et calme, loin du gabarit SaaS à dégradés"
+        },
+        {
+          "source": "skill motion-site (GSAP Flip, Draggable)",
+          "principe": "réorganiser une liste avec Flip et la rendre physique",
+          "ou": "l'animation signature du bureau",
+          "apport": "le tri se sent au lieu de se regarder"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "La semaine en frise",
+      "concept": "Le temps comme fil conducteur : une frise des sept jours traverse le premier écran, et faire défiler la page fait avancer la semaine en remplissant chaque jour.",
+      "palette": {
+        "fond": "#12352f",
+        "surface": "#1b4740",
+        "texte": "#f2f5f1",
+        "texteSecondaire": "#b9cec6",
+        "accent": "#f2a65a",
+        "surAccent": "#12352f"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Archivo Narrow",
+          "google": "Archivo+Narrow:wght@600;700",
+          "graisse": 700
+        },
+        "texte": {
+          "famille": "Source Sans 3",
+          "google": "Source+Sans+3:wght@400;600",
+          "graisse": 400
+        },
+        "echelle": "15 / 17 / 22 / 34 / 52 px (mobile) · 15 / 18 / 24 / 44 / 88 px (bureau)"
+      },
+      "ton": "Franc, rythmé, chaleureux. Un planning mural d'atelier : de grands titres étroits, des jours bien nommés, des chiffres lisibles d'un coup d'œil.",
+      "composition": {
+        "blocs": {
+          "nav": "TaskFlow AI",
+          "titre": "Grand titre étroit",
+          "actions": "Essai gratuit",
+          "frise": "Frise lun → dim, tâches sur leurs jours"
+        },
+        "accent": "frise",
+        "bureau": {
+          "colonnes": "1fr 1fr 1fr",
+          "zones": [
+            "nav nav nav",
+            "titre titre actions",
+            "frise frise frise",
+            "frise frise frise"
+          ]
+        },
+        "mobile": {
+          "zones": [
+            "nav",
+            "titre",
+            "frise",
+            "frise",
+            "actions"
+          ]
+        }
+      },
+      "signature": {
+        "idee": "La frise se remplit au rythme du défilement : les tâches se posent sur leurs jours, la jauge de charge de chaque jour monte, puis vendredi déborde et deux tâches glissent d'elles-mêmes vers lundi.",
+        "declencheur": "Faire défiler la page (moment épinglé, lié au défilement) ; sur mobile, faire glisser la frise au doigt.",
+        "role": "Expliquer la répartition de la charge dans le temps, ce qu'une liste statique montre mal.",
+        "etatFinal": "Une semaine équilibrée et une ligne : « Vendredi allégé : 2 tâches déplacées à lundi. »"
+      },
+      "references": [
+        {
+          "source": "Plannings muraux d'atelier et feuilles de service",
+          "principe": "lecture par colonnes de jours, chiffres en grand, couleur réservée à l'alerte",
+          "ou": "la frise du premier écran et sa jauge de charge",
+          "apport": "une identité née du métier (le temps), pas d'un gabarit web"
+        },
+        {
+          "source": "skill motion-site (ScrollTrigger épinglé et scrubé)",
+          "principe": "un moment épinglé dont le défilement pilote l'avancée",
+          "ou": "la frise, de lundi à dimanche",
+          "apport": "le défilement devient la démonstration, sans bouton à trouver"
+        },
+        {
+          "source": "DESIGN.md de Stripe (VoltAgent/awesome-design-md)",
+          "principe": "chiffres tabulaires et données mises en scène comme preuve",
+          "ou": "jauges de charge et compteur de tâches par jour",
+          "apport": "des preuves chiffrées lisibles plutôt que des adjectifs"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "titre": "La phrase",
+      "concept": "On écrit une tâche comme on parle, et la page la décompose sous nos yeux : la partie « AI » du nom devient une preuve concrète au lieu d'une promesse.",
+      "palette": {
+        "fond": "#e7efec",
+        "surface": "#ffffff",
+        "texte": "#0f2622",
+        "texteSecondaire": "#3f5a54",
+        "accent": "#b8361d",
+        "surAccent": "#ffffff"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Unbounded",
+          "google": "Unbounded:wght@500;600",
+          "graisse": 600
+        },
+        "texte": {
+          "famille": "Work Sans",
+          "google": "Work+Sans:wght@400;500;600",
+          "graisse": 400
+        },
+        "echelle": "14 / 16 / 19 / 26 / 38 px (mobile) · 14 / 17 / 21 / 32 / 56 px (bureau)"
+      },
+      "ton": "Direct, malin, précis. On parle comme un collègue efficace : peu de mots, des exemples réels, et l'outil qui comprend du premier coup.",
+      "composition": {
+        "blocs": {
+          "nav": "TaskFlow AI",
+          "titre": "Titre centré",
+          "saisie": "Phrase : « Facture Dupont vendredi @Inès »",
+          "carte": "Carte construite",
+          "actions": "Essai gratuit"
+        },
+        "accent": "saisie",
+        "bureau": {
+          "colonnes": "1fr 6fr 1fr",
+          "zones": [
+            ". nav .",
+            ". titre .",
+            ". saisie .",
+            ". carte .",
+            ". actions ."
+          ]
+        },
+        "mobile": {
+          "zones": [
+            "nav",
+            "titre",
+            "saisie",
+            "carte",
+            "actions"
+          ]
+        }
+      },
+      "signature": {
+        "idee": "La phrase tapée (ou une suggestion touchée) se décompose : « vendredi » et « @Inès » se détachent en étiquettes, rejoignent une carte de tâche qui se construit, puis la carte se range dans la liste « Cette semaine ».",
+        "declencheur": "Toucher une des trois suggestions sous le champ, ou taper sa propre phrase et valider.",
+        "role": "Rendre visible ce que l'outil comprend d'une phrase (échéance, personne, projet) : la preuve de l'« AI » du nom.",
+        "etatFinal": "La carte rangée dans la liste, avec sa date et son avatar, et le champ de nouveau vide, prêt pour une autre phrase."
+      },
+      "references": [
+        {
+          "source": "Saisie en langage naturel des gestionnaires de tâches (principe, pas une marque)",
+          "principe": "une ligne de texte libre analysée en champs structurés",
+          "ou": "le champ et la carte du premier écran",
+          "apport": "un premier geste naturel sur mobile et une preuve immédiate de l'intelligence promise"
+        },
+        {
+          "source": "skill motion-design (chorégraphie, mise en scène)",
+          "principe": "décomposer une transformation en étapes successives qui guident le regard",
+          "ou": "les étiquettes qui quittent la phrase pour rejoindre la carte",
+          "apport": "on comprend la relation phrase → tâche, que l'écran statique cache"
+        },
+        {
+          "source": "Direction « une seule couleur forte » (skill frontend-design)",
+          "principe": "un fond teinté calme et un accent unique, brique, réservé à ce qu'on comprend et à l'action",
+          "ou": "les étiquettes détectées et le bouton d'essai",
+          "apport": "l'œil suit exactement ce que l'outil a reconnu"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Les textes creux de l'original (« Révolutionnez votre productivité », « Une vitesse incroyable », « L'IA qui travaille pour vous ») : on les réécrit ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Réécrire en phrases concrètes, qui décrivent ce que fait l'outil (ex. « Votre semaine, rangée en un geste. »), en gardant le nom « TaskFlow AI »"
+        },
+        {
+          "id": "B",
+          "texte": "Réécrire seulement le titre et les trois fonctionnalités, garder le reste"
+        },
+        {
+          "id": "C",
+          "texte": "Garder tous les textes d'origine"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief refuse l'aspect « template SaaS généré » et ces formules en sont la marque ; le ton demandé (clair, posé, crédible) suppose des phrases vérifiables. Les textes produits par app.js et les mentions juridiques restent intacts."
+    },
+    {
+      "question": "Quels exemples dans les démonstrations ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Des tâches réalistes d'indépendant et de petite équipe (« Facture Dupont », « Relancer le devis Martin », « Maquette page d'accueil », avec Camille, Malik et Inès)"
+        },
+        {
+          "id": "B",
+          "texte": "Des exemples neutres (« Tâche 1 », « Projet A »)"
+        },
+        {
+          "id": "C",
+          "texte": "Des exemples par métier, au choix du visiteur (graphiste, artisan, agence)"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le public se reconnaît dans des tâches crédibles, ce qui rend la preuve convaincante ; C multiplie les écrans à construire pour un gain incertain au premier tour."
+    },
+    {
+      "question": "Le bouton « Voir la démo » lance en réalité l'essai (startTrial()). Quel libellé ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Un libellé fidèle à l'action, par exemple « Essayer avec mes tâches », l'appel startTrial() restant identique"
+        },
+        {
+          "id": "B",
+          "texte": "Garder « Voir la démo »"
+        },
+        {
+          "id": "C",
+          "texte": "En faire un lien vers la démonstration de la page (change l'action : à valider comme une modification de logique)"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La démonstration sera dans la page : un bouton « Voir la démo » qui ouvre l'essai tromperait (constat de la revue du code). A corrige le mensonge sans toucher à la logique ; C changerait le comportement et le scénario de test."
+    },
+    {
+      "question": "Quel niveau de mouvement ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Un effet marquant (l'animation signature) et une page vivante mais discrète : entrées au défilement, micro-interactions"
+        },
+        {
+          "id": "B",
+          "texte": "Sobre : micro-interactions et transitions d'état seulement, pas d'effet marquant"
+        },
+        {
+          "id": "C",
+          "texte": "Spectaculaire : plusieurs moments forts, défilement très scénarisé"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief autorise « un effet marquant au plus » ; B rendrait la preuve moins parlante, C contredirait le brief et le ton posé."
+    }
+  ]
+}
