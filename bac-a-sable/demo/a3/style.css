@@ -116,7 +116,7 @@ a { color: inherit; }
 .bureau {
   position: relative; background: var(--surface); color: var(--encre);
   border-radius: var(--rayon-l); padding: 20px;
-  box-shadow: 0 30px 60px -20px rgba(8, 12, 60, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 .bureau-tete { display: flex; align-items: center; gap: 12px; padding: 0 4px 14px; border-bottom: 1px solid var(--trait); }
 .bureau-titre { font-weight: 600; flex: 1; }
@@ -256,10 +256,11 @@ a { color: inherit; }
 .popular { background: var(--cobalt); color: #fff; box-shadow: none; }
 .popular .price, .popular h3 { color: #fff; }
 .popular p, .popular .par { color: var(--cobalt-clair); }
+.popular .reco { color: #fff; }
 .popular .choisir { background: #fff; color: var(--cobalt-fonce); box-shadow: none; }
 @media (hover: hover) { .popular .choisir:hover { background: var(--cobalt-clair); } }
 .popular .choisie { color: #fff; }
-.reco { position: absolute; top: 24px; right: 24px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); }
+.reco { position: absolute; top: 24px; right: 24px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #fff; }
 
 /* ---------- Contact ---------- */
 .contact { padding: 112px var(--gouttiere); background: var(--encre); color: #fff; }

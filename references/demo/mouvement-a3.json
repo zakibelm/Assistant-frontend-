@@ -1,7 +1,7 @@
 {
   "nom": "demo",
   "id": "a3",
-  "date": "2026-11-15T03:24:27.723Z",
+  "date": "2026-11-15T03:34:00.793Z",
   "signature": {
     "nom": "La semaine se range",
     "declencheur": "toucher « Trier ma semaine » (ou attraper une tâche et la lancer vers sa colonne)",
@@ -9,7 +9,7 @@
     "etatFinal": "les 6 tâches rangées dans Aujourd'hui, Demain et Plus tard ; Aujourd'hui s'éclaire, le compteur passe à « 6 rangées »"
   },
   "mobile": {
-    "reponseMs": 14,
+    "reponseMs": 17,
     "cls": 0,
     "images": 87,
     "p95Ms": 17,
@@ -43,7 +43,7 @@
     "erreurs": []
   },
   "reduit": {
-    "reponseMs": 21,
+    "reponseMs": 20,
     "cls": 0,
     "images": 87,
     "p95Ms": 17,

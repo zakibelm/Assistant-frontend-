@@ -54,6 +54,11 @@ for (const f of fichiers) {
     const prop = corps.match(new RegExp(`(?:^|[;{\\s])(${MISE_EN_PAGE})\\s*:`));
     if (prop) bloquants.push(`${rel}:${ligne(m.index)} : @keyframes ${m[1]} anime « ${prop[1]} » (mise en page)`);
   }
+  // Contenu invisible avant le défilement : gsap.from(…, { opacity: 0, …, scrollTrigger }) laisse le bloc à 0
+  // tant qu'on n'y est pas arrivé. Règle : partir d'un état visible (opacité >= 0,35) ou d'un simple décalage.
+  for (const m of t.matchAll(/gsap\.from\(([^;]*?)\);/gs)) {
+    if (/scrollTrigger/.test(m[1]) && /(?:opacity|autoAlpha)\s*:\s*0(?![.\d])/.test(m[1])) bloquants.push(`${rel}:${ligne(m.index)} : révélation au défilement depuis opacity 0 (contenu invisible avant d'y arriver) : partir d'une opacité ≥ 0,35`);
+  }
   for (const m of t.matchAll(/gsap\.(?:to|from|fromTo|set)\([^)]*?\{([^}]*)\}/g)) {
     const prop = m[1].match(/\b(left|top|right|bottom|width|height|margin\w*|padding\w*)\s*:/);
     if (prop && !/\bset\(/.test(m[0])) bloquants.push(`${rel}:${ligne(m.index)} : tween GSAP sur « ${prop[1]} » (mise en page) : utiliser x/y/scale ou Flip`);

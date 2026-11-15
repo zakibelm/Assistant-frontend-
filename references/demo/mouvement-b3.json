@@ -1,7 +1,7 @@
 {
   "nom": "demo",
   "id": "b3",
-  "date": "2026-11-15T03:29:20.887Z",
+  "date": "2026-11-15T03:34:19.606Z",
   "signature": {
     "nom": "La pile se distribue",
     "declencheur": "toucher « En équipe » (ou, sur ordinateur, faire défiler le chapitre 01)",
@@ -9,7 +9,7 @@
     "etatFinal": "trois colonnes Camille 2, Malik 2, Inès 2 ; « Formule adaptée : Équipe, 49 € par mois » ; légende « Trois colonnes : chacun voit ce qui lui revient. »"
   },
   "mobile": {
-    "reponseMs": 30,
+    "reponseMs": 48,
     "cls": 0,
     "images": 80,
     "p95Ms": 17,
@@ -89,7 +89,7 @@
     "erreurs": []
   },
   "reduit": {
-    "reponseMs": 17,
+    "reponseMs": 18,
     "cls": 0,
     "images": 80,
     "p95Ms": 17,

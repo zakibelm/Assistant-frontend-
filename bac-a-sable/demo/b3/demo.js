@@ -204,17 +204,17 @@
       }));
     });
     gsap.utils.toArray('.num-chap').forEach(function (n) {
-      gsap.from(n, { x: -28, opacity: 0, duration: 0.8, ease: 'recit', scrollTrigger: { trigger: n, start: 'top 85%', once: true } });
+      gsap.from(n, { x: -28, opacity: 0.35, duration: 0.8, ease: 'recit', scrollTrigger: { trigger: n, start: 'top 85%', once: true } });
     });
     gsap.utils.toArray('.ch1-texte > p:not(.num-chap), .bascule, .contact-intro').forEach(function (el) {
-      gsap.from(el, { y: 24, opacity: 0, duration: 0.8, ease: 'recit', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+      gsap.from(el, { y: 24, opacity: 0.35, duration: 0.8, ease: 'recit', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
 
     // ----- Chapitre 01 : la pile se distribue (la signature) -----
     function poserPile() {
       placer(false);
       fiches.forEach(function (f, i) { gsap.set(f, { rotation: ROTATIONS[i] }); });
-      gsap.set(colonnes, { opacity: 0.32 });
+      gsap.set(colonnes, { opacity: 0.62 }); // estompé mais lisible (≈ 4,5:1)
       gsap.set(pileTitre, { opacity: 1 });
     }
     function distribuer(equipe, duree) {
@@ -224,7 +224,7 @@
       marquer(equipe);
       var tl = gsap.timeline();
       tl.add(Flip.from(etat, { duration: duree, ease: 'distribue', stagger: { each: 0.06, from: equipe ? 'start' : 'end' }, zIndex: 3 }), 0)
-        .to(colonnes, { opacity: equipe ? 1 : 0.32, duration: duree * 0.7, ease: 'power2.out' }, 0)
+        .to(colonnes, { opacity: equipe ? 1 : 0.62, duration: duree * 0.7, ease: 'power2.out' }, 0)
         .to(pileTitre, { opacity: equipe ? 0 : 1, duration: duree * 0.4 }, equipe ? 0 : duree * 0.5);
       return tl;
     }
@@ -238,7 +238,7 @@
       gsap.set(fiches, { rotation: 0 });
       var scrubTl = gsap.timeline({ paused: true });
       scrubTl.add(Flip.from(etat, { duration: 1, ease: 'distribue', stagger: 0.07, zIndex: 3 }), 0)
-        .fromTo(colonnes, { opacity: 0.32 }, { opacity: 1, duration: 0.7, ease: 'none' }, 0.1)
+        .fromTo(colonnes, { opacity: 0.62 }, { opacity: 1, duration: 0.7, ease: 'none' }, 0.1)
         .fromTo(pileTitre, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: 'none' }, 0)
         .from('.scene', { scale: 0.96, duration: 0.4, ease: 'power2.out' }, 0);
       stCh1 = ScrollTrigger.create({
@@ -259,7 +259,7 @@
         enCours = distribuer(equipe, 0.95);
         enCours.eventCallback('onComplete', function () { enCours = null; });
       };
-      gsap.from('.scene', { y: 40, opacity: 0, duration: 0.9, ease: 'recit', scrollTrigger: { trigger: '.scene', start: 'top 88%', once: true } });
+      gsap.from('.scene', { y: 40, opacity: 0.35, duration: 0.9, ease: 'recit', scrollTrigger: { trigger: '.scene', start: 'top 88%', once: true } });
       ScrollTrigger.create({
         trigger: '.scene', start: 'top 60%', once: true,
         onEnter: function () { if (vue === 'seul') gsap.fromTo(btnEquipe, { scale: 1 }, { scale: 1.08, duration: 0.35, ease: 'power2.out', yoyo: true, repeat: 3 }); },
@@ -285,7 +285,7 @@
       });
     } else {
       cartes.forEach(function (carte) {
-        gsap.from(carte, { y: 60, rotation: 2, opacity: 0, duration: 0.9, ease: 'recit', scrollTrigger: { trigger: carte, start: 'top 88%', once: true } });
+        gsap.from(carte, { y: 60, rotation: 2, opacity: 0.35, duration: 0.9, ease: 'recit', scrollTrigger: { trigger: carte, start: 'top 88%', once: true } });
       });
     }
     function declencheur(carte) {
