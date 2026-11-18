@@ -114,7 +114,7 @@ describe('Dept achat — Tableau de bord financier V35', () => {
     );
     expect(screen.getByText('Postes de travail')).toBeInTheDocument();
     expect(
-      screen.getByText(/Revenus, Dépenses & Équilibre cumulé/i),
+      screen.getByText(/Dotations, dépenses et solde disponible/i),
     ).toBeInTheDocument();
     expect(screen.getByText('Capacité nette positive')).toBeInTheDocument();
 

@@ -84,7 +84,7 @@ window.fetch = async (entree: RequestInfo | URL, init: RequestInit = {}) => {
 // Bandeau de démonstration : hors de l'application (#root), toujours visible en haut.
 function bandeau() {
   if (document.getElementById('demo-bandeau')) return;
-  const b = document.createElement('div');
+  const b = document.createElement('header'); // rôle « note » : pas de second repère « banner »
   b.id = 'demo-bandeau';
   b.setAttribute('role', 'note');
   b.innerHTML = '<span><strong>Démo hors ligne</strong> · bac à sable · réponses figées du vrai serveur, session simulée</span>'

@@ -1,0 +1,69 @@
+{
+  "nom": "dept-achat",
+  "id": "b",
+  "date": "2026-11-18T01:29:33.249Z",
+  "signature": {
+    "nom": "Les écritures se rangent sous le segment",
+    "declencheur": "toucher le segment « Engagé non réalisé » de la jauge",
+    "role": "prouver d’où vient un montant : les écritures qui le composent remontent sous la jauge (Flip), leur somme est écrite à côté et égale au segment",
+    "etatFinal": "segment choisi marqué, ses écritures en tête et surlignées, « n écritures · montant = montant du segment », les autres écritures dessous"
+  },
+  "mobile": {
+    "reponseMs": 28,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 33,
+    "partSaccadee": 0,
+    "etat": {
+      "segment": "Engagé non réalisé65 400,00 $11,2 % du budget",
+      "somme": "2 écritures · 65 400,00 $ = montant du segment",
+      "enTete": [
+        "Dans le segment : Extension connecteurs fournisseursCloudOps Canada · 2026-11-12 · En attente−16 800,00 $",
+        "Dans le segment : Écrans 27 pouces & stations accueilTechnoNord Québec · 2026-10-09 · Approuvée−48 600,00 $",
+        "Autres écritures de la période"
+      ]
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 29,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 33,
+    "partSaccadee": 0,
+    "etat": {
+      "segment": "Engagé non réalisé65 400,00 $11,2 % du budget",
+      "somme": "2 écritures · 65 400,00 $ = montant du segment",
+      "enTete": [
+        "Dans le segment : Extension connecteurs fournisseursCloudOps Canada · 2026-11-12 · En attente−16 800,00 $",
+        "Dans le segment : Écrans 27 pouces & stations accueilTechnoNord Québec · 2026-10-09 · Approuvée−48 600,00 $",
+        "Autres écritures de la période"
+      ]
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 17,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 33,
+    "partSaccadee": 0,
+    "etat": {
+      "segment": "Engagé non réalisé65 400,00 $11,2 % du budget",
+      "somme": "2 écritures · 65 400,00 $ = montant du segment",
+      "enTete": [
+        "Dans le segment : Extension connecteurs fournisseursCloudOps Canada · 2026-11-12 · En attente−16 800,00 $",
+        "Dans le segment : Écrans 27 pouces & stations accueilTechnoNord Québec · 2026-10-09 · Approuvée−48 600,00 $",
+        "Autres écritures de la période"
+      ]
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

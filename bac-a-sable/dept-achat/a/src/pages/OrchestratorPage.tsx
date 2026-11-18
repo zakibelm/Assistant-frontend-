@@ -102,7 +102,7 @@ export function OrchestratorPage({
   useLayoutEffect(() => {
     const fil = filRef.current;
     const n = activeThread.messages.length;
-    if (fil) fil.scrollTop = fil.scrollHeight;
+    if (fil && n > 0) fil.scrollTop = fil.scrollHeight;
     if (fil && n > nbMessages.current && animationsEnabled()) {
       const tous = fil.querySelectorAll('[data-message]');
       const dernier = tous[tous.length - 1];
@@ -242,6 +242,7 @@ export function OrchestratorPage({
         role="log"
         aria-live="polite"
         aria-label="Conversation en cours"
+        data-preuve
         className="carte min-h-[6rem] flex-1 overflow-y-auto p-4 sm:p-6"
       >
         {activeThread.messages.length === 0 ? (
@@ -257,8 +258,12 @@ export function OrchestratorPage({
               spécialisés éligibles dans le volet de droite, et testez
               l’interface conversationnelle du Lot A.1.
             </p>
+            <p className="mt-2 max-w-[60ch] text-[13px] leading-relaxed text-[var(--color-encre-2)] sm:hidden">
+              Sauvegarde locale navigateur (prototype) : n’y saisissez aucun secret,
+              document confidentiel ou donnée client réelle. L’orchestrateur serveur n’est pas encore connecté.
+            </p>
 
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-5 hidden grid-cols-1 gap-3 sm:grid sm:grid-cols-2">
               <div className="rounded-xl bg-[var(--color-fond)] p-4">
                 <p className="text-[13px] font-semibold text-[var(--color-encre)]">
                   Sauvegarde locale navigateur (prototype)

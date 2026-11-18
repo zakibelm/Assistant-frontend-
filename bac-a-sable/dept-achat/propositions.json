@@ -1,0 +1,87 @@
+{
+  "tour": 1,
+  "direction": "1",
+  "recommandation": "Variante A, « Le cockpit » : c'est la composition de la direction validée (titre et période, jauge, quatre chiffres, surveillance sombre à droite), lisible d'un regard comme le demande le brief, et son geste (3 / 6 / 12 mois) est celui qu'un acheteur fait chaque jour. B prouve mieux d'où vient chaque montant, mais elle repousse la période et la surveillance dans un rail et allonge la page sur téléphone (14 écritures avant la surveillance).",
+  "variantes": [
+    {
+      "id": "a",
+      "titre": "Le cockpit",
+      "recommandee": true,
+      "concept": "Un cockpit en tuiles : la jauge de l'enveloppe en tête, quatre chiffres dessous, la surveillance sombre à droite ; on change de période et tout se recale sous les yeux.",
+      "resume": "Direction 1 avec le thème de couleur : menu nuit-indigo → violet, fond lavande, violet pour l'action et les dépenses, vert sarcelle pour le positif, cyan secondaire ; jauge signature au changement de période.",
+      "premierEcran": {
+        "comprendre": "Combien il reste à engager sur l'enveloppe de la période, et comment le budget se partage entre réalisé et engagé.",
+        "voir": "« Tableau de bord achats », l'étiquette Démonstration, la période 3 / 6 / 12 mois, la jauge (montant disponible en grand) puis les quatre chiffres ; sur ordinateur, la surveillance des approvisionnements « Non connecté » à droite.",
+        "faire": "Toucher « 3 mois » ou « 12 mois », « Nouvelle écriture », ou ouvrir le menu."
+      },
+      "axes": {
+        "composition": "Grille en tuiles : colonne large (jauge, puis 2 × 2 chiffres) et colonne étroite sombre (surveillance) ; puis graphique + engagements à valider, puis répartition, fournisseurs et perspectives. Assistant : barre de contexte pleine largeur, fil en carte, saisie en bas.",
+        "hierarchie": "Le titre en grand (40 px), puis le montant disponible de la jauge, puis les chiffres ; la surveillance se lit en parallèle.",
+        "preuve": "La jauge elle-même : réalisé, engagé et disponible dans une seule barre, montants exacts et pourcentages écrits dessous, pastille « Démo » sur chaque bloc chiffré.",
+        "premiereInteraction": "Changer la période (3 / 6 / 12 mois) ; dans l'Assistant, « Configurer les agents » puis écrire en bas."
+      },
+      "signature": "Au changement de période, les segments de la jauge glissent de leurs anciennes proportions aux nouvelles (scaleX, 0,6 s) et les montants se posent avec un court fondu : rien n'est recompté.",
+      "geste": "Sur le tableau de bord, touchez « 3 mois » puis « 6 mois » : la jauge glisse (12 mois donne les mêmes montants que 6 dans le jeu de démo).",
+      "references": [
+        { "source": "docs/design/charte-originale-v35.md (DESIGN.md du brief)", "principe": "Menu nuit-violet, panneau sombre pour la surveillance, priorités toujours libellées", "ou": "Menu gauche, panneau « Surveillance des approvisionnements », pastilles « Priorité moyenne · En attente »", "apport": "Continuité avec la maquette acceptée" },
+        { "source": "references/dept-achat/theme-couleur-demande.png (thème demandé)", "principe": "Couleurs seulement : dégradé du menu, violet d'action, vert sarcelle positif, cyan secondaire, rose-rouge négatif, ambre « en traitement », encart sarcelle foncé, bouton en dégradé violet → vert", "ou": "Menu, jauge, graphique, journal, encart « Capacité nette positive », « Nouvelle écriture » et « Envoyer la demande »", "apport": "L'identité demandée, ajustée pour tenir AA" },
+        { "source": "skill motion-site", "principe": "transform et opacity seulement, contenu visible au repos, gsap.matchMedia, Flip pour réordonner", "ou": "Jauge (scaleX), volets (translateX), étiquettes d'agents (Flip), entrées au défilement", "apport": "Réponse au geste en 11 à 25 ms, CLS 0" },
+        { "source": "skill unslop", "principe": "Un seul objet vif par écran, cartes opaques, ni lueur ni verre", "ou": "Jauge au-dessus de la ligne de flottaison ; la lueur en boucle et le verre dépoli sont retirés", "apport": "Le regard va au budget" }
+      ]
+    },
+    {
+      "id": "b",
+      "titre": "Le relevé déplié",
+      "concept": "Une phrase d'abord (« 342 700,00 $ disponibles sur 582 500,00 $ de dotations »), puis une jauge qui s'explique : chaque segment touché range sous lui les écritures qui le composent ; le pilotage (période, surveillance, engagements) vit dans un rail.",
+      "resume": "Même identité ; composition éditoriale en deux colonnes (rail de pilotage + relevé), bandeau sombre pour la phrase, preuve par les écritures.",
+      "premierEcran": {
+        "comprendre": "Le montant disponible, en une phrase, et d'où vient chaque montant.",
+        "voir": "Un bandeau sombre avec la phrase du disponible, la jauge et ses trois segments (Réalisé, Engagé non réalisé, Disponible), les écritures du segment choisi dessous ; sur ordinateur, le rail période / surveillance / engagements à gauche.",
+        "faire": "Toucher un segment de la jauge ; dans l'Assistant, écrire tout de suite dans la demande placée en tête."
+      },
+      "axes": {
+        "composition": "Deux colonnes inégales (rail de pilotage 5/12 à gauche, relevé 7/12 à droite) ; sur téléphone, une seule colonne de lecture. Assistant : colonne « Dossier local » à gauche, demande en panneau sombre en tête, fil du plus récent au plus ancien.",
+        "hierarchie": "La phrase du disponible (44 px) avant le titre de page (16 px) ; puis les segments ; la surveillance vient après.",
+        "preuve": "Les écritures du journal renvoyées par l'API, rangées sous le segment avec leur somme « = montant du segment ».",
+        "premiereInteraction": "Toucher un segment de la jauge (Réalisé / Engagé / Disponible) ; dans l'Assistant, le champ de demande."
+      },
+      "signature": "Toucher un segment : ses écritures remontent sous la jauge et se surlignent (Flip, 0,5 s), « Autres écritures de la période » se range dessous, la somme se pose à côté du segment.",
+      "geste": "Sur le tableau de bord, touchez « Engagé non réalisé » : les 2 engagements remontent, puis « Disponible » pour voir les dotations.",
+      "references": [
+        { "source": "docs/design/inspiration-dashboard-financier.png (sélectif)", "principe": "Comparatif budget / engagé / réalisé", "ou": "Jauge segmentée et ses trois boutons", "apport": "Le chiffre clé du métier se lit et se justifie au même endroit" },
+        { "source": "Relevés comptables imprimés (principe)", "principe": "Total en tête, lignes justificatives dessous", "ou": "Phrase du disponible, puis écritures sous le segment", "apport": "La preuve du chiffre est à un geste" },
+        { "source": "references/dept-achat/theme-couleur-demande.png (thème demandé)", "principe": "Couleurs seulement, dont l'encart sarcelle foncé et le bloc nuit", "ou": "Bandeau sombre de la phrase, panneau sombre de la demande, encart « Gouvernance » et « En attendant ce module »", "apport": "La même identité qu'A, exprimée autrement" },
+        { "source": "skill motion-site", "principe": "Flip pour réordonner sans recalcul visible", "ou": "Écritures sous la jauge, étiquettes d'agents", "apport": "Le mouvement guide le regard vers la ligne qui compte" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Demande de démonstration : la page publiée part-elle connectée (session simulée) ou sur l'écran de connexion ?",
+      "options": [
+        { "id": "A", "texte": "Connectée, sur l'Assistant (comme le vrai premier écran) ; « Se déconnecter » mène à la connexion, avec un bouton « Remplir le compte de démo »" },
+        { "id": "B", "texte": "Sur l'écran de connexion" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Sur téléphone, on voit la variante tout de suite ; la connexion reste essayable et le mauvais mot de passe est refusé comme sur le serveur. Ce choix ne concerne que le bac à sable."
+    },
+    {
+      "question": "Libellé du bouton de déconnexion : il affichait « Déconnexion » alors que son nom accessible est « Se déconnecter » (constat F6).",
+      "options": [
+        { "id": "A", "texte": "Afficher « Se déconnecter » (le nom accessible ne change pas, le scénario non plus)" },
+        { "id": "B", "texte": "Garder « Déconnexion » à l'écran et aligner le nom accessible (le scénario lit « Se déconnecter » : écart de logique à approuver)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Corrige WCAG 2.5.3 sans toucher au test de logique."
+    },
+    {
+      "question": "Test existant lotB2.ui.test.tsx : il lit l'ancien titre « Revenus, Dépenses & Équilibre cumulé ».",
+      "options": [
+        { "id": "A", "texte": "Le mettre à jour avec le nouveau libellé (option 1A déjà validée), et en B lire le journal par sa région" },
+        { "id": "B", "texte": "Garder l'ancien titre du graphique" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "C'est la conséquence prévue de 1A ; les 50 tests passent ainsi dans les deux variantes."
+    }
+  ]
+}

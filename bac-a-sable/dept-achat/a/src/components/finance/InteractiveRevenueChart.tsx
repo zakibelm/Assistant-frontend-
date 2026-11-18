@@ -45,6 +45,7 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
     if (!el) return undefined;
     const mesurer = () => setLargeur(Math.max(280, Math.round(el.clientWidth)));
     mesurer();
+    if (typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(mesurer);
     ro.observe(el);
     return () => ro.disconnect();

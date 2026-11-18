@@ -1,0 +1,185 @@
+{
+  "nom": "dept-achat",
+  "date": "2026-11-18T01:27:52.224Z",
+  "seuil": 0.85,
+  "variantes": {
+    "original": {
+      "mobile": {
+        "titre": null,
+        "premiereAction": null,
+        "preuve": null,
+        "actionsVisibles": 0,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/original-mobile.png"
+      },
+      "bureau": {
+        "titre": null,
+        "premiereAction": null,
+        "preuve": null,
+        "actionsVisibles": 0,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/original-bureau.png"
+      }
+    },
+    "a": {
+      "mobile": {
+        "titre": {
+          "texte": "Tableau de bord achats",
+          "zone": {
+            "x": 3,
+            "y": 16,
+            "l": 94,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : 3 mois",
+          "element": "button",
+          "zone": {
+            "x": 4,
+            "y": 32,
+            "l": 18,
+            "h": 4
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 3,
+            "y": 45,
+            "l": 94,
+            "h": 43
+          },
+          "partEcran": 40
+        },
+        "actionsVisibles": 7,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/a-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Tableau de bord achats",
+          "zone": {
+            "x": 22,
+            "y": 13,
+            "l": 42,
+            "h": 6
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : 3 mois",
+          "element": "button",
+          "zone": {
+            "x": 65,
+            "y": 16,
+            "l": 5,
+            "h": 4
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 22,
+            "y": 28,
+            "l": 48,
+            "h": 29
+          },
+          "partEcran": 14
+        },
+        "actionsVisibles": 17,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/a-bureau.png"
+      }
+    },
+    "b": {
+      "mobile": {
+        "titre": {
+          "texte": "Tableau de bord achats",
+          "zone": {
+            "x": 8,
+            "y": 19,
+            "l": 46,
+            "h": 3
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : Réalisé174 400,00 $29,9 % du budget",
+          "element": "button",
+          "zone": {
+            "x": 7,
+            "y": 64,
+            "l": 85,
+            "h": 5
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 3,
+            "y": 49,
+            "l": 94,
+            "h": 136
+          },
+          "partEcran": 94
+        },
+        "actionsVisibles": 5,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/b-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Tableau de bord achats",
+          "zone": {
+            "x": 56,
+            "y": 16,
+            "l": 12,
+            "h": 3
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : Réalisé174 400,00 $29,9 % du budget",
+          "element": "button",
+          "zone": {
+            "x": 56,
+            "y": 52,
+            "l": 13,
+            "h": 11
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 55,
+            "y": 38,
+            "l": 43,
+            "h": 123
+          },
+          "partEcran": 43
+        },
+        "actionsVisibles": 20,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/b-bureau.png"
+      }
+    }
+  },
+  "paires": [
+    {
+      "a": "a",
+      "b": "b",
+      "mobile": 0.72,
+      "bureau": 0.6,
+      "axes": {
+        "mobile": {
+          "composition": true,
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 4
+        },
+        "bureau": {
+          "composition": true,
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 4
+        }
+      },
+      "tropProches": false
+    }
+  ],
+  "chemin": "tableau-de-bord"
+}

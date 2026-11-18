@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu · dept-achat</title>
+<style>
+:root{--fond:#f6f5f2;--surface:#fff;--texte:#1c1b19;--second:#5b5852;--filet:rgba(28,27,25,.12);--accent:#1c1b19;--reco:#1f6f43}
+@media (prefers-color-scheme:dark){:root{--fond:#161615;--surface:#1f1f1d;--texte:#ecebe7;--second:#a9a69f;--filet:rgba(236,235,231,.14);--accent:#ecebe7;--reco:#6cc497}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1600px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:600;margin:40px 0 12px}
+h3{font-size:16px;font-weight:600;margin:0}
+.sous{color:var(--second);margin:0 0 24px;max-width:70ch}
+.reco{background:var(--surface);border:1px solid var(--filet);border-left:3px solid var(--reco);padding:16px 20px;max-width:80ch;margin:0 0 32px}
+.reco p{margin:0}
+.reco .titre{font-weight:600;margin-bottom:4px}
+[role=tablist]{display:flex;gap:4px;border-bottom:1px solid var(--filet);margin-bottom:16px;flex-wrap:wrap}
+[role=tab]{font:inherit;background:none;border:0;border-bottom:2px solid transparent;color:var(--second);padding:8px 12px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--texte);border-bottom-color:var(--accent)}
+[role=tab]:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dims{font-size:13px;color:var(--second)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.colonne header{min-height:120px}
+.badge{display:inline-block;margin:4px 0 0;font-size:13px;color:var(--reco);border:1px solid currentColor;padding:0 8px}
+.resume{color:var(--second);font-size:14px;margin:4px 0 12px}
+.colonne.recommandee .ecran{outline:2px solid var(--reco);outline-offset:4px}
+.ecran{position:relative;background:var(--surface);border:1px solid var(--filet);overflow:hidden}
+.ecran iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.ecran img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.liens{font-size:14px;margin:8px 0 0}
+a{color:inherit}
+ol.questions{padding-left:0;list-style:none;max-width:80ch;margin:0}
+ol.questions>li{background:var(--surface);border:1px solid var(--filet);padding:16px 20px;margin-bottom:12px}
+.q{font-weight:600;margin:0 0 8px}
+.options{list-style:none;padding:0;margin:0}
+.options li{padding:4px 0}
+.options li.choisie{color:var(--reco)}
+.lettre{display:inline-block;min-width:2.5em;font-variant-numeric:tabular-nums;color:var(--second)}
+.choisie .lettre{color:inherit}
+.pourquoi{color:var(--second);font-size:14px;margin:8px 0 0}
+pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;overflow-x:auto;font-size:14px;max-width:80ch}
+.note{color:var(--second);font-size:14px}
+.sig{font-size:14px;margin:2px 0}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;background:var(--surface);border:1px solid var(--filet);min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--filet);font-size:14px}
+h3{margin:16px 0 4px}
+.refs{max-width:90ch;padding-left:20px;font-size:14px}
+.film{margin:0 0 24px;background:var(--surface);border:1px solid var(--filet);padding:12px}
+.film figcaption{font-size:14px;margin-bottom:8px}
+.images{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.images img{width:100%;border:1px solid var(--filet)}
+@media (max-width:640px){.images{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<h1>dept-achat : propositions à valider</h1>
+<p class="sous">Bac à sable : les variantes ci-dessous sont des pages réelles et cliquables, construites à partir de l'original. Rien n'est encore modifié dans <code>sorties/</code>. Faites défiler et cliquez dans chaque écran.</p>
+
+<p class="note">Direction validée : 1 « V35 tenue » le 2026-11-18 ; ajustements : Direction 1 avec le thème de couleur de l'image jointe (references/dept-achat/theme-couleur-demande.png) : menu nuit-indigo vers violet, fond lavande, violet pour l'action et les dépenses, vert émeraude et sarcelle pour le positif, cyan secondaire, rose-rouge pour le négatif, ambre pour en traitement. Couleurs seulement : pas les chiffres ni le vocabulaire financier de l'image ; tons ajustés pour tenir AA..</p>
+<div class="reco"><p class="titre">Recommandation de l'agent</p><p>Variante A, « Le cockpit » : c'est la composition de la direction validée (titre et période, jauge, quatre chiffres, surveillance sombre à droite), lisible d'un regard comme le demande le brief, et son geste (3 / 6 / 12 mois) est celui qu'un acheteur fait chaque jour. B prouve mieux d'où vient chaque montant, mais elle repousse la période et la surveillance dans un rail et allonge la page sur téléphone (14 écritures avant la surveillance).</p></div>
+
+<div role="tablist" aria-label="Taille d'écran"><button role="tab" id="o-mobile" data-taille="mobile" aria-selected="true">Mobile <span class="dims">390 px</span></button><button role="tab" id="o-tablette" data-taille="tablette" aria-selected="false">Tablette <span class="dims">820 px</span></button><button role="tab" id="o-bureau" data-taille="bureau" aria-selected="false">Bureau <span class="dims">1440 px</span></button></div>
+<div class="grille">
+    <article class="colonne">
+      <header>
+        <h3>Original</h3>
+        
+        <p class="resume">L'interface telle que déposée.</p>
+        
+        
+      </header>
+      <div class="ecran" data-src="../../entrees/dept-achat/index.html" data-image="avant"></div>
+      <p class="liens"><a href="../../entrees/dept-achat/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="avant" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article>
+    <article class="colonne recommandee">
+      <header>
+        <h3>Variante A · Le cockpit</h3>
+        <p class="badge">Recommandée</p>
+        <p class="resume">Un cockpit en tuiles : la jauge de l'enveloppe en tête, quatre chiffres dessous, la surveillance sombre à droite ; on change de période et tout se recale sous les yeux.</p>
+        <p class="sig"><strong>Signature</strong> Au changement de période, les segments de la jauge glissent de leurs anciennes proportions aux nouvelles (scaleX, 0,6 s) et les montants se posent avec un court fondu : rien n'est recompté.</p>
+        <p class="sig"><strong>À essayer</strong> Sur le tableau de bord, touchez « 3 mois » puis « 6 mois » : la jauge glisse (12 mois donne les mêmes montants que 6 dans le jeu de démo).</p>
+      </header>
+      <div class="ecran" data-src="../../bac-a-sable/dept-achat/a/dist/index.html" data-image="apercu-a"></div>
+      <p class="liens"><a href="../../bac-a-sable/dept-achat/a/dist/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-a" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article>
+    <article class="colonne">
+      <header>
+        <h3>Variante B · Le relevé déplié</h3>
+        
+        <p class="resume">Une phrase d'abord (« 342 700,00 $ disponibles sur 582 500,00 $ de dotations »), puis une jauge qui s'explique : chaque segment touché range sous lui les écritures qui le composent ; le pilotage (période, surveillance, engagements) vit dans un rail.</p>
+        <p class="sig"><strong>Signature</strong> Toucher un segment : ses écritures remontent sous la jauge et se surlignent (Flip, 0,5 s), « Autres écritures de la période » se range dessous, la somme se pose à côté du segment.</p>
+        <p class="sig"><strong>À essayer</strong> Sur le tableau de bord, touchez « Engagé non réalisé » : les 2 engagements remontent, puis « Disponible » pour voir les dotations.</p>
+      </header>
+      <div class="ecran" data-src="../../bac-a-sable/dept-achat/b/dist/index.html" data-image="apercu-b"></div>
+      <p class="liens"><a href="../../bac-a-sable/dept-achat/b/dist/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-b" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article></div>
+<p class="note">Si un écran reste vide (page ouverte depuis le disque dans un navigateur qui bloque les cadres locaux), lancez <code>node outils/serveur.cjs dept-achat</code> et ouvrez l'adresse affichée.</p>
+
+<h2>Ce qui les distingue, sans parler de couleur</h2>
+    <div class="defile"><table><thead><tr><th></th><th scope="col">A · Le cockpit</th><th scope="col">B · Le relevé déplié</th></tr></thead><tbody>
+    <tr><th scope="row">Premier écran</th><td><strong>Comprendre</strong> : Combien il reste à engager sur l'enveloppe de la période, et comment le budget se partage entre réalisé et engagé.<br><strong>Voir</strong> : « Tableau de bord achats », l'étiquette Démonstration, la période 3 / 6 / 12 mois, la jauge (montant disponible en grand) puis les quatre chiffres ; sur ordinateur, la surveillance des approvisionnements « Non connecté » à droite.<br><strong>Faire</strong> : Toucher « 3 mois » ou « 12 mois », « Nouvelle écriture », ou ouvrir le menu.</td><td><strong>Comprendre</strong> : Le montant disponible, en une phrase, et d'où vient chaque montant.<br><strong>Voir</strong> : Un bandeau sombre avec la phrase du disponible, la jauge et ses trois segments (Réalisé, Engagé non réalisé, Disponible), les écritures du segment choisi dessous ; sur ordinateur, le rail période / surveillance / engagements à gauche.<br><strong>Faire</strong> : Toucher un segment de la jauge ; dans l'Assistant, écrire tout de suite dans la demande placée en tête.</td></tr>
+    <tr><th scope="row">Composition</th><td>Grille en tuiles : colonne large (jauge, puis 2 × 2 chiffres) et colonne étroite sombre (surveillance) ; puis graphique + engagements à valider, puis répartition, fournisseurs et perspectives. Assistant : barre de contexte pleine largeur, fil en carte, saisie en bas.</td><td>Deux colonnes inégales (rail de pilotage 5/12 à gauche, relevé 7/12 à droite) ; sur téléphone, une seule colonne de lecture. Assistant : colonne « Dossier local » à gauche, demande en panneau sombre en tête, fil du plus récent au plus ancien.</td></tr><tr><th scope="row">Hiérarchie</th><td>Le titre en grand (40 px), puis le montant disponible de la jauge, puis les chiffres ; la surveillance se lit en parallèle.</td><td>La phrase du disponible (44 px) avant le titre de page (16 px) ; puis les segments ; la surveillance vient après.</td></tr><tr><th scope="row">Place de la preuve</th><td>La jauge elle-même : réalisé, engagé et disponible dans une seule barre, montants exacts et pourcentages écrits dessous, pastille « Démo » sur chaque bloc chiffré.</td><td>Les écritures du journal renvoyées par l'API, rangées sous le segment avec leur somme « = montant du segment ».</td></tr><tr><th scope="row">Premier geste</th><td>Changer la période (3 / 6 / 12 mois) ; dans l'Assistant, « Configurer les agents » puis écrire en bas.</td><td>Toucher un segment de la jauge (Réalisé / Engagé / Disponible) ; dans l'Assistant, le champ de demande.</td></tr>
+    </tbody></table></div>
+    <p class="note">Revue des silhouettes en niveaux de gris : A/B 4/4 axes distincts en mobile, 4/4 en bureau. <a href="silhouettes.html">Voir les silhouettes</a></p>
+<h2>Animations signature, image par image (mobile)</h2><figure class="film"><figcaption><strong>A · La jauge du budget glisse</strong> — geste : toucher « 3 mois » dans la fenêtre temporelle du tableau de bord · rôle : montrer la relation budget / engagé / réalisé : les segments glissent vers leurs nouvelles proportions au lieu de recompter les montants · état final : jauge immobile aux proportions des 3 mois, montants exacts et pourcentages écrits sous la barre</figcaption>
+      <div class="images"><img src="mouvement/a-mobile-1-avant.png" alt="a, avant" loading="lazy"><img src="mouvement/a-mobile-2-pendant-25.png" alt="a, pendant-25" loading="lazy"><img src="mouvement/a-mobile-3-pendant-50.png" alt="a, pendant-50" loading="lazy"><img src="mouvement/a-mobile-4-pendant-75.png" alt="a, pendant-75" loading="lazy"><img src="mouvement/a-mobile-5-apres.png" alt="a, apres" loading="lazy"></div>
+      <p class="note">✓ réponse au geste 19 ms · ✓ CLS 0 · ✓ p95 17 ms (indicatif) · ✓ mouvement réduit : même information</p></figure><figure class="film"><figcaption><strong>B · Les écritures se rangent sous le segment</strong> — geste : toucher le segment « Engagé non réalisé » de la jauge · rôle : prouver d’où vient un montant : les écritures qui le composent remontent sous la jauge (Flip), leur somme est écrite à côté et égale au segment · état final : segment choisi marqué, ses écritures en tête et surlignées, « n écritures · montant = montant du segment », les autres écritures dessous</figcaption>
+      <div class="images"><img src="mouvement/b-mobile-1-avant.png" alt="b, avant" loading="lazy"><img src="mouvement/b-mobile-2-pendant-25.png" alt="b, pendant-25" loading="lazy"><img src="mouvement/b-mobile-3-pendant-50.png" alt="b, pendant-50" loading="lazy"><img src="mouvement/b-mobile-4-pendant-75.png" alt="b, pendant-75" loading="lazy"><img src="mouvement/b-mobile-5-apres.png" alt="b, apres" loading="lazy"></div>
+      <p class="note">✓ réponse au geste 28 ms · ✓ CLS 0 · ✓ p95 33 ms (indicatif) · ✓ mouvement réduit : même information</p></figure>
+<h2>Références et choix</h2><h3>A · Le cockpit</h3><ul class="refs"><li><strong>docs/design/charte-originale-v35.md (DESIGN.md du brief)</strong> — principe : Menu nuit-violet, panneau sombre pour la surveillance, priorités toujours libellées · où : Menu gauche, panneau « Surveillance des approvisionnements », pastilles « Priorité moyenne · En attente » · apport : Continuité avec la maquette acceptée</li><li><strong>references/dept-achat/theme-couleur-demande.png (thème demandé)</strong> — principe : Couleurs seulement : dégradé du menu, violet d'action, vert sarcelle positif, cyan secondaire, rose-rouge négatif, ambre « en traitement », encart sarcelle foncé, bouton en dégradé violet → vert · où : Menu, jauge, graphique, journal, encart « Capacité nette positive », « Nouvelle écriture » et « Envoyer la demande » · apport : L'identité demandée, ajustée pour tenir AA</li><li><strong>skill motion-site</strong> — principe : transform et opacity seulement, contenu visible au repos, gsap.matchMedia, Flip pour réordonner · où : Jauge (scaleX), volets (translateX), étiquettes d'agents (Flip), entrées au défilement · apport : Réponse au geste en 11 à 25 ms, CLS 0</li><li><strong>skill unslop</strong> — principe : Un seul objet vif par écran, cartes opaques, ni lueur ni verre · où : Jauge au-dessus de la ligne de flottaison ; la lueur en boucle et le verre dépoli sont retirés · apport : Le regard va au budget</li></ul><h3>B · Le relevé déplié</h3><ul class="refs"><li><strong>docs/design/inspiration-dashboard-financier.png (sélectif)</strong> — principe : Comparatif budget / engagé / réalisé · où : Jauge segmentée et ses trois boutons · apport : Le chiffre clé du métier se lit et se justifie au même endroit</li><li><strong>Relevés comptables imprimés (principe)</strong> — principe : Total en tête, lignes justificatives dessous · où : Phrase du disponible, puis écritures sous le segment · apport : La preuve du chiffre est à un geste</li><li><strong>references/dept-achat/theme-couleur-demande.png (thème demandé)</strong> — principe : Couleurs seulement, dont l'encart sarcelle foncé et le bloc nuit · où : Bandeau sombre de la phrase, panneau sombre de la demande, encart « Gouvernance » et « En attendant ce module » · apport : La même identité qu'A, exprimée autrement</li><li><strong>skill motion-site</strong> — principe : Flip pour réordonner sans recalcul visible · où : Écritures sous la jauge, étiquettes d'agents · apport : Le mouvement guide le regard vers la ligne qui compte</li></ul>
+<h2>Décisions à prendre</h2><ol class="questions">
+    <li>
+      <p class="q">Demande de démonstration : la page publiée part-elle connectée (session simulée) ou sur l'écran de connexion ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">1A</span> Connectée, sur l'Assistant (comme le vrai premier écran) ; « Se déconnecter » mène à la connexion, avec un bouton « Remplir le compte de démo » <strong>← recommandé</strong></li>
+        <li><span class="lettre">1B</span> Sur l'écran de connexion</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Sur téléphone, on voit la variante tout de suite ; la connexion reste essayable et le mauvais mot de passe est refusé comme sur le serveur. Ce choix ne concerne que le bac à sable.</p>
+    </li>
+    <li>
+      <p class="q">Libellé du bouton de déconnexion : il affichait « Déconnexion » alors que son nom accessible est « Se déconnecter » (constat F6).</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">2A</span> Afficher « Se déconnecter » (le nom accessible ne change pas, le scénario non plus) <strong>← recommandé</strong></li>
+        <li><span class="lettre">2B</span> Garder « Déconnexion » à l'écran et aligner le nom accessible (le scénario lit « Se déconnecter » : écart de logique à approuver)</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Corrige WCAG 2.5.3 sans toucher au test de logique.</p>
+    </li>
+    <li>
+      <p class="q">Test existant lotB2.ui.test.tsx : il lit l'ancien titre « Revenus, Dépenses &amp; Équilibre cumulé ».</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">3A</span> Le mettre à jour avec le nouveau libellé (option 1A déjà validée), et en B lire le journal par sa région <strong>← recommandé</strong></li>
+        <li><span class="lettre">3B</span> Garder l'ancien titre du graphique</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : C'est la conséquence prévue de 1A ; les 50 tests passent ainsi dans les deux variantes.</p>
+    </li></ol>
+
+<h2>Pour valider</h2>
+<pre>/refonte dept-achat valide
+    → j'applique la variante recommandée et toutes les recommandations
+
+/refonte dept-achat valide B 1B 2B
+    → autre variante et/ou autres options (numéro de question + lettre)
+
+/refonte dept-achat valide + vos remarques libres
+    → ex. « valide, mais garde le titre actuel »</pre>
+</main>
+<script>
+var TAILLES = {"mobile":{"width":390,"height":844},"tablette":{"width":820,"height":1180},"bureau":{"width":1440,"height":900}};
+var taille = 'mobile';
+function rendre() {
+  document.querySelectorAll('.ecran').forEach(function (e) {
+    var t = TAILLES[taille], largeur = e.clientWidth || 300;
+    var echelle = Math.min(1, largeur / t.width);
+    e.style.height = Math.round(t.height * echelle) + 'px';
+    var src = e.getAttribute('data-src');
+    if (!src) {
+      e.innerHTML = '<img alt="Capture de l\'original, ' + taille + '" src="' + e.getAttribute('data-image') + '-' + taille + '.png">';
+      return;
+    }
+    var f = e.querySelector('iframe');
+    if (!f) { f = document.createElement('iframe'); f.src = src; f.title = 'Aperçu en direct'; f.loading = 'lazy'; e.appendChild(f); }
+    f.style.width = t.width + 'px'; f.style.height = t.height + 'px';
+    f.style.transform = 'scale(' + echelle + ')';
+  });
+  document.querySelectorAll('.lien-capture').forEach(function (a) { a.href = a.getAttribute('data-image') + '-' + taille + '.png'; });
+}
+var onglets = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+function choisir(o) {
+  onglets.forEach(function (x) { x.setAttribute('aria-selected', x === o); x.tabIndex = x === o ? 0 : -1; });
+  taille = o.getAttribute('data-taille'); rendre();
+}
+onglets.forEach(function (o, i) {
+  o.addEventListener('click', function () { choisir(o); });
+  o.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var n = onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length]; choisir(n); n.focus();
+  });
+});
+window.addEventListener('resize', rendre);
+choisir(onglets[0]);
+</script>
+</body>
+</html>

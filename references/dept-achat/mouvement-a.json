@@ -1,7 +1,7 @@
 {
   "nom": "dept-achat",
   "id": "a",
-  "date": "2026-11-18T01:17:50.783Z",
+  "date": "2026-11-18T01:29:17.593Z",
   "signature": {
     "nom": "La jauge du budget glisse",
     "declencheur": "toucher « 3 mois » dans la fenêtre temporelle du tableau de bord",
@@ -9,7 +9,7 @@
     "etatFinal": "jauge immobile aux proportions des 3 mois, montants exacts et pourcentages écrits sous la barre"
   },
   "mobile": {
-    "reponseMs": 23,
+    "reponseMs": 19,
     "cls": 0,
     "images": 68,
     "p95Ms": 17,
@@ -22,7 +22,7 @@
     "erreurs": []
   },
   "bureau": {
-    "reponseMs": 11,
+    "reponseMs": 7,
     "cls": 0,
     "images": 68,
     "p95Ms": 17,
@@ -35,7 +35,7 @@
     "erreurs": []
   },
   "reduit": {
-    "reponseMs": 25,
+    "reponseMs": 23,
     "cls": 0,
     "images": 68,
     "p95Ms": 17,
