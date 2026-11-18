@@ -282,4 +282,4 @@ function empreintes(dossier, horsSource = ['BRIEF.md']) {
 }
 
 
-module.exports = { connecter, empreintes, slugRoute, attendrePret, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, envoyerFichier };
+module.exports = { preparer, connecter, empreintes, slugRoute, attendrePret, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, envoyerFichier };

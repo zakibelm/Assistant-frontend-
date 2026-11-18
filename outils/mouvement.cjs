@@ -9,6 +9,7 @@
 //     role: 'montrer que …',                       // ce que l'animation explique
 //     etatFinal: 'les tâches sont classées …',     // ce qui reste à l'écran
 //     cible: '#apercu',                            // zone à filmer (sélecteur CSS)
+//     chemin: 'tableau-de-bord',                   // facultatif : route à ouvrir (application à plusieurs écrans)
 //     duree: 1200,                                 // durée approximative (ms)
 //     async jouer(page) { await page.locator('#trier').click(); },   // déclenche (tap en mobile)
 //     async lireEtat(page) { return { … }; },      // l'information visible à la fin (comparée en mouvement réduit)
@@ -51,7 +52,7 @@ async function jouerUneFois(navigateur, url, sig, dossier, prefixe, options) {
   page.setDefaultTimeout(8000);
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
-  await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
+  await page.goto(new URL(sig.chemin || '', url).href, { waitUntil: 'networkidle', timeout: 30000 }); // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
   await attendrePret(page);
   const cible = page.locator(sig.cible || 'body').first();
   await cible.evaluate((el) => el.scrollIntoView({ block: 'center' })).catch(() => {});

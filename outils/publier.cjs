@@ -3,6 +3,8 @@
 // afin de la manipuler sur téléphone sans serveur local.
 // Usage : node outils/publier.cjs <nom> <id|sortie|directions>
 //   directions : publie references/<nom>/directions.html (point de validation 1).
+//   Variante avec build (atelier.json) : le build est lancé si besoin et c'est son dossier produit qui est
+//   publié (ex. build statique de démonstration du bac à sable, un seul index.html autonome).
 //
 // Copie le dossier dans .publication/<nom>/<id>/ (ignoré par git) en :
 //   - suivant les liens symboliques ;
@@ -15,7 +17,7 @@
 // plateforme n'affiche pas.
 const fs = require('fs');
 const path = require('path');
-const { RACINE, lireArguments, arreter } = require('./commun.cjs');
+const { RACINE, lireArguments, arreter, preparer } = require('./commun.cjs');
 
 const EXCLUS = new Set(['signature.cjs', 'BRIEF.md', 'atelier.json', 'node_modules', '.git', 'LIVRAISON.md', 'DESIGN.md', 'decision.json', '.impeccable']);
 const SCRIPTS_OK = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net\/npm\/|unpkg\.com|cdn\.tailwindcss\.com|code\.jquery\.com)/;
@@ -31,6 +33,7 @@ if (id === 'directions') {
   source = fs.mkdtempSync(path.join(require('os').tmpdir(), 'directions-'));
   fs.copyFileSync(page, path.join(source, 'index.html'));
 }
+if (fs.existsSync(path.join(source, 'atelier.json'))) source = preparer(source).racine;
 if (!fs.existsSync(path.join(source, 'index.html'))) arreter(`${path.relative(RACINE, source)}/index.html introuvable (projet avec build : publier son dossier dist).`);
 const dest = path.join(RACINE, '.publication', nom, id);
 fs.rmSync(dest, { recursive: true, force: true });
@@ -60,7 +63,7 @@ const fichiers = [];
 const index = path.join(dest, 'index.html');
 let html = fs.readFileSync(index, 'utf8');
 html = html.replace(/<!doctype[^>]*>/i, '').replace(/<\/?html[^>]*>/gi, '').replace(/<\/?head[^>]*>/gi, '')
-  .replace(/<body([^>]*)>/i, (m, attrs) => (attrs.trim() ? `<div${attrs}>` : '')).replace(/<\/body>/i, (m) => (/<body[^>]*\S[^>]*>/i.test(fs.readFileSync(path.join(source, 'index.html'), 'utf8')) ? '</div>' : ''))
+  .replace(/<body([^>]*)>/i, (m, attrs) => (attrs.trim() ? `<div${attrs}>` : '')).replace(/<\/body>/i, (m) => (/<body\s[^>]*\S[^>]*>/i.test(fs.readFileSync(path.join(source, 'index.html'), 'utf8')) ? '</div>' : ''))
   .replace(/<meta charset[^>]*>\s*/i, '').replace(/<meta name="viewport"[^>]*>\s*/i, '');
 fs.writeFileSync(index, html.trim() + '\n');
 

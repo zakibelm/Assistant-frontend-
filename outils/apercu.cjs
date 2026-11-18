@@ -81,7 +81,12 @@ const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
   const origineHtml = fs.existsSync(path.join(RACINE, 'entrees', nom, 'index.html'));
   const colonnes = [
     { id: 'original', titre: 'Original', resume: 'L\'interface telle que déposée.', src: origineHtml ? `../../entrees/${nom}/index.html` : null, image: 'avant' },
-    ...triees.map((v) => ({ ...v, src: `../../bac-a-sable/${nom}/${v.id}/index.html`, image: `apercu-${v.id}` })),
+    ...triees.map((v) => {
+      // Variante avec build (atelier.json) : l'aperçu en direct montre son dossier produit.
+      let dist = '';
+      try { dist = `${JSON.parse(fs.readFileSync(path.join(bac, v.id, 'atelier.json'), 'utf8')).dist || 'dist'}/`; } catch { /* page statique */ }
+      return { ...v, src: `../../bac-a-sable/${nom}/${v.id}/${dist}index.html`, image: `apercu-${v.id}` };
+    }),
   ];
 
   const NOMS = { mobile: 'Mobile', tablette: 'Tablette', bureau: 'Bureau' };

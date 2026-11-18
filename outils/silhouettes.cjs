@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Revue de composition : les variantes ont-elles vraiment des silhouettes différentes ?
-// Usage : node outils/silhouettes.cjs <nom> [id…]   (par défaut : les variantes de propositions.json)
+// Usage : node outils/silhouettes.cjs <nom> [id…] [--chemin route]   (par défaut : les variantes de propositions.json)
+//   --chemin : écran à comparer dans une application à plusieurs routes (ex. tableau-de-bord) ; les
+//   résultats sont alors écrits sous silhouettes-<route>.* au lieu de silhouettes.*.
 //
 // Pour l'original et chaque variante, en mobile et en bureau :
 //   - capture du PREMIER ÉCRAN en niveaux de gris (la couleur ne compte pas) ;
@@ -78,15 +80,17 @@ async function ressemblance(page, a, b) {
 }
 
 (async () => {
-  const { pos } = lireArguments();
+  const { pos, opts } = lireArguments();
   const [nom, ...demandes] = pos;
+  const chemin = typeof opts.chemin === 'string' ? opts.chemin.replace(/^\/+/, '') : '';
+  const suffixe = chemin ? `-${chemin.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}` : '';
   if (!nom) arreter('usage : node outils/silhouettes.cjs <nom> [id…]');
   const bac = path.join(RACINE, 'bac-a-sable', nom);
   let props = {};
   try { props = JSON.parse(fs.readFileSync(path.join(bac, 'propositions.json'), 'utf8')); } catch { /* sans propositions */ }
   const ids = demandes.length ? demandes : (props.variantes || []).map((v) => v.id);
   if (ids.length < 2) arreter('il faut au moins deux variantes à comparer.');
-  const dossierImages = path.join(RACINE, 'references', nom, 'silhouettes');
+  const dossierImages = path.join(RACINE, 'references', nom, `silhouettes${suffixe}`);
   fs.mkdirSync(dossierImages, { recursive: true });
 
   const sources = [['original', path.join(RACINE, 'entrees', nom)], ...ids.map((id) => [id, path.join(bac, id)])];
@@ -97,7 +101,7 @@ async function ressemblance(page, a, b) {
     resultat.variantes[id] = {};
     for (const taille of ['mobile', 'bureau']) {
       const page = await navigateur.newPage({ viewport: TAILLES[taille] });
-      await page.goto(s.url, { waitUntil: 'networkidle' });
+      await page.goto(new URL(chemin, s.url).href, { waitUntil: 'networkidle' });
       await attendrePret(page);
       const r = await releve(page);
       await page.addStyleTag({ content: 'html{filter:grayscale(1)!important}' });
@@ -133,14 +137,14 @@ async function ressemblance(page, a, b) {
     }
   }
   await navigateur.close();
-  fs.writeFileSync(path.join(RACINE, 'references', nom, 'silhouettes.json'), JSON.stringify(resultat, null, 2));
+  fs.writeFileSync(path.join(RACINE, 'references', nom, `silhouettes${suffixe}.json`), JSON.stringify({ ...resultat, chemin: chemin || '/' }, null, 2));
 
   // Page de revue
   const decrire = (r) => r ? `${r.texte ? `« ${echapper(r.texte)} » ` : ''}<span class="n">(${r.element || 'h1'} · x ${r.zone.x} %, y ${r.zone.y} %, ${r.zone.l} × ${r.zone.h} %${r.partEcran != null ? `, ${r.partEcran} % de l'écran` : ''})</span>` : '—';
   const cols = sources.map(([id]) => id);
   const ligne = (t, cle) => `<tr><th scope="row">${cle === 'titre' ? 'Titre' : cle === 'premiereAction' ? 'Premier geste' : 'Preuve visuelle'}</th>${cols.map((id) => `<td>${decrire(resultat.variantes[id][t][cle])}</td>`).join('')}</tr>`;
   const bloc = (t) => `<h2>${t === 'mobile' ? 'Mobile 390 px' : 'Bureau 1440 px'} · premier écran</h2>
-    <div class="grille">${cols.map((id) => `<figure><figcaption>${id === 'original' ? 'Original' : `Variante ${echapper(id.toUpperCase())}`}</figcaption><img src="silhouettes/${id}-${t}.png" alt="Premier écran en niveaux de gris, ${id}, ${t}"></figure>`).join('')}</div>
+    <div class="grille">${cols.map((id) => `<figure><figcaption>${id === 'original' ? 'Original' : `Variante ${echapper(id.toUpperCase())}`}</figcaption><img src="silhouettes${suffixe}/${id}-${t}.png" alt="Premier écran en niveaux de gris, ${id}, ${t}"></figure>`).join('')}</div>
     <div class="defile"><table><thead><tr><th></th>${cols.map((id) => `<th scope="col">${id === 'original' ? 'Original' : echapper(id.toUpperCase())}</th>`).join('')}</tr></thead><tbody>${['titre', 'premiereAction', 'preuve'].map((c) => ligne(t, c)).join('')}</tbody></table></div>`;
   const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Silhouettes ${echapper(nom)}</title>
 <style>:root{--f:#f6f5f2;--s:#fff;--t:#1c1b19;--d:#5b5852;--l:rgba(28,27,25,.12);--ok:#1f6f43;--ko:#a3361b}
@@ -150,11 +154,11 @@ h1{font-size:26px;margin:0 0 8px}h2{font-size:18px;margin:32px 0 12px}.grille{di
 figure{margin:0}figcaption{font-weight:600;margin-bottom:6px}img{display:block;max-width:100%;border:1px solid var(--l)}.defile{overflow-x:auto;margin-top:12px}
 table{border-collapse:collapse;background:var(--s);border:1px solid var(--l);min-width:600px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--l);vertical-align:top;font-size:14px}
 .n{color:var(--d)}.ok{color:var(--ok)}.ko{color:var(--ko)}p{max-width:75ch}</style></head><body><main>
-<h1>${echapper(nom)} : silhouettes A/B</h1>
+<h1>${echapper(nom)} : silhouettes A/B${chemin ? ` · /${echapper(chemin)}` : ''}</h1>
 <p>Premier écran en niveaux de gris : sans la couleur, deux concepts distincts doivent rester reconnaissables à leur composition, leur hiérarchie, la place de la preuve et le premier geste.</p>
 <ul>${resultat.paires.map((p) => `<li class="${p.tropProches ? 'ko' : 'ok'}"><strong>${echapper(p.a.toUpperCase())} / ${echapper(p.b.toUpperCase())}</strong> : ${['mobile', 'bureau'].map((t) => `${t} ${p.axes[t].distincts}/4 axes distincts (${Object.entries(AXES).map(([k, lib]) => `${p.axes[t][k] ? '≠' : '='} ${lib}`).join(', ')} ; ressemblance ${p[t]})`).join(' · ')}${p.tropProches ? ' — trop proches : retravailler la moins distinctive' : ' — concepts distincts'}</li>`).join('')}</ul>
 ${bloc('mobile')}${bloc('bureau')}</main></body></html>`;
-  fs.writeFileSync(path.join(RACINE, 'references', nom, 'silhouettes.html'), html);
+  fs.writeFileSync(path.join(RACINE, 'references', nom, `silhouettes${suffixe}.html`), html);
 
   let probleme = false;
   for (const p of resultat.paires) {
@@ -167,6 +171,6 @@ ${bloc('mobile')}${bloc('bureau')}</main></body></html>`;
       console.log(`  ${id} ${t.padEnd(6)} : titre y ${r.titre?.zone.y ?? '—'} % · premier geste « ${r.premiereAction?.texte ?? '—'} » · preuve ${r.preuve ? `${r.preuve.element}, ${r.preuve.partEcran} % de l'écran` : 'aucune'}`);
     }
   }
-  console.log(`Page : references/${nom}/silhouettes.html`);
+  console.log(`Page : references/${nom}/silhouettes${suffixe}.html${chemin ? ` (écran /${chemin})` : ''}`);
   process.exit(probleme ? 2 : 0);
 })().catch((e) => arreter(e.message));
