@@ -1,0 +1,147 @@
+{
+  "nom": "dept-achat",
+  "tour": 1,
+  "date": "2026-11-18T00:58:45.549Z",
+  "commit": "4433118",
+  "texte": "Applique thème de couleur [image : tableau de bord financier]",
+  "choix": "1",
+  "recommandee": true,
+  "options": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A",
+    "7A",
+    "8A"
+  ],
+  "ajustements": "Direction 1 avec le thème de couleur de l'image jointe (references/dept-achat/theme-couleur-demande.png) : menu nuit-indigo vers violet, fond lavande, violet pour l'action et les dépenses, vert émeraude et sarcelle pour le positif, cyan secondaire, rose-rouge pour le négatif, ambre pour en traitement. Couleurs seulement : pas les chiffres ni le vocabulaire financier de l'image ; tons ajustés pour tenir AA.",
+  "empreinteDirections": "96386e2e0855f17e0dc110df50c5b0c3894c72968db842f4836746a798425428",
+  "direction": {
+    "id": "1",
+    "titre": "V35 tenue",
+    "recommandee": true,
+    "concept": "La charte V35 resserrée : un cockpit lavande et nuit, opaque et calme, où un seul objet bouge avec sens (la jauge du budget) et où chaque chiffre dit d'où il vient.",
+    "palette": {
+      "fond": "#f6f5fb",
+      "surface": "#ffffff",
+      "texte": "#17152e",
+      "texteSecondaire": "#55536b",
+      "accent": "#5a45d6",
+      "surAccent": "#ffffff",
+      "panneau": "#1b1739",
+      "surPanneau": "#eeebff",
+      "accentSurPanneau": "#a99dff"
+    },
+    "typo": {
+      "titres": {
+        "famille": "Plus Jakarta Sans",
+        "google": "Plus+Jakarta+Sans:wght@600;700",
+        "graisse": 700
+      },
+      "texte": {
+        "famille": "DM Sans",
+        "google": "DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600",
+        "graisse": 400
+      },
+      "echelle": "13 / 14 / 16 / 20 / 28 / 40 px, chiffres en DM Sans tabulaires (fin du JetBrains Mono pour les montants), titres en Plus Jakarta 600-700 sans mot en italique"
+    },
+    "ton": "Net, ordonné, rassurant. Le produit montre l'état réel des achats sans en rajouter : la couleur sert à signaler (sélection, priorité, alerte), pas à décorer.",
+    "composition": {
+      "ecrans": [
+        {
+          "nom": "Tableau de bord",
+          "blocs": {
+            "menu": "Menu nuit-violet, 10 entrées (rétractable)",
+            "titre": "Titre · période 3/6/12 mois · pastille Démo",
+            "jauge": "Signature : jauge budget → engagé → réalisé",
+            "kpi": "4 chiffres finaux, chacun marqué Démo",
+            "surveillance": "Panneau sombre Surveillance (Non connecté)",
+            "graphique": "Dépenses mensuelles",
+            "alertes": "Engagements à valider"
+          },
+          "accent": "jauge",
+          "bureau": {
+            "colonnes": "0.8fr 2.4fr 1.3fr",
+            "zones": [
+              "menu titre titre",
+              "menu jauge surveillance",
+              "menu kpi surveillance",
+              "menu graphique alertes"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "titre",
+              "jauge",
+              "kpi",
+              "surveillance",
+              "alertes"
+            ]
+          }
+        },
+        {
+          "nom": "Assistant IA",
+          "blocs": {
+            "menu": "Menu (rétractable)",
+            "contexte": "Agents en contexte (une seule ligne d'étiquettes)",
+            "fil": "Conversation : titre permanent, réponses annoncées",
+            "saisie": "Saisie et Envoyer (focus visible)",
+            "agents": "Volet des 9 agents (rétractable)"
+          },
+          "accent": "saisie",
+          "bureau": {
+            "colonnes": "0.8fr 2.6fr 1.2fr",
+            "zones": [
+              "menu contexte agents",
+              "menu fil agents",
+              "menu fil agents",
+              "menu saisie agents"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "contexte",
+              "fil",
+              "fil",
+              "saisie"
+            ]
+          }
+        }
+      ]
+    },
+    "signature": {
+      "idee": "Une jauge horizontale de l'enveloppe budgétaire : le réalisé se remplit, l'engagé s'empile derrière, le reste disponible se lit en creux. Au changement 3/6/12 mois, les segments glissent vers leurs nouvelles proportions (GSAP, scaleX) au lieu de recompter les montants.",
+      "declencheur": "Arrivée sur le tableau de bord (une fois), puis toucher ou cliquer sur 3, 6 ou 12 mois.",
+      "role": "Montrer la relation budget / engagé / réalisé que quatre cartes séparées n'expliquent pas, et remplacer les compteurs qui affichent 0,00 $ puis 68 montants faux.",
+      "etatFinal": "Jauge immobile, montants exacts écrits dès le départ dans les segments ; sous prefers-reduced-motion, la jauge est affichée directement à sa valeur."
+    },
+    "references": [
+      {
+        "source": "docs/design/charte-originale-v35.md (DESIGN.md du brief)",
+        "principe": "Fond lavande, menu nuit-violet flottant, panneau sombre pour les approvisionnements, priorités toujours accompagnées d'un libellé",
+        "ou": "Menu gauche, panneau Surveillance, pastilles de priorité des alertes",
+        "apport": "Continuité avec la maquette acceptée par le propriétaire"
+      },
+      {
+        "source": "docs/design/inspiration-dashboard-financier.png (sélectif)",
+        "principe": "Comparatif budget / engagé / réalisé et filtres temporels compacts",
+        "ou": "Jauge signature et sélecteur 3/6/12 mois",
+        "apport": "Le chiffre clé du métier devient lisible en un regard"
+      },
+      {
+        "source": "skill unslop",
+        "principe": "Un seul élément vif par écran, le reste en neutres teintés ; ni lueur ni verre",
+        "ou": "Jauge = seul objet coloré au-dessus de la ligne de flottaison ; cartes opaques",
+        "apport": "Le regard va au budget, pas au décor"
+      },
+      {
+        "source": "skill motion-site",
+        "principe": "N'animer que transform et opacity, contenu visible au repos, gsap.matchMedia pour le mouvement réduit",
+        "ou": "Jauge (scaleX), volets (translateX), entrées de section",
+        "apport": "Fluide sans recalcul de mise en page, honnête sans JavaScript"
+      }
+    ]
+  }
+}
