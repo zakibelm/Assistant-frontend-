@@ -1,8 +1,8 @@
 {
   "nom": "dept-achat",
   "etat": "apres",
-  "date": "2026-11-18T12:16:26.936Z",
-  "url": "http://127.0.0.1:35529/",
+  "date": "2026-11-18T12:27:44.740Z",
+  "url": "http://127.0.0.1:37043/",
   "pages": {
     "/ (sans connexion)": {
       "mobile": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 156,
+          "ms": 173,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -39,7 +39,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 156,
+          "ms": 155,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -67,7 +67,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 921,
+          "ms": 925,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -93,7 +93,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 155,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -105,7 +105,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 156,
+          "ms": 155,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -117,7 +117,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 157,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -144,7 +144,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 921,
+        "ms": 925,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

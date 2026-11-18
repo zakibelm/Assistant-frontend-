@@ -1,7 +1,7 @@
 {
   "nom": "dept-achat",
-  "commit": "96f7950",
-  "date": "2026-11-18T11:21:07.699Z",
+  "commit": "b795f30",
+  "date": "2026-11-18T12:30:03.989Z",
   "passe": false,
   "etapes": {
     "logique": true,

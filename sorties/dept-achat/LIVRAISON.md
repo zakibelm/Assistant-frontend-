@@ -120,3 +120,23 @@ Relecture de la retouche : « fix » (menu mobile figé, graphique et dévoileme
 Lighthouse du dernier passage de `ci` : mobile 70 → 73, bureau 97 → 99 ; accessibilité 100, bonnes pratiques 96 → 100, SEO 100. Logique identique (28 attentes), 5 régressions bloquées, 50 tests verts.
 
 Point ouvert, à décider par l'utilisateur : la compression gzip côté serveur (`server/app.ts`) ferait monter la note mobile vers 87 à 96 (essai sur copie jetable).
+
+## Mise à jour du 2026-11-18 : variante D « Le studio indigo » (direction 3 « Studio »)
+
+**Demande** : « Peux tu t ajuster pour me donner un rendu pareille dans le style avec les éléments de notre solution dynamique et premium », avec 7 images de référence V18/V26 (`references/dept-achat/inspiration-v18-v26/`). Variantes C « L'atelier lavande » et D « Le studio indigo » publiées en pages interactives ; l'utilisateur a délégué le choix (« Je me fie à ton expertise… ») : **D**, options **1B** (variation sur les deux derniers mois complets), **2A** (pas de thème sombre), **3A** (onglets Tableau de bord, Assistant IA, Achats & Commandes + ⌘K).
+
+**Changements serveur décidés pour les bonnes pratiques** (commits séparés, testés) : compression gzip des réponses (paquet `compression` 1.8.1, MIT) ; pourcentages au format fr-CA (« 58,8 % », « 47,2 % »).
+
+**Relecture** : « fix » (composition KPI/pipeline, chiffres fins, fournisseurs sur téléphone, piège à focus ⌘K, surtitre de date, « 47,2 % », vides de rangée), puis « ship » au tour 1. Relecture faite **avant** le push.
+
+**Commits du produit** (main) : 5f7b1d3, e3998ea, c9738bd, 098af0e (passes 1–4), 9c6a1bd (gzip), 5353a61 (fr-CA), 952fe4b (responsive), 074993c (noms accessibles), e6c9397 (SUIVI.md), bf444b1 (corrections de relecture).
+
+**Contrôles** (`ci` vert, décision enregistrée) : logique identique (28 attentes), 5 régressions bloquées, 56 tests verts sur clone propre. Lighthouse mobile 70 → 87 (84 à 92 selon les passages), bureau 97 → 99 ; accessibilité 100, bonnes pratiques 96 → 100, SEO 100.
+
+**Points restants**
+- « Priorité moyenne » codée en dur dans `ModulePlaceholderPage.tsx:66` : règle métier à définir.
+- « Mercredi » garde sa majuscule après le point médian dans la ligne de source.
+- Colonnes du pipeline à hauteur égale en bureau (convention Kanban) : vide sous les colonnes courtes.
+- Couleurs hors jetons : teintes des avatars, illustrations des cartes d'action, mini-courbes des KPI ; jeton `--color-cyan-texte` inutilisé.
+- Échelle typographique plus large que celle de la direction (consignée dans `DESIGN.md`).
+- Thème sombre (option 2A) et test Docker réel : lots suivants.

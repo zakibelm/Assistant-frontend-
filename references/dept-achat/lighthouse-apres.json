@@ -1,7 +1,7 @@
 {
   "nom": "dept-achat",
   "etat": "apres",
-  "date": "2026-11-18T12:18:16.680Z",
+  "date": "2026-11-18T12:29:35.710Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -14,7 +14,7 @@
     },
     "bureau": {
       "notes": {
-        "performance": 100,
+        "performance": 99,
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 100
@@ -22,5 +22,5 @@
       "echecs": []
     }
   },
-  "page": "http://127.0.0.1:35529/tableau-de-bord"
+  "page": "http://127.0.0.1:37043/tableau-de-bord"
 }

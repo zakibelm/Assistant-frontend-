@@ -1,24 +1,24 @@
 {
   "nom": "dept-achat",
-  "date": "2026-11-18T11:21:55.301Z",
-  "commit": "19e8178",
+  "date": "2026-11-18T12:30:21.346Z",
+  "commit": "745c054",
   "livrable": true,
   "relecture": {
     "disposition": "ship",
-    "tours": 3
+    "tours": 1
   },
   "approbation": {
-    "date": "2026-11-18T02:21:23.321Z",
-    "texte": "Ok go fait le push direct on corrige après",
-    "variante": "a",
-    "empreinteVariante": "b6d491f99581a7e3c41bea57ab35a98b3e875e2e41dbc1c7252b6a1bc6fcb252",
+    "date": "2026-11-18T11:38:45.332Z",
+    "texte": "Je me fie à ton expertise pour prendre la meilleure décision selon les bonnes pratiques",
+    "variante": "d",
+    "empreinteVariante": "aff23fb13beb17c0f3cfb0538a695f9ea0a789a853fddf03832d35d55242aee4",
     "empreinteEntree": "4e30e54bd272f3b9af0e32e0413bd3209028cb460dfa79f44c1b7ebc984085ee",
     "options": [
-      "1A",
+      "1B",
       "2A",
       "3A"
     ],
-    "remarques": "Pousser directement sur main de D-partement-A (option 8A) dès que lint, tests et build passent ; relecture et corrections après le push.",
+    "remarques": "Décision déléguée par l'utilisateur, prise selon les bonnes pratiques : variante D et options recommandées ; en plus, compression gzip côté serveur (performance) et pourcentage au format fr-CA (« 58,8 % ») ; « Priorité moyenne » figée laissée en point restant (règle métier à définir) ; relecture indépendante avant le push sur main.",
     "exceptions": [
       {
         "observation": "console:status of 401 (Unauthorized)",
@@ -27,10 +27,10 @@
       }
     ]
   },
-  "livrable_empreinte": "4fdeca80f95a9f80da389072e6759e3f9526bffad5d3c55f318a805b5632d02d",
+  "livrable_empreinte": "beeb1876b0424ff443b4dafd25b6c73f8717eeeb64c8ed8de278237a65bae289",
   "controles": {
-    "commit": "96f7950",
-    "date": "2026-11-18T11:21:07.699Z",
+    "commit": "b795f30",
+    "date": "2026-11-18T12:30:03.989Z",
     "etapes": {
       "logique": true,
       "approbation": true,

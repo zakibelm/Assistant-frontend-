@@ -1,7 +1,7 @@
 {
   "nom": "dept-achat",
   "etat": "avant",
-  "date": "2026-11-18T11:20:12.966Z",
+  "date": "2026-11-18T12:29:05.849Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -29,5 +29,5 @@
       ]
     }
   },
-  "page": "http://127.0.0.1:42377/tableau-de-bord"
+  "page": "http://127.0.0.1:42201/tableau-de-bord"
 }
