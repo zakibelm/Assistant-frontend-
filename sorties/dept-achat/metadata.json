@@ -1,0 +1,6 @@
+{
+  "name": "Dept achat",
+  "description": "Gestion des processus d'achats départementaux avec suivi des approbations intégrées.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
