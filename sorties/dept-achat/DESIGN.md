@@ -6,6 +6,7 @@ colors:
   accent-fort: "#4c33c9"
   action-fin: "#087466"
   lavande: "#ece8ff"
+  lavande-survol: "#ddd6ff"
   menu-debut: "#111437"
   menu-fin: "#3b2479"
   nuit: "#161a45"
@@ -127,6 +128,14 @@ components:
   segment-repos-hover:
     backgroundColor: "{colors.lavande}"
     textColor: "{colors.encre}"
+  etiquette-lavande:
+    backgroundColor: "{colors.lavande}"
+    textColor: "{colors.accent-fort}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: "4px 12px"
+  etiquette-lavande-hover:
+    backgroundColor: "{colors.lavande-survol}"
   pastille-demo:
     backgroundColor: "{colors.lavande}"
     textColor: "{colors.accent-fort}"
@@ -163,7 +172,7 @@ components:
     textColor: "{colors.sur-menu}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
-    padding: "10px 12px"
+    padding: "10px 10px"
     height: "44px"
   nav-item-actif:
     backgroundColor: "{colors.accent}"
@@ -198,6 +207,7 @@ Une palette « nuit et lavande » où le violet agit, le sarcelle rassure et les
 - **Violet appuyé** (accent-fort): survol du violet d'action, texte des pastilles « Démo » et des étiquettes lavande.
 - **Sarcelle d'arrivée** (action-fin): seconde borne du dégradé du bouton d'action principal (violet → sarcelle foncé, blanc ≥ 5,6:1 sur toute la largeur). Ne s'emploie pas seul.
 - **Lavande** (lavande): fond des pastilles « Démo », des étiquettes d'agents, des messages d'état ; survol des boutons à contour.
+- **Lavande appuyée** (lavande-survol): survol des étiquettes lavande (agents en contexte, filtres actifs) et fond de la sélection de texte.
 
 ### Secondary
 - **Sarcelle positif** (positif): texte des montants positifs, du disponible, des économies confirmées ; contour de la piste de la jauge.
@@ -217,6 +227,8 @@ Une palette « nuit et lavande » où le violet agit, le sarcelle rassure et les
 - **Blanc** (surface): toutes les cartes, champs, boutons à contour.
 - **Encre** (encre): texte principal, bouton sombre. **Encre douce** (encre-2): texte secondaire, légendes, axes.
 - **Filet** (filet): bordures des cartes, des champs, séparateurs.
+
+Le navigateur suit le thème : sélection de texte en lavande appuyée sur encre, curseur de saisie violet d'action, barres de défilement fines (pouce encre à 28 %, 45 % au survol, piste transparente, pilule).
 
 ### Named Rules
 **La règle du signal.** Une couleur saturée dit toujours quelque chose : violet = action, sélection ou dépense réalisée ; sarcelle = positif ou dotation ; cyan = engagé ; rose-rouge = négatif ou erreur ; ambre = en traitement. Une couleur qui ne signale rien est retirée.
@@ -240,7 +252,7 @@ Une palette « nuit et lavande » où le violet agit, le sarcelle rassure et les
 - **Body** (400, 15 px, interligne 1,625): champ de saisie de l'Assistant, paragraphes explicatifs, longueur limitée à 60–65ch.
 - **Body-sm** (400, 14 px): entrées du menu, messages de conversation, états vides.
 - **Label** (600, 13 px): la taille de travail de l'interface : boutons, segments, intitulés de KPI, légendes de la jauge, en-têtes de liste. En 400 pour les sous-titres en encre douce.
-- **Caption** (400, 12 px): métadonnées (contrepartie, heure, détails de KPI au téléphone).
+- **Caption** (400, 12 px): métadonnées (contrepartie, heure, détails de KPI au téléphone), libellés des axes des graphiques. C'est le plancher de l'interface.
 
 ### Named Rules
 **La règle du chiffre tabulaire.** Tout montant, pourcentage, date ou compteur porte la classe des chiffres tabulaires de DM Sans (ou de Plus Jakarta pour les chiffres clés). Pas de police à chasse fixe pour les montants.
@@ -249,13 +261,13 @@ Une palette « nuit et lavande » où le violet agit, le sarcelle rassure et les
 
 ## Layout
 
-Grille de cockpit sur une largeur utile de 1440 px au plus, centrée, avec une gouttière de 12 px au téléphone, 24 px dès 640 px et 32 px dès 1024 px. Au bureau, le tableau de bord s'organise en rangées à deux colonnes `2,4fr / 1,3fr` : jauge et chiffres à gauche, surveillance sombre puis engagements à valider à droite ; viennent ensuite une rangée à trois colonnes (répartition, fournisseurs, perspectives, deux colonnes dès 768 px, trois dès 1280 px), puis des blocs pleine largeur (suivi, calendrier, journal). Au téléphone, tout passe en une colonne dans l'ordre titre → jauge → chiffres → surveillance → alertes.
+Grille de cockpit sur une largeur utile de 1440 px au plus, centrée, avec une gouttière de 12 px au téléphone, 24 px dès 640 px et 32 px dès 1024 px. Au bureau, le cockpit est une rangée à deux colonnes `2,4fr / 1,3fr` : jauge et chiffres à gauche ; à droite, la surveillance sombre à sa hauteur naturelle puis, dessous, les engagements à valider (colonne alignée en haut, sans étirement). Le graphique d'évolution suit en pleine largeur, puis une rangée à trois colonnes (répartition, fournisseurs, perspectives ; deux colonnes dès 768 px, trois dès 1280 px), une rangée à deux colonnes dès 1280 px (suivi, calendrier) et le journal en pleine largeur. Au téléphone, tout passe en une colonne dans l'ordre titre → jauge → chiffres → surveillance → alertes.
 
-Les quatre cartes de chiffres sont en grille 2 × 2, et passent à quatre de front seulement au-delà de 1700 px. La légende de la jauge passe de une à trois colonnes à 460 px.
+Les quatre cartes de chiffres sont en grille 2 × 2, et passent à quatre de front seulement au-delà de 1700 px. La légende de la jauge passe de une à trois colonnes à 460 px. Le journal des écritures est une liste empilée sous 640 px (une ligne par écriture : libellé et montant, puis date, catégorie et statut en 12 px) et un tableau à défilement horizontal au-dessus.
 
 Le rythme vertical est de 16 px entre blocs au téléphone et 20 px dès 640 px ; l'intérieur des cartes est de 16 px puis 20 px (24 px pour la jauge). Les écarts internes courants sont 8, 12 et 16 px.
 
-L'enveloppe applicative : menu gauche de 288 px (rétractable, flottant aux coins de 24 px au bureau, tiroir au téléphone), barre supérieure collante de 72 px sur le fond lavande, volet droit des agents de 320 px sur l'Assistant. L'Assistant occupe la hauteur restante (`100dvh − 72 px`) : contexte en haut, fil au centre qui défile, saisie en bas.
+L'enveloppe applicative : menu gauche de 296 px (18,5 rem) (rétractable, flottant aux coins de 24 px au bureau, tiroir au téléphone), barre supérieure collante de 72 px sur le fond lavande, volet droit des agents de 320 px sur l'Assistant. L'Assistant occupe la hauteur restante (`100dvh − 72 px`) : contexte en haut, fil au centre qui défile, saisie en bas.
 
 **La règle de la place réservée.** Un bloc qui attend ses données garde la hauteur de son état final (jauge : 260 à 362 px ; détails de KPI : deux lignes). L'arrivée des données ne décale rien.
 
@@ -276,7 +288,7 @@ Système à plat avec une ombre de pose très basse : les cartes se détachent d
 
 ## Shapes
 
-Coins doux et constants. Les contrôles (champs, boutons de l'Assistant, entrées du menu, tuiles internes, alertes) ont 12 px ; les cartes, le panneau nuit, l'encart et les bulles de message 16 px ; le menu flottant 24 px ; les choix (segments 3/6/12 mois, boutons de l'en-tête, pastilles, étiquettes d'agents, bouton d'action du tableau de bord) sont en pilule. Les bulles de conversation ont un coin réduit (6 px) du côté de l'auteur. Les petits carrés d'icône (avatars de messages) ont 8 px. Les puces de légende et de statut sont des disques de 8 à 10 px. La jauge est une piste en pilule de 24 à 28 px de haut.
+Coins doux et constants. Les contrôles (champs, boutons de l'Assistant, entrées du menu, tuiles internes, alertes) ont 12 px ; les cartes, le panneau nuit, l'encart et les bulles de message 16 px ; le menu flottant 24 px ; les étapes du suivi en pilule tiretée ; les choix (segments 3/6/12 mois, boutons de l'en-tête, pastilles, étiquettes d'agents, bouton d'action du tableau de bord) sont en pilule. Les bulles de conversation ont un coin réduit (6 px) du côté de l'auteur. Les petits carrés d'icône (avatars de messages) ont 8 px. Les puces de légende et de statut sont des disques de 8 à 10 px. La jauge est une piste en pilule de 24 à 28 px de haut.
 
 Les bordures sont de 1 px en filet ; un tireté de 20 % d'encre signale un emplacement « module à développer » ou « non connecté ».
 
@@ -296,7 +308,8 @@ Fermes et compacts, avec une réponse immédiate au toucher.
 - **Pastille « Démo »:** lavande, violet appuyé, 12 px 600, pilule. Présente sur chaque bloc chiffré quand les données sont de démonstration.
 - **Origine des chiffres:** pilule blanche à filet, icône base de données violette, label 13 px (« Démonstration · jeu de test isolé » / « Écritures réelles »).
 - **Statut:** pilule douce de la couleur du signal (vert d'eau « Comptabilisée », lavande « Approuvée », ambre « En attente »).
-- **Étiquette d'agent:** pilule lavande, texte violet appuyé, croix de retrait.
+- **Étiquette lavande:** pilule lavande, texte violet appuyé, survol lavande appuyée (agents en contexte avec croix de retrait, filtre de catégorie).
+- **Étape de suivi:** pilule tiretée (filet) sur lavande pâle, label 13 px 600, étapes reliées par un chevron en une ligne qui se replie ; aucune carte inventée tant que le module n'est pas connecté.
 
 ### Cards / Containers
 - **Corner Style:** 16 px.
@@ -306,7 +319,7 @@ Fermes et compacts, avec une réponse immédiate au toucher.
 - **Internal Padding:** 16 px au téléphone, 20 px dès 640 px ; titre en Title, sous-titre en Label 400 encre douce, pastille « Démo » alignée à droite.
 - **Panneau nuit:** aplat nuit, texte lavande sur nuit, tuiles `blanc 7 %` à 12 px, chiffres lilas ; réservé à la surveillance des approvisionnements.
 - **Encart:** sarcelle profond, texte blanc ; une seule perspective mise en avant à la fois.
-- **Carte de chiffre (KPI):** intitulé 13–15 px 600, valeur en Chiffre KPI (sarcelle si positive), courbe de tendance à droite dès 640 px, détail sur deux lignes réservées.
+- **Carte de chiffre (KPI):** intitulé 13–15 px 600, valeur en Chiffre KPI (sarcelle si positive), détail sur deux lignes réservées. Pas de mini-courbe : le chiffre et sa source suffisent ; les tendances vivent dans le graphique d'évolution.
 
 ### Inputs / Fields
 - **Style:** blanc, filet 1 px, 12 px de rayon, 40 px de haut (44 px à la connexion, texte 15 px), libellé 13–14 px 600 au-dessus.
@@ -314,14 +327,17 @@ Fermes et compacts, avec une réponse immédiate au toucher.
 - **Error / Disabled:** message dans un bandeau rose doux à 12 px, texte rose-rouge 600, `role="alert"`.
 
 ### Navigation
-- **Menu gauche:** dégradé nuit, marque « Dept achat » (tuile violette 32 px + Plus Jakarta 18 px 700), dix entrées de 44 px en Body-sm 500, icône de 16 px. Repos : lavande sur nuit à 85 %, survol `blanc 10 %`. Actif : pilule violette pleine qui glisse d'une entrée à l'autre (ressort 420 / 34), `aria-current="page"`.
+- **Menu gauche:** dégradé nuit, marque « Dept achat » (tuile violette 32 px + Plus Jakarta 18 px 700), dix entrées de 44 px en Body-sm 500, padding horizontal 10 px, icône de 16 px à 10 px du libellé. Repos : lavande sur nuit à 85 %, survol `blanc 10 %`. Actif : pilule violette pleine, sans ombre, qui glisse d'une entrée à l'autre (ressort 420 / 34), `aria-current="page"`.
 - **Barre supérieure:** 72 px, fond lavande, filet bas ; fil d'Ariane (« Achats › » en encre douce, page en Plus Jakarta 15 px 600) ; boutons ronds blancs à filet ; avatar disque violet de menu.
-- **Téléphone:** le menu devient un tiroir de 288 px (85 vw au plus) qui glisse depuis la gauche sur un voile, avec bouton de fermeture.
+- **Téléphone:** le menu devient un tiroir de 296 px (85 vw au plus) qui glisse depuis la gauche sur un voile, avec bouton de fermeture.
 
 ### Jauge budgétaire (composant signature)
 L'enveloppe budgétaire en une barre. Carte blanche, titre « Enveloppe budgétaire », chiffre clé du disponible (sarcelle, rose-rouge en dépassement) « disponibles sur » le budget. Dessous, une piste en pilule vert d'eau à contour sarcelle : le segment violet (réalisé) se remplit, le segment cyan (engagé) s'empile derrière, le disponible se lit en creux. Légende à trois termes (Réalisé, Engagé non réalisé, Disponible/Dépassement) avec montant exact et part du budget. Les segments sont des calques pleine largeur réduits par `scaleX` ; la jauge entière est décrite en une phrase pour les lecteurs d'écran.
 
 Mouvement : à l'arrivée, une fois, le réalisé se remplit (0,9 s, power3.out, départ à 0,2 s) puis l'engagé (départ à 0,38 s). Au changement 3/6/12 mois, les segments glissent de leurs anciennes proportions aux nouvelles (0,6 s, power3.inOut) et les montants de la légende remontent de 6 px. Sous `prefers-reduced-motion`, la jauge est affichée directement à sa valeur.
+
+### Graphiques
+Cartes blanches à pastille « Démo ». **Évolution** (pleine largeur) : barres dotations (sarcelle de série) et dépenses (violet), courbe du solde (cyan), bascule « Flux & solde / Courbes comparées » en segments ; axe gradué en pas ronds (4 ou 5 graduations), libellés en Caption 12 px tabulaires ; un bandeau lavande pâle lit le mois survolé. **Anneau « Dépenses et engagements »** : montant exact au centre en 13 px gras tabulaire, liste des catégories en boutons qui filtrent le journal, chaque ligne avec puce, montant et part.
 
 ### Mouvement d'écran
 Une entrée par montage : le titre monte mot à mot sous masque (0,6 s, décalage 50 ms), puis les blocs montent de 16 px (10 px au téléphone) depuis une opacité de 0,35, jamais 0 (0,55 s, décalage 60 ms). Les blocs sous la ligne de flottaison glissent de 24 px en place à leur arrivée, sans baisse d'opacité ; les barres des fournisseurs se déploient en `scaleX`. Les volets glissent en `translateX` (260 ms, `cubic-bezier(0.16, 1, 0.3, 1)`) et la place qu'ils occupent change en une fois. Seuls `transform` et `opacity` sont animés ; tout est coupé sous `prefers-reduced-motion`.
@@ -331,7 +347,7 @@ Une entrée par montage : le titre monte mot à mot sous masque (0,6 s, décalag
 ### Do:
 - **Do** poser chaque bloc sur une carte blanche opaque (16 px de rayon, filet 1 px, pose de carte) sur le fond lavande pâle.
 - **Do** réserver le violet d'action à l'action, à la sélection et aux dépenses réalisées, et n'avoir qu'un bouton en dégradé violet → sarcelle par écran.
-- **Do** écrire chaque montant à sa valeur exacte dès le premier rendu, en chiffres tabulaires.
+- **Do** écrire chaque montant à sa valeur exacte dès le premier rendu, en chiffres tabulaires, y compris au centre de l'anneau (pas d'arrondi en « k $ »).
 - **Do** marquer chaque bloc chiffré de démonstration de la pastille « Démo », et garder « Non connecté », « Aucune donnée » et « Démonstration » distincts.
 - **Do** accompagner toute priorité ou tout statut d'un libellé, jamais de la couleur seule.
 - **Do** n'animer que `transform` et `opacity`, partir d'un état lisible (opacité ≥ 0,35) et tout couper sous `prefers-reduced-motion`.

@@ -134,7 +134,7 @@ export function CategoryBreakdownChart({
             </svg>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
               {/* Total de toutes les écritures de dépense (réalisées et engagées), en montant exact. */}
-              <span className="max-w-[6.5rem] text-[11px] font-semibold leading-tight text-[var(--color-encre-2)]">
+              <span className="max-w-[6.5rem] text-[12px] font-semibold leading-tight text-[var(--color-encre-2)]">
                 {kindFilter === 'expense' ? 'Dépenses et engagements' : 'Dotations'}
               </span>
               <span className="chiffres mt-0.5 text-[13px] font-bold text-[var(--color-encre)]">

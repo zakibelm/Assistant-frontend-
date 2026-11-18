@@ -79,9 +79,15 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
         scrollTrigger: dejaVu.current ? undefined : { trigger: svg, start: 'top 90%', once: true, onEnter: () => { dejaVu.current = true; } },
       });
       tl.fromTo('[data-bar]', { scaleY: 0.15, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.8, ease: 'power3.out', stagger: 0.04 }, 0);
+      // Longueur normalisée (pathLength = 1) : le tracé reste juste quand la largeur change
+      // (ResizeObserver, volets), et les tirets sont retirés une fois la courbe dessinée.
       gsap.utils.toArray<SVGPathElement>('[data-draw]').forEach((path) => {
-        const length = path.getTotalLength();
-        tl.fromTo(path, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 0.15);
+        tl.fromTo(
+          path,
+          { strokeDasharray: 1, strokeDashoffset: 1 },
+          { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', clearProps: 'strokeDasharray,strokeDashoffset' },
+          0.15,
+        );
       });
       tl.fromTo('[data-fade]', { opacity: 0.2 }, { opacity: 1, duration: 0.5, stagger: 0.03 }, 0.5);
       if (dejaVu.current) tl.play();
@@ -228,7 +234,7 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
                   </g>
                 );
               })}
-              <path data-draw d={geometry.balLine} fill="none" stroke={COULEURS.solde} strokeWidth={2.5} strokeLinecap="round" />
+              <path data-draw pathLength={1} d={geometry.balLine} fill="none" stroke={COULEURS.solde} strokeWidth={2.5} strokeLinecap="round" />
               {geometry.points.map((point, idx) => (
                 <circle data-fade key={`bal-${point.monthKey}`} cx={point.cx} cy={point.balY} r={idx === safeIndex ? 5 : 3.2} fill={idx === safeIndex ? COULEURS.solde : '#ffffff'} stroke={COULEURS.solde} strokeWidth={2} />
               ))}
@@ -236,7 +242,7 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
           ) : (
             <g aria-hidden="true">
               <path data-fade d={geometry.revArea} fill="rgba(13, 148, 136, 0.12)" />
-              <path data-draw d={geometry.revLine} fill="none" stroke={COULEURS.dotations} strokeWidth={2.5} strokeLinecap="round" />
+              <path data-draw pathLength={1} d={geometry.revLine} fill="none" stroke={COULEURS.dotations} strokeWidth={2.5} strokeLinecap="round" />
               <path data-fade d={geometry.expLine} fill="none" stroke={COULEURS.depenses} strokeWidth={2.5} strokeLinecap="round" strokeDasharray="6 4" />
               {geometry.points.map((point, idx) => (
                 <g data-fade key={`dot-${point.monthKey}`}>

@@ -560,7 +560,7 @@ export function FinancialDashboardPage() {
 
 
       {/* Répartition, fournisseurs, perspectives */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 items-start gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
         <div data-revele className="min-w-0">
           {overview && (
             <CategoryBreakdownChart

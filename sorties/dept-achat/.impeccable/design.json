@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-18T02:51:48+00:00",
+  "generatedAt": "2026-11-18T03:01:51+00:00",
   "title": "Design System: Dept achat",
   "extensions": {
     "colorMeta": {
@@ -62,6 +62,21 @@
           "#aba9b7",
           "#d1cfda",
           "#efedf5"
+        ]
+      },
+      "lavande-survol": {
+        "role": "primary",
+        "displayName": "Lavande appuyée",
+        "canonical": "#ddd6ff",
+        "tonalRamp": [
+          "#12101a",
+          "#292637",
+          "#433e56",
+          "#645e7e",
+          "#8781a2",
+          "#aba7c2",
+          "#d1cee2",
+          "#efecfa"
         ]
       },
       "menu-debut": {
@@ -524,7 +539,7 @@
       },
       {
         "name": "pilule-menu",
-        "value": "ressort stiffness 420, damping 34 (layoutId)",
+        "value": "ressort stiffness 420, damping 34 (layoutId), sans ombre",
         "purpose": "La pilule active glisse entre les entrées du menu."
       },
       {
@@ -563,9 +578,15 @@
         "value": "1700px"
       }
     ],
+    "browser": {
+      "selection": "background var(--color-lavande-survol), color var(--color-encre)",
+      "caret": "var(--color-accent)",
+      "scrollbar": "thin ; pouce rgb(23 21 46 / 0.28), 0.45 au survol ; piste transparente ; pilule 10px"
+    },
     "layout": {
       "maxWidth": "1440px",
-      "menu": "288px",
+      "menu": "296px (18.5rem)",
+      "journal": "liste empilée < 640px, tableau au-dessus",
       "voletAgents": "320px",
       "barreSuperieure": "72px",
       "cockpit": "minmax(0,2.4fr) minmax(0,1.3fr)",
@@ -590,14 +611,6 @@
       "css": ".ds-btn-contour{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid rgb(23 21 46 / .1);border-radius:999px;background:#fff;color:#17152e;font:600 13px/1 \"DM Sans\",system-ui,sans-serif;cursor:pointer;transition:scale 120ms cubic-bezier(0.2, 0, 0, 1),background-color 160ms ease}.ds-btn-contour:hover{background:#ece8ff}.ds-btn-contour:active{scale:.97}.ds-btn-contour:focus-visible{outline:2px solid #5b3fe8;outline-offset:2px}"
     },
     {
-      "name": "Bouton sombre",
-      "kind": "button",
-      "refersTo": "button-sombre",
-      "description": "Action affirmée non principale : aplat encre, survol violet de menu.",
-      "html": "<button class=\"ds-btn-sombre\">Nouvelle conversation</button>",
-      "css": ".ds-btn-sombre{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#17152e;color:#fff;font:600 13px/1 \"DM Sans\",system-ui,sans-serif;cursor:pointer;transition:scale 120ms cubic-bezier(0.2, 0, 0, 1),background-color 160ms ease}.ds-btn-sombre:hover{background:#3b2479}.ds-btn-sombre:active{scale:.97}.ds-btn-sombre:focus-visible{outline:2px solid #5b3fe8;outline-offset:2px}"
-    },
-    {
       "name": "Segments de période",
       "kind": "chip",
       "refersTo": "segment-actif",
@@ -614,6 +627,14 @@
       "css": ".ds-pastille-demo{display:inline-flex;align-items:center;border-radius:999px;background:#ece8ff;color:#4c33c9;font:600 12px/1 \"DM Sans\",system-ui,sans-serif;padding:5px 9px;white-space:nowrap}"
     },
     {
+      "name": "Étiquette lavande",
+      "kind": "chip",
+      "refersTo": "etiquette-lavande",
+      "description": "Agent en contexte ou filtre actif ; survol lavande appuyée.",
+      "html": "<button class=\"ds-etiquette\">Agent Sourcing<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></button>",
+      "css": ".ds-etiquette{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 8px 4px 12px;border:0;border-radius:999px;background:var(--color-lavande,#ece8ff);color:#4c33c9;font:600 13px/1 \"DM Sans\",system-ui,sans-serif;cursor:pointer;transition:scale 120ms cubic-bezier(0.2, 0, 0, 1),background-color 160ms ease}.ds-etiquette:hover{background:var(--color-lavande-survol,#ddd6ff)}.ds-etiquette:active{scale:.97}.ds-etiquette:focus-visible{outline:2px solid #5b3fe8;outline-offset:2px}"
+    },
+    {
       "name": "Champ",
       "kind": "input",
       "refersTo": "champ",
@@ -627,7 +648,7 @@
       "refersTo": "nav-item-actif",
       "description": "Menu nuit-indigo → violet ; l'entrée active est une pilule violette pleine.",
       "html": "<nav class=\"ds-menu\" aria-label=\"Menu principal\"><span class=\"ds-menu-marque\"><span class=\"ds-menu-tuile\"></span>Dept achat</span><a href=\"#\" aria-current=\"page\">Tableau de bord</a><a href=\"#\">Assistant IA / Orchestrateur</a><a href=\"#\">Fournisseurs &amp; Sourcing</a></nav>",
-      "css": ".ds-menu{display:flex;flex-direction:column;gap:4px;width:260px;padding:16px 12px;border-radius:24px;background:linear-gradient(180deg,#111437 0%,#1d1a52 46%,#3b2479 100%);box-shadow:0 18px 40px -18px rgba(17,20,55,.6)}.ds-menu-marque{display:flex;align-items:center;gap:10px;padding:4px 8px 12px;color:#fff;font:700 18px \"Plus Jakarta Sans\",system-ui,sans-serif;letter-spacing:-.025em}.ds-menu-tuile{width:32px;height:32px;border-radius:12px;background:#5b3fe8}.ds-menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;color:rgb(238 235 255 / .85);font:500 14px \"DM Sans\",system-ui,sans-serif;text-decoration:none;transition:background-color 160ms ease,color 160ms ease}.ds-menu a:hover{background:rgb(255 255 255 / .1);color:#fff}.ds-menu a[aria-current=page]{background:#5b3fe8;color:#fff}.ds-menu a:focus-visible{outline:2px solid #b9b0ff;outline-offset:2px}"
+      "css": ".ds-menu{display:flex;flex-direction:column;gap:4px;width:296px;padding:16px 12px;border-radius:24px;background:linear-gradient(180deg,#111437 0%,#1d1a52 46%,#3b2479 100%);box-shadow:0 18px 40px -18px rgba(17,20,55,.6)}.ds-menu-marque{display:flex;align-items:center;gap:10px;padding:4px 8px 12px;color:#fff;font:700 18px \"Plus Jakarta Sans\",system-ui,sans-serif;letter-spacing:-.025em}.ds-menu-tuile{width:32px;height:32px;border-radius:12px;background:#5b3fe8}.ds-menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:12px;color:rgb(238 235 255 / .85);font:500 14px \"DM Sans\",system-ui,sans-serif;text-decoration:none;transition:background-color 160ms ease,color 160ms ease}.ds-menu a:hover{background:rgb(255 255 255 / .1);color:#fff}.ds-menu a[aria-current=page]{background:#5b3fe8;color:#fff}.ds-menu a:focus-visible{outline:2px solid #b9b0ff;outline-offset:2px}"
     },
     {
       "name": "Carte de chiffre",
@@ -709,7 +730,7 @@
     "dos": [
       "**Do** poser chaque bloc sur une carte blanche opaque (16 px de rayon, filet 1 px, pose de carte) sur le fond lavande pâle.",
       "**Do** réserver le violet d'action à l'action, à la sélection et aux dépenses réalisées, et n'avoir qu'un bouton en dégradé violet → sarcelle par écran.",
-      "**Do** écrire chaque montant à sa valeur exacte dès le premier rendu, en chiffres tabulaires.",
+      "**Do** écrire chaque montant à sa valeur exacte dès le premier rendu, en chiffres tabulaires, y compris au centre de l'anneau (pas d'arrondi en « k $ »).",
       "**Do** marquer chaque bloc chiffré de démonstration de la pastille « Démo », et garder « Non connecté », « Aucune donnée » et « Démonstration » distincts.",
       "**Do** accompagner toute priorité ou tout statut d'un libellé, jamais de la couleur seule.",
       "**Do** n'animer que `transform` et `opacity`, partir d'un état lisible (opacité ≥ 0,35) et tout couper sous `prefers-reduced-motion`.",
