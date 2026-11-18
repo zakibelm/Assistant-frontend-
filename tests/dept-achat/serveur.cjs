@@ -6,8 +6,8 @@
 // Le dossier est d'abord copié dans un dossier temporaire (sans node_modules, dist ni data) :
 // entrees/ et sorties/ ne reçoivent jamais de build, de lien ni de base. La copie est construite
 // (vite build) puis lancée avec une base SQLite jetable et le compte de test du scénario.
-// node_modules : DEPT_ACHAT_NODE_MODULES, sinon sorties/ ou entrees/dept-achat/node_modules,
-// sinon une installation unique (npm ci) dans .cache/dept-achat.
+// node_modules : propres à chaque version, installés une fois dans .cache/dept-achat/<empreinte>
+// (voir nodeModules ci-dessous).
 const fs = require('fs');
 const os = require('os');
 const net = require('net');
@@ -16,22 +16,19 @@ const { execSync, spawn } = require('child_process');
 
 const RACINE = path.resolve(__dirname, '..', '..');
 
-function nodeModules() {
-  const candidats = [
-    process.env.DEPT_ACHAT_NODE_MODULES,
-    path.join(RACINE, 'sorties', 'dept-achat', 'node_modules'),
-    path.join(RACINE, 'entrees', 'dept-achat', 'node_modules'),
-  ].filter(Boolean);
-  const trouve = candidats.find((c) => fs.existsSync(path.join(c, 'vite')));
-  if (trouve) return trouve;
-  // Repli (poste neuf, GitHub Actions) : installation unique dans .cache/ (ignoré par git),
-  // d'après le package-lock.json de la sortie, ou de l'entrée à défaut.
-  const cache = path.join(RACINE, '.cache', 'dept-achat');
+// node_modules propres à chaque version : l'original et la refonte n'ont pas forcément les mêmes
+// dépendances (la refonte ajoute « compression »). Chaque jeu est installé une fois (npm ci) dans
+// .cache/dept-achat/<empreinte du package-lock.json> (ignoré par git), puis réutilisé.
+// DEPT_ACHAT_NODE_MODULES force un dossier unique (débogage).
+function nodeModules(source) {
+  if (process.env.DEPT_ACHAT_NODE_MODULES) return process.env.DEPT_ACHAT_NODE_MODULES;
+  const lock = path.join(source, 'package-lock.json');
+  if (!fs.existsSync(lock)) throw new Error(`aucun package-lock.json dans ${source}`);
+  const cle = require('crypto').createHash('sha256').update(fs.readFileSync(lock)).digest('hex').slice(0, 12);
+  const cache = path.join(RACINE, '.cache', 'dept-achat', cle);
   if (!fs.existsSync(path.join(cache, 'node_modules', 'vite'))) {
-    const origine = ['sorties', 'entrees'].map((d) => path.join(RACINE, d, 'dept-achat')).find((d) => fs.existsSync(path.join(d, 'package-lock.json')));
-    if (!origine) throw new Error('node_modules introuvable et aucun package-lock.json pour l\'installer');
     fs.mkdirSync(cache, { recursive: true });
-    for (const f of ['package.json', 'package-lock.json']) fs.copyFileSync(path.join(origine, f), path.join(cache, f));
+    for (const f of ['package.json', 'package-lock.json']) fs.copyFileSync(path.join(source, f), path.join(cache, f));
     execSync('npm ci --no-audit --no-fund', { cwd: cache, stdio: ['ignore', 'ignore', 'pipe'] });
   }
   return path.join(cache, 'node_modules');
@@ -54,7 +51,7 @@ async function servir(source) {
     // Exclusions à la racine seulement (src/data/ fait partie du code).
     filter: (s) => !['node_modules', '.git', 'dist', 'data', 'data-test'].includes(path.relative(source, s).split(path.sep)[0]),
   });
-  fs.symlinkSync(nodeModules(), path.join(dossier, 'node_modules'), 'dir');
+  fs.symlinkSync(nodeModules(source), path.join(dossier, 'node_modules'), 'dir');
   execSync('npx vite build', { cwd: dossier, stdio: ['ignore', 'ignore', 'pipe'] });
   fs.mkdirSync(path.join(dossier, 'data-test'), { recursive: true });
   const port = await portLibre();
