@@ -28,9 +28,14 @@
 //       "bureau": { "colonnes": "5fr 7fr", "zones": ["titre demo", "actions demo"] },
 //       "mobile": { "zones": ["titre", "demo", "actions"] }
 //     },
+//     // Facultatif, pour une application à plusieurs écrans : un croquis par écran, au même format.
+//     //   "composition": { "ecrans": [{ "nom": "Tableau de bord", "blocs": {…}, "accent": "…", "bureau": {…}, "mobile": {…} }, …] }
 //     "signature": { "idee": "…", "declencheur": "…", "role": "…", "etatFinal": "…" },
 //     "references": [{ "source": "…", "principe": "…", "ou": "…", "apport": "…" }]
 //   }],
+//   // Facultatif : spécimen typographique propre au produit (sinon un texte générique).
+//   "specimen": { "titre": "Tableau de bord achats", "texte": "Budget, engagé, réalisé. 0123456789 $", "bouton": "Nouvelle écriture" },
+//   // Palette : clés facultatives « panneau » et « surPanneau » (panneau sombre, menu…) → contraste contrôlé aussi.
 //   "questions": [{ "question": "…", "options": [{ "id": "A", "texte": "…" }], "recommandation": "A", "pourquoi": "…" }]
 // }
 const fs = require('fs');
@@ -56,6 +61,9 @@ const PAIRES = [
   ['texteSecondaire', 'fond', 4.5, 'texte secondaire sur fond'],
   ['surAccent', 'accent', 4.5, 'texte sur accent (boutons)'],
   ['accent', 'fond', 3, 'accent sur fond (composants)'],
+  ['texteSecondaire', 'surface', 4.5, 'texte secondaire sur surface'],
+  ['surPanneau', 'panneau', 4.5, 'texte sur panneau sombre'],
+  ['accentSurPanneau', 'panneau', 3, 'accent sur panneau sombre'],
 ];
 
 const { pos } = lireArguments();
@@ -86,8 +94,8 @@ for (const q of d.questions || []) if (!q.recommandation) problemes.push(`questi
 const polices = [...new Set(dirs.flatMap((x) => [x.typo?.titres?.google, x.typo?.texte?.google]).filter(Boolean))];
 const lienPolices = polices.length ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${polices.map((p) => `family=${p}`).join('&')}&display=swap">` : '';
 
-function croquis(x, format) {
-  const c = x.composition || {}; const f = c[format] || {}; const blocs = c.blocs || {};
+function croquis(x, format, ecran) {
+  const c = ecran || x.composition || {}; const f = c[format] || {}; const blocs = c.blocs || {};
   const zones = f.zones || []; const noms = [...new Set(zones.join(' ').split(/\s+/).filter((n) => n && n !== '.'))];
   const p = x.palette || {};
   return `<div class="croquis ${format}" style="grid-template-columns:${echapper(f.colonnes || '1fr')};grid-template-areas:${zones.map((z) => `'${echapper(z)}'`).join(' ')};background:${echapper(p.fond)};">
@@ -104,14 +112,14 @@ const cartes = dirs.map((x) => {
   <ul class="contrastes">${x.contrastes.map((c) => `<li class="${c.ok ? 'ok' : 'ko'}">${c.ok ? '✓' : '✗'} ${echapper(c.lib)} : ${c.valeur}:1 (min. ${c.min}:1)</li>`).join('')}</ul>
   <h3>Typographie</h3>
   <div class="specimen" style="background:${echapper(p.fond)};color:${echapper(p.texte)}">
-    <p class="spec-titre" style="font-family:'${echapper(t.titres?.famille)}',sans-serif;font-weight:${echapper(t.titres?.graisse || 700)}">Votre semaine, rangée.</p>
-    <p class="spec-texte" style="font-family:'${echapper(t.texte?.famille)}',sans-serif;font-weight:${echapper(t.texte?.graisse || 400)};color:${echapper(p.texteSecondaire)}">Ajoutez, triez et cochez vos tâches, seul ou en équipe. 0123456789 €</p>
-    <p class="spec-bouton"><span style="background:${echapper(p.accent)};color:${echapper(p.surAccent)};font-family:'${echapper(t.texte?.famille)}',sans-serif">Commencer gratuitement</span></p>
+    <p class="spec-titre" style="font-family:'${echapper(t.titres?.famille)}',sans-serif;font-weight:${echapper(t.titres?.graisse || 700)}">${echapper(d.specimen?.titre || 'Votre semaine, rangée.')}</p>
+    <p class="spec-texte" style="font-family:'${echapper(t.texte?.famille)}',sans-serif;font-weight:${echapper(t.texte?.graisse || 400)};color:${echapper(p.texteSecondaire)}">${echapper(d.specimen?.texte || 'Ajoutez, triez et cochez vos tâches, seul ou en équipe. 0123456789 €')}</p>
+    <p class="spec-bouton"><span style="background:${echapper(p.accent)};color:${echapper(p.surAccent)};font-family:'${echapper(t.texte?.famille)}',sans-serif">${echapper(d.specimen?.bouton || 'Commencer gratuitement')}</span></p>
   </div>
   <p class="note">${echapper(t.titres?.famille)} pour les titres, ${echapper(t.texte?.famille)} pour le texte · échelle ${echapper(t.echelle)}</p>
   <h3>Ton</h3><p>${echapper(x.ton)}</p>
-  <h3>Composition du premier écran</h3>
-  <div class="croquis-duo"><figure><figcaption>Mobile</figcaption>${croquis(x, 'mobile')}</figure><figure><figcaption>Bureau</figcaption>${croquis(x, 'bureau')}</figure></div>
+  ${(x.composition?.ecrans || [null]).map((e) => `<h3>Composition du premier écran${e ? ` : ${echapper(e.nom)}` : ''}</h3>
+  <div class="croquis-duo"><figure><figcaption>Mobile</figcaption>${croquis(x, 'mobile', e)}</figure><figure><figcaption>Bureau</figcaption>${croquis(x, 'bureau', e)}</figure></div>`).join('')}
   <h3>Animation signature (idée)</h3>
   <dl><dt>Idée</dt><dd>${echapper(x.signature?.idee)}</dd><dt>Déclencheur</dt><dd>${echapper(x.signature?.declencheur)}</dd><dt>Rôle</dt><dd>${echapper(x.signature?.role)}</dd><dt>État final</dt><dd>${echapper(x.signature?.etatFinal)}</dd></dl>
   <h3>Références</h3>
