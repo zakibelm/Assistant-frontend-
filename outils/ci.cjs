@@ -9,6 +9,11 @@
 //       sont bloquées, captures, interactions et Lighthouse avant ET après (refaits dans le même
 //       environnement pour être comparables), seuils de qualité, décision de livraison enregistrée,
 //       page de comparaison.
+// Interface à serveur (API, base de données) : si tests/<nom>/serveur.cjs exporte
+//   servir(dossierSource) → Promise<{ url, fermer }>
+// ci lance l'avant (entrees/<nom>) et l'après (sorties/<nom>) avec, puis passe leurs URL aux outils
+// (--url-avant / --url-apres pour la logique, --url pour captures, interactions et Lighthouse).
+// Sans ce fichier, rien ne change : chaque outil sert le dossier en statique.
 // Écrit references/<nom>/ci.json (statut de chaque étape, commit) et un résumé dans
 // $GITHUB_STEP_SUMMARY quand il tourne dans GitHub Actions. Code de sortie : 0 si tout passe, 1 sinon.
 const fs = require('fs');
@@ -33,20 +38,39 @@ const lignes = [`| Interface | ${COLONNES.join(' | ')} |`, `| --- |${COLONNES.ma
 let toutPasse = true;
 const ok = (b) => (b === undefined ? '—' : b ? '✓' : '✗');
 
+(async () => {
 for (const nom of noms) {
   console.log(`\n══════ ${nom} ══════`);
-  const r = { logique: etape('Logique métier', 'logique.cjs', [nom]) };
   const sortie = path.join(RACINE, 'sorties', nom);
-  if (fs.existsSync(path.join(sortie, 'index.html')) || fs.existsSync(path.join(sortie, 'atelier.json'))) {
+  const aSortie = fs.existsSync(path.join(sortie, 'index.html')) || fs.existsSync(path.join(sortie, 'atelier.json'));
+  // Serveurs fournis par l'interface (facultatif).
+  const fichierServeur = path.join(RACINE, 'tests', nom, 'serveur.cjs');
+  const serveurs = {};
+  const url = { avant: [], apres: [] };
+  if (fs.existsSync(fichierServeur)) {
+    const { servir } = require(fichierServeur);
+    console.log(`\n▶ Serveurs de l'interface (tests/${nom}/serveur.cjs)`);
+    serveurs.avant = await servir(path.join(RACINE, 'entrees', nom));
+    if (aSortie) serveurs.apres = await servir(sortie);
+    for (const etat of Object.keys(serveurs)) { url[etat] = ['--url', serveurs[etat].url]; console.log(`  ${etat} : ${serveurs[etat].url}`); }
+  }
+  const urlLogique = [...(serveurs.avant ? ['--url-avant', serveurs.avant.url] : []), ...(serveurs.apres ? ['--url-apres', serveurs.apres.url] : [])];
+  const r = {};
+  try {
+  r.logique = etape('Logique métier', 'logique.cjs', [nom, ...urlLogique]);
+  if (aSortie) {
     r.approbation = etape('Approbation liée à la variante', 'approbation.cjs', ['verifier', nom]);
     if (fs.existsSync(path.join(RACINE, 'tests', nom, 'regressions.cjs'))) r.regressions = etape('Preuve : les régressions sont bloquées', 'preuve-regressions.cjs', [nom]);
-    r.captures = etape('Captures avant', 'captures.cjs', [nom, 'avant']) & etape('Captures après', 'captures.cjs', [nom, 'apres']);
-    r.interactions = etape('Interactions avant', 'interactions.cjs', [nom, 'avant']) & etape('Interactions après', 'interactions.cjs', [nom, 'apres']);
-    r.lighthouse = etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant']) & etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres']);
+    r.captures = etape('Captures avant', 'captures.cjs', [nom, 'avant', ...url.avant]) & etape('Captures après', 'captures.cjs', [nom, 'apres', ...url.apres]);
+    r.interactions = etape('Interactions avant', 'interactions.cjs', [nom, 'avant', ...url.avant]) & etape('Interactions après', 'interactions.cjs', [nom, 'apres', ...url.apres]);
+    r.lighthouse = etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant', ...url.avant]) & etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres', ...url.apres]);
     for (const k of ['captures', 'interactions', 'lighthouse']) r[k] = !!r[k];
     r.seuils = r.lighthouse && etape('Seuils de qualité', 'seuils.cjs', [nom]);
     r.decision = etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
     etape('Page de comparaison', 'comparaison.cjs', [nom]);
+  }
+  } finally {
+    for (const s of Object.values(serveurs)) await s.fermer();
   }
   const passe = Object.values(r).every(Boolean);
   if (!passe) toutPasse = false;
@@ -59,3 +83,4 @@ const resume = `## Contrôles de l'atelier${commit ? ` · ${commit}` : ''}\n\n${
 console.log(`\n${resume}`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resume);
 process.exit(toutPasse ? 0 : 1);
+})().catch((e) => { console.error(`Erreur : ${e.message}`); process.exit(1); });
