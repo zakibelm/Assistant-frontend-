@@ -1,0 +1,169 @@
+{
+  "nom": "dept-achat",
+  "etat": "apres",
+  "date": "2026-11-18T02:42:28.802Z",
+  "url": "http://127.0.0.1:4320/",
+  "pages": {
+    "/ (sans connexion)": {
+      "mobile": {
+        "capture": "references/dept-achat/apres-sans-connexion-accueil-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 159,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "error : Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ]
+      },
+      "tablette": {
+        "capture": "references/dept-achat/apres-sans-connexion-accueil-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "error : Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ]
+      },
+      "bureau": {
+        "capture": "references/dept-achat/apres-sans-connexion-accueil-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "error : Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ]
+      }
+    },
+    "/tableau-de-bord": {
+      "mobile": {
+        "capture": "references/dept-achat/apres-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 777,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/dept-achat/apres-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 928,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/dept-achat/apres-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 922,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/": {
+      "mobile": {
+        "capture": "references/dept-achat/apres-accueil-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 158,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/dept-achat/apres-accueil-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/dept-achat/apres-accueil-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    }
+  },
+  "tailles": {
+    "mobile": {
+      "capture": "references/dept-achat/apres-mobile.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 390,
+      "largeurEcran": 390,
+      "pret": {
+        "ms": 777,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "tablette": {
+      "capture": "references/dept-achat/apres-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "pret": {
+        "ms": 928,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "bureau": {
+      "capture": "references/dept-achat/apres-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "pret": {
+        "ms": 922,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    }
+  },
+  "pagesSansConnexion": [
+    "/"
+  ]
+}

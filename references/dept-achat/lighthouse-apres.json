@@ -1,0 +1,30 @@
+{
+  "nom": "dept-achat",
+  "etat": "apres",
+  "date": "2026-11-18T02:43:26.255Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 65,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 100
+      },
+      "echecs": [
+        "Missing source maps for large first-party JavaScript"
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 96,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 100
+      },
+      "echecs": [
+        "Missing source maps for large first-party JavaScript"
+      ]
+    }
+  },
+  "page": "http://127.0.0.1:4320/tableau-de-bord"
+}
