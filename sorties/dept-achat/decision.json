@@ -1,11 +1,11 @@
 {
   "nom": "dept-achat",
-  "date": "2026-11-18T10:31:34.628Z",
-  "commit": "1da21d7",
+  "date": "2026-11-18T11:21:55.301Z",
+  "commit": "19e8178",
   "livrable": true,
   "relecture": {
     "disposition": "ship",
-    "tours": 2
+    "tours": 3
   },
   "approbation": {
     "date": "2026-11-18T02:21:23.321Z",
@@ -27,10 +27,10 @@
       }
     ]
   },
-  "livrable_empreinte": "19d0ff614177c8b9d7ff254ffd63ebade32012a849b8bbc835808fcd39f9ffd8",
+  "livrable_empreinte": "4fdeca80f95a9f80da389072e6759e3f9526bffad5d3c55f318a805b5632d02d",
   "controles": {
-    "commit": "0b9bfd9",
-    "date": "2026-11-18T10:31:25.473Z",
+    "commit": "96f7950",
+    "date": "2026-11-18T11:21:07.699Z",
     "etapes": {
       "logique": true,
       "approbation": true,

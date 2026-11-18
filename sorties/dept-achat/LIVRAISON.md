@@ -107,3 +107,16 @@ Voir [`sorties/dept-achat/DESIGN.md`](DESIGN.md) (rédigé par `impeccable-docum
 - **Couleurs des graphiques en hexadécimal**, hors jetons : à passer en variables CSS.
 - **Test Docker** (`docker compose up --build`, puis `/api/health`) : jamais lancé.
 - **Effacement de l'historique sans confirmation** et **section absente de l'URL** (option 6A) : non traités dans cette refonte.
+
+## Mise à jour du 2026-11-18 : corrections après livraison
+
+Un nouveau passage de `ci` a révélé deux problèmes, corrigés et poussés sur `main` du produit :
+
+- **Volets agents et menu** : invisibles pendant la première image de leur ouverture (le test de logique comptait parfois 0 agent). Ils sont maintenant visibles dès l'ouverture, seuls l'opacité et le glissement sont animés (e2a8d72).
+- **Performance mobile instable** : paquet initial ramené de 621 à 458 kB. ScrollTrigger, Flip et les fonctions de Motion sont chargés au repos ou au premier geste, sans état caché en attendant ni rejeu des éléments déjà visibles (e2a8d72, 4667b54, 61726a8).
+
+Relecture de la retouche : « fix » (menu mobile figé, graphique et dévoilements rejoués), puis « ship » après correction (3e tour).
+
+Lighthouse du dernier passage de `ci` : mobile 70 → 73, bureau 97 → 99 ; accessibilité 100, bonnes pratiques 96 → 100, SEO 100. Logique identique (28 attentes), 5 régressions bloquées, 50 tests verts.
+
+Point ouvert, à décider par l'utilisateur : la compression gzip côté serveur (`server/app.ts`) ferait monter la note mobile vers 87 à 96 (essai sur copie jetable).
