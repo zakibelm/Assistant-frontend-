@@ -195,8 +195,10 @@ module.exports = {
       if (libelle === 'Tableau de bord') {
         await main.getByRole('heading', { level: 1 }).waitFor();
         await page.waitForFunction(() => !document.querySelector('main')?.innerText.includes('Chargement des écritures'));
-        r.nonConnecte = (contenu.match(/Non connecté/g) || []).length > 0;
-        r.demonstration = contenu.includes('Démonstration');
+        // Contenu relu après le chargement (sinon course : « Démonstration » arrive avec les données).
+        const charge = texte(await main.innerText());
+        r.nonConnecte = (charge.match(/Non connecté/g) || []).length > 0;
+        r.demonstration = charge.includes('Démonstration');
         r.surveillance = (await main.getByRole('region', { name: 'Surveillance des approvisionnements' }).count()) === 1;
         r.surveillanceNonConnectee = texte(await main.getByRole('region', { name: 'Surveillance des approvisionnements' }).innerText()).includes('Non connecté');
         r.journal = (await main.getByRole('region', { name: 'Journal des écritures' }).count()) === 1;

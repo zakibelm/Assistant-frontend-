@@ -14,6 +14,9 @@
 // Pour chaque régression, outils/logique.cjs doit ÉCHOUER. Si l'une passe, la preuve échoue (code 2) :
 // le scénario ne protège pas ce parcours et doit être renforcé.
 // Les copies sont faites dans un dossier temporaire : entrees/ et sorties/ ne sont jamais touchés.
+// Application avec serveur (API, base de données) : regressions.cjs peut exporter en plus
+//   module.exports.servir = async (dossierCopie) => ({ url, fermer })
+// qui construit et lance la copie ; sinon, le serveur statique de commun.cjs est utilisé.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -67,8 +70,9 @@ const outilsModification = (dossier) => ({
       const apres = copier(dossierDe(nom, 'apres'), 'apres', tmp);
       if (r.cote === 'les-deux') r.appliquer(avant, outilsModification(avant));
       r.appliquer(apres, outilsModification(apres));
-      const sa = await servir(avant);
-      const sb = await servir(apres);
+      const lancer = regressions.servir || servir;
+      const sa = await lancer(avant);
+      const sb = await lancer(apres);
       const { code, sortie } = await lancerLogique(nom, sa.url, sb.url);
       await sa.fermer(); await sb.fermer();
       const bloquee = code !== 0;
