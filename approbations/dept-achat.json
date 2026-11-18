@@ -1,11 +1,11 @@
 {
   "nom": "dept-achat",
-  "date": "2026-11-18T02:21:23.321Z",
-  "commit": "e6a3062",
-  "texte": "Ok go fait le push direct on corrige après",
+  "date": "2026-11-18T11:38:45.332Z",
+  "commit": "5c6b8cc",
+  "texte": "Je me fie à ton expertise pour prendre la meilleure décision selon les bonnes pratiques",
   "variante": {
-    "id": "a",
-    "empreinte": "b6d491f99581a7e3c41bea57ab35a98b3e875e2e41dbc1c7252b6a1bc6fcb252",
+    "id": "d",
+    "empreinte": "aff23fb13beb17c0f3cfb0538a695f9ea0a789a853fddf03832d35d55242aee4",
     "fichiers": {
       ".dockerignore": "9f7e950c92a40c62850937e7eaf0432b010a39d5fcb17780141a18977dd4e6cd",
       ".env.example": "265fd658ac17babf5377b3a34ba86509b5e940d1f1e0a12e466658949bfa6e40",
@@ -33,7 +33,7 @@
       "docs/reference/03-strategie-mvp-proposition.md": "15f4353578a2c5e6406bed41d2211a8b27e0d20f8e2b46a69de77fe0d4cc59da",
       "docs/roadmap/STATUS.md": "636791bc3fa44d46d319b9d117aa89d80937d6377b1f4da07df86a342cfef0c2",
       "docs/testing/LOT_A_VALIDATION.md": "86f17a7be2f669d21af436a5377d78af9fc2b7126549288e5946a1a7636eec56",
-      "index.html": "0a5de9727d920330d07b1f4a4cad92e43d4962c25196a4ab90f55a88c3b994ff",
+      "index.html": "d2c12bbe3eb353b8ac96ce45dc47bf291be1ddeb5322fd5e77270edf629d2422",
       "metadata.json": "6a2fd146d3e970f6dda78aa1dffb9a8c9d12633287458b386056d27eb7a6531d",
       "package-lock.json": "c03ef8dd6aba64a5e7a4ac602316f5aec40df665cbb22a71f707cf344931d443",
       "package.json": "9ff3253fa668c13525d18b7fe7aa2fb808a51efd75fea9e45adf335995f0b473",
@@ -59,29 +59,34 @@
       "server/routes/orchestrator.ts": "07b256611ccb26582cb3576f9be970536eb13e8239f22db23d4a66fd4474b9cd",
       "server/validation/orchestratorSchema.ts": "7c45a7090c885fd63e7946095bf2a6734eaa27e942cfa34d48db6613379cd604",
       "server.ts": "aceb1ed738fa7611bbf91c0db023c3150a669609033d486d7b9ed5feeefbe908",
-      "signature.cjs": "182b1906b9fbac1aac5ad15bd980ac72005fbe22d96f39cc8926b1da5f7d2168",
-      "src/App.tsx": "103d91c12d8a585f3eb59c4d7328ada972665bb685180e5188b1398c1b684054",
-      "src/components/AgentsSidebar.tsx": "28e9e533534283bb7dca8761caf2b4770ea7690eb8ebf4dfb9c31c40851666ae",
+      "signature.cjs": "2f58f0c3902ff5d4b0d4ea81dd43cbdc3c381bdcfd0518ff7be27125716fe712",
+      "src/App.tsx": "e9acfe367cce9db4c2d655f3e05d301502d1e390eff7b8039ece880eadab02a1",
+      "src/components/AgentsSidebar.tsx": "a91654af5cc1c20afee555ec0197e398093bb883b1ee0ac2718aa977155e7e21",
       "src/components/AuthGate.tsx": "f432ff5141744315b34d7ef41b8bbb99d39d981e0ac2c3675c3da7f73aa2f561",
-      "src/components/LeftSidebar.tsx": "abdeaf798ae0f61bca3b59e95cce13b4ecb3a16d6b12ef50c93b2a04232845d9",
-      "src/components/TopHeader.tsx": "9396f938bc16f27afb5a24f99954d6dcb984921378ce7308ea48999244e82619",
+      "src/components/LeftSidebar.tsx": "2f7919db4b0d381d2b25c44b6f59329eec804646b6f7f888bc3a039631f47a03",
+      "src/components/TopHeader.tsx": "c13c1778f96006cbb98265b98cbfda65067991ab7705f11889700c446bd61142",
       "src/components/dashboard/OfflineNotice.tsx": "0d8f26f1d591f47d5cb26803189999168b867a109bdb70d3162e55a6e461b405",
       "src/components/dashboard/Sparkline.tsx": "270c03025e539559f1fdb5b757127ccd91e1e6917029f13a039c95b8de18a3f6",
       "src/components/finance/CategoryBreakdownChart.tsx": "a7239a59f6d76bfdbfe692cbb3e467c1a5e8c6baa8b82a7aa4a86fa4627cecfc",
       "src/components/finance/InteractiveRevenueChart.tsx": "525fbca68dea663f98851b5d866e165f0155bb46e8884462610b59a637f35a59",
-      "src/components/finance/Jauge.tsx": "0b0a88c91587c2cacd0823350cd17321c54d6fdf5343ee1992822d1a40f8f91c",
+      "src/components/finance/Jauge.tsx": "c5aaeb88fd83af6849ec48d1cf9c64341261619344ecd9c64d2c5e40766d6aeb",
       "src/components/motion/CountUp.tsx": "7ccb1a07ff71124acb8114f61ef2de59937b8376c031330d960359c5df9c7364",
       "src/components/motion/Reveal.tsx": "2ed2ccdca55bca19003a507053c456adb89de308ae577fab4c67de81bc64ff46",
       "src/components/motion/motionPrefs.ts": "56c98edff542ab78eb89143f8b551acb2d7a6d5dfbf7beca06835986f3b71985",
       "src/components/motion/vie.ts": "064277080245389fa7b82184ffe070a0903eb1f844fe055589417b86965ee05a",
+      "src/components/studio/Avatar.tsx": "eb33e4d4148d955cc7c0b944b731e9bd7b751914b27ab5e49f3e12ed93171610",
+      "src/components/studio/CalendrierSemaine.tsx": "38a3b550d393709bdb343f09fb6447c04f15e148f43a3cfcfe02967c1e820c85",
+      "src/components/studio/CartesAction.tsx": "c6c8b5476018d9be5aab20f8dca641c46e91d30cbad98bff89aa040d84467f66",
+      "src/components/studio/PaletteCommandes.tsx": "f2c3bc8eac1e993f45df7898bcfb14a7ba0ea655045ef422d9edba323f382830",
+      "src/components/studio/Pipeline.tsx": "66b9a79f1b7f233a45ef3b34df840c867514450b739137f41887445d7d75fd8d",
       "src/data/agents.ts": "85a755fd5b516c346b083381f3e0f2b3f6b8b9ab9e1a9ba0ffeaa390c5531f84",
       "src/data/navigation.ts": "61154ffd9e33102f244b6d6d1c8c2b739c3dd4331eda14b8ae03aecffdfd1f1d",
-      "src/index.css": "c4994a1f303208e85875da6aeb0ef0a5e748eae35c33f1fb1b8ca2c8e583a0ad",
+      "src/index.css": "b1c504b010bdc478acce6318c351392be4810b6931fe3fc22f789250b9534c87",
       "src/main.tsx": "942d3f1bd4b1744c8d89196805bea2b5b59ada1316080498db219b610f17d77f",
-      "src/pages/FinancialDashboardPage.tsx": "b7828f769e821d58b2783f66298b70583bcf8aa1b965a8daeda321a850f49b0e",
+      "src/pages/FinancialDashboardPage.tsx": "635626432f6f7987c21cc5f011c17ac94c281c0c875740bac88c68bd914fc9ea",
       "src/pages/LoginPage.tsx": "1bb1b98c6ba8e52ebd01a44522cd563a947b4d34ca58e4f94542158fb64f1ad8",
       "src/pages/ModulePlaceholderPage.tsx": "3c3f13ba95c0e681315afdb0763cadb3ce4d97a92b248bc32df2f82e074cd9a6",
-      "src/pages/OrchestratorPage.tsx": "fbf0d9ebca8aae1ee77401ebd528e348741d5f61e62e4b0bf61782bc1f2011f5",
+      "src/pages/OrchestratorPage.tsx": "100991d0a07c65f078c0edc622b98e1e6f6b0b97b48f0132b9ca27480ca36eb5",
       "src/services/authClient.ts": "c27513d30091cf7060cbd25f65c212e4cebd674ee146fdaeb5f3c4a2e21b1dbf",
       "src/services/conversationStorage.ts": "04ecb7a01ffe83af8edff340c9e7b65beca5fd38327562853fbe41ec0e4b5b84",
       "src/services/financeClient.ts": "c2a8d3eb71f08be467043d58cbbb46d8f7f433f67036246dd12209a9c349f5ed",
@@ -104,11 +109,11 @@
     }
   },
   "options": [
-    "1A",
+    "1B",
     "2A",
     "3A"
   ],
-  "remarques": "Pousser directement sur main de D-partement-A (option 8A) dès que lint, tests et build passent ; relecture et corrections après le push.",
+  "remarques": "Décision déléguée par l'utilisateur, prise selon les bonnes pratiques : variante D et options recommandées ; en plus, compression gzip côté serveur (performance) et pourcentage au format fr-CA (« 58,8 % ») ; « Priorité moyenne » figée laissée en point restant (règle métier à définir) ; relecture indépendante avant le push sur main.",
   "entree": {
     "empreinte": "4e30e54bd272f3b9af0e32e0413bd3209028cb460dfa79f44c1b7ebc984085ee",
     "fichiers": {
@@ -206,5 +211,10 @@
       "raison": "401 de /api/auth/me (vérification de session du serveur) sur la page de connexion sans session, déjà présent dans l'original ; toléré seulement à la même route et taille que dans la mesure avant ; approuvé par l'utilisateur (choix « Exception approuvée »)",
       "date": "2026-11-18T10:26:20.816Z"
     }
-  ]
+  ],
+  "remplace": {
+    "date": "2026-11-18T02:21:23.321Z",
+    "variante": "a",
+    "empreinte": "b6d491f99581a7e3c41bea57ab35a98b3e875e2e41dbc1c7252b6a1bc6fcb252"
+  }
 }
