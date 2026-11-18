@@ -323,6 +323,7 @@ export default function App({
               onToggleRightSidebar={() => setRightSidebarOpen((open) => !open)}
               currentUser={currentUser}
               onLogout={onLogout}
+              onSelectSection={setActiveSection}
             />
 
             <m.main
@@ -348,9 +349,10 @@ export default function App({
                   onNewConversation={handleNewConversation}
                   onClearLocalHistory={handleClearLocalHistory}
                   onSendMessage={handleSendMessage}
+                  nomUtilisateur={currentUser?.displayName}
                 />
               ) : activeSection === 'dashboard' ? (
-                <FinancialDashboardPage />
+                <FinancialDashboardPage nomUtilisateur={currentUser?.displayName} onNavigate={setActiveSection} />
               ) : (
                 <ModulePlaceholderPage
                   sectionId={activeSection}

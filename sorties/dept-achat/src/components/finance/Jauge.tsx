@@ -63,7 +63,6 @@ export function Jauge({ budgetCents, realiseCents, engageCents, currency, months
   return (
     <section
       aria-labelledby="titre-jauge"
-      data-preuve
       className="carte p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">

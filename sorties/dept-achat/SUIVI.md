@@ -1,6 +1,6 @@
 # Suivi du projet — Dept achat (D-partement-A)
 
-> **À lire en premier à chaque reprise de travail.** Mis à jour : 2026-11-17 (B3 terminé, D1 + D2 design faits, animations réactivées).
+> **À lire en premier à chaque reprise de travail.** Mis à jour : 2026-11-18 (refonte « Le studio indigo » intégrée localement sur `main`, relecture indépendante avant push).
 > Documentation de référence : `docs/reference/` (cahier des charges v1.3, guide d'entretien, stratégie MVP).
 
 ## Règles de travail
@@ -32,10 +32,25 @@
 3. **B4 à B6** : conversations côté serveur + migration volontaire depuis `localStorage`, journal d'audit complet (consultation, export), tests négatifs de sécurité supplémentaires. À prévoir : interface d'administration des utilisateurs (création, changement de rôle avec audit, désactivation, changement de mot de passe).
 4. Entretiens acheteurs (`docs/reference/02-guide-entretien-acheteur.md`) en parallèle : ils décident des deux premiers modules métier (comparateur de devis, communications).
 
+## Lot design — refonte « Le studio indigo » (2026-11-18)
+
+Remplace la refonte « Le cockpit » (direction 3 « Studio », variante D, références V18/V26). Validation du propriétaire : « Je me fie à ton expertise pour prendre la meilleure décision selon les bonnes pratiques » → variation des KPI sur les deux derniers mois complets (nom des mois affiché), pas de thème sombre (lot suivant), onglets Tableau de bord / Assistant IA / Achats & Commandes + recherche ⌘K.
+- **Passe 1 – tokens et thème** : fond `#f5f5f9`, surfaces blanches, encre `#14132b`, texte secondaire `#5c5b73`, rail indigo `#4b33d9`, accent `#5b3fe8` ; Manrope (titres, chiffres) et Inter (texte) ; couleur du navigateur `#f5f5f9`.
+- **Passe 2 – rail, onglets et ⌘K** : rail d'icônes en bureau (info-bulles, libellés en texte masqué), menu mobile inchangé dans son comportement (dialogue modal, Escape, retour du focus) ; palette « Aller à un module » (Ctrl ou ⌘ + K), vraie navigation vers les 10 modules.
+- **Passe 3 – accueil, KPI et pipeline** : accueil en question, cartes d'action vers les modules, 4 KPI à montants exacts avec mini-courbe et variation (calcul d'affichage seulement), pipeline des engagements par étape de validation (statuts réels) comme geste signature, fournisseurs en initiales, calendrier semaine des écritures, surveillance « Non connecté ».
+- **Passe 4 – Assistant, connexion et modules** : saisie en tête de l'Assistant, mêmes ids, mêmes messages, mêmes appels ; connexion et pages de modules par les tokens.
+- **Serveur** : compression gzip des réponses (`compression`, MIT, seuil 1 Ko ; SPA, cookies et CSRF vérifiés par `src/test/compression.server.test.ts`) ; marge nette au format fr-CA « 58,8 % » (`src/test/margeFrCA.server.test.ts`).
+- Tests UI mis à jour pour des libellés changés : `lotA1.test.tsx`, `lotB2.ui.test.tsx`, `lotB3.ui.test.tsx`. 55 tests passent.
+- Mesuré dans l'atelier (serveur réel, base jetable) : logique métier identique sur 28 parcours (trois passages) ; Lighthouse mobile performance 84 / 89 / 83 (70 avant), bureau 98 ; accessibilité, bonnes pratiques et SEO 100 en mobile et bureau ; aucun débordement à 390, 820 et 1440 px ni à 200 et 400 % ; 34 arrêts clavier, tous avec focus visible ; mouvement réduit respecté.
+- Mouvement : SplitText au premier écran, ScrollTrigger et Flip chargés au repos, fonctions Motion au repos ou au premier geste (`initial={false}` en attendant) ; aucun rejeu des éléments déjà visibles ; aucune boucle.
+- **Relecture indépendante à venir, avant le push.**
+- Points connus : « Priorité moyenne » reste figée (règle métier à définir) ; le tableau de bord n'affiche plus la liste « Engagements à valider » (remplacée par le pipeline) ; un 401 attendu en console sur la page de connexion (vérification de session, déjà présent avant).
+
 ## Lot design — reste à faire
 
 - Pages Kanban, Calendrier, Fournisseurs, Stocks, Commandes, Communications, Analyses : cartes et tableaux au même style quand leurs modules existeront (aujourd'hui : page « module à développer »).
-- Contrastes, clavier et responsive mobile/tablette : à tester avec captures dédiées (seul le bureau 1672 px a été capturé).
+- Relecture indépendante de la refonte « Le studio indigo » et corrections qui en découlent, puis push.
+- Thème sombre (décision 2A : lot suivant).
 - **Animations : décision du propriétaire (2026-11-17) = oui** (Motion + GSAP, plus marquées que la charte). La directive « sans animation » du kit (`docs/design/directives-lot-design.md`) est abandonnée. Principe : agréable, lisible tout de suite, captivant ; aucune animation en boucle sur le contenu. L'accent `#7461ed` reste une proposition (boutons : `#5a45d6`, plus contrasté).
 - **Écart avec les directives** : elles demandent une branche et une PR ; la règle du projet (tout sur `main`) prévaut.
 

@@ -249,7 +249,7 @@ export function AgentsSidebar({
               transition={{ duration: 0.2 }}
               onClick={handleCloseWithFocusReturn}
               aria-hidden="true"
-              className="fixed inset-0 bg-[rgba(17,20,55,0.45)]"
+              className="fixed inset-0 bg-[rgba(20,19,43,0.45)]"
             />
             <m.aside
               id="right-agents-sidebar-mobile"

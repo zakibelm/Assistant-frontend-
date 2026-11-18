@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthGate } from '../components/AuthGate';
@@ -69,7 +69,8 @@ describe('Dept achat — Lot B3 Interface de connexion', () => {
     await user.click(screen.getByRole('button', { name: /se connecter/i }));
 
     const logout = await screen.findByRole('button', { name: /se déconnecter/i });
-    expect(screen.getByText(/Acheteuse Test/)).toBeInTheDocument();
+    // Le nom figure dans la barre supérieure (et dans l'accueil de l'Assistant).
+    expect(within(screen.getByRole('banner')).getByText(/Acheteuse Test/)).toBeInTheDocument();
     expect(getCsrfToken()).toBe('csrf-de-test');
     expect(JSON.stringify({ ...window.localStorage })).not.toContain('csrf-de-test');
 

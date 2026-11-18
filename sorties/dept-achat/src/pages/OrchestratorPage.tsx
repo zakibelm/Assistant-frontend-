@@ -44,12 +44,13 @@ interface OrchestratorPageProps {
   onNewConversation: () => void;
   onClearLocalHistory: () => void;
   onSendMessage: (message: string) => Promise<void>;
+  nomUtilisateur?: string;
 }
 
 const STATUT_ASSISTANT = NAVIGATION_ITEMS.find((n) => n.id === 'orchestrator')?.statusText ?? '';
 
 const BOUTON =
-  'pressable anneau cible inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-3 text-[13px] font-semibold whitespace-nowrap';
+  'pressable anneau cible inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold whitespace-nowrap';
 
 export function OrchestratorPage({
   threads,
@@ -64,6 +65,7 @@ export function OrchestratorPage({
   onNewConversation,
   onClearLocalHistory,
   onSendMessage,
+  nomUtilisateur,
 }: OrchestratorPageProps) {
   const [draft, setDraft] = useState('');
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -161,11 +163,62 @@ export function OrchestratorPage({
       data-testid="orchestrator-workspace"
       className="hauteur-assistant flex w-full flex-col gap-3 px-3 py-3 sm:px-6 sm:py-4 lg:px-8"
     >
+      {/* Saisie */}
+      <div className="shrink-0 space-y-2">
+        {inputError && (
+          <div
+            role="alert"
+            className="flex items-center gap-2 rounded-xl border border-[var(--color-negatif)]/25 bg-[var(--color-negatif-doux)] px-3.5 py-2 text-[13px] font-semibold text-[var(--color-negatif)]"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{inputError}</span>
+          </div>
+        )}
+
+        <form
+          onSubmit={handleFormSubmit}
+          className="panneau-nuit p-3 transition-[box-shadow] duration-150 focus-within:shadow-[0_0_0_2px_var(--color-accent-menu)] sm:p-5"
+        >
+          <label htmlFor="orchestrator-message-input" className="block px-2 pb-1 font-display text-[17px] font-semibold text-white sm:text-[20px]">
+            Bonjour, {nomUtilisateur || 'bienvenue'}. Que réglez-vous aujourd’hui ?
+            <span className="sr-only"> Saisir une demande pour l’orchestrateur Dept achat</span>
+          </label>
+          <textarea
+            id="orchestrator-message-input"
+            ref={inputRef}
+            rows={3}
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              if (inputError) onClearInputError();
+            }}
+            onKeyDown={handleKeyDown}
+            placeholder="Décrivez un besoin d’achat, une comparaison fournisseur ou une demande de préparation (enregistrement local navigateur uniquement)…"
+            className="w-full resize-none bg-transparent px-2 py-1 text-[15px] text-white placeholder:text-[#c9c8d8] focus:outline-none"
+          />
+
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-2">
+            <div className="flex items-center gap-2 text-xs text-[#d6d5e3]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#7ee0c8]" aria-hidden="true" />
+              <span>Sauvegarde navigateur uniquement · Aucun serveur IA connecté</span>
+            </div>
+
+            <button
+              type="submit"
+              disabled={executionStatus === 'loading'}
+              className={`${BOUTON} btn-action ml-auto px-4 disabled:opacity-60`}
+            >
+              <SendHorizontal className="h-4 w-4" aria-hidden="true" />
+              <span>Envoyer la demande</span>
+            </button>
+          </div>
+        </form>
+      </div>
       {/* Contexte : titre permanent, agents en contexte sur une seule ligne, actions */}
-      <section aria-labelledby="titre-assistant" className="carte shrink-0 p-3 sm:p-4">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <section aria-labelledby="titre-assistant" className="shrink-0 px-1 pt-1">
+        <div className="relative flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div className="min-w-0">
-            <h1 id="titre-assistant" className="font-display text-lg font-bold leading-tight text-[var(--color-encre)] sm:text-xl">
+                        <h1 id="titre-assistant" className="font-display text-[22px] font-bold leading-tight text-[var(--color-encre)] sm:text-[28px]">
               Assistant IA / Orchestrateur
             </h1>
             <p className="mt-0.5 text-[13px] text-[var(--color-encre-2)]">{STATUT_ASSISTANT}</p>
@@ -185,7 +238,7 @@ export function OrchestratorPage({
               type="button"
               onClick={handleStartNewConversation}
               aria-label="Nouvelle conversation"
-              className={`${BOUTON} bg-[var(--color-encre)] text-white hover:bg-[var(--color-menu-fin)]`}
+              className={`${BOUTON} btn-action`}
             >
               <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
               <span className="sm:hidden">Nouvelle</span>
@@ -206,7 +259,7 @@ export function OrchestratorPage({
           </div>
         </div>
 
-        <div className="mt-3 flex items-center gap-2 border-t border-[var(--color-filet)] pt-3">
+        <div className="relative mt-3 flex items-center gap-2 border-t border-[var(--color-encre)]/10 pt-3">
           <span className="shrink-0 text-[13px] font-semibold text-[var(--color-encre)]">Agents en contexte</span>
           <div
             ref={etiquettesRef}
@@ -224,7 +277,7 @@ export function OrchestratorPage({
                   type="button"
                   onClick={() => onRemoveAgent(agent.id)}
                   aria-label={`Retirer ${agent.name} du contexte`}
-                  className="pressable anneau cible inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full bg-[var(--color-lavande)] py-1 pl-3 pr-2 text-[13px] font-semibold text-[var(--color-accent-fort)] hover:bg-[var(--color-lavande-survol)] whitespace-nowrap"
+                  className="pressable anneau cible inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-[var(--color-filet)] bg-white py-1 pl-3 pr-2 text-[13px] font-semibold text-[var(--color-accent-fort)] hover:bg-[#f4f1ff] whitespace-nowrap"
                 >
                   <span>{agent.name}</span>
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -235,7 +288,7 @@ export function OrchestratorPage({
         </div>
 
         {threads.length > 1 && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--color-filet)] pt-3 text-[13px]">
+          <div className="relative mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--color-encre)]/10 pt-3 text-[13px]">
             <label htmlFor="local-thread-selector" className="font-semibold text-[var(--color-encre)]">
               Conversations locales ({threads.length}) :
             </label>
@@ -377,56 +430,6 @@ export function OrchestratorPage({
         )}
       </div>
 
-      {/* Saisie */}
-      <div className="shrink-0 space-y-2">
-        {inputError && (
-          <div
-            role="alert"
-            className="flex items-center gap-2 rounded-xl border border-[var(--color-negatif)]/25 bg-[var(--color-negatif-doux)] px-3.5 py-2 text-[13px] font-semibold text-[var(--color-negatif)]"
-          >
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{inputError}</span>
-          </div>
-        )}
-
-        <form
-          onSubmit={handleFormSubmit}
-          className="carte p-2.5 transition-[box-shadow] duration-150 focus-within:shadow-[0_0_0_2px_var(--color-accent)] sm:p-3"
-        >
-          <label htmlFor="orchestrator-message-input" className="sr-only">
-            Saisir une demande pour l’orchestrateur Dept achat
-          </label>
-          <textarea
-            id="orchestrator-message-input"
-            ref={inputRef}
-            rows={2}
-            value={draft}
-            onChange={(e) => {
-              setDraft(e.target.value);
-              if (inputError) onClearInputError();
-            }}
-            onKeyDown={handleKeyDown}
-            placeholder="Décrivez un besoin d’achat, une comparaison fournisseur ou une demande de préparation (enregistrement local navigateur uniquement)…"
-            className="w-full resize-none bg-transparent px-2 py-1 text-[15px] text-[var(--color-encre)] placeholder:text-[var(--color-encre-2)] focus:outline-none"
-          />
-
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-filet)] pt-2">
-            <div className="flex items-center gap-2 text-xs text-[var(--color-encre-2)]">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--color-positif)]" aria-hidden="true" />
-              <span>Sauvegarde navigateur uniquement · Aucun serveur IA connecté</span>
-            </div>
-
-            <button
-              type="submit"
-              disabled={executionStatus === 'loading'}
-              className={`${BOUTON} btn-action ml-auto px-4 disabled:opacity-60`}
-            >
-              <SendHorizontal className="h-4 w-4" aria-hidden="true" />
-              <span>Envoyer la demande</span>
-            </button>
-          </div>
-        </form>
-      </div>
     </div>
   );
 }

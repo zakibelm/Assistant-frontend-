@@ -79,6 +79,9 @@ export interface CreateFinancialTransactionInput {
   occurredOn: string;
 }
 
+// Pourcentages affichés au format fr-CA (virgule décimale, une décimale au plus) : « 58,8 ».
+const POURCENTAGE_FR_CA = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 1 });
+
 function formatMonthLabelFrCA(monthKey: string): string {
   const [yearStr, monthStr] = monthKey.split('-');
   const year = Number.parseInt(yearStr, 10);
@@ -427,7 +430,7 @@ export class FinanceRepository {
         params.netBalanceCents >= 0
           ? 'Capacité nette positive'
           : 'Dépassement des entrées sur la période',
-      metric: `${params.savingsRatePct} % de marge nette`,
+      metric: `${POURCENTAGE_FR_CA.format(params.savingsRatePct)} % de marge nette`,
       detail:
         params.netBalanceCents >= 0
           ? 'Les dotations et économies couvrent intégralement les dépenses engagées.'

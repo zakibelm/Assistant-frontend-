@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import compression from 'compression';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { AuditService } from './auth/audit.ts';
 import { AuthService } from './auth/authService.ts';
@@ -98,6 +99,12 @@ export function createAppWithResources(
     );
     next();
   });
+
+  // Compression gzip des réponses (API JSON, index.html, ressources du build) quand le client
+  // l'accepte. Seuil de 1 Ko : les petites réponses (santé, erreurs, connexion) partent telles
+  // quelles. Les en-têtes (Set-Cookie, CSRF, sécurité) ne sont pas modifiés ; Vary:
+  // Accept-Encoding est ajouté pour les caches.
+  app.use(compression({ threshold: 1024 }));
 
   app.use(express.json({ limit: '64kb' }));
 

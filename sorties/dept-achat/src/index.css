@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-/* Direction 1 « V35 tenue », thème de couleur demandé (menu nuit-indigo → violet, fond lavande,
-   violet = action et dépenses, vert sarcelle = positif et série principale, cyan = secondaire,
-   rose-rouge = négatif, ambre = en traitement, encart sarcelle foncé). Contrastes vérifiés AA. */
+/* Direction 3 « Studio », variante D (esprit V26) : fond blanc et gris très clair, rail d'icônes indigo,
+   barre supérieure à onglets et recherche ⌘K, accueil en question, cartes d'action illustrées, KPI avec
+   mini-courbe et variation, pipeline Kanban, tableau des fournisseurs en initiales. Sémantique des tours précédents gardée (vert sarcelle = positif,
+   rose-rouge = négatif, ambre = en traitement). Contrastes vérifiés AA (directions.json, tour 2). */
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  --color-fond: #f4f3fd;
+  --color-fond: #f5f5f9;
   --color-surface: #ffffff;
-  --color-encre: #17152e;
-  --color-encre-2: #55536b;
-  --color-filet: rgb(23 21 46 / 0.1);
+  --color-encre: #14132b;
+  --color-encre-2: #5c5b73;
+  --color-filet: rgb(20 19 43 / 0.08);
   --color-lavande: #ece8ff;
   --color-lavande-survol: #ddd6ff;
+  --color-lavande-fort: #ffffff;
+  --color-bandeau: #e9e4ff;
+  --color-pastel: #c9bdff;
+  --color-pastel-rose: #f3c9de;
   --color-accent: #5b3fe8;
-  --color-accent-fort: #4c33c9;
-  --color-menu-debut: #111437;
-  --color-menu-fin: #3b2479;
-  --color-sur-menu: #eeebff;
-  --color-accent-menu: #b9b0ff;
-  --color-nuit: #161a45;
+  --color-accent-fort: #4a2fd1;
+  --color-actif-rail: #4b33d9;
+  --color-menu-debut: #4b33d9;
+  --color-menu-fin: #3d28b8;
+  --color-sur-menu: #ffffff;
+  --color-accent-menu: #ffffff;
+  --color-nuit: #1b1640;
+  --color-noir: #14132b;
   --color-positif: #047a64;
   --color-positif-doux: #e6f6f1;
   --color-serie: #0d9488;
@@ -32,8 +39,8 @@
   --color-traitement: #7a4510;
   --color-traitement-doux: #fff7db;
   --color-traitement-point: #d97706;
-  --color-encart: #0d5c63;
-  --color-accent-encart: #b9f5e6;
+  --color-encart: #14132b;
+  --color-accent-encart: #cfc4ff;
 
   /* Repères de la charte (gardés pour les tests et la priorité). */
   --color-priority-high: #be1e45;
@@ -54,7 +61,7 @@
   }
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(23 21 46 / 0.28) transparent;
+    scrollbar-color: rgb(20 19 43 / 0.28) transparent;
   }
   ::-webkit-scrollbar {
     width: 10px;
@@ -64,13 +71,13 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background-color: rgb(23 21 46 / 0.28);
+    background-color: rgb(20 19 43 / 0.28);
     border: 2px solid transparent;
     border-radius: 999px;
     background-clip: content-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(23 21 46 / 0.45);
+    background-color: rgb(20 19 43 / 0.45);
   }
 
   html {
@@ -78,7 +85,6 @@
     color: var(--color-encre);
     background-color: var(--color-fond);
     -webkit-font-smoothing: antialiased;
-    font-feature-settings: "tnum" 0;
   }
   body {
     background-color: var(--color-fond);
@@ -100,8 +106,16 @@
   }
 }
 
-/* Chiffres : DM Sans en chiffres tabulaires (fin du JetBrains Mono pour les montants). */
+/* Chiffres tabulaires partout où un montant s'aligne. */
 .chiffres {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+/* Gros chiffres fins (V18) : Manrope 300, tabulaires. */
+.chiffre-fin {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
 }
@@ -110,48 +124,74 @@
   background-color: var(--color-fond);
 }
 
-/* Menu gauche : le seul dégradé de l'interface, voulu par le thème (nuit-indigo → violet). */
+/* Rail et menu mobile : aplat noir (V18). */
 .menu-degrade {
-  background: linear-gradient(180deg, var(--color-menu-debut) 0%, #1d1a52 46%, var(--color-menu-fin) 100%);
+  background-color: var(--color-menu-debut);
 }
 
 .carte {
   background-color: var(--color-surface);
   border: 1px solid var(--color-filet);
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgb(23 21 46 / 0.04), 0 8px 24px -18px rgb(23 21 46 / 0.22);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgb(20 19 43 / 0.03), 0 18px 40px -30px rgb(20 19 43 / 0.28);
 }
 
-/* Panneau critique (Surveillance) : aplat nuit, opaque, sans lueur. */
+/* Soulèvement doux au survol (y -4 px), au toucher : réponse par « scale » (voir .pressable). */
+.souleve {
+  transition: translate 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease;
+}
+@media (hover: hover) {
+  .souleve:hover {
+    translate: 0 -4px;
+    box-shadow: 0 1px 2px rgb(20 19 43 / 0.03), 0 24px 44px -26px rgb(20 19 43 / 0.32);
+  }
+}
+
+/* Bandeau d'accueil lavande (V18). */
+.bandeau {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bandeau);
+  border-radius: 1.5rem;
+}
+
+/* Panneau critique (Surveillance) : aplat noir, opaque. */
 .panneau-nuit {
   background-color: var(--color-nuit);
   color: var(--color-sur-menu);
-  border-radius: 1rem;
-  box-shadow: 0 14px 32px -18px rgb(17 20 55 / 0.6);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 40px -28px rgb(17 17 24 / 0.7);
 }
 
-/* Encart mis en avant : sarcelle foncé. */
+/* Encart mis en avant : noir. */
 .encart {
   background-color: var(--color-encart);
   color: #ffffff;
-  border-radius: 1rem;
+  border-radius: 1.25rem;
 }
 
-/* Action principale : dégradé violet → vert sarcelle foncé (blanc ≥ 5,6:1 sur toute la largeur). */
+/* Action principale indigo, action de la barre en sombre (V26). */
 .btn-action {
-  background-image: linear-gradient(90deg, #5b3fe8 0%, #087466 100%);
+  background-color: var(--color-accent);
   color: #ffffff;
 }
 .btn-action:hover {
-  background-image: linear-gradient(90deg, #4c33c9 0%, #06604f 100%);
+  background-color: var(--color-accent-fort);
+}
+.btn-sombre {
+  background-color: var(--color-noir);
+  color: #ffffff;
+}
+.btn-sombre:hover {
+  background-color: #2b2950;
 }
 
 /* Réponse immédiate au toucher : la propriété « scale » se compose avec les transform de GSAP. */
 .pressable {
-  transition: scale 120ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: scale 120ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms ease, color 160ms ease, border-color 160ms ease, translate 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease;
 }
 .pressable:active:not(:disabled) {
-  scale: 0.97;
+  scale: 0.96;
 }
 
 .anneau:focus-visible {
@@ -185,6 +225,40 @@
   white-space: nowrap;
 }
 
+/* Rail d'icônes : info-bulle sombre au survol et au focus (le libellé reste dans le bouton, en
+   texte masqué, pour le nom accessible). Pseudo-élément : hors du texte lu. */
+.rail-bouton {
+  position: relative;
+}
+.rail-bouton::after {
+  content: attr(data-bulle) / "";
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  translate: -6px -50%;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: 0.6rem;
+  background: var(--color-noir);
+  color: #fff;
+  font: 600 12px/1 var(--font-sans);
+  padding: 0.5rem 0.65rem;
+  box-shadow: 0 10px 24px -12px rgb(20 19 43 / 0.6);
+  transition: opacity 160ms ease, translate 200ms cubic-bezier(0.2, 0, 0, 1);
+  z-index: 60;
+}
+@media (hover: hover) {
+  .rail-bouton:hover::after {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+}
+.rail-bouton:focus-visible::after {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
 .viewport-shell {
   min-height: 100vh;
   min-height: 100dvh;
@@ -196,7 +270,21 @@
   min-height: 22rem;
 }
 
-/* Jauge signature : segments pleine largeur réduits par scaleX (transform seulement). */
+/* Barres pastel : la colonne pleine hauteur est réduite par scaleY (transform seulement). */
+.barre-piste {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: #f1eff8;
+}
+.barre-remplie {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+}
+
+/* Jauge (gardée pour l'enveloppe) : segments pleine largeur réduits par scaleX. */
 .jauge-piste {
   position: relative;
   overflow: hidden;
@@ -208,6 +296,10 @@
   position: absolute;
   inset: 0;
   transform-origin: 0 50%;
+}
+
+.defile-x {
+  scrollbar-width: thin;
 }
 
 .lien-evitement {

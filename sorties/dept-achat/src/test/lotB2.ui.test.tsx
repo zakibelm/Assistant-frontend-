@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_ORGANIZATION_ID } from '../../server/db/migrations.ts';
@@ -109,23 +109,27 @@ describe('Dept achat — Tableau de bord financier V35', () => {
     const user = userEvent.setup();
     render(<FinancialDashboardPage />);
 
+    // Le journal est lu dans sa région : le pipeline des engagements reprend aussi les libellés.
+    const journal = () => within(screen.getByRole('region', { name: 'Journal des écritures' }));
     await waitFor(() =>
-      expect(screen.getByText('Budget T4')).toBeInTheDocument(),
+      expect(journal().getByText('Budget T4')).toBeInTheDocument(),
     );
-    expect(screen.getByText('Postes de travail')).toBeInTheDocument();
-    expect(
-      screen.getByText(/Dotations, dépenses et solde disponible/i),
-    ).toBeInTheDocument();
+    expect(journal().getByText('Postes de travail')).toBeInTheDocument();
+    // Graphiques : pipeline des engagements par étape et répartition par catégorie.
+    const pipeline = within(screen.getByRole('region', { name: 'Pipeline des engagements' }));
+    expect(pipeline.getByText('Postes de travail')).toBeInTheDocument();
     expect(screen.getByText('Capacité nette positive')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Courbes comparées/i }));
+    await user.click(
+      within(screen.getByRole('region', { name: 'Analyse par catégorie financière' })).getByRole('button', { name: 'Dotations' }),
+    );
 
     await user.type(
       screen.getByLabelText(/Rechercher une transaction/i),
       'TechnoNord',
     );
-    expect(screen.getByText('Postes de travail')).toBeInTheDocument();
-    expect(screen.queryByText('Budget T4')).not.toBeInTheDocument();
+    expect(journal().getByText('Postes de travail')).toBeInTheDocument();
+    expect(journal().queryByText('Budget T4')).not.toBeInTheDocument();
 
     // Aucun bouton destructeur exposé lorsque demoMutationsEnabled est désactivé
     expect(screen.queryByRole('button', { name: /Vider/i })).toBeNull();

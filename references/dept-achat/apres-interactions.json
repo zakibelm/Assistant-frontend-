@@ -1,9 +1,9 @@
 {
   "nom": "dept-achat",
   "etat": "apres",
-  "date": "2026-11-18T11:19:45.432Z",
+  "date": "2026-11-18T12:01:41.886Z",
   "clavier": {
-    "arrets": 33,
+    "arrets": 34,
     "sansFocusVisible": [],
     "piege": false,
     "ordre": [
@@ -19,9 +19,9 @@
       "button « Analyses & Rapports »",
       "button « Paramètres »",
       "button « Réduire le menu principal »",
+      "button « Aller à un module ⌘K (ou Ctrl K) »",
       "button « Agents IA (3/9) »",
-      "button « Se déconnecter »",
-      "button « Configurer les agents »"
+      "button « Se déconnecter »"
     ]
   },
   "zoom": {

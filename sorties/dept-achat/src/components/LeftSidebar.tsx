@@ -41,11 +41,11 @@ const NAV_ICONS: Record<NavSectionId, ComponentType<{ className?: string }>> = {
   settings: Settings,
 };
 
+/** Menu mobile et tablette (dialogue) : libellés complets, aplat noir, pastille lavande active. */
 function SidebarContent({
   pillId,
   activeSection,
   onSelectSection,
-  floating,
   showCloseButton,
   onCloseMobile,
   closeButtonRef,
@@ -53,22 +53,17 @@ function SidebarContent({
   pillId: string;
   activeSection: NavSectionId;
   onSelectSection: (section: NavSectionId) => void;
-  floating?: boolean;
   showCloseButton?: boolean;
   onCloseMobile?: () => void;
   closeButtonRef?: RefObject<HTMLButtonElement | null>;
 }) {
   return (
-    <div
-      className={`menu-degrade flex h-full w-full flex-col text-[var(--color-sur-menu)] select-none ${
-        floating ? 'rounded-3xl shadow-[0_18px_40px_-18px_rgba(17,20,55,0.6)]' : ''
-      }`}
-    >
+    <div className="menu-degrade flex h-full w-full flex-col text-[var(--color-sur-menu)] select-none">
       <div className="flex h-16 items-center justify-between px-5">
         <span className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white whitespace-nowrap">
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-accent)] text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--color-lavande-fort)] text-[var(--color-actif-rail)]"
           >
             <ShoppingCart className="h-4 w-4" />
           </span>
@@ -80,7 +75,7 @@ function SidebarContent({
             type="button"
             onClick={onCloseMobile}
             aria-label="Fermer le menu principal"
-            className="pressable anneau-clair cible inline-flex items-center justify-center rounded-xl p-2 text-[var(--color-sur-menu)] hover:bg-white/10 hover:text-white"
+            className="pressable anneau-clair cible inline-flex items-center justify-center rounded-full p-2 text-[var(--color-sur-menu)] hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -105,17 +100,17 @@ function SidebarContent({
                 }
               }}
               aria-current={isActive ? 'page' : undefined}
-              className={`pressable anneau-clair relative flex min-h-11 w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-left text-sm font-medium whitespace-nowrap ${
+              className={`pressable anneau-clair relative flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm font-medium whitespace-nowrap ${
                 isActive
-                  ? 'text-white'
-                  : 'text-[var(--color-sur-menu)]/85 hover:bg-white/10 hover:text-white'
+                  ? 'text-[var(--color-actif-rail)]'
+                  : 'text-[var(--color-sur-menu)] hover:bg-white/10 hover:text-white'
               }`}
             >
               {isActive && (
                 <m.span
                   layoutId={pillId}
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-xl bg-[var(--color-accent)]"
+                  className="absolute inset-0 rounded-2xl bg-[var(--color-lavande-fort)]"
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                 />
               )}
@@ -125,7 +120,64 @@ function SidebarContent({
           );
         })}
       </nav>
+    </div>
+  );
+}
 
+/**
+ * Rail d'icônes de bureau (esprit V18) : étroit, noir, arrondi, flottant. Le libellé de chaque
+ * entrée reste dans le bouton (texte masqué : nom accessible et texte du menu) et s'affiche en
+ * info-bulle au survol et au focus. L'entrée active porte une pastille lavande qui glisse.
+ */
+function Rail({
+  activeSection,
+  onSelectSection,
+}: {
+  activeSection: NavSectionId;
+  onSelectSection: (section: NavSectionId) => void;
+}) {
+  return (
+    <div className="menu-degrade flex h-full w-full flex-col items-center rounded-[28px] py-4 shadow-[0_24px_48px_-24px_rgba(17,17,24,0.75)] select-none">
+      <span
+        aria-hidden="true"
+        title="Dept achat"
+        className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white"
+      >
+        <ShoppingCart className="h-[18px] w-[18px]" />
+      </span>
+      <span aria-hidden="true" className="my-4 h-px w-8 bg-white/15" />
+      <nav aria-label="Menu principal Dept achat" className="flex flex-1 flex-col items-center gap-1.5">
+        {NAVIGATION_ITEMS.map((item) => {
+          const Icon = NAV_ICONS[item.id];
+          const isActive = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              data-bulle={item.label}
+              onClick={() => onSelectSection(item.id)}
+              aria-current={isActive ? 'page' : undefined}
+              className={`rail-bouton pressable anneau-clair flex h-11 w-11 items-center justify-center rounded-full ${
+                isActive ? 'text-[var(--color-actif-rail)]' : 'text-[var(--color-sur-menu)]/80 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              {isActive && (
+                <m.span
+                  layoutId="rail-pastille"
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-[var(--color-lavande-fort)]"
+                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                />
+              )}
+              {isActive && (
+                <span aria-hidden="true" className="absolute -right-[9px] top-1/2 h-4 w-1.5 -translate-y-1/2 rounded-full bg-[var(--color-lavande-fort)]" />
+              )}
+              <Icon className="relative z-10 h-[18px] w-[18px]" aria-hidden="true" />
+              <span className="sr-only">{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }
@@ -211,16 +263,11 @@ export function LeftSidebar({
         aria-label="Volet du menu principal"
         aria-hidden={!desktopVisible}
         inert={!desktopVisible ? true : undefined}
-        style={{ width: isOpen ? 296 : 0 }}
+        style={{ width: isOpen ? 96 : 0 }}
         className="relative z-30 hidden shrink-0 lg:block"
       >
-        <div ref={panneauRef} className="sticky top-0 h-screen h-[100dvh] w-[18.5rem] p-3">
-          <SidebarContent
-            pillId="nav-pill-desktop"
-            floating
-            activeSection={activeSection}
-            onSelectSection={onSelectSection}
-          />
+        <div ref={panneauRef} className="sticky top-0 h-screen h-[100dvh] w-24 py-4 pl-4 pr-2">
+          <Rail activeSection={activeSection} onSelectSection={onSelectSection} />
         </div>
       </aside>
 
@@ -235,7 +282,7 @@ export function LeftSidebar({
               transition={{ duration: 0.2 }}
               onClick={handleCloseWithFocusReturn}
               aria-hidden="true"
-              className="fixed inset-0 bg-[rgba(17,20,55,0.5)]"
+              className="fixed inset-0 bg-[rgba(20,19,43,0.45)]"
             />
             <m.aside
               id="left-navigation-sidebar-mobile"

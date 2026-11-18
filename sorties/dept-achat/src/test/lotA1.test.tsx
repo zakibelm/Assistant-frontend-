@@ -52,7 +52,7 @@ describe('Dept achat — Lot A.1 Stabilisation et validation', () => {
           screen.getByRole('heading', { name: /Tableau de bord/i }),
         ).toBeInTheDocument();
         expect(
-          screen.getByText(/Budget, engagé et réalisé calculés/i),
+          screen.getByText(/Chiffres calculés à partir du journal des écritures/i),
         ).toBeInTheDocument();
       } else {
         expect(
