@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-18T12:07:39+00:00",
+  "generatedAt": "2026-11-18T12:23:20+00:00",
   "title": "Design System: Dept achat",
   "extensions": {
     "colorMeta": {
@@ -94,6 +94,36 @@
           "#efecfa"
         ]
       },
+      "lavande-pale": {
+        "role": "primary",
+        "displayName": "Lavande pâle",
+        "canonical": "#f4f1ff",
+        "tonalRamp": [
+          "#121114",
+          "#29282e",
+          "#434149",
+          "#64616c",
+          "#87848f",
+          "#aba9b2",
+          "#d1d0d6",
+          "#efeef2"
+        ]
+      },
+      "gris-lavande": {
+        "role": "neutral",
+        "displayName": "Gris lavande clair",
+        "canonical": "#f1eff8",
+        "tonalRamp": [
+          "#121113",
+          "#29282c",
+          "#434147",
+          "#646269",
+          "#86858c",
+          "#abaab0",
+          "#d1d0d4",
+          "#eeeef1"
+        ]
+      },
       "noir": {
         "role": "neutral",
         "displayName": "Noir",
@@ -109,6 +139,21 @@
           "#ededf9"
         ]
       },
+      "noir-survol": {
+        "role": "neutral",
+        "displayName": "Noir survolé",
+        "canonical": "#2b2950",
+        "tonalRamp": [
+          "#10101d",
+          "#26263b",
+          "#3f3f5c",
+          "#5e5e86",
+          "#8182aa",
+          "#a6a7c8",
+          "#cecfe7",
+          "#ecedfe"
+        ]
+      },
       "nuit": {
         "role": "neutral",
         "displayName": "Nuit",
@@ -122,6 +167,51 @@
           "#a6a7cc",
           "#cdcee9",
           "#ecedff"
+        ]
+      },
+      "sur-indigo": {
+        "role": "neutral",
+        "displayName": "Blanc sur indigo",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#121212",
+          "#292929",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "sur-sombre-2": {
+        "role": "neutral",
+        "displayName": "Gris sur sombre",
+        "canonical": "#d6d5e3",
+        "tonalRamp": [
+          "#111115",
+          "#29282e",
+          "#424149",
+          "#63626d",
+          "#858590",
+          "#aaaab3",
+          "#d0d0d7",
+          "#eeeef3"
+        ]
+      },
+      "positif-sur-sombre": {
+        "role": "neutral",
+        "displayName": "Menthe sur sombre",
+        "canonical": "#7ee0c8",
+        "tonalRamp": [
+          "#001711",
+          "#003128",
+          "#004e41",
+          "#097461",
+          "#429884",
+          "#7cb9a9",
+          "#b1dcd0",
+          "#d8f6ee"
         ]
       },
       "positif": {
@@ -182,21 +272,6 @@
           "#73b6cd",
           "#abdaea",
           "#d5f5ff"
-        ]
-      },
-      "cyan-texte": {
-        "role": "tertiary",
-        "displayName": "Cyan texte",
-        "canonical": "#0e7490",
-        "tonalRamp": [
-          "#00151d",
-          "#012e3b",
-          "#094a5c",
-          "#186d87",
-          "#4791ab",
-          "#7eb4c8",
-          "#b2d8e7",
-          "#d9f4fe"
         ]
       },
       "negatif": {
@@ -357,15 +432,15 @@
     },
     "colorAliases": {
       "actif-rail": "menu-debut",
-      "sur-menu": "surface",
-      "accent-menu": "surface",
-      "lavande-fort": "surface",
-      "encart": "noir",
       "priority-high": "negatif",
       "priority-medium": "traitement-point",
       "priority-low": "positif"
     },
     "typographyMeta": {
+      "chiffre-kpi": {
+        "displayName": "Chiffre KPI",
+        "purpose": "Gros chiffres fins (Manrope 300) de la bande indigo ; 22 px au téléphone, 24 px de 1280 à 1536 px."
+      },
       "display": {
         "displayName": "Display",
         "purpose": "Accueil « Bonjour, … » sur deux lignes ; 30 px au téléphone."
@@ -373,10 +448,6 @@
       "headline": {
         "displayName": "Headline",
         "purpose": "Titre de l'Assistant ; 22 px au téléphone."
-      },
-      "chiffre-kpi": {
-        "displayName": "Chiffre KPI",
-        "purpose": "Valeurs de la dalle indigo ; 20 px au téléphone."
       },
       "title": {
         "displayName": "Title",
@@ -448,7 +519,7 @@
       },
       {
         "name": "anneau-clair",
-        "value": "outline: 2px solid var(--color-accent-menu) (#ffffff); outline-offset: 2px",
+        "value": "outline: 2px solid var(--color-sur-indigo); outline-offset: 2px",
         "purpose": "Focus sur indigo et sur nuit."
       }
     ],
@@ -486,7 +557,7 @@
       {
         "name": "palette",
         "value": "voile 160ms ; carte opacité 0.4→1, y -10→0, échelle 0.98→1, 200ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Ouverture de la palette ⌘K."
+        "purpose": "Ouverture de la palette ⌘K (dialogue modal, piège à focus, Échap rend le focus)."
       },
       {
         "name": "pipeline-flip",
@@ -550,14 +621,16 @@
       "selection": "background var(--color-lavande-survol), color var(--color-encre)",
       "caret": "var(--color-accent)",
       "scrollbar": "thin ; pouce rgb(20 19 43 / 0.28), 0.45 au survol ; piste transparente ; pilule 10px",
-      "themeColor": "#f5f5f9"
+      "themeColor": "#f5f5f9",
+      "favicon": "carré #4b33d9 (menu-debut)"
     },
     "layout": {
       "maxWidth": "1480px",
       "rail": "colonne 96px, boutons 44px, rayon 28px",
       "menuMobile": "296px (18.5rem), 85vw max",
       "barreSuperieure": "72px",
-      "vueEnsemble": "minmax(0,2.3fr) minmax(0,1fr) dès 1280px",
+      "vueEnsemble": "bande de 4 KPI (2 × 2, 4 de front dès 1280px) puis pipeline pleine largeur",
+      "fournisseurs": "liste < 640px, tableau au-dessus",
       "fournisseursCalendrier": "minmax(0,1.9fr) minmax(0,1fr) dès 1280px",
       "cartesActionMobile": "défilement horizontal, 64vw, aimantation",
       "journal": "liste empilée < 640px, tableau au-dessus",
@@ -579,7 +652,7 @@
       "refersTo": "button-sombre",
       "description": "L'action de la barre d'outils : noir qui confirme, pilule.",
       "html": "<button class=\"ds-btn-sombre\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>Nouvelle écriture</button>",
-      "css": ".ds-btn-sombre{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--color-noir,#14132b);color:#fff;font:600 13px/1 \"Inter\",system-ui,sans-serif;cursor:pointer;transition:scale 120ms cubic-bezier(0.2, 0, 0, 1),background-color 160ms ease}.ds-btn-sombre:hover{background:#2b2950}.ds-btn-sombre:active{scale:.96}.ds-btn-sombre:focus-visible{outline:2px solid #5b3fe8;outline-offset:2px}"
+      "css": ".ds-btn-sombre{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--color-noir,#14132b);color:#fff;font:600 13px/1 \"Inter\",system-ui,sans-serif;cursor:pointer;transition:scale 120ms cubic-bezier(0.2, 0, 0, 1),background-color 160ms ease}.ds-btn-sombre:hover{background:var(--color-noir-survol,#2b2950)}.ds-btn-sombre:active{scale:.96}.ds-btn-sombre:focus-visible{outline:2px solid #5b3fe8;outline-offset:2px}"
     },
     {
       "name": "Segments de période",
@@ -614,12 +687,12 @@
       "css": ".ds-actions{display:flex;gap:12px}.ds-action{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:200px;min-height:120px;justify-content:flex-end;padding:16px;text-align:left;cursor:pointer;border:1px solid rgb(20 19 43 / .08);border-radius:20px;background:#fff;box-shadow:0 1px 2px rgb(20 19 43 / .03),0 18px 40px -30px rgb(20 19 43 / .28);transition:translate 220ms cubic-bezier(0.2, 0, 0, 1),box-shadow 220ms ease,scale 120ms cubic-bezier(0.2, 0, 0, 1)}.ds-action-principale{border:0;background:#5b3fe8;box-shadow:0 22px 40px -24px rgba(75,51,217,.9)}.ds-action-principale:hover{background:#4a2fd1}.ds-action:hover{translate:0 -4px;box-shadow:0 1px 2px rgb(20 19 43 / .03),0 24px 44px -26px rgb(20 19 43 / .32)}.ds-action-principale:hover{box-shadow:0 22px 40px -24px rgba(75,51,217,.9)}.ds-action:active{scale:.96}.ds-action:focus-visible{outline:2px solid #5b3fe8;outline-offset:2px}.ds-action-titre{font:600 15px/1.375 \"Manrope\",system-ui,sans-serif;color:#14132b}.ds-action-texte{font:400 12px \"Inter\",system-ui,sans-serif;color:#5c5b73}.ds-action-principale .ds-action-titre{color:#fff}.ds-action-principale .ds-action-texte{color:rgb(255 255 255 / .9)}"
     },
     {
-      "name": "Dalle des KPI",
+      "name": "Bande des KPI",
       "kind": "card",
       "refersTo": "dalle-kpi",
-      "description": "Aplat indigo, KPI en tuiles blanches à 9 % : montant exact, mini-courbe, variation sur deux mois complets.",
+      "description": "Aplat indigo au-dessus du pipeline, KPI en tuiles blanches à 9 % : gros chiffre fin exact (Manrope 300), mini-courbe, variation sur deux mois complets.",
       "html": "<div class=\"ds-dalle\"><article class=\"ds-kpi\"><div class=\"ds-kpi-tete\"><p>Dotations</p><span class=\"ds-pastille-demo\">Démo</span></div><div class=\"ds-kpi-ligne\"><p class=\"ds-kpi-valeur\">582 500,00 $</p><svg viewBox=\"0 0 96 36\" width=\"96\" height=\"36\" aria-hidden=\"true\"><polyline points=\"0,20 16,8 32,26 48,10 64,24 80,12 96,22\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg></div><p class=\"ds-kpi-var\"><span class=\"ds-var-pos\">↗ +128,7 %</span> oct. vs sept.</p></article></div>",
-      "css": ".ds-dalle{display:grid;gap:10px;max-width:320px;padding:10px;border-radius:24px;background:#4b33d9;box-shadow:0 24px 48px -28px rgba(75,51,217,.9)}.ds-kpi{padding:16px;border-radius:17.6px;background:rgb(255 255 255 / .09);color:#fff;font-family:\"Inter\",system-ui,sans-serif;transition:translate 220ms cubic-bezier(0.2, 0, 0, 1),box-shadow 220ms ease,scale 120ms cubic-bezier(0.2, 0, 0, 1)}.ds-kpi:hover{translate:0 -4px}.ds-kpi-tete{display:flex;justify-content:space-between;gap:8px}.ds-kpi-tete p{margin:0;font-weight:500;font-size:13px}.ds-kpi-ligne{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:12px}.ds-kpi-valeur{margin:0;font:600 26px/1.25 \"Manrope\",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-kpi-var{margin:8px 0 0;font-size:12px;color:rgb(255 255 255 / .85)}.ds-var-pos{display:inline-block;padding:2px 8px;border-radius:999px;background:#e6f6f1;color:#047a64;font-weight:600;font-variant-numeric:tabular-nums}.ds-pastille-demo{display:inline-flex;border-radius:999px;background:#ece8ff;color:#4a2fd1;font:600 12px/1 \"Inter\",system-ui,sans-serif;padding:5px 9px}"
+      "css": ".ds-dalle{display:grid;gap:10px;max-width:320px;color:var(--color-sur-indigo,#fff);padding:10px;border-radius:24px;background:#4b33d9;box-shadow:0 24px 48px -28px rgba(75,51,217,.9)}.ds-kpi{padding:16px;border-radius:17.6px;background:rgb(255 255 255 / .09);color:#fff;font-family:\"Inter\",system-ui,sans-serif;transition:translate 220ms cubic-bezier(0.2, 0, 0, 1),box-shadow 220ms ease,scale 120ms cubic-bezier(0.2, 0, 0, 1)}.ds-kpi:hover{translate:0 -4px}.ds-kpi-tete{display:flex;justify-content:space-between;gap:8px}.ds-kpi-tete p{margin:0;font-weight:500;font-size:13px}.ds-kpi-ligne{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:12px}.ds-kpi-valeur{margin:0;font:300 28px/1.25 \"Manrope\",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-kpi-var{margin:8px 0 0;font-size:12px;color:rgb(255 255 255 / .85)}.ds-var-pos{display:inline-block;padding:2px 8px;border-radius:999px;background:#e6f6f1;color:#047a64;font-weight:600;font-variant-numeric:tabular-nums}.ds-pastille-demo{display:inline-flex;border-radius:999px;background:#ece8ff;color:#4a2fd1;font:600 12px/1 \"Inter\",system-ui,sans-serif;padding:5px 9px}"
     },
     {
       "name": "Pipeline des engagements",
@@ -648,18 +721,18 @@
   ],
   "narrative": {
     "northStar": "Le studio indigo",
-    "overview": "**Creative North Star: \"Le studio indigo\"**\n\nDept achat est un studio clair et premium : un rail d'icônes indigo flottant à gauche, une barre supérieure à onglets avec recherche ⌘K, un accueil qui salue par le prénom et pose une question (« Que réglez-vous aujourd'hui ? »), puis des cartes blanches très douces sur un fond gris lavande à peine teinté. Le ton est clair, doux, précis : la lavande accueille, l'indigo agit, le noir confirme. Tout répond au doigt par un léger soulèvement, et rien n'est décoratif sans porter une donnée.\n\nLa page se lit en trois temps. L'accueil et trois cartes d'action illustrées mènent aux modules qui font le travail. La vue d'ensemble montre ensuite le pipeline des engagements par étape de validation, à côté d'une dalle indigo de quatre KPI (chiffre exact, mini-courbe, variation sur les deux derniers mois complets). Viennent enfin les fournisseurs en initiales, le calendrier de la semaine, la répartition, les perspectives, la surveillance sombre et le journal.\n\nL'honnêteté des données reste une règle visuelle : l'origine des chiffres est écrite sous l'accueil, chaque bloc chiffré de démonstration porte la pastille « Démo », les avatars sont des initiales calculées sur de vrais noms, et « Non connecté », « Aucune donnée » et « Module à développer » gardent leurs traitements distincts. Il n'y a pas de thème sombre.",
+    "overview": "**Creative North Star: \"Le studio indigo\"**\n\nDept achat est un studio clair et premium : un rail d'icônes indigo flottant à gauche, une barre supérieure à onglets avec recherche ⌘K, un accueil qui salue par le prénom et pose une question (« Que réglez-vous aujourd'hui ? »), puis des cartes blanches très douces sur un fond gris lavande à peine teinté. Le ton est clair, doux, précis : la lavande accueille, l'indigo agit, le noir confirme. Tout répond au doigt par un léger soulèvement, et rien n'est décoratif sans porter une donnée.\n\nLa page se lit en trois temps. L'accueil et trois cartes d'action illustrées mènent aux modules qui font le travail. La vue d'ensemble montre ensuite une bande indigo de quatre KPI (gros chiffre fin et exact, mini-courbe, variation sur les deux derniers mois complets), puis, sur toute la largeur, le pipeline des engagements par étape de validation. Viennent enfin les fournisseurs en initiales, le calendrier de la semaine, la répartition, les perspectives, la surveillance sombre et le journal.\n\nL'honnêteté des données reste une règle visuelle : l'origine des chiffres est écrite sous l'accueil, chaque bloc chiffré de démonstration porte la pastille « Démo », les avatars sont des initiales calculées sur de vrais noms, et « Non connecté », « Aucune donnée » et « Module à développer » gardent leurs traitements distincts. Il n'y a pas de thème sombre.",
     "keyCharacteristics": [
       "Fond gris lavande, cartes blanches opaques à 20 px de rayon et ombre très diffuse, soulèvement de 4 px au survol.",
-      "Indigo pour le rail, la dalle des KPI, l'action principale et la sélection ; noir pour confirmer (bouton de barre, jour choisi) ; sarcelle, rose-rouge et ambre comme signaux.",
-      "Manrope pour les titres et les montants, Inter pour tout le reste, chiffres tabulaires partout.",
+      "Indigo pour le rail, la bande des KPI, l'action principale et la sélection ; noir pour confirmer (bouton de barre, jour choisi) ; sarcelle, rose-rouge et ambre comme signaux.",
+      "Manrope pour les titres et les montants (300, fin, pour les KPI), Inter pour tout le reste, chiffres tabulaires partout.",
       "Une animation signature, le pipeline qui se recompose (Flip) au changement de période ; mini-courbes tracées une fois ; aucune boucle.",
       "Pilules partout où l'on choisit : onglets, segments, pastilles, rail."
     ],
     "rules": [
       {
         "name": "La règle de l'indigo qui agit",
-        "body": "L'indigo couvre le rail, la dalle des KPI et ce qui se touche pour agir ou choisir. Une surface indigo qui ne guide ni n'agit est retirée.",
+        "body": "L'indigo couvre le rail, la bande des KPI et ce qui se touche pour agir ou choisir. Une surface indigo qui ne guide ni n'agit est retirée.",
         "section": "colors"
       },
       {
@@ -680,6 +753,11 @@
       {
         "name": "La règle du chiffre tabulaire",
         "body": "Tout montant, pourcentage, date ou compteur est en chiffres tabulaires ; les montants de premier plan sont en Manrope.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle du chiffre fin",
+        "body": "Les montants de premier plan des KPI sont en Manrope 300, grands et fins ; les montants de travail (pipeline, tableaux) restent en 600.",
         "section": "typography"
       },
       {
@@ -705,7 +783,7 @@
     ],
     "dos": [
       "**Do** poser chaque bloc sur une carte blanche opaque (20 px de rayon, filet, pose de carte) sur le gris lavande `#f5f5f9`.",
-      "**Do** réserver l'indigo au rail, à la dalle des KPI, à l'action et à la sélection, et le noir à la confirmation.",
+      "**Do** réserver l'indigo au rail, à la bande des KPI, à l'action et à la sélection, et le noir à la confirmation.",
       "**Do** écrire chaque montant à sa valeur exacte dès le premier rendu, en chiffres tabulaires, et marquer chaque bloc de démonstration de la pastille « Démo ».",
       "**Do** calculer une variation sur les deux derniers mois complets et le dire (« oct. vs sept. ») ; si le mois précédent est nul, l'écrire au lieu d'un pourcentage.",
       "**Do** dériver colonnes, avatars et totaux du journal réel ; garder « Non connecté » et « Module à développer » visibles là où un module manque.",

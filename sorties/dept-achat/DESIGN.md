@@ -8,13 +8,18 @@ colors:
   menu-fin: "#3d28b8"
   lavande: "#ece8ff"
   lavande-survol: "#ddd6ff"
+  lavande-pale: "#f4f1ff"
+  gris-lavande: "#f1eff8"
   noir: "#14132b"
+  noir-survol: "#2b2950"
   nuit: "#1b1640"
+  sur-indigo: "#ffffff"
+  sur-sombre-2: "#d6d5e3"
+  positif-sur-sombre: "#7ee0c8"
   positif: "#047a64"
   positif-doux: "#e6f6f1"
   serie: "#0d9488"
   cyan: "#0891b2"
-  cyan-texte: "#0e7490"
   negatif: "#be1e45"
   negatif-doux: "#fdecef"
   serie-negatif: "#e0345a"
@@ -40,9 +45,10 @@ typography:
     lineHeight: 1.25
   chiffre-kpi:
     fontFamily: "Manrope, system-ui, -apple-system, sans-serif"
-    fontSize: "26px"
-    fontWeight: 600
+    fontSize: "28px"
+    fontWeight: 300
     lineHeight: 1.25
+    letterSpacing: "-0.02em"
     fontFeature: "\"tnum\" 1"
   title:
     fontFamily: "Manrope, system-ui, -apple-system, sans-serif"
@@ -108,6 +114,8 @@ components:
     rounded: "{rounded.full}"
     padding: "0 16px"
     height: "40px"
+  button-sombre-hover:
+    backgroundColor: "{colors.noir-survol}"
   button-contour:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.encre}"
@@ -158,7 +166,7 @@ components:
     padding: "16px"
   dalle-kpi:
     backgroundColor: "{colors.menu-debut}"
-    textColor: "{colors.surface}"
+    textColor: "{colors.sur-indigo}"
     rounded: "{rounded.groupe}"
     padding: "10px"
   carte-pipeline:
@@ -168,7 +176,7 @@ components:
     padding: "12px"
   panneau-nuit:
     backgroundColor: "{colors.nuit}"
-    textColor: "{colors.surface}"
+    textColor: "{colors.sur-indigo}"
     rounded: "{rounded.carte}"
     padding: "20px"
   champ:
@@ -178,11 +186,11 @@ components:
     padding: "0 12px"
     height: "40px"
   rail-bouton:
-    textColor: "{colors.surface}"
+    textColor: "{colors.sur-indigo}"
     rounded: "{rounded.full}"
     size: "44px"
   rail-bouton-actif:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.sur-indigo}"
     textColor: "{colors.menu-debut}"
 ---
 
@@ -194,14 +202,14 @@ components:
 
 Dept achat est un studio clair et premium : un rail d'icônes indigo flottant à gauche, une barre supérieure à onglets avec recherche ⌘K, un accueil qui salue par le prénom et pose une question (« Que réglez-vous aujourd'hui ? »), puis des cartes blanches très douces sur un fond gris lavande à peine teinté. Le ton est clair, doux, précis : la lavande accueille, l'indigo agit, le noir confirme. Tout répond au doigt par un léger soulèvement, et rien n'est décoratif sans porter une donnée.
 
-La page se lit en trois temps. L'accueil et trois cartes d'action illustrées mènent aux modules qui font le travail. La vue d'ensemble montre ensuite le pipeline des engagements par étape de validation, à côté d'une dalle indigo de quatre KPI (chiffre exact, mini-courbe, variation sur les deux derniers mois complets). Viennent enfin les fournisseurs en initiales, le calendrier de la semaine, la répartition, les perspectives, la surveillance sombre et le journal.
+La page se lit en trois temps. L'accueil et trois cartes d'action illustrées mènent aux modules qui font le travail. La vue d'ensemble montre ensuite une bande indigo de quatre KPI (gros chiffre fin et exact, mini-courbe, variation sur les deux derniers mois complets), puis, sur toute la largeur, le pipeline des engagements par étape de validation. Viennent enfin les fournisseurs en initiales, le calendrier de la semaine, la répartition, les perspectives, la surveillance sombre et le journal.
 
 L'honnêteté des données reste une règle visuelle : l'origine des chiffres est écrite sous l'accueil, chaque bloc chiffré de démonstration porte la pastille « Démo », les avatars sont des initiales calculées sur de vrais noms, et « Non connecté », « Aucune donnée » et « Module à développer » gardent leurs traitements distincts. Il n'y a pas de thème sombre.
 
 **Key Characteristics:**
 - Fond gris lavande, cartes blanches opaques à 20 px de rayon et ombre très diffuse, soulèvement de 4 px au survol.
-- Indigo pour le rail, la dalle des KPI, l'action principale et la sélection ; noir pour confirmer (bouton de barre, jour choisi) ; sarcelle, rose-rouge et ambre comme signaux.
-- Manrope pour les titres et les montants, Inter pour tout le reste, chiffres tabulaires partout.
+- Indigo pour le rail, la bande des KPI, l'action principale et la sélection ; noir pour confirmer (bouton de barre, jour choisi) ; sarcelle, rose-rouge et ambre comme signaux.
+- Manrope pour les titres et les montants (300, fin, pour les KPI), Inter pour tout le reste, chiffres tabulaires partout.
 - Une animation signature, le pipeline qui se recompose (Flip) au changement de période ; mini-courbes tracées une fois ; aucune boucle.
 - Pilules partout où l'on choisit : onglets, segments, pastilles, rail.
 
@@ -212,30 +220,33 @@ Une palette « studio » : neutres gris-lavande très clairs, un indigo qui agit
 ### Primary
 - **Indigo d'action** (accent): bouton d'action principal, carte d'action principale, segment de période actif, barres de part des fournisseurs, étape « Approuvée » du pipeline, icônes de titre, anneau de focus, curseur de saisie.
 - **Indigo appuyé** (accent-fort): survol de l'indigo d'action, texte des pastilles « Démo » et de l'avatar du compte.
-- **Indigo du rail** (menu-debut): aplat du rail et du menu mobile, dalle des quatre KPI, icône de l'entrée active du rail ; **Indigo profond** (menu-fin) en survol du bouton « Enregistrer ».
+- **Indigo du rail** (menu-debut): aplat du rail, du menu mobile et de la tuile de marque de la connexion, bande des quatre KPI, icône de l'entrée active du rail, favicon ; **Indigo profond** (menu-fin) en survol du bouton « Enregistrer ».
 - **Lavande** (lavande) et **Lavande appuyée** (lavande-survol): fond des pastilles « Démo » et de l'avatar du compte, survol des boutons à contour ; la lavande appuyée colore la sélection de texte.
+- **Lavande pâle** (lavande-pale): survol des étiquettes blanches des agents en contexte.
 
 ### Secondary
 - **Sarcelle positif** (positif) sur **vert d'eau** (positif-doux): montants positifs, variation favorable, statut « Comptabilisée ».
-- **Sarcelle de série** (serie): étape « Comptabilisée · réalisée » du pipeline, série des dotations des graphiques.
+- **Sarcelle de série** (serie): étape « Comptabilisée · réalisée » du pipeline, tranche de l'anneau de répartition.
 
 ### Tertiary
-- **Cyan** (cyan / cyan-texte): solde et séries secondaires des graphiques.
+- **Cyan** (cyan): tranche de l'anneau de répartition ; jamais pour du texte.
 - **Rose-rouge** (negatif / serie-negatif / negatif-doux): montants négatifs, variation défavorable, erreurs, bouton « Effacer ».
 - **Ambre en traitement** (traitement / traitement-point / traitement-doux): « En attente de validation », « à valider », réponses de l'assistant ; le point ambre sert aux puces et à la première étape du pipeline.
 
 ### Neutral
 - **Gris lavande** (fond): fond de l'application et de la barre supérieure, colonnes du pipeline, tuiles internes, survol des lignes de tableau.
-- **Blanc** (surface): cartes, champs, boutons à contour, onglet actif, pastille de l'entrée active du rail, texte sur indigo et sur nuit.
-- **Encre** (encre) et **Noir** (noir), même valeur : texte principal ; le noir nomme son rôle de confirmation (bouton de barre « Nouvelle écriture », jour choisi du calendrier, info-bulles du rail).
+- **Blanc** (surface): cartes, champs, boutons à contour, onglet actif.
+- **Blanc sur indigo** (sur-indigo): un seul jeton pour le texte, les icônes, la pastille active du rail et l'anneau de focus sur les aplats indigo et nuit.
+- **Gris lavande clair** (gris-lavande): fond d'une des teintes d'avatar.
+- **Encre** (encre) et **Noir** (noir), même valeur : texte principal ; le noir nomme son rôle de confirmation (bouton de barre « Nouvelle écriture », jour choisi du calendrier, info-bulles du rail), **Noir survolé** (noir-survol) au survol.
 - **Encre douce** (encre-2): texte secondaire, seconde ligne de l'accueil, légendes, en-têtes de tableau.
-- **Nuit** (nuit): aplat de la surveillance des approvisionnements et de la carte de saisie de l'Assistant.
+- **Nuit** (nuit): aplat de la surveillance des approvisionnements et de la carte de saisie de l'Assistant. Dessus : **Gris sur sombre** (sur-sombre-2) pour le texte secondaire et le placeholder, **Menthe sur sombre** (positif-sur-sombre) pour l'icône positive.
 - **Filet** (filet): bordures des cartes, des champs, séparateurs.
 
-Le navigateur suit le thème : sélection en lavande appuyée sur encre, curseur de saisie indigo, barres de défilement fines (pouce encre à 28 %, 45 % au survol, piste transparente, pilule). `theme-color` est le gris lavande du fond.
+Le navigateur suit le thème : sélection en lavande appuyée sur encre, curseur de saisie indigo, barres de défilement fines (pouce encre à 28 %, 45 % au survol, piste transparente, pilule). `theme-color` est le gris lavande du fond ; le favicon est un carré indigo du rail.
 
 ### Named Rules
-**La règle de l'indigo qui agit.** L'indigo couvre le rail, la dalle des KPI et ce qui se touche pour agir ou choisir. Une surface indigo qui ne guide ni n'agit est retirée.
+**La règle de l'indigo qui agit.** L'indigo couvre le rail, la bande des KPI et ce qui se touche pour agir ou choisir. Une surface indigo qui ne guide ni n'agit est retirée.
 
 **La règle du noir qui confirme.** Le noir n'est pas une couleur de fond de page : il marque une confirmation ou un choix posé (bouton de barre, jour choisi, info-bulle). Une seule action noire par barre d'outils.
 
@@ -253,7 +264,7 @@ Le navigateur suit le thème : sélection en lavande appuyée sur encre, curseur
 ### Hierarchy
 - **Display** (700, 40 px au bureau, 30 px au téléphone, interligne 1,1, approche −0,025em): l'accueil « Bonjour, … » sur deux lignes, la seconde (« Que réglez-vous aujourd'hui ? ») en encre douce. Un par écran.
 - **Headline** (700, 28 px, 22 px au téléphone): titre de l'Assistant ; 24 px pour la connexion.
-- **Chiffre KPI** (600, 26 px, 20 px au téléphone, tabulaire): valeurs de la dalle indigo.
+- **Chiffre KPI** (300, 28 px, 22 px au téléphone, 24 px de 1280 à 1536 px quand les quatre KPI sont de front ; approche −0,02em, tabulaire): gros chiffres fins de la bande indigo.
 - **Title** (600, 17 px): titres de sections et de cartes (« Vue d'ensemble », « Pipeline des engagements »), souvent précédés d'une icône indigo de 16 px ; 20 px pour la question de la carte de saisie de l'Assistant.
 - **Title-sm** (600, 15 px): titres des cartes d'action, montants des cartes du pipeline, page du fil d'Ariane, dates du calendrier.
 - **Body** (400, 15 px, interligne 1,6): saisie de l'Assistant, champs de la connexion, recherche de la palette.
@@ -264,13 +275,15 @@ Le navigateur suit le thème : sélection en lavande appuyée sur encre, curseur
 ### Named Rules
 **La règle du chiffre tabulaire.** Tout montant, pourcentage, date ou compteur est en chiffres tabulaires ; les montants de premier plan sont en Manrope.
 
+**La règle du chiffre fin.** Les montants de premier plan des KPI sont en Manrope 300, grands et fins ; les montants de travail (pipeline, tableaux) restent en 600.
+
 **La règle du montant exact.** Un montant est écrit à sa valeur finale dès le premier rendu, en dollars complets (« 239 800,00 $ »), jamais compté de 0 ni arrondi en « k $ ».
 
 ## Layout
 
 Largeur utile de 1480 px au plus, gouttière de 12 px au téléphone, 24 px dès 640 px ; au bureau, la page colle au rail (12 px à gauche, 32 px à droite). Le rail occupe une colonne de 96 px : un ruban de 44 px de boutons ronds dans un aplat indigo à 28 px de rayon, flottant à 16 px du bord, collant sur toute la hauteur. La barre supérieure fait 72 px, sur le fond : fil d'Ariane, onglets de raccourci (dès 1280 px), bouton ⌘K à droite, volet des agents et compte.
 
-Le tableau de bord se lit en rangées : accueil et cartes d'action (`1fr / 1,5fr` dès 1280 px, sinon empilés ; au téléphone les cartes d'action défilent horizontalement, 64 vw chacune, avec aimantation) ; titre « Vue d'ensemble » avec la période et les actions ; pipeline et dalle des KPI (`2,3fr / 1fr` dès 1280 px, la dalle en colonne à droite ; en dessous, la dalle en 2 × 2 au-dessus du pipeline) ; fournisseurs et calendrier (`1,9fr / 1fr`) ; répartition, perspectives et surveillance (deux colonnes dès 768 px, trois dès 1280 px) ; journal en pleine largeur (liste empilée sous 640 px, tableau au-dessus).
+Le tableau de bord se lit en rangées : accueil et cartes d'action (`1fr / 1,5fr` dès 1280 px, sinon empilés ; au téléphone les cartes d'action défilent horizontalement, 64 vw chacune, avec aimantation) ; titre « Vue d'ensemble » avec la période et les actions ; bande indigo des quatre KPI (2 × 2, quatre de front dès 1280 px) puis pipeline pleine largeur ; fournisseurs et calendrier (`1,9fr / 1fr` ; fournisseurs en liste sous 640 px, une ligne par fournisseur avec part et montant exact, en tableau au-dessus) ; répartition, perspectives et surveillance (deux colonnes dès 768 px, trois dès 1280 px) ; journal en pleine largeur (liste empilée sous 640 px, tableau au-dessus).
 
 Le pipeline a trois colonnes côte à côte dès 768 px et s'empile en dessous. Le rythme vertical est de 16 px entre rangées au téléphone, 20 px dès 640 px ; l'intérieur des cartes est de 16 px puis 20 ou 24 px. Les écarts internes courants sont 8, 10, 12 et 16 px.
 
@@ -285,7 +298,7 @@ Profondeur douce et diffuse : les cartes blanches se détachent du fond par une 
 ### Shadow Vocabulary
 - **Pose de carte** (`box-shadow: 0 1px 2px rgb(20 19 43 / 0.03), 0 18px 40px -30px rgb(20 19 43 / 0.28)`): toutes les cartes blanches.
 - **Soulèvement** (`box-shadow: 0 1px 2px rgb(20 19 43 / 0.03), 0 24px 44px -26px rgb(20 19 43 / 0.32)` avec `translate: 0 -4px`): survol des cartes soulevables (cartes d'action, cartes du pipeline, KPI), pointeur fin seulement.
-- **Pose indigo** (`box-shadow: 0 24px 48px -28px rgba(75,51,217,0.9)`): dalle des KPI ; variante `0 22px 40px -24px` sur la carte d'action principale.
+- **Pose indigo** (`box-shadow: 0 24px 48px -28px rgba(75,51,217,0.9)`): bande des KPI ; variante `0 22px 40px -24px` sur la carte d'action principale.
 - **Rail** (`box-shadow: 0 24px 48px -24px rgba(17,17,24,0.75)`): le rail flottant.
 - **Ancrage nuit** (`box-shadow: 0 18px 40px -28px rgb(17 17 24 / 0.7)`): surveillance et carte de saisie.
 - **Pastille** (`box-shadow: 0 4px 14px -8px rgba(20,19,43,0.45)`): onglet actif, pastille d'origine des chiffres.
@@ -297,7 +310,7 @@ Profondeur douce et diffuse : les cartes blanches se détachent du fond par une 
 
 ## Shapes
 
-Formes rondes et généreuses. Champs, boutons de l'Assistant, cartes du pipeline et tuiles internes : 12 px ; colonnes du pipeline, jours du calendrier, bulles de message, tuiles de la surveillance : 16 px ; cartes et panneaux : 20 px ; dalle des KPI : 24 px (ses KPI internes 17,6 px) ; rail : 28 px. Tout ce qui se choisit est une pilule : onglets, segments, pastilles, boutons de la barre, boutons du rail, avatar du compte. Les avatars en initiales sont des disques (tableau des fournisseurs) ou des carrés à 12 px (cartes du pipeline). Les bulles de conversation réduisent leur coin du côté de l'auteur. Les étapes du pipeline sont des traits de 4 px en pilule. Un tireté de 15 % d'encre signale une colonne vide ou un emplacement « non connecté ».
+Formes rondes et généreuses. Champs, boutons de l'Assistant, cartes du pipeline et tuiles internes : 12 px ; colonnes du pipeline, jours du calendrier, bulles de message, tuiles de la surveillance : 16 px ; cartes et panneaux : 20 px ; bande des KPI : 24 px (ses KPI internes 17,6 px) ; rail : 28 px. Tout ce qui se choisit est une pilule : onglets, segments, pastilles, boutons de la barre, boutons du rail, avatar du compte. Les avatars en initiales sont des disques (tableau des fournisseurs) ou des carrés à 12 px (cartes du pipeline). Les bulles de conversation réduisent leur coin du côté de l'auteur. Les étapes du pipeline sont des traits de 4 px en pilule. Un tireté de 15 % d'encre signale une colonne vide ou un emplacement « non connecté ».
 
 ## Components
 
@@ -312,7 +325,7 @@ Compacts et ronds, avec une réponse immédiate au toucher.
 
 ### Chips
 - **Segments de période:** groupe en pilule blanche à filet, padding 4 px ; segment actif indigo plein, repos en encre, survol lavande ; `aria-pressed`.
-- **Pastille « Démo »:** lavande, indigo appuyé, 12 px 600, pilule ; sur chaque bloc chiffré de démonstration, y compris dans la dalle indigo.
+- **Pastille « Démo »:** lavande, indigo appuyé, 12 px 600, pilule ; sur chaque bloc chiffré de démonstration, y compris dans la bande indigo.
 - **Pastille de variation:** pilule vert d'eau (favorable) ou rose doux (défavorable), flèche de 12 px et pourcentage signé, suivie de la comparaison (« oct. vs sept. »). Le sens favorable dépend de l'indicateur (une hausse des dépenses est défavorable).
 - **Origine des chiffres:** pilule blanche avec pose de pastille, icône indigo (« Démonstration · jeu de test isolé » / « Écritures réelles »).
 - **Statut:** pilule douce de la couleur du signal (vert d'eau « Comptabilisée », lavande « Approuvée », ambre « En attente »).
@@ -324,7 +337,7 @@ Compacts et ronds, avec une réponse immédiate au toucher.
 - **Border:** 1 px filet.
 - **Internal Padding:** 16 px au téléphone, 20 à 24 px dès 640 px ; titre en Title, sous-titre en Label 400 encre douce, pastille « Démo » à droite.
 - **Cartes d'action:** trois boutons-cartes avec une illustration au trait (indigo et lavande, 96 × 64 px), une flèche qui glisse au survol, un titre en Title-sm et le module visé en Caption ; la première est indigo pleine, texte blanc, illustration inversée.
-- **Dalle des KPI:** aplat indigo à 24 px, quatre KPI en tuiles blanches à 9 % : icône dans un carré blanc à 15 %, intitulé, chiffre KPI blanc, mini-courbe blanche, pastille de variation ou pastille ambre « n à valider ».
+- **Bande des KPI:** aplat indigo à 24 px au-dessus du pipeline, quatre KPI en tuiles blanches à 9 % : icône dans un carré blanc à 15 %, intitulé, gros chiffre fin blanc, mini-courbe blanche, pastille de variation ou pastille ambre « n à valider ».
 - **Panneau nuit:** aplat nuit, texte blanc, tuiles blanches à 8 % ; réservé à la surveillance des approvisionnements et à la saisie de l'Assistant.
 
 ### Inputs / Fields
@@ -335,7 +348,7 @@ Compacts et ronds, avec une réponse immédiate au toucher.
 ### Navigation
 - **Rail (bureau):** aplat indigo à 28 px, marque en carré blanc à 10 % de 44 px, séparateur, dix boutons ronds de 44 px avec icône de 18 px. Repos : blanc à 80 %, survol blanc à 10 %. Actif : pastille blanche pleine qui glisse d'une entrée à l'autre (ressort 460 / 34), icône indigo, petit repère blanc sur le bord droit. Le libellé est dans le bouton (texte masqué) et dans une info-bulle noire qui glisse au survol et au focus.
 - **Barre supérieure:** fil d'Ariane (« Achats › » en encre douce, page en Title-sm), onglets de raccourci en pilules dont l'actif est une pilule blanche posée qui glisse (ressort 460 / 36), bouton de recherche « ⌘K » en pilule blanche à filet, compte en pilule avec avatar lavande.
-- **Palette ⌘K:** ⌘K ou Ctrl K ouvre une carte blanche de 512 px au plus, à 12 vh du haut, sur un voile encre à 35 % ; champ de recherche de 56 px en Body, liste de modules en lignes de 44 px, ligne active marquée, touche Échap.
+- **Palette ⌘K:** ⌘K ou Ctrl K ouvre une carte blanche de 512 px au plus, à 12 vh du haut, sur un voile encre à 35 % ; champ de recherche de 56 px en Body, liste de modules en lignes de 44 px, ligne active marquée, touche Échap ; dialogue modal avec piège à focus (Tab et Maj+Tab bouclent), Échap ferme et rend le focus au bouton d'origine.
 - **Téléphone:** tiroir indigo de 296 px avec marque et libellés, entrée active en pilule blanche ; ouverture en glissement depuis la gauche sur un voile.
 
 ### Pipeline des engagements (composant signature)
@@ -356,7 +369,7 @@ Une entrée par montage : le titre monte mot à mot sous masque (0,6 s, décalag
 
 ### Do:
 - **Do** poser chaque bloc sur une carte blanche opaque (20 px de rayon, filet, pose de carte) sur le gris lavande `#f5f5f9`.
-- **Do** réserver l'indigo au rail, à la dalle des KPI, à l'action et à la sélection, et le noir à la confirmation.
+- **Do** réserver l'indigo au rail, à la bande des KPI, à l'action et à la sélection, et le noir à la confirmation.
 - **Do** écrire chaque montant à sa valeur exacte dès le premier rendu, en chiffres tabulaires, et marquer chaque bloc de démonstration de la pastille « Démo ».
 - **Do** calculer une variation sur les deux derniers mois complets et le dire (« oct. vs sept. ») ; si le mois précédent est nul, l'écrire au lieu d'un pourcentage.
 - **Do** dériver colonnes, avatars et totaux du journal réel ; garder « Non connecté » et « Module à développer » visibles là où un module manque.
