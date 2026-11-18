@@ -24,6 +24,7 @@ export function PaletteCommandes({
   const [q, setQ] = useState('');
   const [index, setIndex] = useState(0);
   const champRef = useRef<HTMLInputElement | null>(null);
+  const boiteRef = useRef<HTMLDivElement | null>(null);
   const resultats = useMemo(() => {
     const t = q.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
     return NAVIGATION_ITEMS.filter((n) => !t || n.label.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').includes(t));
@@ -35,7 +36,20 @@ export function PaletteCommandes({
     setIndex(0);
     window.requestAnimationFrame(() => champRef.current?.focus());
     const touche = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); fermer(); }
+      if (e.key === 'Escape') { e.preventDefault(); fermer(); return; }
+      // Piège à focus : Tab et Maj+Tab bouclent dans la boîte tant qu'elle est ouverte.
+      if (e.key === 'Tab' && boiteRef.current) {
+        const focusables = Array.from(
+          boiteRef.current.querySelectorAll<HTMLElement>('input, button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+        );
+        if (focusables.length === 0) return;
+        const premier = focusables[0];
+        const dernier = focusables[focusables.length - 1];
+        const actif = document.activeElement;
+        const dedans = actif instanceof Node && boiteRef.current.contains(actif);
+        if (e.shiftKey && (actif === premier || !dedans)) { e.preventDefault(); dernier.focus(); }
+        else if (!e.shiftKey && (actif === dernier || !dedans)) { e.preventDefault(); premier.focus(); }
+      }
     };
     window.addEventListener('keydown', touche);
     return () => window.removeEventListener('keydown', touche);
@@ -65,6 +79,7 @@ export function PaletteCommandes({
             transition={{ duration: 0.16 }}
           />
           <m.div
+            ref={boiteRef}
             role="dialog"
             aria-modal="true"
             aria-label="Aller à un module"
@@ -91,7 +106,7 @@ export function PaletteCommandes({
                 autoComplete="off"
                 className="min-h-14 w-full bg-transparent text-[15px] text-[var(--color-encre)] placeholder:text-[var(--color-encre-2)] focus:outline-none"
               />
-              <kbd className="rounded-md border border-[var(--color-filet)] px-1.5 py-0.5 text-[11px] text-[var(--color-encre-2)]">Échap</kbd>
+              <kbd className="rounded-md border border-[var(--color-filet)] px-1.5 py-0.5 text-[12px] text-[var(--color-encre-2)]">Échap</kbd>
             </div>
             <ul className="max-h-[50vh] overflow-y-auto p-2">
               {resultats.length === 0 && <li className="px-3 py-4 text-[13px] text-[var(--color-encre-2)]">Aucun module ne correspond.</li>}

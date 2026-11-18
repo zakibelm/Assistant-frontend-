@@ -33,7 +33,7 @@ export function LoginPage({ onSubmit, notice = null }: LoginPageProps) {
     <div ref={pageRef} className="fond-app flex min-h-dvh flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-[400px]">
         <div data-entree className="mb-6 flex items-center gap-3">
-          <span aria-hidden="true" className="menu-degrade flex h-11 w-11 items-center justify-center rounded-2xl text-white">
+          <span aria-hidden="true" className="aplat-indigo flex h-11 w-11 items-center justify-center rounded-2xl text-white">
             <ShoppingCart className="h-5 w-5" />
           </span>
           <div>

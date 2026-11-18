@@ -18,7 +18,7 @@ export function OfflineNotice({ module, compact, dark }: OfflineNoticeProps) {
         compact ? 'px-3 py-3 text-[13px]' : 'px-4 py-6 text-sm'
       } ${
         dark
-          ? 'border-white/25 text-[var(--color-sur-menu)]'
+          ? 'border-white/25 text-[var(--color-sur-indigo)]'
           : 'border-[var(--color-encre)]/20 text-[var(--color-encre-2)]'
       }`}
     >

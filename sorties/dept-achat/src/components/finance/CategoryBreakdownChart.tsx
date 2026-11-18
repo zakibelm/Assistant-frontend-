@@ -11,7 +11,8 @@ interface CategoryBreakdownChartProps {
 }
 
 // Couleurs du thème, toutes à 3:1 au moins sur le blanc (composants graphiques).
-const SLICE_COLORS = ['#5b3fe8', '#0d9488', '#0891b2', '#e0345a', '#d97706', '#3b2479'];
+// Teintes des parts : jetons Studio (accent, série, cyan, négatif, traitement, nuit).
+const SLICE_COLORS = ['var(--color-accent)', 'var(--color-serie)', 'var(--color-cyan)', 'var(--color-serie-negatif)', 'var(--color-traitement-point)', 'var(--color-nuit)'];
 
 const PART = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 1 });
 
@@ -103,7 +104,7 @@ export function CategoryBreakdownChart({
                 cy="72"
                 r={radius}
                 fill="none"
-                stroke="rgba(23, 21, 46, 0.08)"
+                style={{ stroke: 'var(--color-filet)' }}
                 strokeWidth="16"
               />
               {segments.map((seg) => {
@@ -117,7 +118,7 @@ export function CategoryBreakdownChart({
                     cy="72"
                     r={radius}
                     fill="none"
-                    stroke={seg.color}
+                    style={{ stroke: seg.color }}
                     strokeWidth="16"
                     strokeDasharray={`${seg.dashLength} ${circumference}`}
                     strokeDashoffset={seg.dashOffset}

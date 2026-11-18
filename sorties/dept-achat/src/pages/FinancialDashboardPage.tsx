@@ -360,15 +360,17 @@ export function FinancialDashboardPage({ nomUtilisateur, onNavigate }: { nomUtil
     moisComplets.length >= 2
       ? `${nomMois(moisComplets[moisComplets.length - 1])} vs ${nomMois(moisComplets[moisComplets.length - 2])}`
       : '';
-  const aujourdhui = new Intl.DateTimeFormat('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  // Date du jour (« Mercredi 18 novembre ») : majuscule initiale posée ici, pas en CSS.
+  const jourLong = new Intl.DateTimeFormat('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' }).format(maintenant);
+  const aujourdhui = jourLong.charAt(0).toLocaleUpperCase('fr-CA') + jourLong.slice(1);
+  const aujourdhuiIso = `${moisEnCours}-${String(maintenant.getDate()).padStart(2, '0')}`;
 
   return (
     <div ref={pageRef} className="mx-auto max-w-[1480px] space-y-4 px-3 py-4 sm:space-y-5 sm:px-6 lg:pl-3 lg:pr-8 lg:pb-10">
       {/* Accueil en question (V26) et cartes d'action vers les modules */}
       <div className="grid grid-cols-1 items-end gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] xl:gap-8">
         <div data-entree>
-          <p className="text-[13px] font-medium capitalize text-[var(--color-encre-2)]">{aujourdhui}</p>
-          <h1 data-titre className="mt-1 font-display text-[30px] font-bold leading-[1.1] tracking-tight text-[var(--color-encre)] sm:text-[40px]">
+          <h1 data-titre className="font-display text-[30px] font-bold leading-[1.1] tracking-tight text-[var(--color-encre)] sm:text-[40px]">
             Bonjour, {nomUtilisateur || 'bienvenue'}.
             <span className="block text-[var(--color-encre-2)]">Que réglez-vous aujourd’hui ?</span>
             <span className="sr-only"> · Tableau de bord achats</span>
@@ -378,7 +380,11 @@ export function FinancialDashboardPage({ nomUtilisateur, onNavigate }: { nomUtil
               <Database className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
               {overview?.hasDemoData ? 'Démonstration · jeu de test isolé' : 'Écritures réelles'}
             </span>
-            <span>Chiffres calculés à partir du journal des écritures.</span>
+            {/* Ligne à part : le libellé de l'origine change de longueur au chargement sans rien décaler. */}
+            <span className="basis-full">
+              Chiffres calculés à partir du journal des écritures. <span aria-hidden="true">·</span>{' '}
+              <time dateTime={aujourdhuiIso}>{aujourdhui}</time>
+            </span>
           </p>
         </div>
         <div data-entree>
@@ -443,10 +449,8 @@ export function FinancialDashboardPage({ nomUtilisateur, onNavigate }: { nomUtil
 
       {showAddForm && formulaire}
 
-      {/* KPI (mini-courbe, variation) et pipeline des engagements : sur ordinateur, le pipeline à gauche, les KPI en colonne à droite */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-[minmax(0,2.3fr)_minmax(0,1fr)]">
-      {/* Quatre KPI : mini-courbe et pastille de variation */}
-      <div data-entree className="grid grid-cols-2 content-start gap-2 rounded-[1.5rem] bg-[var(--color-menu-debut)] p-2 shadow-[0_24px_48px_-28px_rgba(75,51,217,0.9)] sm:gap-2.5 sm:p-2.5 xl:order-2 xl:grid-cols-1">
+      {/* Bande de quatre KPI (mini-courbe, variation), puis le pipeline des engagements sur toute la largeur */}
+      <div data-entree className="grid grid-cols-2 gap-2 rounded-[1.5rem] bg-[var(--color-menu-debut)] p-2 shadow-[0_24px_48px_-28px_rgba(75,51,217,0.9)] sm:gap-2.5 sm:p-2.5 xl:grid-cols-4">
         <Kpi titre="Dotations" valeur={money(overview?.totals.totalRevenueCents)} demo={demo} icone={<Landmark className="h-4 w-4" aria-hidden="true" />}
           variation={variation((m) => m.revenueCents)} sensHausse="positif" comparaison={moisCompares}
           courbe={<Sparkline values={serie.map((m) => m.revenueCents)} stroke="#ffffff" fill="rgba(255, 255, 255, 0.14)" />} />
@@ -461,7 +465,7 @@ export function FinancialDashboardPage({ nomUtilisateur, onNavigate }: { nomUtil
       </div>
 
       {/* Signature : pipeline Kanban des engagements par étape */}
-      <div data-revele className="min-w-0 xl:order-1">
+      <div data-revele className="min-w-0">
         {overview ? (
           <Pipeline transactions={overview.transactions} currency={currency} demo={demo} monthsWindow={monthsWindow} />
         ) : (
@@ -470,8 +474,6 @@ export function FinancialDashboardPage({ nomUtilisateur, onNavigate }: { nomUtil
             {loading ? 'Chargement des écritures…' : 'Aucune donnée à afficher.'}
           </div>
         )}
-      </div>
-
       </div>
 
       {/* Fournisseurs (initiales et barres de part) et agenda des écritures */}
@@ -485,7 +487,34 @@ export function FinancialDashboardPage({ nomUtilisateur, onNavigate }: { nomUtil
             <Demo />
           </div>
           {derived && derived.suppliers.length > 0 && overview ? (
-            <div className="-mx-4 mt-3 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+            !journalEnTableau ? (
+              // Sous 640 px : une ligne par fournisseur (nom, part, montant exact), comme le journal.
+              <ul className="mt-3 divide-y divide-[var(--color-filet)]">
+                {derived.suppliers.map((sup) => {
+                  const part = overview.totals.totalExpenseCents > 0 ? sup.totalCents / overview.totals.totalExpenseCents : 0;
+                  return (
+                    <li key={sup.name} className="flex items-center gap-2.5 py-2.5 text-[13px]">
+                      <Avatar nom={sup.name} taille={32} />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <p className="min-w-0 font-semibold text-[var(--color-encre)]">{sup.name}</p>
+                          <p className="chiffres shrink-0 font-semibold whitespace-nowrap text-[var(--color-encre)]">{money(sup.totalCents)}</p>
+                        </div>
+                        <div className="mt-1 flex items-center gap-2">
+                          <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--color-fond)]" aria-hidden="true">
+                            <span data-barre className="block h-1.5 origin-left rounded-full bg-[var(--color-accent)]" style={{ transform: `scaleX(${Math.max(0.04, part)})` }} />
+                          </span>
+                          <span className="chiffres text-[12px] text-[var(--color-encre-2)]">
+                            {POURCENT.format(part)} des dépenses · {sup.count} écriture{sup.count > 1 ? 's' : ''}
+                          </span>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+            <div tabIndex={0} aria-label="Dépenses par fournisseur, défilement horizontal" className="anneau mt-3 overflow-x-auto rounded-xl">
               <table className="w-full min-w-[520px] border-collapse text-left text-[13px]">
                 <thead>
                   <tr className="border-b border-[var(--color-filet)] text-[12px] text-[var(--color-encre-2)]">
@@ -522,6 +551,7 @@ export function FinancialDashboardPage({ nomUtilisateur, onNavigate }: { nomUtil
                 </tbody>
               </table>
             </div>
+            )
           ) : (
             <p className="mt-4 text-sm text-[var(--color-encre-2)]">Aucune donnée sur la période.</p>
           )}
@@ -533,8 +563,8 @@ export function FinancialDashboardPage({ nomUtilisateur, onNavigate }: { nomUtil
         </div>
       </div>
 
-      {/* Répartition, perspectives, surveillance */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {/* Répartition, perspectives, surveillance : chaque carte à sa hauteur naturelle */}
+      <div className="grid grid-cols-1 items-start gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
         <div data-revele className="min-w-0">
           {overview && (
             <CategoryBreakdownChart
@@ -787,7 +817,6 @@ function Kpi({
   titre,
   valeur,
   courbe,
-  ton,
   demo,
   icone,
   variation,
@@ -798,7 +827,6 @@ function Kpi({
   titre: string;
   valeur: string;
   courbe?: ReactNode;
-  ton?: 'positif';
   demo: boolean;
   icone?: ReactNode;
   variation?: number | null;
@@ -810,7 +838,8 @@ function Kpi({
   const bon = sensHausse === 'positif' ? hausse : !hausse;
   return (
     <article className="souleve flex min-w-0 flex-col rounded-[1.1rem] bg-white/[0.09] p-3.5 text-white sm:p-4">
-      <div className="flex items-start justify-between gap-2">
+      {/* Hauteur réservée pour deux lignes de titre : la pastille « Démo », qui arrive avec les données, peut faire passer le titre à la ligne. */}
+      <div className="flex min-h-10 items-start justify-between gap-2">
         <p className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-white">
           <span aria-hidden="true" className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white sm:flex">{icone}</span>
           {titre}
@@ -818,11 +847,12 @@ function Kpi({
         {demo && <span className="pastille-demo shrink-0">Démo</span>}
       </div>
       {/* Hauteurs réservées (courbe, ligne de variation) : l'arrivée des données ne décale rien. */}
-      <div className="mt-3 flex flex-wrap items-end justify-between gap-x-2 gap-y-1 sm:min-h-9">
-        <p className={`chiffres whitespace-nowrap font-display text-[20px] font-semibold leading-tight sm:text-[26px] ${ton === 'positif' ? 'text-white' : 'text-white'}`}>
+      <div className="mt-3 flex items-end justify-between gap-2 sm:min-h-9">
+        <p className="chiffre-fin shrink-0 whitespace-nowrap text-[22px] leading-tight text-white sm:text-[28px] xl:text-[24px] 2xl:text-[28px]">
           {valeur}
         </p>
-        <span className="hidden sm:block">{courbe}</span>
+        {/* La mini-courbe rétrécit (jamais de retour à la ligne) quand la carte est étroite. */}
+        <span className="hidden min-w-0 max-w-24 flex-1 sm:block">{courbe}</span>
       </div>
       <div className="mt-2 flex min-h-6 flex-wrap items-center gap-1.5 text-[12px]">
         {pastille}

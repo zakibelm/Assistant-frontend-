@@ -15,19 +15,21 @@
   --color-filet: rgb(20 19 43 / 0.08);
   --color-lavande: #ece8ff;
   --color-lavande-survol: #ddd6ff;
-  --color-lavande-fort: #ffffff;
-  --color-bandeau: #e9e4ff;
-  --color-pastel: #c9bdff;
-  --color-pastel-rose: #f3c9de;
+  --color-lavande-pale: #f4f1ff;
+  --color-gris-lavande: #f1eff8;
   --color-accent: #5b3fe8;
   --color-accent-fort: #4a2fd1;
   --color-actif-rail: #4b33d9;
   --color-menu-debut: #4b33d9;
   --color-menu-fin: #3d28b8;
-  --color-sur-menu: #ffffff;
-  --color-accent-menu: #ffffff;
+  /* Texte et repères sur les aplats indigo et sombres (rail, KPI, panneaux) : un seul jeton. */
+  --color-sur-indigo: #ffffff;
+  /* Texte secondaire, placeholder et icône positive sur les panneaux sombres (AA sur #1b1640). */
+  --color-sur-sombre-2: #d6d5e3;
+  --color-positif-sur-sombre: #7ee0c8;
   --color-nuit: #1b1640;
   --color-noir: #14132b;
+  --color-noir-survol: #2b2950;
   --color-positif: #047a64;
   --color-positif-doux: #e6f6f1;
   --color-serie: #0d9488;
@@ -39,8 +41,6 @@
   --color-traitement: #7a4510;
   --color-traitement-doux: #fff7db;
   --color-traitement-point: #d97706;
-  --color-encart: #14132b;
-  --color-accent-encart: #cfc4ff;
 
   /* Repères de la charte (gardés pour les tests et la priorité). */
   --color-priority-high: #be1e45;
@@ -124,8 +124,8 @@
   background-color: var(--color-fond);
 }
 
-/* Rail et menu mobile : aplat noir (V18). */
-.menu-degrade {
+/* Rail, menu mobile et logo de connexion : aplat indigo (jeton --color-menu-debut). */
+.aplat-indigo {
   background-color: var(--color-menu-debut);
 }
 
@@ -147,27 +147,12 @@
   }
 }
 
-/* Bandeau d'accueil lavande (V18). */
-.bandeau {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--color-bandeau);
-  border-radius: 1.5rem;
-}
-
-/* Panneau critique (Surveillance) : aplat noir, opaque. */
+/* Panneaux sombres (Surveillance, saisie de l'Assistant) : aplat nuit, opaque. */
 .panneau-nuit {
   background-color: var(--color-nuit);
-  color: var(--color-sur-menu);
+  color: var(--color-sur-indigo);
   border-radius: 1.25rem;
-  box-shadow: 0 18px 40px -28px rgb(17 17 24 / 0.7);
-}
-
-/* Encart mis en avant : noir. */
-.encart {
-  background-color: var(--color-encart);
-  color: #ffffff;
-  border-radius: 1.25rem;
+  box-shadow: 0 18px 40px -28px rgb(20 19 43 / 0.7);
 }
 
 /* Action principale indigo, action de la barre en sombre (V26). */
@@ -183,7 +168,7 @@
   color: #ffffff;
 }
 .btn-sombre:hover {
-  background-color: #2b2950;
+  background-color: var(--color-noir-survol);
 }
 
 /* Réponse immédiate au toucher : la propriété « scale » se compose avec les transform de GSAP. */
@@ -199,7 +184,7 @@
   outline-offset: 2px;
 }
 .anneau-clair:focus-visible {
-  outline: 2px solid var(--color-accent-menu);
+  outline: 2px solid var(--color-sur-indigo);
   outline-offset: 2px;
 }
 
@@ -268,34 +253,6 @@
   height: calc(100vh - 4.5rem);
   height: calc(100dvh - 4.5rem);
   min-height: 22rem;
-}
-
-/* Barres pastel : la colonne pleine hauteur est réduite par scaleY (transform seulement). */
-.barre-piste {
-  position: relative;
-  overflow: hidden;
-  border-radius: 999px;
-  background-color: #f1eff8;
-}
-.barre-remplie {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 100%;
-  border-radius: 999px;
-}
-
-/* Jauge (gardée pour l'enveloppe) : segments pleine largeur réduits par scaleX. */
-.jauge-piste {
-  position: relative;
-  overflow: hidden;
-  border-radius: 999px;
-  background-color: var(--color-positif-doux);
-  box-shadow: inset 0 0 0 1px rgb(4 122 100 / 0.35);
-}
-.jauge-segment {
-  position: absolute;
-  inset: 0;
-  transform-origin: 0 50%;
 }
 
 .defile-x {

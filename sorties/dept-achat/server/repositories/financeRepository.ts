@@ -413,7 +413,7 @@ export class FinanceRepository {
         id: 'top-expense',
         tone: topExpense.sharePct >= 45 ? 'warning' : 'neutral',
         title: `Poste de dépense principal : ${topExpense.category}`,
-        metric: `${topExpense.sharePct} % des sorties`,
+        metric: `${POURCENTAGE_FR_CA.format(topExpense.sharePct)} % des sorties`,
         detail: `${topExpense.count} opération(s) comptabilisée(s) sur la période sélectionnée.`,
       });
     }

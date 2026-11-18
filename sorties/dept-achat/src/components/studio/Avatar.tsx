@@ -5,7 +5,7 @@ const TEINTES = [
   ['#fdecef', '#a3183a'],
   ['#e3f3f8', '#0b5f75'],
   ['#fff1db', '#7a4510'],
-  ['#f1eff8', '#2a1a7a'],
+  ['var(--color-gris-lavande)', '#2a1a7a'],
 ] as const;
 
 export function initiales(nom: string): string {

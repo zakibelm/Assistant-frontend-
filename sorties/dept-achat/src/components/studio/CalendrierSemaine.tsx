@@ -121,13 +121,13 @@ export function CalendrierSemaine({ transactions, currency, demo, compact = fals
                       choisi ? 'bg-[var(--color-noir)] text-white' : 'text-[var(--color-encre)] hover:bg-[var(--color-fond)]'
                     }`}
                   >
-                    <span className={`text-[11px] capitalize ${choisi ? 'text-white/80' : 'text-[var(--color-encre-2)]'}`}>{JOUR_COURT.format(d).replace('.', '')}</span>
+                    <span className={`text-[12px] capitalize ${choisi ? 'text-white/80' : 'text-[var(--color-encre-2)]'}`}>{JOUR_COURT.format(d).replace('.', '')}</span>
                     <span className="chiffres font-display text-[15px] font-semibold">{d.getDate()}</span>
                     {/* Nom accessible : le texte visible (jour court, date) suivi du détail. */}
                     <span className="sr-only">
                       {`, ${JOUR_LONG.format(d)} : ${n === 0 ? 'aucune écriture' : `${n} écriture${n > 1 ? 's' : ''}`}`}
                     </span>
-                    <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${n > 0 ? (choisi ? 'bg-[var(--color-accent-menu)]' : 'bg-[var(--color-accent)]') : 'bg-transparent'}`} />
+                    <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${n > 0 ? (choisi ? 'bg-[var(--color-sur-indigo)]' : 'bg-[var(--color-accent)]') : 'bg-transparent'}`} />
                   </button>
                 </li>
               );

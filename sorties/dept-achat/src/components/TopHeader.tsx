@@ -126,7 +126,7 @@ export function TopHeader({
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             <span className="hidden w-32 text-left 2xl:inline">Aller à un module</span>
-            <kbd className="rounded-full bg-[var(--color-fond)] px-2 py-0.5 text-[11px] font-semibold text-[var(--color-encre-2)]">⌘K</kbd>
+            <kbd className="rounded-full bg-[var(--color-fond)] px-2 py-0.5 text-[12px] font-semibold text-[var(--color-encre-2)]">⌘K</kbd>
           </button>
         )}
       </div>

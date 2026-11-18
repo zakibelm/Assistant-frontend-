@@ -58,12 +58,12 @@ function SidebarContent({
   closeButtonRef?: RefObject<HTMLButtonElement | null>;
 }) {
   return (
-    <div className="menu-degrade flex h-full w-full flex-col text-[var(--color-sur-menu)] select-none">
+    <div className="aplat-indigo flex h-full w-full flex-col text-[var(--color-sur-indigo)] select-none">
       <div className="flex h-16 items-center justify-between px-5">
         <span className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white whitespace-nowrap">
           <span
             aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--color-lavande-fort)] text-[var(--color-actif-rail)]"
+            className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--color-sur-indigo)] text-[var(--color-actif-rail)]"
           >
             <ShoppingCart className="h-4 w-4" />
           </span>
@@ -75,7 +75,7 @@ function SidebarContent({
             type="button"
             onClick={onCloseMobile}
             aria-label="Fermer le menu principal"
-            className="pressable anneau-clair cible inline-flex items-center justify-center rounded-full p-2 text-[var(--color-sur-menu)] hover:bg-white/10 hover:text-white"
+            className="pressable anneau-clair cible inline-flex items-center justify-center rounded-full p-2 text-[var(--color-sur-indigo)] hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -103,14 +103,14 @@ function SidebarContent({
               className={`pressable anneau-clair relative flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm font-medium whitespace-nowrap ${
                 isActive
                   ? 'text-[var(--color-actif-rail)]'
-                  : 'text-[var(--color-sur-menu)] hover:bg-white/10 hover:text-white'
+                  : 'text-[var(--color-sur-indigo)] hover:bg-white/10 hover:text-white'
               }`}
             >
               {isActive && (
                 <m.span
                   layoutId={pillId}
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-2xl bg-[var(--color-lavande-fort)]"
+                  className="absolute inset-0 rounded-2xl bg-[var(--color-sur-indigo)]"
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                 />
               )}
@@ -137,7 +137,7 @@ function Rail({
   onSelectSection: (section: NavSectionId) => void;
 }) {
   return (
-    <div className="menu-degrade flex h-full w-full flex-col items-center rounded-[28px] py-4 shadow-[0_24px_48px_-24px_rgba(17,17,24,0.75)] select-none">
+    <div className="aplat-indigo flex h-full w-full flex-col items-center rounded-[28px] py-4 shadow-[0_24px_48px_-24px_rgba(17,17,24,0.75)] select-none">
       <span
         aria-hidden="true"
         title="Dept achat"
@@ -158,19 +158,19 @@ function Rail({
               onClick={() => onSelectSection(item.id)}
               aria-current={isActive ? 'page' : undefined}
               className={`rail-bouton pressable anneau-clair flex h-11 w-11 items-center justify-center rounded-full ${
-                isActive ? 'text-[var(--color-actif-rail)]' : 'text-[var(--color-sur-menu)]/80 hover:bg-white/10 hover:text-white'
+                isActive ? 'text-[var(--color-actif-rail)]' : 'text-[var(--color-sur-indigo)]/80 hover:bg-white/10 hover:text-white'
               }`}
             >
               {isActive && (
                 <m.span
                   layoutId="rail-pastille"
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-[var(--color-lavande-fort)]"
+                  className="absolute inset-0 rounded-full bg-[var(--color-sur-indigo)]"
                   transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                 />
               )}
               {isActive && (
-                <span aria-hidden="true" className="absolute -right-[9px] top-1/2 h-4 w-1.5 -translate-y-1/2 rounded-full bg-[var(--color-lavande-fort)]" />
+                <span aria-hidden="true" className="absolute -right-[9px] top-1/2 h-4 w-1.5 -translate-y-1/2 rounded-full bg-[var(--color-sur-indigo)]" />
               )}
               <Icon className="relative z-10 h-[18px] w-[18px]" aria-hidden="true" />
               <span className="sr-only">{item.label}</span>

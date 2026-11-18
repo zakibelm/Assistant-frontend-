@@ -36,7 +36,8 @@ export function Sparkline({
       aria-hidden="true"
       focusable="false"
       viewBox={`0 0 ${width} ${height}`}
-      className="h-9 w-24 shrink-0"
+      preserveAspectRatio="none"
+      className="block h-9 w-full"
     >
       <m.polygon
         points={area}
@@ -50,6 +51,7 @@ export function Sparkline({
         fill="none"
         stroke={stroke}
         strokeWidth="2"
+        vectorEffect="non-scaling-stroke"
         strokeLinejoin="round"
         strokeLinecap="round"
         initial={motionPret ? { pathLength: 0 } : false}

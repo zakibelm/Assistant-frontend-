@@ -122,13 +122,19 @@ export function Pipeline({
       <div ref={zoneRef} className="mt-4 flex flex-col gap-3 md:grid md:grid-cols-3 md:items-stretch">
         {colonnes.map((c) => (
           <div key={c.statut} className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-[var(--color-fond)] p-2.5">
-            <div className="flex items-center justify-between gap-2 px-1.5 pb-2.5 pt-1">
-              <p className="flex items-center gap-2 text-[13px] font-semibold text-[var(--color-encre)]">
-                <span aria-hidden="true" className={`h-2 w-2 rounded-full ${c.point}`} />
+            {/* Titre sur sa ligne ; nombre et total dessous (sur une seule ligne à partir de 1280 px) :
+                « En attente de validation » ne se coupe pas en tablette. */}
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-1.5 pb-2.5 pt-1">
+              <p className="flex min-w-0 basis-full items-center gap-2 text-[13px] font-semibold text-[var(--color-encre)] xl:basis-auto">
+                <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${c.point}`} />
                 {c.titre}
-                <span className="chiffres rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-[12px] text-[var(--color-encre-2)]">{c.nombre}</span>
               </p>
-              <span data-total-colonne className="chiffres text-[12px] font-semibold text-[var(--color-encre)]">{money(c.total)}</span>
+              <span className="flex flex-1 items-center justify-between gap-2 xl:flex-none xl:justify-end">
+                <span className="chiffres rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-[12px] text-[var(--color-encre-2)]">
+                  {c.nombre} écriture{c.nombre > 1 ? 's' : ''}
+                </span>
+                <span data-total-colonne className="chiffres text-[12px] font-semibold text-[var(--color-encre)]">{money(c.total)}</span>
+              </span>
             </div>
             <ul className="relative flex flex-col gap-2" aria-label={`${c.titre} : ${c.nombre} écriture${c.nombre > 1 ? 's' : ''}, ${money(c.total)}`}>
               {c.cartes.length === 0 && (

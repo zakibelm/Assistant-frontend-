@@ -177,7 +177,7 @@ export function OrchestratorPage({
 
         <form
           onSubmit={handleFormSubmit}
-          className="panneau-nuit p-3 transition-[box-shadow] duration-150 focus-within:shadow-[0_0_0_2px_var(--color-accent-menu)] sm:p-5"
+          className="panneau-nuit p-3 transition-[box-shadow] duration-150 focus-within:shadow-[0_0_0_2px_var(--color-sur-indigo)] sm:p-5"
         >
           <label htmlFor="orchestrator-message-input" className="block px-2 pb-1 font-display text-[17px] font-semibold text-white sm:text-[20px]">
             Bonjour, {nomUtilisateur || 'bienvenue'}. Que réglez-vous aujourd’hui ?
@@ -194,12 +194,12 @@ export function OrchestratorPage({
             }}
             onKeyDown={handleKeyDown}
             placeholder="Décrivez un besoin d’achat, une comparaison fournisseur ou une demande de préparation (enregistrement local navigateur uniquement)…"
-            className="w-full resize-none bg-transparent px-2 py-1 text-[15px] text-white placeholder:text-[#c9c8d8] focus:outline-none"
+            className="w-full resize-none bg-transparent px-2 py-1 text-[15px] text-white placeholder:text-[var(--color-sur-sombre-2)] focus:outline-none"
           />
 
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-2">
-            <div className="flex items-center gap-2 text-xs text-[#d6d5e3]">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[#7ee0c8]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-[var(--color-sur-sombre-2)]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--color-positif-sur-sombre)]" aria-hidden="true" />
               <span>Sauvegarde navigateur uniquement · Aucun serveur IA connecté</span>
             </div>
 
@@ -277,7 +277,7 @@ export function OrchestratorPage({
                   type="button"
                   onClick={() => onRemoveAgent(agent.id)}
                   aria-label={`Retirer ${agent.name} du contexte`}
-                  className="pressable anneau cible inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-[var(--color-filet)] bg-white py-1 pl-3 pr-2 text-[13px] font-semibold text-[var(--color-accent-fort)] hover:bg-[#f4f1ff] whitespace-nowrap"
+                  className="pressable anneau cible inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-[var(--color-filet)] bg-white py-1 pl-3 pr-2 text-[13px] font-semibold text-[var(--color-accent-fort)] hover:bg-[var(--color-lavande-pale)] whitespace-nowrap"
                 >
                   <span>{agent.name}</span>
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
