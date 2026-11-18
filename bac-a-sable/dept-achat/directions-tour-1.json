@@ -1,0 +1,560 @@
+{
+  "tour": 1,
+  "recommandation": "Direction 1, « V35 tenue ». Elle garde ce que le propriétaire a déjà accepté (lavande, menu nuit-violet, panneau sombre, Motion et GSAP) et corrige ce qui fait défaut : chiffres faux pendant le comptage, étiquette « Démonstration » perdue, verre et lueur en boucle, volets qui animent la largeur, mobile négligé. Le mouvement passe des effets d'entrée à une jauge budget → engagé → réalisé qui explique le cockpit. La direction 2 est une vraie alternative si vous voulez quitter le violet : plus sobre et plus documentaire, mais elle s'écarte de la charte acceptée.",
+  "specimen": {
+    "titre": "Tableau de bord achats",
+    "texte": "Budget 582 500,00 $ · engagé 65 400,00 $ · réalisé 174 400,00 $ — Démonstration, jeu de test isolé.",
+    "bouton": "Nouvelle écriture"
+  },
+  "directions": [
+    {
+      "id": "1",
+      "titre": "V35 tenue",
+      "recommandee": true,
+      "concept": "La charte V35 resserrée : un cockpit lavande et nuit, opaque et calme, où un seul objet bouge avec sens (la jauge du budget) et où chaque chiffre dit d'où il vient.",
+      "palette": {
+        "fond": "#f4f3fd",
+        "surface": "#ffffff",
+        "texte": "#17152e",
+        "texteSecondaire": "#55536b",
+        "accent": "#5b3fe8",
+        "surAccent": "#ffffff",
+        "panneau": "#111437",
+        "surPanneau": "#eeebff",
+        "accentSurPanneau": "#b9b0ff"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Plus Jakarta Sans",
+          "google": "Plus+Jakarta+Sans:wght@600;700",
+          "graisse": 700
+        },
+        "texte": {
+          "famille": "DM Sans",
+          "google": "DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600",
+          "graisse": 400
+        },
+        "echelle": "13 / 14 / 16 / 20 / 28 / 40 px, chiffres en DM Sans tabulaires (fin du JetBrains Mono pour les montants), titres en Plus Jakarta 600-700 sans mot en italique"
+      },
+      "ton": "Net, ordonné, rassurant. Le produit montre l'état réel des achats sans en rajouter : la couleur sert à signaler (sélection, priorité, alerte), pas à décorer.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Tableau de bord",
+            "blocs": {
+              "menu": "Menu nuit-violet, 10 entrées (rétractable)",
+              "titre": "Titre · période 3/6/12 mois · pastille Démo",
+              "jauge": "Signature : jauge budget → engagé → réalisé",
+              "kpi": "4 chiffres finaux, chacun marqué Démo",
+              "surveillance": "Panneau sombre Surveillance (Non connecté)",
+              "graphique": "Dépenses mensuelles",
+              "alertes": "Engagements à valider"
+            },
+            "accent": "jauge",
+            "bureau": {
+              "colonnes": "0.8fr 2.4fr 1.3fr",
+              "zones": [
+                "menu titre titre",
+                "menu jauge surveillance",
+                "menu kpi surveillance",
+                "menu graphique alertes"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "titre",
+                "jauge",
+                "kpi",
+                "surveillance",
+                "alertes"
+              ]
+            }
+          },
+          {
+            "nom": "Assistant IA",
+            "blocs": {
+              "menu": "Menu (rétractable)",
+              "contexte": "Agents en contexte (une seule ligne d'étiquettes)",
+              "fil": "Conversation : titre permanent, réponses annoncées",
+              "saisie": "Saisie et Envoyer (focus visible)",
+              "agents": "Volet des 9 agents (rétractable)"
+            },
+            "accent": "saisie",
+            "bureau": {
+              "colonnes": "0.8fr 2.6fr 1.2fr",
+              "zones": [
+                "menu contexte agents",
+                "menu fil agents",
+                "menu fil agents",
+                "menu saisie agents"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "contexte",
+                "fil",
+                "fil",
+                "saisie"
+              ]
+            }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "Une jauge horizontale de l'enveloppe budgétaire : le réalisé se remplit, l'engagé s'empile derrière, le reste disponible se lit en creux. Au changement 3/6/12 mois, les segments glissent vers leurs nouvelles proportions (GSAP, scaleX) au lieu de recompter les montants.",
+        "declencheur": "Arrivée sur le tableau de bord (une fois), puis toucher ou cliquer sur 3, 6 ou 12 mois.",
+        "role": "Montrer la relation budget / engagé / réalisé que quatre cartes séparées n'expliquent pas, et remplacer les compteurs qui affichent 0,00 $ puis 68 montants faux.",
+        "etatFinal": "Jauge immobile, montants exacts écrits dès le départ dans les segments ; sous prefers-reduced-motion, la jauge est affichée directement à sa valeur."
+      },
+      "references": [
+        {
+          "source": "docs/design/charte-originale-v35.md (DESIGN.md du brief)",
+          "principe": "Fond lavande, menu nuit-violet flottant, panneau sombre pour les approvisionnements, priorités toujours accompagnées d'un libellé",
+          "ou": "Menu gauche, panneau Surveillance, pastilles de priorité des alertes",
+          "apport": "Continuité avec la maquette acceptée par le propriétaire"
+        },
+        {
+          "source": "docs/design/inspiration-dashboard-financier.png (sélectif)",
+          "principe": "Comparatif budget / engagé / réalisé et filtres temporels compacts",
+          "ou": "Jauge signature et sélecteur 3/6/12 mois",
+          "apport": "Le chiffre clé du métier devient lisible en un regard"
+        },
+        {
+          "source": "skill unslop",
+          "principe": "Un seul élément vif par écran, le reste en neutres teintés ; ni lueur ni verre",
+          "ou": "Jauge = seul objet coloré au-dessus de la ligne de flottaison ; cartes opaques",
+          "apport": "Le regard va au budget, pas au décor"
+        },
+        {
+          "source": "skill motion-site",
+          "principe": "N'animer que transform et opacity, contenu visible au repos, gsap.matchMedia pour le mouvement réduit",
+          "ou": "Jauge (scaleX), volets (translateX), entrées de section",
+          "apport": "Fluide sans recalcul de mise en page, honnête sans JavaScript"
+        }
+      ],
+      "themeCouleur": {
+        "source": "references/dept-achat/theme-couleur-demande.png (réponse de validation : « Applique thème de couleur »)",
+        "regle": "Teintes relevées sur l’image puis assombries pour tenir AA ; couleurs seulement (ni chiffres, ni vocabulaire financier, ni verre dépoli). Le menu est le seul dégradé de fond ; le bouton d’action principal est en dégradé violet → vert sarcelle foncé.",
+        "releve": {
+          "menu": "#0d1845 → #141f60 (relevé) → #111437 → #3b2479",
+          "fond": "#dddffb (relevé) → #f4f3fd",
+          "violet": "#6048fc (relevé) → #5b3fe8",
+          "vert": "#03d8a7 / #0ad0af (relevé) → #0d9488 (graphique), #047a64 (texte)",
+          "cyan": "→ #0891b2 (graphique), #0e7490 (texte)",
+          "rose": "#b5233b (relevé) → #be1e45 (texte), #e0345a (graphique)",
+          "ambre": "#fef6be / #8d562a (relevé) → #fff7db / #7a4510",
+          "sarcelle": "#028a8c → #03c084 (relevé, dégradé) → aplat #0d5c63",
+          "action": "#6048fc → #03d8a7 (relevé) → #5b3fe8 → #087466"
+        },
+        "contrastes": [
+          {
+            "lib": "Menu, fin du dégradé (début = panneau #111437)",
+            "fond": "#3b2479",
+            "texte": "#eeebff",
+            "usage": "texte du menu sur violet",
+            "valeur": 10.48,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Menu, accent sur la fin du dégradé",
+            "fond": "#3b2479",
+            "texte": "#b9b0ff",
+            "usage": "accent sur violet",
+            "valeur": 6.25,
+            "min": 3,
+            "ok": true
+          },
+          {
+            "lib": "Positif (texte) sur surface",
+            "fond": "#ffffff",
+            "texte": "#047a64",
+            "usage": "vert sarcelle foncé, montants positifs, disponible",
+            "valeur": 5.29,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Positif (texte) sur fond lavande",
+            "fond": "#f4f3fd",
+            "texte": "#047a64",
+            "usage": "",
+            "valeur": 4.8,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Série principale (graphique) sur surface",
+            "fond": "#ffffff",
+            "texte": "#0d9488",
+            "usage": "barres des dotations",
+            "valeur": 3.74,
+            "min": 3,
+            "ok": true
+          },
+          {
+            "lib": "Secondaire cyan (graphique) sur surface",
+            "fond": "#ffffff",
+            "texte": "#0891b2",
+            "usage": "engagé, solde",
+            "valeur": 3.68,
+            "min": 3,
+            "ok": true
+          },
+          {
+            "lib": "Secondaire cyan (texte) sur surface",
+            "fond": "#ffffff",
+            "texte": "#0e7490",
+            "usage": "",
+            "valeur": 5.36,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Négatif (texte) sur surface",
+            "fond": "#ffffff",
+            "texte": "#be1e45",
+            "usage": "rose-rouge, montants négatifs, erreurs",
+            "valeur": 6.07,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Négatif (graphique) sur surface",
+            "fond": "#ffffff",
+            "texte": "#e0345a",
+            "usage": "",
+            "valeur": 4.37,
+            "min": 3,
+            "ok": true
+          },
+          {
+            "lib": "En traitement (texte) sur ambre doux",
+            "fond": "#fff7db",
+            "texte": "#7a4510",
+            "usage": "pastilles « En attente »",
+            "valeur": 7.29,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "En traitement (point) sur surface",
+            "fond": "#ffffff",
+            "texte": "#d97706",
+            "usage": "",
+            "valeur": 3.19,
+            "min": 3,
+            "ok": true
+          },
+          {
+            "lib": "Encart sarcelle foncé : texte",
+            "fond": "#0d5c63",
+            "texte": "#ffffff",
+            "usage": "encart mis en avant",
+            "valeur": 7.7,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Encart sarcelle foncé : accent",
+            "fond": "#0d5c63",
+            "texte": "#b9f5e6",
+            "usage": "",
+            "valeur": 6.33,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Bouton d’action, début du dégradé",
+            "fond": "#5b3fe8",
+            "texte": "#ffffff",
+            "usage": "dégradé violet → vert",
+            "valeur": 6.32,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Bouton d’action, fin du dégradé",
+            "fond": "#087466",
+            "texte": "#ffffff",
+            "usage": "",
+            "valeur": 5.68,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Bouton d’action, milieu du dégradé",
+            "fond": "#325aa7",
+            "texte": "#ffffff",
+            "usage": "",
+            "valeur": 6.65,
+            "min": 4.5,
+            "ok": true
+          },
+          {
+            "lib": "Violet (texte) sur lavande",
+            "fond": "#ece8ff",
+            "texte": "#4c33c9",
+            "usage": "étiquettes, pastille Démo",
+            "valeur": 6.69,
+            "min": 4.5,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "titre": "Le registre",
+      "recommandee": false,
+      "concept": "Le cockpit traité comme un registre d'achats : papier ivoire, encre graphite, un bleu d'encre pour l'action, des titres en serif. Chaque chiffre se rapproche des écritures qui le composent.",
+      "palette": {
+        "fond": "#f5f3ee",
+        "surface": "#ffffff",
+        "texte": "#1c1e22",
+        "texteSecondaire": "#565a61",
+        "accent": "#2747b0",
+        "surAccent": "#ffffff",
+        "panneau": "#1f2328",
+        "surPanneau": "#f1efea",
+        "accentSurPanneau": "#9db4ff"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Newsreader",
+          "google": "Newsreader:opsz,wght@6..72,500;6..72,600",
+          "graisse": 600
+        },
+        "texte": {
+          "famille": "IBM Plex Sans",
+          "google": "IBM+Plex+Sans:wght@400;500;600",
+          "graisse": 400
+        },
+        "echelle": "13 / 14 / 16 / 20 / 28 / 44 px, titres et grands chiffres en Newsreader, tableaux et libellés en IBM Plex Sans tabulaire"
+      },
+      "ton": "Sobre, précis, traçable. On lit les achats comme un bon relevé : on voit le total, et d'un geste on voit les lignes qui le justifient.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Tableau de bord",
+            "blocs": {
+              "menu": "Menu graphite, 10 entrées (rétractable)",
+              "releve": "Relevé : budget | engagé | réalisé | économies confirmées (Démo)",
+              "graphique": "Dépenses mensuelles",
+              "journal": "Signature : journal rapproché du chiffre choisi",
+              "surveillance": "Bande graphite Surveillance (Non connecté)"
+            },
+            "accent": "journal",
+            "bureau": {
+              "colonnes": "0.8fr 2fr 2fr",
+              "zones": [
+                "menu releve releve",
+                "menu graphique journal",
+                "menu graphique journal",
+                "menu surveillance surveillance"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "releve",
+                "journal",
+                "graphique",
+                "surveillance"
+              ]
+            }
+          },
+          {
+            "nom": "Assistant IA",
+            "blocs": {
+              "menu": "Menu graphite (rétractable)",
+              "dossier": "Dossier : titre, conversations, Nouvelle",
+              "fil": "Conversation, réponses datées comme des écritures",
+              "saisie": "Saisie et Envoyer",
+              "agents": "Table de routage des 9 agents (lignes)"
+            },
+            "accent": "agents",
+            "bureau": {
+              "colonnes": "0.8fr 2.6fr 1.3fr",
+              "zones": [
+                "menu dossier agents",
+                "menu fil agents",
+                "menu fil agents",
+                "menu saisie agents"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "dossier",
+                "fil",
+                "fil",
+                "saisie"
+              ]
+            }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "Le rapprochement : toucher un chiffre du relevé (par exemple « Engagé non réalisé ») fait remonter et surligner dans le journal les écritures qui le composent (GSAP Flip), avec la somme affichée à côté du chiffre. Aucune donnée n'est filtrée ni recalculée : c'est une mise en évidence.",
+        "declencheur": "Toucher ou cliquer sur un chiffre du relevé ; Escape ou « Tout afficher » pour revenir.",
+        "role": "Prouver d'où vient chaque montant, à partir du journal existant, sans nouvelle donnée.",
+        "etatFinal": "Lignes concernées en tête et surlignées, chiffre relié par un filet ; sous prefers-reduced-motion, mise en évidence immédiate sans déplacement."
+      },
+      "references": [
+        {
+          "source": "docs/design/charte-originale-v35.md (DESIGN.md du brief)",
+          "principe": "Panneau critique sombre pour la surveillance, priorités libellées, aucune donnée artificielle",
+          "ou": "Bande graphite Surveillance, pastilles de priorité, marqueur Démo sur le relevé",
+          "apport": "Les obligations de la charte sont gardées, pas son violet"
+        },
+        {
+          "source": "Relevés et registres comptables imprimés (principe)",
+          "principe": "Total en tête, lignes justificatives dessous, chiffres alignés à droite en colonnes tabulaires",
+          "ou": "Relevé en haut, journal à droite du graphique",
+          "apport": "La preuve du chiffre est à un geste"
+        },
+        {
+          "source": "skill unslop",
+          "principe": "Un monde propre au produit (papier, encre) qui fixe la teinte des neutres et l'accent",
+          "ou": "Fond ivoire, encre graphite, bleu d'encre unique",
+          "apport": "Ne ressemble à aucun tableau de bord générique violet"
+        },
+        {
+          "source": "skill motion-site",
+          "principe": "Flip pour réordonner sans recalcul visible, transform et opacity seulement",
+          "ou": "Rapprochement des lignes du journal",
+          "apport": "Le mouvement guide le regard vers la ligne qui compte"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Vocabulaire du cockpit : les libellés d'interface « Revenus », « Entrées / Sorties » et « Équilibre cumulé » viennent du tableau financier, que la charte demande de ne pas copier. On les remplace par « Dotations », « Dépenses » et « Solde disponible » ? (Les libellés d'état et les textes produits par l'API, dont « marge nette », ne changent pas.)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Oui, uniquement les libellés écrits dans l'interface"
+        },
+        {
+          "id": "B",
+          "texte": "Non, garder les libellés actuels"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La charte § 5 l'exige, et un acheteur ne gère pas des « revenus ». Les tests qui lisent ces libellés seront mis à jour dans le même commit."
+    },
+    {
+      "question": "Marquage des données de démonstration",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Une pastille « Démo » sur chaque bloc chiffré issu du jeu de test (relevé ou KPI, graphique, journal), en plus de l'étiquette du titre"
+        },
+        {
+          "id": "B",
+          "texte": "Une seule bannière collante en haut de page"
+        },
+        {
+          "id": "C",
+          "texte": "Garder l'étiquette unique actuelle"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief interdit de présenter des montants de maquette comme réels. En mobile, l'étiquette actuelle sort de l'écran dès le premier défilement, alors que la pastille suit chaque chiffre."
+    },
+    {
+      "question": "Compteurs animés des KPI (aujourd'hui de 0 à la valeur en 1,5 s)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Valeur exacte dès l'affichage ; le mouvement passe dans la signature (jauge ou rapprochement)"
+        },
+        {
+          "id": "B",
+          "texte": "Garder un comptage court (0,4 s) qui part de 90 % de la valeur, jamais de 0"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Mesuré : « 0,00 $ » puis 68 montants faux avant le bon. Un montant faux, même passager, va contre le brief ; la jauge garde le mouvement voulu par le propriétaire."
+    },
+    {
+      "question": "Lueur en boucle derrière le panneau sombre (14 s, infinie)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "La retirer ; panneau en aplat avec une entrée unique de ses quatre cases"
+        },
+        {
+          "id": "B",
+          "texte": "La garder, ralentie et plus discrète"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief exclut toute animation en boucle sur le contenu, et c'est la seule boucle de l'interface."
+    },
+    {
+      "question": "Ouverture et fermeture des volets (aujourd'hui animation de la largeur)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "La mise en page change en une fois ; le volet glisse (translateX + fondu, 240 ms) et le contenu central se recale en transform (Flip)"
+        },
+        {
+          "id": "B",
+          "texte": "Garder l'animation de largeur"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Mesuré : 9 largeurs successives du contenu central à chaque fermeture, avec graphiques recalculés. Le comportement (inert, Escape, retour du focus) ne change pas."
+    },
+    {
+      "question": "Deux défauts relèvent de la logique, pas du design : « Effacer l'historique local » sans confirmation, et la section courante absente de l'URL (recharger ramène à l'Assistant). On les traite dans cette refonte ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Non : refonte strictement visuelle, les deux points sont notés pour un lot suivant"
+        },
+        {
+          "id": "B",
+          "texte": "Oui pour la confirmation de l'effacement seulement (écart de logique approuvé et testé)"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief interdit de toucher à la logique des pages, et le test de logique en est la garantie. Mieux vaut un lot dédié, avec ses tests."
+    },
+    {
+      "question": "Le bogue des deux volets qui s'ouvrent ensemble quand on passe sous 1024 px (tablette qu'on tourne) se corrige dans App.tsx, à la frontière entre état et présentation. On le corrige ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Oui : en passant sous 1024 px, les volets se ferment (ils restent ouverts en bureau)"
+        },
+        {
+          "id": "B",
+          "texte": "Non, le noter seulement"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Deux dialogues modaux superposés bloquent l'écran d'une tablette tournée. Le scénario de logique ne change pas : le chargement en mobile et en bureau reste identique, et un test dédié sera ajouté."
+    },
+    {
+      "question": "Intégration finale dans le dépôt produit (SUIVI.md : « tout sur main, aucune branche » ; les directives de lot demandaient une branche et une PR, point déclaré obsolète)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Sur main, comme le veut la règle du projet, un commit par passe, après npm ci, lint, test (50 tests) et build verts sur un clone propre, et SUIVI.md mis à jour"
+        },
+        {
+          "id": "B",
+          "texte": "Sur une branche avec une PR, fusionnée par le propriétaire"
+        },
+        {
+          "id": "C",
+          "texte": "Livraison dans l'atelier seulement ; l'intégration se fait plus tard"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "C'est la règle explicite et récente du propriétaire (2026-11-17). Les contrôles avant la poussée et le découpage en commits par passe gardent l'historique lisible et réversible."
+    }
+  ]
+}

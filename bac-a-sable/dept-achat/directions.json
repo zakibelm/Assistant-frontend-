@@ -1,6 +1,6 @@
 {
-  "tour": 1,
-  "recommandation": "Direction 1, « V35 tenue ». Elle garde ce que le propriétaire a déjà accepté (lavande, menu nuit-violet, panneau sombre, Motion et GSAP) et corrige ce qui fait défaut : chiffres faux pendant le comptage, étiquette « Démonstration » perdue, verre et lueur en boucle, volets qui animent la largeur, mobile négligé. Le mouvement passe des effets d'entrée à une jauge budget → engagé → réalisé qui explique le cockpit. La direction 2 est une vraie alternative si vous voulez quitter le violet : plus sobre et plus documentaire, mais elle s'écarte de la charte acceptée.",
+  "tour": 2,
+  "recommandation": "Direction 3, « Studio ». C'est celle que le propriétaire demande avec les 7 images jointes (V18 et V26) : fond blanc et gris très clair, rail d'icônes flottant, cartes blanches très douces, gros chiffres fins, mini-courbes, Kanban et calendrier. Elle garde ce que les tours précédents ont acquis (indigo #5b3fe8 de l'action, sémantique vert / rose-rouge / ambre, pastilles « Démo », « Non connecté » et « Module à développer », montants exacts, transform et opacity seulement) et ne reprend des références que le style, jamais leurs textes, noms, visuels ni chiffres. Les directions 1 et 2 restent présentées pour mémoire : la 1 est celle de la livraison actuelle.",
   "specimen": {
     "titre": "Tableau de bord achats",
     "texte": "Budget 582 500,00 $ · engagé 65 400,00 $ · réalisé 174 400,00 $ — Démonstration, jeu de test isolé.",
@@ -10,7 +10,6 @@
     {
       "id": "1",
       "titre": "V35 tenue",
-      "recommandee": true,
       "concept": "La charte V35 resserrée : un cockpit lavande et nuit, opaque et calme, où un seul objet bouge avec sens (la jauge du budget) et où chaque chiffre dit d'où il vient.",
       "palette": {
         "fond": "#f4f3fd",
@@ -306,7 +305,6 @@
     {
       "id": "2",
       "titre": "Le registre",
-      "recommandee": false,
       "concept": "Le cockpit traité comme un registre d'achats : papier ivoire, encre graphite, un bleu d'encre pour l'action, des titres en serif. Chaque chiffre se rapproche des écritures qui le composent.",
       "palette": {
         "fond": "#f5f3ee",
@@ -423,6 +421,266 @@
           "principe": "Flip pour réordonner sans recalcul visible, transform et opacity seulement",
           "ou": "Rapprochement des lignes du journal",
           "apport": "Le mouvement guide le regard vers la ligne qui compte"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "titre": "Studio",
+      "recommandee": true,
+      "concept": "Un studio clair et premium : un rail d'icônes flottant, un accueil qui salue et dit en une phrase ce qui reste à engager, puis des cartes blanches très douces où chaque chiffre fin vient du journal ; tout répond au doigt par un léger soulèvement.",
+      "palette": {
+        "fond": "#f5f5f9",
+        "surface": "#ffffff",
+        "texte": "#14132b",
+        "texteSecondaire": "#5c5b73",
+        "accent": "#5b3fe8",
+        "surAccent": "#ffffff",
+        "panneau": "#111118",
+        "surPanneau": "#ececf3",
+        "accentSurPanneau": "#cfc4ff"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Manrope",
+          "google": "Manrope:wght@300;400;600;700",
+          "graisse": 700
+        },
+        "texte": {
+          "famille": "Inter",
+          "google": "Inter:wght@400;500;600",
+          "graisse": 400
+        },
+        "echelle": "12 / 13 / 15 / 18 / 24 / 32 / 44 px ; gros chiffres en Manrope 300 (fins) en chiffres tabulaires, titres Manrope 600-700, texte Inter 400-600"
+      },
+      "ton": "Clair, doux, précis. Un outil premium qui accueille par le prénom et répond au toucher, mais ne décore rien : la lavande accueille, l'indigo agit, le noir confirme, et chaque montant reste exact et marqué « Démo ».",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Tableau de bord",
+            "blocs": {
+              "rail": "Rail d'icônes flottant (sombre ou indigo), info-bulles",
+              "barre": "Barre : fil d'Ariane, (onglets, ⌘K), compte",
+              "accueil": "Bandeau lavande « Bonjour … » + disponible en une phrase",
+              "calendrier": "Mini-calendrier semaine des écritures",
+              "kpi": "4 cartes : gros chiffre fin, mini-courbe, variation",
+              "preuve": "Signature : barres pastel ou pipeline Kanban",
+              "alertes": "Alertes en liste à vignettes",
+              "surveillance": "Surveillance (Non connecté)"
+            },
+            "accent": "preuve",
+            "bureau": {
+              "colonnes": "0.35fr 2.2fr 1fr",
+              "zones": [
+                "rail barre barre",
+                "rail accueil calendrier",
+                "rail kpi calendrier",
+                "rail preuve alertes",
+                "rail preuve surveillance"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "barre",
+                "accueil",
+                "kpi",
+                "preuve",
+                "calendrier",
+                "alertes"
+              ]
+            }
+          },
+          {
+            "nom": "Assistant IA",
+            "blocs": {
+              "rail": "Rail d'icônes",
+              "accueil": "Accueil : « Bonjour … », agents en contexte",
+              "fil": "Conversation (réponses annoncées)",
+              "saisie": "Saisie et Envoyer",
+              "agents": "Volet des 9 agents"
+            },
+            "accent": "saisie",
+            "bureau": {
+              "colonnes": "0.35fr 2.4fr 1fr",
+              "zones": [
+                "rail accueil agents",
+                "rail fil agents",
+                "rail fil agents",
+                "rail saisie agents"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "accueil",
+                "fil",
+                "fil",
+                "saisie"
+              ]
+            }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "Un geste, une réponse douce et exacte. Esprit V18 : toucher un mois dans les barres pastel ; la pastille noire glisse au-dessus du mois, la barre se remplit d'indigo et les écritures du mois remontent en tête de la liste à vignettes (Flip). Esprit V26 : changer la période ; le pipeline Kanban des engagements se recompose, les cartes glissent vers leur colonne et les mini-courbes se redessinent.",
+        "declencheur": "Toucher un mois des barres (V18) ou « 3 / 6 / 12 mois » (V26).",
+        "role": "Montrer d'où vient un montant : quel mois, quelles écritures, à quelle étape de validation, au lieu d'empiler des cartes muettes.",
+        "etatFinal": "Barre et pastille immobiles sur le mois choisi, ses écritures en tête ; ou pipeline recomposé, totaux de colonnes exacts. Sous prefers-reduced-motion : état final direct, même information."
+      },
+      "references": [
+        {
+          "source": "references/dept-achat/inspiration-v18-v26/ref-2.jpg et ref-4.jpg (Dashboard V18)",
+          "principe": "Rail vertical étroit, noir et arrondi, flottant, pastille lavande pour l'entrée active, info-bulle sombre au survol",
+          "ou": "Menu principal en bureau (les 10 entrées), avec libellés en info-bulle et dans le menu mobile",
+          "apport": "Libère la largeur pour les cartes et donne l'allure premium demandée, sans perdre les libellés"
+        },
+        {
+          "source": "references/dept-achat/inspiration-v18-v26/ref-3.jpg et ref-4.jpg (V18)",
+          "principe": "Grand bandeau lavande d'accueil avec visuel organique, cartes blanches très douces, gros chiffres fins, mini-calendrier semaine, barres pastel avec pastille noire de valeur",
+          "ou": "Accueil « Bonjour … » du tableau de bord, quatre chiffres, calendrier des écritures, barres des dépenses mensuelles",
+          "apport": "Accueil chaleureux et lecture d'un coup d'œil, sur les vraies données du journal"
+        },
+        {
+          "source": "references/dept-achat/inspiration-v18-v26/ref-5.jpg et ref-6.jpg (Dashboard V26)",
+          "principe": "Rail indigo, barre supérieure à onglets avec recherche ⌘K et action sombre, titre d'accueil en question, cartes d'action illustrées, KPI avec mini-courbe et pastille de variation",
+          "ou": "Barre supérieure, accueil « Bonjour, que réglez-vous aujourd'hui ? », cartes « Nouvelle demande d'achat », « Comparer des devis », « Suivre les commandes », quatre KPI",
+          "apport": "Un premier geste évident vers les modules et des tendances lisibles sans ouvrir de graphique"
+        },
+        {
+          "source": "references/dept-achat/inspiration-v18-v26/ref-5.jpg et ref-7.jpg (V26)",
+          "principe": "Pipeline Kanban en colonnes avec totaux, tableau de contacts avec avatars en initiales et barres de score, calendrier avec créneaux",
+          "ou": "Pipeline des engagements par statut (En attente, Approuvée, Comptabilisée), tableau des fournisseurs (initiales et part des dépenses), agenda des écritures",
+          "apport": "L'étape de validation de chaque engagement devient visible ; aucun nom ni chiffre inventé : tout vient du journal"
+        },
+        {
+          "source": "references/dept-achat/inspiration-v18-v26/ref-1.jpg et code visible sur ref-2 à ref-7 (framer-motion)",
+          "principe": "Mouvements très doux : soulèvement au survol (y -5), entrées discrètes",
+          "ou": "Cartes et vignettes (soulèvement de 4 px par translate, 200 ms), entrées au défilement (GSAP ScrollTrigger)",
+          "apport": "Dynamique et premium sans effet gadget ; transform et opacity seulement"
+        },
+        {
+          "source": "skill motion-site et charte des tours 1 (options 1A à 7A)",
+          "principe": "Contenu visible au repos, montants exacts sans comptage, pas de boucle, volets en transform sous 1024 px",
+          "ou": "Partout",
+          "apport": "Les acquis du cockpit livré restent vrais dans le nouveau style"
+        }
+      ],
+      "contrastes": [
+        {
+          "lib": "Bandeau lavande : texte",
+          "fond": "#e9e4ff",
+          "texte": "#14132b",
+          "usage": "« Bonjour … », phrase du disponible",
+          "valeur": 14.69,
+          "min": 4.5,
+          "ok": true
+        },
+        {
+          "lib": "Bandeau lavande : texte secondaire",
+          "fond": "#e9e4ff",
+          "texte": "#5c5b73",
+          "usage": "",
+          "valeur": 5.32,
+          "min": 4.5,
+          "ok": true
+        },
+        {
+          "lib": "Bandeau lavande : indigo",
+          "fond": "#e9e4ff",
+          "texte": "#4a2fd1",
+          "usage": "pastille Démo, liens",
+          "valeur": 6.49,
+          "min": 4.5,
+          "ok": true
+        },
+        {
+          "lib": "Pastille active du rail noir",
+          "fond": "#d9d0ff",
+          "texte": "#2a1a7a",
+          "usage": "icône de l'entrée active (V18)",
+          "valeur": 9.44,
+          "min": 3,
+          "ok": true
+        },
+        {
+          "lib": "Rail indigo : icônes",
+          "fond": "#4b33d9",
+          "texte": "#ffffff",
+          "usage": "icônes et info-bulles (V26)",
+          "valeur": 7.57,
+          "min": 3,
+          "ok": true
+        },
+        {
+          "lib": "Rail indigo : entrée active",
+          "fond": "#ffffff",
+          "texte": "#4b33d9",
+          "usage": "pastille blanche, icône indigo",
+          "valeur": 7.57,
+          "min": 3,
+          "ok": true
+        },
+        {
+          "lib": "Action noire",
+          "fond": "#14132b",
+          "texte": "#ffffff",
+          "usage": "pastilles d'action (V18), action principale (V26)",
+          "valeur": 18.14,
+          "min": 4.5,
+          "ok": true
+        },
+        {
+          "lib": "Info-bulle",
+          "fond": "#14132b",
+          "texte": "#ffffff",
+          "usage": "",
+          "valeur": 18.14,
+          "min": 4.5,
+          "ok": true
+        },
+        {
+          "lib": "Positif (texte) sur surface",
+          "fond": "#ffffff",
+          "texte": "#047a64",
+          "usage": "variation positive, disponible",
+          "valeur": 5.29,
+          "min": 4.5,
+          "ok": true
+        },
+        {
+          "lib": "Négatif (texte) sur surface",
+          "fond": "#ffffff",
+          "texte": "#be1e45",
+          "usage": "variation négative",
+          "valeur": 6.07,
+          "min": 4.5,
+          "ok": true
+        },
+        {
+          "lib": "En traitement sur ambre doux",
+          "fond": "#fff7db",
+          "texte": "#7a4510",
+          "usage": "pastilles « En attente »",
+          "valeur": 7.29,
+          "min": 4.5,
+          "ok": true
+        },
+        {
+          "lib": "Barre pastel (graphique) sur surface",
+          "fond": "#ffffff",
+          "texte": "#a594f9",
+          "usage": "barres non choisies : décoratives, montant écrit en texte",
+          "valeur": 2.56,
+          "min": 1,
+          "ok": true
+        },
+        {
+          "lib": "Barre choisie (graphique) sur surface",
+          "fond": "#ffffff",
+          "texte": "#5b3fe8",
+          "usage": "",
+          "valeur": 6.32,
+          "min": 3,
+          "ok": true
         }
       ]
     }
@@ -556,5 +814,6 @@
       "recommandation": "A",
       "pourquoi": "C'est la règle explicite et récente du propriétaire (2026-11-17). Les contrôles avant la poussée et le découpage en commits par passe gardent l'historique lisible et réversible."
     }
-  ]
+  ],
+  "historique": "Tour 1 : bac-a-sable/dept-achat/directions-tour-1.json (direction 1 « V35 tenue » validée avec le thème de couleur, variante A « Le cockpit » livrée sur main). Tour 2 : demande du propriétaire du 18 novembre, avec 7 images de références (Dashboard V18 et V26)."
 }

@@ -1,10 +1,10 @@
 {
   "nom": "dept-achat",
-  "tour": 1,
-  "date": "2026-11-18T01:18:30.310Z",
-  "commit": "c49d80c",
-  "texte": "Applique thème de couleur [image : tableau de bord financier]",
-  "choix": "1",
+  "tour": 2,
+  "date": "2026-11-18T10:57:03.991Z",
+  "commit": "00a4755",
+  "texte": "Peux tu t ajuster pour me donner un rendu pareille dans le style avec les éléments de notre solution dynamique et premium [7 images Dashboard V18/V26]",
+  "choix": "3",
   "recommandee": true,
   "options": [
     "1A",
@@ -16,67 +16,70 @@
     "7A",
     "8A"
   ],
-  "ajustements": "Direction 1 avec le thème de couleur de l'image jointe (references/dept-achat/theme-couleur-demande.png) : menu nuit-indigo vers violet, fond lavande, violet pour l'action et les dépenses, vert émeraude et sarcelle pour le positif, cyan secondaire, rose-rouge pour le négatif, ambre pour en traitement. Couleurs seulement : pas les chiffres ni le vocabulaire financier de l'image ; tons ajustés pour tenir AA.",
-  "empreinteDirections": "7beaee3c6bfeb4a37053f5edde92d6357991be9985038959b12435722a34a7f9",
+  "ajustements": "Style des références V18/V26 jointes (references/dept-achat/inspiration-v18-v26/) : rail d'icônes flottant, bandeau d'accueil, cartes blanches douces, KPI avec mini-courbes, Kanban, calendrier ; avec les éléments et données de Dept achat, dynamique et premium.",
+  "empreinteDirections": "c6bcada7866c31167458bd08252e1864b637309eb84bc88848f6f5ab658fd57f",
   "direction": {
-    "id": "1",
-    "titre": "V35 tenue",
+    "id": "3",
+    "titre": "Studio",
     "recommandee": true,
-    "concept": "La charte V35 resserrée : un cockpit lavande et nuit, opaque et calme, où un seul objet bouge avec sens (la jauge du budget) et où chaque chiffre dit d'où il vient.",
+    "concept": "Un studio clair et premium : un rail d'icônes flottant, un accueil qui salue et dit en une phrase ce qui reste à engager, puis des cartes blanches très douces où chaque chiffre fin vient du journal ; tout répond au doigt par un léger soulèvement.",
     "palette": {
-      "fond": "#f4f3fd",
+      "fond": "#f5f5f9",
       "surface": "#ffffff",
-      "texte": "#17152e",
-      "texteSecondaire": "#55536b",
+      "texte": "#14132b",
+      "texteSecondaire": "#5c5b73",
       "accent": "#5b3fe8",
       "surAccent": "#ffffff",
-      "panneau": "#111437",
-      "surPanneau": "#eeebff",
-      "accentSurPanneau": "#b9b0ff"
+      "panneau": "#111118",
+      "surPanneau": "#ececf3",
+      "accentSurPanneau": "#cfc4ff"
     },
     "typo": {
       "titres": {
-        "famille": "Plus Jakarta Sans",
-        "google": "Plus+Jakarta+Sans:wght@600;700",
+        "famille": "Manrope",
+        "google": "Manrope:wght@300;400;600;700",
         "graisse": 700
       },
       "texte": {
-        "famille": "DM Sans",
-        "google": "DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600",
+        "famille": "Inter",
+        "google": "Inter:wght@400;500;600",
         "graisse": 400
       },
-      "echelle": "13 / 14 / 16 / 20 / 28 / 40 px, chiffres en DM Sans tabulaires (fin du JetBrains Mono pour les montants), titres en Plus Jakarta 600-700 sans mot en italique"
+      "echelle": "12 / 13 / 15 / 18 / 24 / 32 / 44 px ; gros chiffres en Manrope 300 (fins) en chiffres tabulaires, titres Manrope 600-700, texte Inter 400-600"
     },
-    "ton": "Net, ordonné, rassurant. Le produit montre l'état réel des achats sans en rajouter : la couleur sert à signaler (sélection, priorité, alerte), pas à décorer.",
+    "ton": "Clair, doux, précis. Un outil premium qui accueille par le prénom et répond au toucher, mais ne décore rien : la lavande accueille, l'indigo agit, le noir confirme, et chaque montant reste exact et marqué « Démo ».",
     "composition": {
       "ecrans": [
         {
           "nom": "Tableau de bord",
           "blocs": {
-            "menu": "Menu nuit-violet, 10 entrées (rétractable)",
-            "titre": "Titre · période 3/6/12 mois · pastille Démo",
-            "jauge": "Signature : jauge budget → engagé → réalisé",
-            "kpi": "4 chiffres finaux, chacun marqué Démo",
-            "surveillance": "Panneau sombre Surveillance (Non connecté)",
-            "graphique": "Dépenses mensuelles",
-            "alertes": "Engagements à valider"
+            "rail": "Rail d'icônes flottant (sombre ou indigo), info-bulles",
+            "barre": "Barre : fil d'Ariane, (onglets, ⌘K), compte",
+            "accueil": "Bandeau lavande « Bonjour … » + disponible en une phrase",
+            "calendrier": "Mini-calendrier semaine des écritures",
+            "kpi": "4 cartes : gros chiffre fin, mini-courbe, variation",
+            "preuve": "Signature : barres pastel ou pipeline Kanban",
+            "alertes": "Alertes en liste à vignettes",
+            "surveillance": "Surveillance (Non connecté)"
           },
-          "accent": "jauge",
+          "accent": "preuve",
           "bureau": {
-            "colonnes": "0.8fr 2.4fr 1.3fr",
+            "colonnes": "0.35fr 2.2fr 1fr",
             "zones": [
-              "menu titre titre",
-              "menu jauge surveillance",
-              "menu kpi surveillance",
-              "menu graphique alertes"
+              "rail barre barre",
+              "rail accueil calendrier",
+              "rail kpi calendrier",
+              "rail preuve alertes",
+              "rail preuve surveillance"
             ]
           },
           "mobile": {
             "zones": [
-              "titre",
-              "jauge",
+              "barre",
+              "accueil",
               "kpi",
-              "surveillance",
+              "preuve",
+              "calendrier",
               "alertes"
             ]
           }
@@ -84,25 +87,25 @@
         {
           "nom": "Assistant IA",
           "blocs": {
-            "menu": "Menu (rétractable)",
-            "contexte": "Agents en contexte (une seule ligne d'étiquettes)",
-            "fil": "Conversation : titre permanent, réponses annoncées",
-            "saisie": "Saisie et Envoyer (focus visible)",
-            "agents": "Volet des 9 agents (rétractable)"
+            "rail": "Rail d'icônes",
+            "accueil": "Accueil : « Bonjour … », agents en contexte",
+            "fil": "Conversation (réponses annoncées)",
+            "saisie": "Saisie et Envoyer",
+            "agents": "Volet des 9 agents"
           },
           "accent": "saisie",
           "bureau": {
-            "colonnes": "0.8fr 2.6fr 1.2fr",
+            "colonnes": "0.35fr 2.4fr 1fr",
             "zones": [
-              "menu contexte agents",
-              "menu fil agents",
-              "menu fil agents",
-              "menu saisie agents"
+              "rail accueil agents",
+              "rail fil agents",
+              "rail fil agents",
+              "rail saisie agents"
             ]
           },
           "mobile": {
             "zones": [
-              "contexte",
+              "accueil",
               "fil",
               "fil",
               "saisie"
@@ -112,206 +115,167 @@
       ]
     },
     "signature": {
-      "idee": "Une jauge horizontale de l'enveloppe budgétaire : le réalisé se remplit, l'engagé s'empile derrière, le reste disponible se lit en creux. Au changement 3/6/12 mois, les segments glissent vers leurs nouvelles proportions (GSAP, scaleX) au lieu de recompter les montants.",
-      "declencheur": "Arrivée sur le tableau de bord (une fois), puis toucher ou cliquer sur 3, 6 ou 12 mois.",
-      "role": "Montrer la relation budget / engagé / réalisé que quatre cartes séparées n'expliquent pas, et remplacer les compteurs qui affichent 0,00 $ puis 68 montants faux.",
-      "etatFinal": "Jauge immobile, montants exacts écrits dès le départ dans les segments ; sous prefers-reduced-motion, la jauge est affichée directement à sa valeur."
+      "idee": "Un geste, une réponse douce et exacte. Esprit V18 : toucher un mois dans les barres pastel ; la pastille noire glisse au-dessus du mois, la barre se remplit d'indigo et les écritures du mois remontent en tête de la liste à vignettes (Flip). Esprit V26 : changer la période ; le pipeline Kanban des engagements se recompose, les cartes glissent vers leur colonne et les mini-courbes se redessinent.",
+      "declencheur": "Toucher un mois des barres (V18) ou « 3 / 6 / 12 mois » (V26).",
+      "role": "Montrer d'où vient un montant : quel mois, quelles écritures, à quelle étape de validation, au lieu d'empiler des cartes muettes.",
+      "etatFinal": "Barre et pastille immobiles sur le mois choisi, ses écritures en tête ; ou pipeline recomposé, totaux de colonnes exacts. Sous prefers-reduced-motion : état final direct, même information."
     },
     "references": [
       {
-        "source": "docs/design/charte-originale-v35.md (DESIGN.md du brief)",
-        "principe": "Fond lavande, menu nuit-violet flottant, panneau sombre pour les approvisionnements, priorités toujours accompagnées d'un libellé",
-        "ou": "Menu gauche, panneau Surveillance, pastilles de priorité des alertes",
-        "apport": "Continuité avec la maquette acceptée par le propriétaire"
+        "source": "references/dept-achat/inspiration-v18-v26/ref-2.jpg et ref-4.jpg (Dashboard V18)",
+        "principe": "Rail vertical étroit, noir et arrondi, flottant, pastille lavande pour l'entrée active, info-bulle sombre au survol",
+        "ou": "Menu principal en bureau (les 10 entrées), avec libellés en info-bulle et dans le menu mobile",
+        "apport": "Libère la largeur pour les cartes et donne l'allure premium demandée, sans perdre les libellés"
       },
       {
-        "source": "docs/design/inspiration-dashboard-financier.png (sélectif)",
-        "principe": "Comparatif budget / engagé / réalisé et filtres temporels compacts",
-        "ou": "Jauge signature et sélecteur 3/6/12 mois",
-        "apport": "Le chiffre clé du métier devient lisible en un regard"
+        "source": "references/dept-achat/inspiration-v18-v26/ref-3.jpg et ref-4.jpg (V18)",
+        "principe": "Grand bandeau lavande d'accueil avec visuel organique, cartes blanches très douces, gros chiffres fins, mini-calendrier semaine, barres pastel avec pastille noire de valeur",
+        "ou": "Accueil « Bonjour … » du tableau de bord, quatre chiffres, calendrier des écritures, barres des dépenses mensuelles",
+        "apport": "Accueil chaleureux et lecture d'un coup d'œil, sur les vraies données du journal"
       },
       {
-        "source": "skill unslop",
-        "principe": "Un seul élément vif par écran, le reste en neutres teintés ; ni lueur ni verre",
-        "ou": "Jauge = seul objet coloré au-dessus de la ligne de flottaison ; cartes opaques",
-        "apport": "Le regard va au budget, pas au décor"
+        "source": "references/dept-achat/inspiration-v18-v26/ref-5.jpg et ref-6.jpg (Dashboard V26)",
+        "principe": "Rail indigo, barre supérieure à onglets avec recherche ⌘K et action sombre, titre d'accueil en question, cartes d'action illustrées, KPI avec mini-courbe et pastille de variation",
+        "ou": "Barre supérieure, accueil « Bonjour, que réglez-vous aujourd'hui ? », cartes « Nouvelle demande d'achat », « Comparer des devis », « Suivre les commandes », quatre KPI",
+        "apport": "Un premier geste évident vers les modules et des tendances lisibles sans ouvrir de graphique"
       },
       {
-        "source": "skill motion-site",
-        "principe": "N'animer que transform et opacity, contenu visible au repos, gsap.matchMedia pour le mouvement réduit",
-        "ou": "Jauge (scaleX), volets (translateX), entrées de section",
-        "apport": "Fluide sans recalcul de mise en page, honnête sans JavaScript"
+        "source": "references/dept-achat/inspiration-v18-v26/ref-5.jpg et ref-7.jpg (V26)",
+        "principe": "Pipeline Kanban en colonnes avec totaux, tableau de contacts avec avatars en initiales et barres de score, calendrier avec créneaux",
+        "ou": "Pipeline des engagements par statut (En attente, Approuvée, Comptabilisée), tableau des fournisseurs (initiales et part des dépenses), agenda des écritures",
+        "apport": "L'étape de validation de chaque engagement devient visible ; aucun nom ni chiffre inventé : tout vient du journal"
+      },
+      {
+        "source": "references/dept-achat/inspiration-v18-v26/ref-1.jpg et code visible sur ref-2 à ref-7 (framer-motion)",
+        "principe": "Mouvements très doux : soulèvement au survol (y -5), entrées discrètes",
+        "ou": "Cartes et vignettes (soulèvement de 4 px par translate, 200 ms), entrées au défilement (GSAP ScrollTrigger)",
+        "apport": "Dynamique et premium sans effet gadget ; transform et opacity seulement"
+      },
+      {
+        "source": "skill motion-site et charte des tours 1 (options 1A à 7A)",
+        "principe": "Contenu visible au repos, montants exacts sans comptage, pas de boucle, volets en transform sous 1024 px",
+        "ou": "Partout",
+        "apport": "Les acquis du cockpit livré restent vrais dans le nouveau style"
       }
     ],
-    "themeCouleur": {
-      "source": "references/dept-achat/theme-couleur-demande.png (réponse de validation : « Applique thème de couleur »)",
-      "regle": "Teintes relevées sur l’image puis assombries pour tenir AA ; couleurs seulement (ni chiffres, ni vocabulaire financier, ni verre dépoli). Le menu est le seul dégradé de fond ; le bouton d’action principal est en dégradé violet → vert sarcelle foncé.",
-      "releve": {
-        "menu": "#0d1845 → #141f60 (relevé) → #111437 → #3b2479",
-        "fond": "#dddffb (relevé) → #f4f3fd",
-        "violet": "#6048fc (relevé) → #5b3fe8",
-        "vert": "#03d8a7 / #0ad0af (relevé) → #0d9488 (graphique), #047a64 (texte)",
-        "cyan": "→ #0891b2 (graphique), #0e7490 (texte)",
-        "rose": "#b5233b (relevé) → #be1e45 (texte), #e0345a (graphique)",
-        "ambre": "#fef6be / #8d562a (relevé) → #fff7db / #7a4510",
-        "sarcelle": "#028a8c → #03c084 (relevé, dégradé) → aplat #0d5c63",
-        "action": "#6048fc → #03d8a7 (relevé) → #5b3fe8 → #087466"
+    "contrastes": [
+      {
+        "lib": "Bandeau lavande : texte",
+        "fond": "#e9e4ff",
+        "texte": "#14132b",
+        "usage": "« Bonjour … », phrase du disponible",
+        "valeur": 14.69,
+        "min": 4.5,
+        "ok": true
       },
-      "contrastes": [
-        {
-          "lib": "Menu, fin du dégradé (début = panneau #111437)",
-          "fond": "#3b2479",
-          "texte": "#eeebff",
-          "usage": "texte du menu sur violet",
-          "valeur": 10.48,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Menu, accent sur la fin du dégradé",
-          "fond": "#3b2479",
-          "texte": "#b9b0ff",
-          "usage": "accent sur violet",
-          "valeur": 6.25,
-          "min": 3,
-          "ok": true
-        },
-        {
-          "lib": "Positif (texte) sur surface",
-          "fond": "#ffffff",
-          "texte": "#047a64",
-          "usage": "vert sarcelle foncé, montants positifs, disponible",
-          "valeur": 5.29,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Positif (texte) sur fond lavande",
-          "fond": "#f4f3fd",
-          "texte": "#047a64",
-          "usage": "",
-          "valeur": 4.8,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Série principale (graphique) sur surface",
-          "fond": "#ffffff",
-          "texte": "#0d9488",
-          "usage": "barres des dotations",
-          "valeur": 3.74,
-          "min": 3,
-          "ok": true
-        },
-        {
-          "lib": "Secondaire cyan (graphique) sur surface",
-          "fond": "#ffffff",
-          "texte": "#0891b2",
-          "usage": "engagé, solde",
-          "valeur": 3.68,
-          "min": 3,
-          "ok": true
-        },
-        {
-          "lib": "Secondaire cyan (texte) sur surface",
-          "fond": "#ffffff",
-          "texte": "#0e7490",
-          "usage": "",
-          "valeur": 5.36,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Négatif (texte) sur surface",
-          "fond": "#ffffff",
-          "texte": "#be1e45",
-          "usage": "rose-rouge, montants négatifs, erreurs",
-          "valeur": 6.07,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Négatif (graphique) sur surface",
-          "fond": "#ffffff",
-          "texte": "#e0345a",
-          "usage": "",
-          "valeur": 4.37,
-          "min": 3,
-          "ok": true
-        },
-        {
-          "lib": "En traitement (texte) sur ambre doux",
-          "fond": "#fff7db",
-          "texte": "#7a4510",
-          "usage": "pastilles « En attente »",
-          "valeur": 7.29,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "En traitement (point) sur surface",
-          "fond": "#ffffff",
-          "texte": "#d97706",
-          "usage": "",
-          "valeur": 3.19,
-          "min": 3,
-          "ok": true
-        },
-        {
-          "lib": "Encart sarcelle foncé : texte",
-          "fond": "#0d5c63",
-          "texte": "#ffffff",
-          "usage": "encart mis en avant",
-          "valeur": 7.7,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Encart sarcelle foncé : accent",
-          "fond": "#0d5c63",
-          "texte": "#b9f5e6",
-          "usage": "",
-          "valeur": 6.33,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Bouton d’action, début du dégradé",
-          "fond": "#5b3fe8",
-          "texte": "#ffffff",
-          "usage": "dégradé violet → vert",
-          "valeur": 6.32,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Bouton d’action, fin du dégradé",
-          "fond": "#087466",
-          "texte": "#ffffff",
-          "usage": "",
-          "valeur": 5.68,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Bouton d’action, milieu du dégradé",
-          "fond": "#325aa7",
-          "texte": "#ffffff",
-          "usage": "",
-          "valeur": 6.65,
-          "min": 4.5,
-          "ok": true
-        },
-        {
-          "lib": "Violet (texte) sur lavande",
-          "fond": "#ece8ff",
-          "texte": "#4c33c9",
-          "usage": "étiquettes, pastille Démo",
-          "valeur": 6.69,
-          "min": 4.5,
-          "ok": true
-        }
-      ]
-    }
+      {
+        "lib": "Bandeau lavande : texte secondaire",
+        "fond": "#e9e4ff",
+        "texte": "#5c5b73",
+        "usage": "",
+        "valeur": 5.32,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "lib": "Bandeau lavande : indigo",
+        "fond": "#e9e4ff",
+        "texte": "#4a2fd1",
+        "usage": "pastille Démo, liens",
+        "valeur": 6.49,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "lib": "Pastille active du rail noir",
+        "fond": "#d9d0ff",
+        "texte": "#2a1a7a",
+        "usage": "icône de l'entrée active (V18)",
+        "valeur": 9.44,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "lib": "Rail indigo : icônes",
+        "fond": "#4b33d9",
+        "texte": "#ffffff",
+        "usage": "icônes et info-bulles (V26)",
+        "valeur": 7.57,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "lib": "Rail indigo : entrée active",
+        "fond": "#ffffff",
+        "texte": "#4b33d9",
+        "usage": "pastille blanche, icône indigo",
+        "valeur": 7.57,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "lib": "Action noire",
+        "fond": "#14132b",
+        "texte": "#ffffff",
+        "usage": "pastilles d'action (V18), action principale (V26)",
+        "valeur": 18.14,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "lib": "Info-bulle",
+        "fond": "#14132b",
+        "texte": "#ffffff",
+        "usage": "",
+        "valeur": 18.14,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "lib": "Positif (texte) sur surface",
+        "fond": "#ffffff",
+        "texte": "#047a64",
+        "usage": "variation positive, disponible",
+        "valeur": 5.29,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "lib": "Négatif (texte) sur surface",
+        "fond": "#ffffff",
+        "texte": "#be1e45",
+        "usage": "variation négative",
+        "valeur": 6.07,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "lib": "En traitement sur ambre doux",
+        "fond": "#fff7db",
+        "texte": "#7a4510",
+        "usage": "pastilles « En attente »",
+        "valeur": 7.29,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "lib": "Barre pastel (graphique) sur surface",
+        "fond": "#ffffff",
+        "texte": "#a594f9",
+        "usage": "barres non choisies : décoratives, montant écrit en texte",
+        "valeur": 2.56,
+        "min": 1,
+        "ok": true
+      },
+      {
+        "lib": "Barre choisie (graphique) sur surface",
+        "fond": "#ffffff",
+        "texte": "#5b3fe8",
+        "usage": "",
+        "valeur": 6.32,
+        "min": 3,
+        "ok": true
+      }
+    ]
   }
 }
