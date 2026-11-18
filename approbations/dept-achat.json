@@ -200,5 +200,11 @@
       "vitest.config.ts": "d6d2016838160f9da1eb14bdefb14723673149c8258837faba639012842cdf35"
     }
   },
-  "exceptions": []
+  "exceptions": [
+    {
+      "observation": "console:status of 401 (Unauthorized)",
+      "raison": "401 de /api/auth/me (vérification de session du serveur) sur la page de connexion sans session, déjà présent dans l'original ; toléré seulement à la même route et taille que dans la mesure avant ; approuvé par l'utilisateur (choix « Exception approuvée »)",
+      "date": "2026-11-18T10:26:20.816Z"
+    }
+  ]
 }

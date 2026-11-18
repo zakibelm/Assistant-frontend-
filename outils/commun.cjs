@@ -213,14 +213,41 @@ async function capturerTailles(navigateur, url, dossier, prefixe) {
 }
 
 // Affiche une ligne de bilan par taille ; renvoie true s'il y a un problème.
-function afficherBilan(tailles) {
+// Messages de console tolérés, approuvés par l'utilisateur : exceptions « console:<texte> » de
+// approbations/<nom>.json. Un message n'est toléré que s'il contient ce texte ET s'il figure déjà,
+// à la même route et à la même taille, dans la mesure « avant » (l'original le produisait aussi).
+function motifsConsole(nom) {
+  try {
+    const a = JSON.parse(fs.readFileSync(path.join(RACINE, 'approbations', `${nom}.json`), 'utf8'));
+    return (a.exceptions || []).filter((e) => String(e.observation).startsWith('console:')).map((e) => String(e.observation).slice(8));
+  } catch { return []; }
+}
+function consoleTolere(nom, route, taille, message) {
+  const motifs = motifsConsole(nom).filter((m) => message.includes(m));
+  if (!motifs.length) return false;
+  try {
+    const avant = JSON.parse(fs.readFileSync(path.join(RACINE, 'references', nom, 'avant-controle.json'), 'utf8'));
+    const r = (avant.pages || { '/': avant.tailles })[route]?.[taille];
+    return !!r && r.console.some((m) => motifs.some((x) => m.includes(x)));
+  } catch { return false; }
+}
+// Sépare les messages de console bloquants de ceux qui sont tolérés.
+function trierConsole(nom, route, taille, messages) {
+  const bloquants = [], toleres = [];
+  for (const m of messages) (nom && consoleTolere(nom, route, taille, m) ? toleres : bloquants).push(m);
+  return { bloquants, toleres };
+}
+
+function afficherBilan(tailles, nom, route = '/') {
   let probleme = false;
   for (const [taille, r] of Object.entries(tailles)) {
     const pb = [];
     if (r.debordementHorizontal) { pb.push(`DÉBORDEMENT ${r.largeurContenu}px > ${r.largeurEcran}px`); probleme = true; }
-    if (r.console.length) { pb.push(`${r.console.length} message(s) console`); probleme = true; }
+    const { bloquants, toleres } = trierConsole(nom, route, taille, r.console);
+    if (bloquants.length) { pb.push(`${bloquants.length} message(s) console`); probleme = true; }
     console.log(`${taille.padEnd(9)} ${r.capture}  ${pb.length ? '✗ ' + pb.join(', ') : '✓'}`);
-    r.console.forEach((m) => console.log(`          ${m}`));
+    bloquants.forEach((m) => console.log(`          ${m}`));
+    toleres.forEach((m) => console.log(`          (toléré, approuvé et déjà présent avant) ${m}`));
   }
   return probleme;
 }
@@ -282,4 +309,4 @@ function empreintes(dossier, horsSource = ['BRIEF.md']) {
 }
 
 
-module.exports = { preparer, connecter, empreintes, slugRoute, attendrePret, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, envoyerFichier };
+module.exports = { preparer, connecter, empreintes, slugRoute, attendrePret, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, trierConsole, envoyerFichier };

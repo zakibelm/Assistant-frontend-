@@ -11,7 +11,7 @@
 //     ou vidéo en lecture sous mouvement réduit, état interactif impossible à capturer.
 const fs = require('fs');
 const path = require('path');
-const { RACINE, lireArguments, arreter } = require('./commun.cjs');
+const { RACINE, lireArguments, arreter, trierConsole } = require('./commun.cjs');
 
 const ACCESSIBILITE_MIN = 95;
 const TOLERANCE = { performance: 2 };
@@ -41,7 +41,9 @@ for (const [route, tailles] of Object.entries(controle.pages || { '/': controle.
   const ou = Object.keys(controle.pages || {}).length > 1 ? `${route} · ` : '';
   for (const [taille, r] of Object.entries(tailles)) {
     if (r.debordementHorizontal) echecs.push(`${ou}${taille} : débordement horizontal (${r.largeurContenu} px pour ${r.largeurEcran})`);
-    r.console.forEach((m) => echecs.push(`${ou}${taille} : console : ${m}`));
+    const { bloquants, toleres } = trierConsole(nom, route, taille, r.console);
+    bloquants.forEach((m) => echecs.push(`${ou}${taille} : console : ${m}`));
+    toleres.forEach((m) => console.log(`  toléré (approuvé, déjà présent avant) : ${ou}${taille} : ${m}`));
   }
 }
 // Interactions (outils/interactions.cjs), si elles ont été mesurées.

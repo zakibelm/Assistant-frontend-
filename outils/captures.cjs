@@ -56,7 +56,7 @@ const { RACINE, lireArguments, dossierReferences, arreter, cible, capturerTaille
   let probleme = false;
   for (const [route, tailles] of Object.entries(rapport.pages)) {
     if (Object.keys(rapport.pages).length > 1) console.log(`— ${route}`);
-    if (afficherBilan(tailles)) probleme = true;
+    if (afficherBilan(tailles, etat === 'apres' ? nom : null, route)) probleme = true;
   }
   console.log(`Rapport : ${path.relative(RACINE, fichierRapport)}`);
   process.exit(probleme && etat === 'apres' ? 2 : 0);
