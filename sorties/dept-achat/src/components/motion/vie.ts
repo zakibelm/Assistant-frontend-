@@ -85,7 +85,10 @@ export function useVieEcran(ref: RefObject<HTMLElement | null>, deps: Dependency
         chargerScrollTrigger().then(() => {
           if (annule) return;
           ctx.add(() => {
+            // Un élément déjà atteint quand ScrollTrigger arrive reste tel quel (pas de rejeu).
+            const atteint = (el: HTMLElement, seuil: number) => el.getBoundingClientRect().top < window.innerHeight * seuil;
             gsap.utils.toArray<HTMLElement>(racine.querySelectorAll('[data-revele]')).forEach((el) => {
+              if (atteint(el, 0.88)) return;
               // Déplacement seul, sans baisse d'opacité : un bloc pas encore atteint reste lisible et
               // contrasté (un audit ou un lecteur qui ne défile pas le voit à pleine opacité).
               gsap.from(el, {
@@ -97,6 +100,7 @@ export function useVieEcran(ref: RefObject<HTMLElement | null>, deps: Dependency
               });
             });
             gsap.utils.toArray<HTMLElement>(racine.querySelectorAll('[data-barre]')).forEach((el, i) => {
+              if (atteint(el, 0.92)) return;
               gsap.from(el, {
                 scaleX: 0,
                 duration: 0.8,

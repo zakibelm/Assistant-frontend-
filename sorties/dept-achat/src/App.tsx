@@ -4,14 +4,11 @@ import { AgentsSidebar } from './components/AgentsSidebar';
 import { LeftSidebar } from './components/LeftSidebar';
 import { TopHeader } from './components/TopHeader';
 import { animationsEnabled } from './components/motion/motionPrefs';
-import { EASE, gsap, quandInactif } from './components/motion/vie';
+import { EASE, gsap } from './components/motion/vie';
+// Motion : composants légers (m.*) dans le paquet initial, fonctions d'animation chargées à part.
+import { chargerFonctionsMotion, useFonctionsMotionPretes } from './components/motion/chargementMotion';
 
-// Motion : composants légers (m.*) dans le paquet initial, fonctions d'animation chargées à part,
-// une fois la page au repos.
-const chargerFonctionsMotion = () =>
-  quandInactif()
-    .then(() => import('./components/motion/fonctionsMotion'))
-    .then((r) => r.default);
+
 import {
   ALL_AGENT_IDS,
   buildExcludedAgentIds,
@@ -97,6 +94,7 @@ export default function App({
   // Au premier affichage, l'entrée de l'écran est chorégraphiée par useVieEcran (titre, blocs) :
   // la zone principale n'ajoute son fondu qu'aux changements de section suivants.
   const premierEcran = useRef(true);
+  const motionPret = useFonctionsMotionPretes();
   useEffect(() => {
     premierEcran.current = false;
   }, []);
@@ -331,7 +329,7 @@ export default function App({
               key={activeSection}
               id="contenu"
               tabIndex={-1}
-              initial={premierEcran.current ? false : { opacity: 0.4, y: 8 }}
+              initial={premierEcran.current || !motionPret ? false : { opacity: 0.4, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
               className="min-h-0 min-w-0 flex-1 focus:outline-none"

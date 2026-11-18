@@ -1,6 +1,7 @@
 import { ShieldAlert, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { AnimatePresence, m } from 'motion/react';
+import { useFonctionsMotionPretes } from './motion/chargementMotion';
 import { getAgentDisplayStatus, SPECIALIZED_AGENTS } from '../data/agents';
 import { AGENT_STATUS_LABELS, type AgentId } from '../types/procurement';
 import { animationsEnabled } from './motion/motionPrefs';
@@ -154,6 +155,7 @@ export function AgentsSidebar({
   const desktopAsideRef = useRef<HTMLElement | null>(null);
   const mobileCloseBtnRef = useRef<HTMLButtonElement | null>(null);
   const panneauRef = useRef<HTMLDivElement | null>(null);
+  const motionPret = useFonctionsMotionPretes();
   const premierRendu = useRef(true);
 
   const desktopVisible = isDesktopViewport && isOpen;
@@ -241,7 +243,7 @@ export function AgentsSidebar({
         {!isDesktopViewport && isOpen && (
           <div className="fixed inset-0 z-40 flex justify-end lg:hidden">
             <m.div
-              initial={{ opacity: 0 }}
+              initial={motionPret ? { opacity: 0 } : false}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
@@ -254,7 +256,7 @@ export function AgentsSidebar({
               role="dialog"
               aria-modal="true"
               aria-label="Sélection des agents IA"
-              initial={{ x: 320 }}
+              initial={motionPret ? { x: 320 } : false}
               animate={{ x: 0 }}
               exit={{ x: 320 }}
               transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}

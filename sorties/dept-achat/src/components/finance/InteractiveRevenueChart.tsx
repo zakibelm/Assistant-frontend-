@@ -75,9 +75,7 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
     if (!svg || !animationsEnabled()) return undefined;
     let ctx: gsap.Context | null = null;
     let annule = false;
-    // ScrollTrigger est chargé à la demande (le graphique est sous la ligne de flottaison).
-    chargerScrollTrigger().then(() => {
-      if (annule) return;
+    const animer = () => {
       ctx = gsap.context(() => {
         const tl = gsap.timeline({
           paused: !dejaVu.current,
@@ -96,8 +94,23 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
         });
         tl.fromTo('[data-fade]', { opacity: 0.2 }, { opacity: 1, duration: 0.5, stagger: 0.03 }, 0.5);
         if (dejaVu.current) tl.play();
-        }, svg);
-    });
+      }, svg);
+    };
+    if (dejaVu.current) {
+      // Changement de mode ou de données : le graphique est déjà vu, il se redessine tout de suite.
+      animer();
+    } else {
+      // Première arrivée : ScrollTrigger est chargé à la demande. S'il arrive alors que le graphique
+      // est déjà dans la fenêtre, le graphique est affiché tel quel (pas d'effacement puis de rejeu).
+      chargerScrollTrigger().then(() => {
+        if (annule) return;
+        if (svg.getBoundingClientRect().top < window.innerHeight * 0.9) {
+          dejaVu.current = true;
+          return;
+        }
+        animer();
+      });
+    }
     return () => {
       annule = true;
       ctx?.revert();

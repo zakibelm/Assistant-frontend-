@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, type ComponentType, type RefObject } from 'react';
 import { AnimatePresence, m } from 'motion/react';
+import { useFonctionsMotionPretes } from './motion/chargementMotion';
 import { NAVIGATION_ITEMS } from '../data/navigation';
 import { animationsEnabled } from './motion/motionPrefs';
 import { gsap } from './motion/vie';
@@ -142,6 +143,7 @@ export function LeftSidebar({
 
   const desktopVisible = isDesktopViewport && isOpen;
   const panneauRef = useRef<HTMLDivElement | null>(null);
+  const motionPret = useFonctionsMotionPretes();
   const premierRendu = useRef(true);
 
   useLayoutEffect(() => {
@@ -227,7 +229,7 @@ export function LeftSidebar({
         {!isDesktopViewport && isOpen && (
           <div className="fixed inset-0 z-40 flex lg:hidden">
             <m.div
-              initial={{ opacity: 0 }}
+              initial={motionPret ? { opacity: 0 } : false}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
@@ -240,7 +242,7 @@ export function LeftSidebar({
               role="dialog"
               aria-modal="true"
               aria-label="Menu principal (mobile)"
-              initial={{ x: -296 }}
+              initial={motionPret ? { x: -296 } : false}
               animate={{ x: 0 }}
               exit={{ x: -296 }}
               transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
