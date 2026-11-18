@@ -230,6 +230,33 @@ function slugRoute(route) {
   return route.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase() || 'accueil';
 }
 
+// Connexion pour les interfaces protégées. Si tests/<nom>/scenario.cjs exporte
+//   connexion: async (page) => { … }   // page déjà chargée sur l'URL de base, non connectée
+// la connexion est jouée une fois dans un contexte jetable, puis l'état (cookies, stockage) est
+// réinjecté dans chaque newContext / newPage du navigateur. Sans `connexion`, rien ne change.
+// Renvoie { etat, cookies } (null si l'interface n'a pas de connexion).
+async function connecter(navigateur, nom, url) {
+  let scenario = {};
+  try { scenario = require(path.join(RACINE, 'tests', nom, 'scenario.cjs')); } catch { /* pas de scénario */ }
+  if (typeof scenario.connexion !== 'function') return null;
+  const contexte = await navigateur.newContext({ viewport: TAILLES.bureau });
+  const page = await contexte.newPage();
+  page.setDefaultTimeout(8000);
+  await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+  await scenario.connexion(page);
+  const etat = await contexte.storageState();
+  await contexte.close();
+  const newContext = navigateur.newContext.bind(navigateur);
+  navigateur.newContext = (options = {}) => newContext({ storageState: etat, ...options });
+  navigateur.newPage = async (options = {}) => {
+    const c = await navigateur.newContext(options);
+    const p = await c.newPage();
+    p.on('close', () => { c.close().catch(() => {}); });
+    return p;
+  };
+  return { etat, cookies: etat.cookies };
+}
+
 const crypto = require('crypto');
 const IGNORES = new Set(['node_modules', 'dist', '.git', '.vite', '.cache', '.impeccable']);
 
@@ -255,4 +282,4 @@ function empreintes(dossier, horsSource = ['BRIEF.md']) {
 }
 
 
-module.exports = { empreintes, slugRoute, attendrePret, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, envoyerFichier };
+module.exports = { connecter, empreintes, slugRoute, attendrePret, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, envoyerFichier };

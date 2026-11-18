@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { RACINE, lireArguments, dossierReferences, arreter, cible, capturerTailles, afficherBilan, slugRoute } = require('./commun.cjs');
+const { RACINE, lireArguments, dossierReferences, arreter, cible, capturerTailles, afficherBilan, slugRoute, connecter } = require('./commun.cjs');
 
 (async () => {
   const { pos, opts } = lireArguments();
@@ -18,14 +18,27 @@ const { RACINE, lireArguments, dossierReferences, arreter, cible, capturerTaille
   const { url, fermer } = await cible(nom, etat, opts);
   const navigateur = await chromium.launch();
   let pages = ['/'];
-  try { pages = require(path.join(RACINE, 'tests', nom, 'scenario.cjs')).pages || pages; } catch { /* pas de scénario */ }
+  let pagesSansConnexion = [];
+  try {
+    const sc = require(path.join(RACINE, 'tests', nom, 'scenario.cjs'));
+    pages = sc.pages || pages;
+    pagesSansConnexion = sc.pagesSansConnexion || [];
+  } catch { /* pas de scénario */ }
   const rapport = { nom, etat, date: new Date().toISOString(), url: opts.url || `${etat === 'avant' ? 'entrees' : 'sorties'}/${nom}/`, pages: {} };
+  // Interface protégée : les pages publiques (ex. connexion) sont capturées AVANT de se connecter,
+  // sous <etat>-sans-connexion-<route>-<taille>.png ; scenario.connexion sert ensuite pour les autres.
+  for (const route of pagesSansConnexion) {
+    console.log(`Route ${route} (sans connexion)`);
+    rapport.pages[`${route} (sans connexion)`] = await capturerTailles(navigateur, new URL(route.replace(/^\//, ''), url).href, refs, `${etat}-sans-connexion-${slugRoute(route)}`);
+  }
+  if (await connecter(navigateur, nom, url)) console.log('Connexion : ✓ (scenario.connexion)');
   for (const [i, route] of pages.entries()) {
     const prefixe = i === 0 ? etat : `${etat}-${slugRoute(route)}`;
     if (pages.length > 1) console.log(`Route ${route}`);
     rapport.pages[route] = await capturerTailles(navigateur, new URL(route.replace(/^\//, ''), url).href, refs, prefixe);
   }
   rapport.tailles = rapport.pages[pages[0]];
+  if (pagesSansConnexion.length) rapport.pagesSansConnexion = pagesSansConnexion;
   await navigateur.close();
   await fermer();
 

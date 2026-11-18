@@ -16,7 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, cible, attendrePret, slugRoute } = require('./commun.cjs');
+const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, cible, attendrePret, slugRoute, connecter } = require('./commun.cjs');
 
 const MAX_ARRETS = 80;
 
@@ -144,6 +144,7 @@ async function etats(navigateur, url, dossierImages, etat, liste) {
   const { url, fermer } = await cible(nom, etat, opts);
   const etiquette = opts.etiquette && opts.etiquette !== true ? String(opts.etiquette) : etat;
   const navigateur = await chromium.launch();
+  await connecter(navigateur, nom, url); // interface protégée : scenario.connexion (sinon rien)
   const rapport = {
     nom, etat, date: new Date().toISOString(),
     clavier: await clavier(navigateur, url, dossierImages, etiquette),

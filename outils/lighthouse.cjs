@@ -12,7 +12,7 @@ const { promisify } = require('util');
 // Asynchrone obligatoirement : un appel synchrone bloquerait le serveur statique de ce même processus.
 const executer = promisify(execFile);
 const { chromium } = require('playwright');
-const { RACINE, lireArguments, dossierReferences, arreter, cible } = require('./commun.cjs');
+const { RACINE, lireArguments, dossierReferences, arreter, cible, connecter } = require('./commun.cjs');
 
 const VERSION_LIGHTHOUSE = require('../package.json').devDependencies.lighthouse;
 const LOCAL = path.join(__dirname, '..', 'node_modules', '.bin', 'lighthouse');
@@ -24,10 +24,27 @@ const CATEGORIES = { performance: 'performance', accessibility: 'accessibilite',
   const [nom, etat] = pos;
   if (!nom || !etat) arreter('usage : node outils/lighthouse.cjs <nom> <avant|apres> [--url URL]');
 
-  const { url, fermer } = await cible(nom, etat, opts);
+  const cibleUrl = await cible(nom, etat, opts);
+  const { fermer } = cibleUrl;
+  let url = cibleUrl.url;
+  // Interface protégée (scenario.connexion) : on se connecte avec Playwright, puis Lighthouse envoie
+  // le cookie de session en en-tête. La page mesurée est alors la première de scenario.pages.
+  let entetes = null;
+  try {
+    const sc = require(path.join(RACINE, 'tests', nom, 'scenario.cjs'));
+    if (typeof sc.connexion === 'function') {
+      const nav = await chromium.launch();
+      const r = await connecter(nav, nom, url);
+      await nav.close();
+      entetes = { Cookie: r.cookies.map((c) => `${c.name}=${c.value}`).join('; ') };
+      if (sc.pages && sc.pages[0]) url = new URL(sc.pages[0].replace(/^\//, ''), url).href;
+      console.log(`Connexion : ✓ (scenario.connexion), page mesurée ${url}`);
+    }
+  } catch (e) { if (!/Cannot find module/.test(e.message)) throw e; }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lh-'));
   const env = { ...process.env, CHROME_PATH: process.env.CHROME_PATH || chromium.executablePath() };
   const resultat = { nom, etat, date: new Date().toISOString(), appareils: {} };
+  resultat.page = url;
 
   try {
     for (const appareil of ['mobile', 'bureau']) {
@@ -35,6 +52,7 @@ const CATEGORIES = { performance: 'performance', accessibility: 'accessibilite',
       const args = [url, '--quiet', '--output=json', `--output-path=${sortie}`,
         `--only-categories=${Object.keys(CATEGORIES).join(',')}`, '--chrome-flags=--headless=new --no-sandbox'];
       if (appareil === 'bureau') args.push('--preset=desktop');
+      if (entetes) args.push(`--extra-headers=${JSON.stringify(entetes)}`);
       process.stdout.write(`Lighthouse ${appareil}… `);
       const [cmd, avantArgs] = fs.existsSync(LOCAL) ? [LOCAL, []] : ['npx', ['-y', `lighthouse@${VERSION_LIGHTHOUSE}`]];
       await executer(cmd, [...avantArgs, ...args], { env, maxBuffer: 64 * 1024 * 1024, timeout: 240000 });
