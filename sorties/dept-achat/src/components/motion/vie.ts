@@ -1,15 +1,52 @@
 import gsap from 'gsap';
-import { Flip } from 'gsap/Flip';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { Flip } from 'gsap/Flip';
+import type { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { useLayoutEffect, type DependencyList, type RefObject } from 'react';
 import { animationsEnabled } from './motionPrefs';
 
-gsap.registerPlugin(ScrollTrigger, Flip, SplitText);
+// Seul SplitText (léger) part dans le paquet initial : il sert à l'entrée du premier écran.
+// ScrollTrigger (sections plus bas) et Flip (après une interaction dans l'Assistant) sont
+// chargés à la demande, une seule fois, puis enregistrés.
+gsap.registerPlugin(SplitText);
 // Exposé pour les outils de l'atelier (attente de la fin des animations avant une capture).
 if (typeof window !== 'undefined') (window as unknown as { gsap: typeof gsap }).gsap = gsap;
 
-export { gsap, Flip, ScrollTrigger, SplitText };
+export { gsap, SplitText };
+
+/**
+ * Résout une fois la page chargée et le fil principal au repos : les modules d'animation chargés à
+ * la demande ne concurrencent ni le premier rendu ni les données du tableau de bord.
+ */
+export function quandInactif(): Promise<void> {
+  return new Promise((ok) => {
+    if (typeof window === 'undefined') return ok();
+    const lancer = () => {
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => ok(), { timeout: 1500 });
+      else window.setTimeout(ok, 150);
+    };
+    if (document.readyState === 'complete') lancer();
+    else window.addEventListener('load', lancer, { once: true });
+  });
+}
+
+let scrollTrigger: Promise<typeof ScrollTrigger> | null = null;
+export function chargerScrollTrigger(): Promise<typeof ScrollTrigger> {
+  scrollTrigger ??= quandInactif().then(() => import('gsap/ScrollTrigger')).then(({ ScrollTrigger: plugin }) => {
+    gsap.registerPlugin(plugin);
+    return plugin;
+  });
+  return scrollTrigger;
+}
+
+let flip: Promise<typeof Flip> | null = null;
+export function chargerFlip(): Promise<typeof Flip> {
+  flip ??= quandInactif().then(() => import('gsap/Flip')).then(({ Flip: plugin }) => {
+    gsap.registerPlugin(plugin);
+    return plugin;
+  });
+  return flip;
+}
 
 export const EASE = 'power3.out';
 
@@ -41,9 +78,12 @@ export function useVieEcran(ref: RefObject<HTMLElement | null>, deps: Dependency
         if (blocs.length) {
           tl.from(blocs, { y: amplitude, opacity: 0.35, duration: 0.55, stagger: 0.06, clearProps: 'transform,opacity' }, 0.12);
         }
-        // Dévoilements au défilement : posés dans une tâche à part, après la première image, pour ne
-        // pas allonger la tâche du rendu initial (les blocs concernés sont sous la ligne de flottaison).
-        const differe = window.setTimeout(() => {
+        // Dévoilements au défilement : posés une fois ScrollTrigger chargé (module à part, hors du
+        // paquet initial, demandé une fois la page au repos ; les blocs concernés sont sous la ligne
+        // de flottaison).
+        let annule = false;
+        chargerScrollTrigger().then(() => {
+          if (annule) return;
           ctx.add(() => {
             gsap.utils.toArray<HTMLElement>(racine.querySelectorAll('[data-revele]')).forEach((el) => {
               // Déplacement seul, sans baisse d'opacité : un bloc pas encore atteint reste lisible et
@@ -66,8 +106,10 @@ export function useVieEcran(ref: RefObject<HTMLElement | null>, deps: Dependency
               });
             });
           });
-        }, 0);
-        return () => window.clearTimeout(differe);
+        });
+        return () => {
+          annule = true;
+        };
       },
       racine,
     );

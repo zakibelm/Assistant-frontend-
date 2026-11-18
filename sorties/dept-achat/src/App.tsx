@@ -1,10 +1,17 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { MotionConfig, motion } from 'motion/react';
+import { LazyMotion, MotionConfig, m } from 'motion/react';
 import { AgentsSidebar } from './components/AgentsSidebar';
 import { LeftSidebar } from './components/LeftSidebar';
 import { TopHeader } from './components/TopHeader';
 import { animationsEnabled } from './components/motion/motionPrefs';
-import { EASE, gsap } from './components/motion/vie';
+import { EASE, gsap, quandInactif } from './components/motion/vie';
+
+// Motion : composants légers (m.*) dans le paquet initial, fonctions d'animation chargées à part,
+// une fois la page au repos.
+const chargerFonctionsMotion = () =>
+  quandInactif()
+    .then(() => import('./components/motion/fonctionsMotion'))
+    .then((r) => r.default);
 import {
   ALL_AGENT_IDS,
   buildExcludedAgentIds,
@@ -87,6 +94,12 @@ export default function App({
 
   const colonneRef = useRef<HTMLDivElement | null>(null);
   const gaucheColonne = useRef<number | null>(null);
+  // Au premier affichage, l'entrée de l'écran est chorégraphiée par useVieEcran (titre, blocs) :
+  // la zone principale n'ajoute son fondu qu'aux changements de section suivants.
+  const premierEcran = useRef(true);
+  useEffect(() => {
+    premierEcran.current = false;
+  }, []);
   const etaitBureau = useRef<boolean>(getIsDesktopViewport());
 
   useEffect(() => {
@@ -285,82 +298,84 @@ export default function App({
 
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#contenu" className="lien-evitement anneau">
-        Aller au contenu
-      </a>
-      <div className="fond-app viewport-shell flex w-full overflow-x-clip text-[var(--color-encre)]">
-        <LeftSidebar
-          isOpen={leftSidebarOpen}
-          isDesktopViewport={isDesktopViewport}
-          activeSection={activeSection}
-          onSelectSection={setActiveSection}
-          onCloseMobile={() => setLeftSidebarOpen(false)}
-          returnFocusRef={leftToggleRef}
-        />
-
-        <div ref={colonneRef} className="flex min-w-0 flex-1 flex-col">
-          <TopHeader
-            sectionTitle={currentNavItem.label}
-            activeSection={activeSection}
-            leftSidebarOpen={leftSidebarOpen}
-            rightSidebarOpen={rightSidebarOpen}
-            selectedAgentsCount={selectedAgentIds.length}
-            leftToggleRef={leftToggleRef}
-            rightToggleRef={rightToggleRef}
-            onToggleLeftSidebar={() => setLeftSidebarOpen((open) => !open)}
-            onToggleRightSidebar={() => setRightSidebarOpen((open) => !open)}
-            currentUser={currentUser}
-            onLogout={onLogout}
-          />
-
-          <motion.main
-            key={activeSection}
-            id="contenu"
-            tabIndex={-1}
-            initial={{ opacity: 0.4, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="min-h-0 min-w-0 flex-1 focus:outline-none"
-          >
-            {activeSection === 'orchestrator' ? (
-              <OrchestratorPage
-                threads={conversationState.threads}
-                activeThread={activeThread}
-                selectedAgentIds={selectedAgentIds}
-                executionStatus={executionStatus}
-                inputError={inputError}
-                onClearInputError={() => setInputError(null)}
-                onOpenAgentsSidebar={() => setRightSidebarOpen(true)}
-                onRemoveAgent={handleToggleAgent}
-                onSelectThread={handleSelectThread}
-                onNewConversation={handleNewConversation}
-                onClearLocalHistory={handleClearLocalHistory}
-                onSendMessage={handleSendMessage}
-              />
-            ) : activeSection === 'dashboard' ? (
-              <FinancialDashboardPage />
-            ) : (
-              <ModulePlaceholderPage
-                sectionId={activeSection}
-                onOpenOrchestrator={() => setActiveSection('orchestrator')}
-              />
-            )}
-          </motion.main>
-        </div>
-
-        {activeSection === 'orchestrator' && (
-          <AgentsSidebar
-            isOpen={rightSidebarOpen}
+      <LazyMotion features={chargerFonctionsMotion}>
+        <a href="#contenu" className="lien-evitement anneau">
+          Aller au contenu
+        </a>
+        <div className="fond-app viewport-shell flex w-full overflow-x-clip text-[var(--color-encre)]">
+          <LeftSidebar
+            isOpen={leftSidebarOpen}
             isDesktopViewport={isDesktopViewport}
-            selectedAgentIds={selectedAgentIds}
-            onToggleAgent={handleToggleAgent}
-            onSelectAll={() => setSelectedAgentIds(ALL_AGENT_IDS)}
-            onClearAll={() => setSelectedAgentIds([])}
-            onClose={() => setRightSidebarOpen(false)}
-            returnFocusRef={rightToggleRef}
+            activeSection={activeSection}
+            onSelectSection={setActiveSection}
+            onCloseMobile={() => setLeftSidebarOpen(false)}
+            returnFocusRef={leftToggleRef}
           />
-        )}
-      </div>
+
+          <div ref={colonneRef} className="flex min-w-0 flex-1 flex-col">
+            <TopHeader
+              sectionTitle={currentNavItem.label}
+              activeSection={activeSection}
+              leftSidebarOpen={leftSidebarOpen}
+              rightSidebarOpen={rightSidebarOpen}
+              selectedAgentsCount={selectedAgentIds.length}
+              leftToggleRef={leftToggleRef}
+              rightToggleRef={rightToggleRef}
+              onToggleLeftSidebar={() => setLeftSidebarOpen((open) => !open)}
+              onToggleRightSidebar={() => setRightSidebarOpen((open) => !open)}
+              currentUser={currentUser}
+              onLogout={onLogout}
+            />
+
+            <m.main
+              key={activeSection}
+              id="contenu"
+              tabIndex={-1}
+              initial={premierEcran.current ? false : { opacity: 0.4, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              className="min-h-0 min-w-0 flex-1 focus:outline-none"
+            >
+              {activeSection === 'orchestrator' ? (
+                <OrchestratorPage
+                  threads={conversationState.threads}
+                  activeThread={activeThread}
+                  selectedAgentIds={selectedAgentIds}
+                  executionStatus={executionStatus}
+                  inputError={inputError}
+                  onClearInputError={() => setInputError(null)}
+                  onOpenAgentsSidebar={() => setRightSidebarOpen(true)}
+                  onRemoveAgent={handleToggleAgent}
+                  onSelectThread={handleSelectThread}
+                  onNewConversation={handleNewConversation}
+                  onClearLocalHistory={handleClearLocalHistory}
+                  onSendMessage={handleSendMessage}
+                />
+              ) : activeSection === 'dashboard' ? (
+                <FinancialDashboardPage />
+              ) : (
+                <ModulePlaceholderPage
+                  sectionId={activeSection}
+                  onOpenOrchestrator={() => setActiveSection('orchestrator')}
+                />
+              )}
+            </m.main>
+          </div>
+
+          {activeSection === 'orchestrator' && (
+            <AgentsSidebar
+              isOpen={rightSidebarOpen}
+              isDesktopViewport={isDesktopViewport}
+              selectedAgentIds={selectedAgentIds}
+              onToggleAgent={handleToggleAgent}
+              onSelectAll={() => setSelectedAgentIds(ALL_AGENT_IDS)}
+              onClearAll={() => setSelectedAgentIds([])}
+              onClose={() => setRightSidebarOpen(false)}
+              returnFocusRef={rightToggleRef}
+            />
+          )}
+        </div>
+      </LazyMotion>
     </MotionConfig>
   );
 }

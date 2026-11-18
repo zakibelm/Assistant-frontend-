@@ -1,6 +1,6 @@
 import { ShieldAlert, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { getAgentDisplayStatus, SPECIALIZED_AGENTS } from '../data/agents';
 import { AGENT_STATUS_LABELS, type AgentId } from '../types/procurement';
 import { animationsEnabled } from './motion/motionPrefs';
@@ -182,7 +182,10 @@ export function AgentsSidebar({
       return;
     }
     if (isOpen) {
-      gsap.fromTo(panneau, { xPercent: 100, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.24, ease: 'power3.out' });
+      // Visible dès le début de l'ouverture (contenu accessible tout de suite) ; seuls l'opacité et
+      // le glissement s'animent. La fermeture garde autoAlpha pour finir en visibility: hidden.
+      gsap.set(panneau, { visibility: 'visible' });
+      gsap.fromTo(panneau, { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.24, ease: 'power3.out' });
     } else {
       gsap.to(panneau, { xPercent: 100, autoAlpha: 0, duration: 0.24, ease: 'power2.in' });
     }
@@ -237,7 +240,7 @@ export function AgentsSidebar({
       <AnimatePresence>
         {!isDesktopViewport && isOpen && (
           <div className="fixed inset-0 z-40 flex justify-end lg:hidden">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -246,7 +249,7 @@ export function AgentsSidebar({
               aria-hidden="true"
               className="fixed inset-0 bg-[rgba(17,20,55,0.45)]"
             />
-            <motion.aside
+            <m.aside
               id="right-agents-sidebar-mobile"
               role="dialog"
               aria-modal="true"
@@ -265,7 +268,7 @@ export function AgentsSidebar({
                 onClose={handleCloseWithFocusReturn}
                 closeButtonRef={mobileCloseBtnRef}
               />
-            </motion.aside>
+            </m.aside>
           </div>
         )}
       </AnimatePresence>

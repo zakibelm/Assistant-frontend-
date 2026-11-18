@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { animationsEnabled } from '../motion/motionPrefs';
-import { gsap } from '../motion/vie';
+import { chargerScrollTrigger, gsap } from '../motion/vie';
 import { formatCompactCurrencyFrCA, formatCurrencyFrCA } from '../../services/financeClient';
 import type { MonthlySeriesPoint } from '../../types/finance';
 
@@ -73,26 +73,35 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg || !animationsEnabled()) return undefined;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        paused: !dejaVu.current,
-        scrollTrigger: dejaVu.current ? undefined : { trigger: svg, start: 'top 90%', once: true, onEnter: () => { dejaVu.current = true; } },
-      });
-      tl.fromTo('[data-bar]', { scaleY: 0.15, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.8, ease: 'power3.out', stagger: 0.04 }, 0);
-      // Longueur normalisée (pathLength = 1) : le tracé reste juste quand la largeur change
-      // (ResizeObserver, volets), et les tirets sont retirés une fois la courbe dessinée.
-      gsap.utils.toArray<SVGPathElement>('[data-draw]').forEach((path) => {
-        tl.fromTo(
-          path,
-          { strokeDasharray: 1, strokeDashoffset: 1 },
-          { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', clearProps: 'strokeDasharray,strokeDashoffset' },
-          0.15,
-        );
-      });
-      tl.fromTo('[data-fade]', { opacity: 0.2 }, { opacity: 1, duration: 0.5, stagger: 0.03 }, 0.5);
-      if (dejaVu.current) tl.play();
-    }, svg);
-    return () => ctx.revert();
+    let ctx: gsap.Context | null = null;
+    let annule = false;
+    // ScrollTrigger est chargé à la demande (le graphique est sous la ligne de flottaison).
+    chargerScrollTrigger().then(() => {
+      if (annule) return;
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          paused: !dejaVu.current,
+          scrollTrigger: dejaVu.current ? undefined : { trigger: svg, start: 'top 90%', once: true, onEnter: () => { dejaVu.current = true; } },
+        });
+        tl.fromTo('[data-bar]', { scaleY: 0.15, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.8, ease: 'power3.out', stagger: 0.04 }, 0);
+        // Longueur normalisée (pathLength = 1) : le tracé reste juste quand la largeur change
+        // (ResizeObserver, volets), et les tirets sont retirés une fois la courbe dessinée.
+        gsap.utils.toArray<SVGPathElement>('[data-draw]').forEach((path) => {
+          tl.fromTo(
+            path,
+            { strokeDasharray: 1, strokeDashoffset: 1 },
+            { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', clearProps: 'strokeDasharray,strokeDashoffset' },
+            0.15,
+          );
+        });
+        tl.fromTo('[data-fade]', { opacity: 0.2 }, { opacity: 1, duration: 0.5, stagger: 0.03 }, 0.5);
+        if (dejaVu.current) tl.play();
+        }, svg);
+    });
+    return () => {
+      annule = true;
+      ctx?.revert();
+    };
   }, [chartMode, series]);
 
   const safeIndex = Math.min(activeIndex, Math.max(0, series.length - 1));

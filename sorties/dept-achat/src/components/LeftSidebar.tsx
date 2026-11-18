@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, type ComponentType, type RefObject } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { NAVIGATION_ITEMS } from '../data/navigation';
 import { animationsEnabled } from './motion/motionPrefs';
 import { gsap } from './motion/vie';
@@ -111,7 +111,7 @@ function SidebarContent({
               }`}
             >
               {isActive && (
-                <motion.span
+                <m.span
                   layoutId={pillId}
                   aria-hidden="true"
                   className="absolute inset-0 rounded-xl bg-[var(--color-accent)]"
@@ -155,7 +155,10 @@ export function LeftSidebar({
       return;
     }
     if (isOpen) {
-      gsap.fromTo(panneau, { xPercent: -100, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.24, ease: 'power3.out' });
+      // Visible dès le début de l'ouverture (contenu accessible tout de suite) ; seuls l'opacité et
+      // le glissement s'animent. La fermeture garde autoAlpha pour finir en visibility: hidden.
+      gsap.set(panneau, { visibility: 'visible' });
+      gsap.fromTo(panneau, { xPercent: -100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.24, ease: 'power3.out' });
     } else {
       gsap.to(panneau, { xPercent: -100, autoAlpha: 0, duration: 0.24, ease: 'power2.in' });
     }
@@ -223,7 +226,7 @@ export function LeftSidebar({
       <AnimatePresence>
         {!isDesktopViewport && isOpen && (
           <div className="fixed inset-0 z-40 flex lg:hidden">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -232,7 +235,7 @@ export function LeftSidebar({
               aria-hidden="true"
               className="fixed inset-0 bg-[rgba(17,20,55,0.5)]"
             />
-            <motion.aside
+            <m.aside
               id="left-navigation-sidebar-mobile"
               role="dialog"
               aria-modal="true"
@@ -251,7 +254,7 @@ export function LeftSidebar({
                 onCloseMobile={handleCloseWithFocusReturn}
                 closeButtonRef={mobileCloseBtnRef}
               />
-            </motion.aside>
+            </m.aside>
           </div>
         )}
       </AnimatePresence>

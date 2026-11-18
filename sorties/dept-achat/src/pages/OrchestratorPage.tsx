@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -21,7 +22,8 @@ import {
 import { SPECIALIZED_AGENTS } from '../data/agents';
 import { NAVIGATION_ITEMS } from '../data/navigation';
 import { animationsEnabled } from '../components/motion/motionPrefs';
-import { EASE, Flip, gsap } from '../components/motion/vie';
+import type { Flip as PluginFlip } from 'gsap/Flip';
+import { chargerFlip, EASE, gsap } from '../components/motion/vie';
 import { formatDateTimeFrCA, formatTimeFrCA } from '../services/conversationStorage';
 import type {
   AgentId,
@@ -67,7 +69,8 @@ export function OrchestratorPage({
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const etiquettesRef = useRef<HTMLDivElement | null>(null);
   const filRef = useRef<HTMLDivElement | null>(null);
-  const etatEtiquettes = useRef<Flip.FlipState | null>(null);
+  const etatEtiquettes = useRef<ReturnType<typeof PluginFlip.getState> | null>(null);
+  const flipRef = useRef<typeof PluginFlip | null>(null);
   const nbMessages = useRef(activeThread.messages.length);
 
   const selectedAgentDetails = useMemo(
@@ -87,7 +90,8 @@ export function OrchestratorPage({
   useLayoutEffect(() => {
     const zone = etiquettesRef.current;
     const avant = etatEtiquettes.current;
-    if (zone && avant && animationsEnabled()) {
+    const Flip = flipRef.current;
+    if (zone && avant && Flip && animationsEnabled()) {
       Flip.from(avant, {
         targets: zone.querySelectorAll('[data-flip-id]'),
         duration: 0.32,
@@ -95,8 +99,23 @@ export function OrchestratorPage({
         onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.24, ease: EASE }),
       });
     }
-    etatEtiquettes.current = zone ? Flip.getState(zone.querySelectorAll('[data-flip-id]')) : null;
+    etatEtiquettes.current = zone && Flip ? Flip.getState(zone.querySelectorAll('[data-flip-id]')) : null;
   }, [selectedAgentIds]);
+
+  // Flip n'est utile qu'après un changement d'agents : chargé à la demande, puis état initial relevé.
+  useEffect(() => {
+    if (!animationsEnabled()) return undefined;
+    let annule = false;
+    chargerFlip().then((Flip) => {
+      if (annule) return;
+      flipRef.current = Flip;
+      const zone = etiquettesRef.current;
+      if (zone) etatEtiquettes.current = Flip.getState(zone.querySelectorAll('[data-flip-id]'));
+    });
+    return () => {
+      annule = true;
+    };
+  }, []);
 
   // Le dernier message arrive en glissant : le regard va à ce qui vient de changer.
   useLayoutEffect(() => {
