@@ -13,6 +13,7 @@
   --color-encre-2: #55536b;
   --color-filet: rgb(23 21 46 / 0.1);
   --color-lavande: #ece8ff;
+  --color-lavande-survol: #ddd6ff;
   --color-accent: #5b3fe8;
   --color-accent-fort: #4c33c9;
   --color-menu-debut: #111437;
@@ -41,6 +42,37 @@
 }
 
 @layer base {
+  /* Sélection, curseur de saisie et barres de défilement aux couleurs du thème. */
+  ::selection {
+    background-color: var(--color-lavande-survol);
+    color: var(--color-encre);
+  }
+  input,
+  textarea,
+  [contenteditable] {
+    caret-color: var(--color-accent);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(23 21 46 / 0.28) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(23 21 46 / 0.28);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(23 21 46 / 0.45);
+  }
+
   html {
     font-family: var(--font-sans);
     color: var(--color-encre);

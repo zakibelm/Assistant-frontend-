@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { formatCompactCurrencyFrCA, formatCurrencyFrCA } from '../../services/financeClient';
+import { formatCurrencyFrCA } from '../../services/financeClient';
 import type { CategoryBreakdownItem, TransactionKind } from '../../types/finance';
 
 interface CategoryBreakdownChartProps {
@@ -83,7 +83,7 @@ export function CategoryBreakdownChart({
                 kindFilter === k ? 'bg-[var(--color-accent)] text-white' : 'text-[var(--color-encre-2)] hover:text-[var(--color-encre)]'
               }`}
             >
-              {k === 'expense' ? 'Dépenses' : 'Dotations'}
+              {k === 'expense' ? 'Dépenses et engagements' : 'Dotations'}
             </button>
           ))}
         </div>
@@ -133,11 +133,12 @@ export function CategoryBreakdownChart({
               })}
             </svg>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-xs font-semibold text-[var(--color-encre-2)]">
-                {kindFilter === 'expense' ? 'Dépenses' : 'Dotations'}
+              {/* Total de toutes les écritures de dépense (réalisées et engagées), en montant exact. */}
+              <span className="max-w-[6.5rem] text-[11px] font-semibold leading-tight text-[var(--color-encre-2)]">
+                {kindFilter === 'expense' ? 'Dépenses et engagements' : 'Dotations'}
               </span>
-              <span className="chiffres text-sm font-bold text-[var(--color-encre)]">
-                {formatCompactCurrencyFrCA(totalCents, currency)}
+              <span className="chiffres mt-0.5 text-[13px] font-bold text-[var(--color-encre)]">
+                {formatCurrencyFrCA(totalCents, currency)}
               </span>
             </div>
           </div>
@@ -159,12 +160,12 @@ export function CategoryBreakdownChart({
                         : 'border-[var(--color-filet)] bg-[var(--color-surface)] hover:bg-[var(--color-fond)]'
                     }`}
                   >
-                    <span className="flex min-w-0 items-center gap-2">
+                    <span className="flex min-w-0 items-start gap-2">
                       <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: seg.color }}
                       />
-                      <span className="truncate font-semibold text-[var(--color-encre)]">
+                      <span className="min-w-0 break-words font-semibold text-[var(--color-encre)]">
                         {seg.category}
                       </span>
                     </span>

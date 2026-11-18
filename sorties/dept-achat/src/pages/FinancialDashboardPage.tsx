@@ -11,6 +11,7 @@ import {
   AlertCircle,
   Bell,
   CalendarDays,
+  ChevronRight,
   Database,
   Landmark,
   PackageSearch,
@@ -23,7 +24,6 @@ import {
   Trophy,
 } from 'lucide-react';
 import { OfflineNotice } from '../components/dashboard/OfflineNotice';
-import { Sparkline } from '../components/dashboard/Sparkline';
 import { Jauge } from '../components/finance/Jauge';
 import { useVieEcran } from '../components/motion/vie';
 import { CategoryBreakdownChart } from '../components/finance/CategoryBreakdownChart';
@@ -94,6 +94,7 @@ export function FinancialDashboardPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [kindFilter, setKindFilter] = useState<'all' | TransactionKind>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const journalEnTableau = useJournalEnTableau();
 
   const [overview, setOverview] = useState<FinancialOverviewResponse | null>(
     null,
@@ -285,7 +286,7 @@ export function FinancialDashboardPage() {
   return (
     <div ref={pageRef} className="mx-auto max-w-[1440px] space-y-4 px-3 py-4 sm:space-y-5 sm:px-6 lg:px-8 lg:pb-10">
       {/* En-tête : titre, origine des chiffres, période (geste signature), actions */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
         <div>
           <h1 data-titre className="font-display text-[28px] font-bold leading-tight tracking-tight text-[var(--color-encre)] sm:text-[40px]">
             Tableau de bord achats
@@ -304,7 +305,8 @@ export function FinancialDashboardPage() {
           </div>
         </div>
 
-        <div data-entree className="flex flex-wrap items-center gap-2">
+        {/* Période et actions sur une seule rangée, alignées à droite (sous le titre si la place manque). */}
+        <div data-entree className="flex flex-wrap items-center gap-2 lg:ml-auto lg:flex-nowrap lg:justify-end">
           <div
             role="group"
             aria-label="Fenêtre temporelle"
@@ -473,10 +475,8 @@ export function FinancialDashboardPage() {
           </div>
 
           <div data-entree className="grid grid-cols-2 gap-3 sm:gap-4 min-[1700px]:grid-cols-4">
-            <Kpi titre="Dotations" valeur={money(overview?.totals.totalRevenueCents)} detail={`Dotations, économies et avoirs · ${monthsWindow} mois`} demo={demo}
-              courbe={<Sparkline values={overview?.monthlySeries.map((m) => m.revenueCents) ?? []} stroke="var(--color-serie)" fill="rgba(13, 148, 136, 0.12)" />} />
-            <Kpi titre="Dépenses réalisées" valeur={money(derived?.realisedCents)} detail="Écritures comptabilisées" demo={demo}
-              courbe={<Sparkline values={overview?.monthlySeries.map((m) => m.expenseCents) ?? []} stroke="var(--color-accent)" fill="rgba(91, 63, 232, 0.12)" />} />
+            <Kpi titre="Dotations" valeur={money(overview?.totals.totalRevenueCents)} detail={`Dotations, économies et avoirs · ${monthsWindow} mois`} demo={demo} />
+            <Kpi titre="Dépenses réalisées" valeur={money(derived?.realisedCents)} detail="Écritures comptabilisées" demo={demo} />
             <Kpi titre="Engagé non réalisé" valeur={money(derived?.committedCents)} demo={demo}
               detail={<>Approuvé ou en attente · <span className="font-semibold text-[var(--color-traitement)]">{derived ? derived.pendingValidation.length : '—'} à valider</span></>} />
             <Kpi titre="Économies négociées" valeur={money(derived?.savingsConfirmedCents)} ton="positif" demo={demo}
@@ -484,33 +484,70 @@ export function FinancialDashboardPage() {
           </div>
         </div>
 
-        <section
-          data-entree
-          aria-label="Surveillance des approvisionnements"
-          className="panneau-nuit flex flex-col p-4 sm:p-5"
-        >
-          <h2 className="flex items-center gap-2 font-display text-base font-semibold text-white">
-            <PackageSearch className="h-4 w-4 text-[var(--color-accent-menu)]" aria-hidden="true" />
-            Surveillance des approvisionnements
-          </h2>
-          <div className="mt-4 grid grid-cols-2 gap-2.5">
-            {['Ruptures prévues', 'Retards', 'Réceptions du jour', 'Alertes critiques'].map((label) => (
-              <div key={label} className="rounded-xl bg-white/[0.07] p-3">
-                <p className="text-[13px] text-[var(--color-sur-menu)]">{label}</p>
-                <p className="mt-1 font-display text-2xl font-bold text-[var(--color-accent-menu)]" aria-label={`${label} : non connecté`}>
-                  —
-                </p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-auto pt-4">
-            <OfflineNotice module="Stocks &amp; Approvisionnements et Commandes" compact dark />
-          </div>
-        </section>
+        {/* Colonne de droite à sa hauteur naturelle : surveillance, puis engagements à valider. */}
+        <div className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:self-start">
+          <section
+            data-entree
+            aria-label="Surveillance des approvisionnements"
+            className="panneau-nuit flex flex-col p-4 sm:p-5"
+          >
+            <h2 className="flex items-center gap-2 font-display text-base font-semibold text-white">
+              <PackageSearch className="h-4 w-4 text-[var(--color-accent-menu)]" aria-hidden="true" />
+              Surveillance des approvisionnements
+            </h2>
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              {['Ruptures prévues', 'Retards', 'Réceptions du jour', 'Alertes critiques'].map((label) => (
+                <div key={label} className="rounded-xl bg-white/[0.07] p-3">
+                  <p className="text-[13px] text-[var(--color-sur-menu)]">{label}</p>
+                  <p className="mt-1 font-display text-2xl font-bold text-[var(--color-accent-menu)]" aria-label={`${label} : non connecté`}>
+                    —
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-auto pt-4">
+              <OfflineNotice module="Stocks &amp; Approvisionnements et Commandes" compact dark />
+            </div>
+          </section>
+          <section data-revele className="carte flex flex-col p-4 sm:p-5" aria-label="Alertes">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[var(--color-encre)]">
+                <Bell className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
+                Engagements à valider
+              </h2>
+              <Demo />
+            </div>
+            {derived && derived.pendingValidation.length > 0 ? (
+              <ul className="mt-4 space-y-2.5">
+                {derived.pendingValidation.slice(0, 4).map((row) => (
+                  <li key={row.id} className="rounded-xl border border-[var(--color-traitement-point)]/30 bg-[var(--color-traitement-doux)] px-3 py-2.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="min-w-0 text-[13px] font-semibold text-[var(--color-encre)]">
+                        Engagement à valider · {row.label}
+                      </p>
+                      <span className="chiffres shrink-0 text-[13px] font-semibold text-[var(--color-encre)]">{money(row.amountCents)}</span>
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="text-[var(--color-encre-2)]">{row.counterparty}</span>
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-traitement)]">
+                        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--color-traitement-point)]" />
+                        Priorité moyenne · {STATUS_LABELS[row.status]}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 text-sm text-[var(--color-encre-2)]">Aucune alerte sur les écritures de la période.</p>
+            )}
+            <p className="mt-4 border-t border-[var(--color-filet)] pt-3 text-[13px] text-[var(--color-encre-2)]">
+              Seuils de stock et échéances de contrat : non connecté.
+            </p>
+          </section>
+        </div>
       </div>
 
-      {/* Évolution et engagements à valider */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1.3fr)]">
+      {/* Évolution sur toute la largeur */}
         <div data-revele className="min-w-0">
           {overview ? (
             <InteractiveRevenueChart series={overview.monthlySeries} currency={currency} demo={demo} />
@@ -521,42 +558,6 @@ export function FinancialDashboardPage() {
           )}
         </div>
 
-        <section data-revele className="carte flex flex-col p-4 sm:p-5" aria-label="Alertes">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[var(--color-encre)]">
-              <Bell className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
-              Engagements à valider
-            </h2>
-            <Demo />
-          </div>
-          {derived && derived.pendingValidation.length > 0 ? (
-            <ul className="mt-4 space-y-2.5">
-              {derived.pendingValidation.slice(0, 4).map((row) => (
-                <li key={row.id} className="rounded-xl border border-[var(--color-traitement-point)]/30 bg-[var(--color-traitement-doux)] px-3 py-2.5">
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="min-w-0 text-[13px] font-semibold text-[var(--color-encre)]">
-                      Engagement à valider · {row.label}
-                    </p>
-                    <span className="chiffres shrink-0 text-[13px] font-semibold text-[var(--color-encre)]">{money(row.amountCents)}</span>
-                  </div>
-                  <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="text-[var(--color-encre-2)]">{row.counterparty}</span>
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-traitement)]">
-                      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--color-traitement-point)]" />
-                      Priorité moyenne · {STATUS_LABELS[row.status]}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-4 text-sm text-[var(--color-encre-2)]">Aucune alerte sur les écritures de la période.</p>
-          )}
-          <p className="mt-auto border-t border-[var(--color-filet)] pt-3 text-[13px] text-[var(--color-encre-2)]">
-            Seuils de stock et échéances de contrat : non connecté.
-          </p>
-        </section>
-      </div>
 
       {/* Répartition, fournisseurs, perspectives */}
       <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -647,16 +648,19 @@ export function FinancialDashboardPage() {
       <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-2">
         <section data-revele className="carte min-w-0 p-4 sm:p-5" aria-label="Suivi des opérations">
           <h2 className="font-display text-base font-semibold text-[var(--color-encre)]">Suivi des opérations</h2>
-          <div tabIndex={0} aria-label="Colonnes du suivi des opérations, défilement horizontal" className="anneau mt-3 overflow-x-auto rounded-xl pb-1">
-            <ol className="grid min-w-[44rem] grid-cols-7 gap-2">
-              {KANBAN_COLUMNS.map((column) => (
-                <li key={column} className="rounded-xl bg-[var(--color-fond)] p-2">
-                  <p className="text-xs font-semibold text-[var(--color-encre)]">{column}</p>
-                  <p className="mt-2 rounded-lg border border-dashed border-[var(--color-filet)] px-1 py-4 text-center text-xs text-[var(--color-encre-2)]">Aucune carte</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+          {/* Étapes du futur Kanban, sans carte inventée : le module n'est pas connecté. */}
+          <ol aria-label="Étapes du suivi" className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-[13px]">
+            {KANBAN_COLUMNS.map((column, i) => (
+              <li key={column} className="inline-flex items-center gap-1.5">
+                <span className="rounded-full border border-dashed border-[var(--color-filet)] bg-[var(--color-fond)] px-2.5 py-1 font-semibold text-[var(--color-encre)]">
+                  {column}
+                </span>
+                {i < KANBAN_COLUMNS.length - 1 && (
+                  <ChevronRight className="h-3.5 w-3.5 text-[var(--color-encre-2)]" aria-hidden="true" />
+                )}
+              </li>
+            ))}
+          </ol>
           <div className="mt-3">
             <OfflineNotice module="Kanban" compact />
           </div>
@@ -702,7 +706,7 @@ export function FinancialDashboardPage() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
-                className="pressable anneau cible inline-flex min-h-8 items-center gap-1 rounded-full bg-[var(--color-lavande)] px-3 text-[13px] font-semibold text-[var(--color-accent-fort)] hover:bg-[#ddd6ff]"
+                className="pressable anneau cible inline-flex min-h-8 items-center gap-1 rounded-full bg-[var(--color-lavande)] px-3 text-[13px] font-semibold text-[var(--color-accent-fort)] hover:bg-[var(--color-lavande-survol)]"
               >
                 Filtre : {selectedCategory} ×
               </button>
@@ -710,7 +714,7 @@ export function FinancialDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative min-w-0 flex-1 sm:flex-none">
+            <div className="relative min-w-0 basis-full sm:basis-auto sm:flex-none">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-encre-2)]" aria-hidden="true" />
               <input
                 type="search"
@@ -768,7 +772,42 @@ export function FinancialDashboardPage() {
             Aucune écriture ne correspond aux critères sélectionnés.
           </div>
         ) : (
-          <div tabIndex={0} aria-label="Journal des écritures, défilement horizontal" className="anneau -mx-4 mt-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          !journalEnTableau ? (
+          // Sous 640 px : une ligne empilée par écriture (libellé et montant, puis date · catégorie · statut).
+          // Une seule des deux présentations est rendue : le journal n'est jamais lu deux fois.
+          <ul className="mt-2 divide-y divide-[var(--color-filet)]">
+            {filteredTransactions.map((tx) => (
+              <li key={tx.id} className="flex items-start gap-2 py-3 text-[13px]">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="min-w-0 font-semibold text-[var(--color-encre)]">{tx.label}</p>
+                    <p className={`chiffres shrink-0 font-semibold whitespace-nowrap ${tx.kind === 'revenue' ? 'text-[var(--color-positif)]' : 'text-[var(--color-negatif)]'}`}>
+                      {tx.kind === 'revenue' ? '+' : '−'}
+                      {formatCurrencyFrCA(tx.amountCents, tx.currency)}
+                    </p>
+                  </div>
+                  <p className="mt-0.5 text-xs text-[var(--color-encre-2)]">
+                    <span className="chiffres">{tx.occurredOn}</span> · {tx.category} ·{' '}
+                    <span className={tx.status === 'posted' ? 'font-semibold text-[var(--color-positif)]' : tx.status === 'approved' ? 'font-semibold text-[var(--color-accent-fort)]' : 'font-semibold text-[var(--color-traitement)]'}>
+                      {STATUS_LABELS[tx.status]}
+                    </span>
+                  </p>
+                </div>
+                {overview?.demoMutationsEnabled && (
+                  <button
+                    type="button"
+                    onClick={() => void handleDeleteRow(tx.id)}
+                    aria-label={`Supprimer ${tx.label}`}
+                    className="pressable anneau cible -mr-2 rounded-full p-2 text-[var(--color-encre-2)] hover:bg-[var(--color-negatif-doux)] hover:text-[var(--color-negatif)]"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          ) : (
+          <div tabIndex={0} aria-label="Journal des écritures, défilement horizontal" className="anneau mt-2 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
               <thead>
                 <tr className="border-b border-[var(--color-filet)] text-[var(--color-encre-2)]">
@@ -822,10 +861,27 @@ export function FinancialDashboardPage() {
               </tbody>
             </table>
           </div>
+          )
         )}
       </section>
     </div>
   );
+}
+
+/** Journal en tableau à partir de 640 px (sm), en lignes empilées en dessous. Sans matchMedia : tableau. */
+function useJournalEnTableau(): boolean {
+  const requete = '(min-width: 640px)';
+  const lire = () => (typeof window === 'undefined' || !window.matchMedia ? true : window.matchMedia(requete).matches);
+  const [enTableau, setEnTableau] = useState(lire);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia(requete);
+    const changer = () => setEnTableau(mq.matches);
+    changer();
+    mq.addEventListener('change', changer);
+    return () => mq.removeEventListener('change', changer);
+  }, []);
+  return enTableau;
 }
 
 const CHAMP =
@@ -835,14 +891,12 @@ function Kpi({
   titre,
   valeur,
   detail,
-  courbe,
   ton,
   demo,
 }: {
   titre: string;
   valeur: string;
   detail: ReactNode;
-  courbe?: ReactNode;
   ton?: 'positif';
   demo: boolean;
 }) {
@@ -857,7 +911,6 @@ function Kpi({
         <p className={`chiffres font-display text-[19px] font-bold leading-tight sm:text-[26px] ${ton === 'positif' ? 'text-[var(--color-positif)]' : 'text-[var(--color-encre)]'}`}>
           {valeur}
         </p>
-        <span className="hidden sm:block">{courbe}</span>
       </div>
       <p className="mt-1.5 min-h-[2lh] text-xs leading-snug text-[var(--color-encre-2)] sm:text-[13px]">{detail}</p>
     </article>

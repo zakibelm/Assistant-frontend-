@@ -31,6 +31,23 @@ function buildSmoothPath(points: Array<{ x: number; y: number }>): string {
   return path;
 }
 
+/**
+ * Graduations rondes en dollars (les montants arrivent en cents) : pas de 1, 2 ou 5 × 10ⁿ $,
+ * le plus petit qui couvre le maximum en 4 intervalles au plus (3 au moins), soit 4 ou 5 graduations.
+ */
+export function graduations(maxCents: number): { pasCents: number; intervalles: number } {
+  const maxDollars = Math.max(1, maxCents / 100);
+  let puissance = 10 ** Math.floor(Math.log10(maxDollars / 4));
+  for (;;) {
+    for (const m of [1, 2, 5]) {
+      const pas = m * puissance;
+      const n = Math.ceil(maxDollars / pas);
+      if (n <= 4) return { pasCents: pas * 100, intervalles: Math.max(3, n) };
+    }
+    puissance *= 10;
+  }
+}
+
 /** Dotations, dépenses et solde disponible par mois. La largeur suit son conteneur (lisible en mobile). */
 export function InteractiveRevenueChart({ series, currency, demo = false }: InteractiveRevenueChartProps) {
   const [chartMode, setChartMode] = useState<ChartMode>('bars');
@@ -79,7 +96,7 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
   const geometry = useMemo(() => {
     const width = largeur;
     const height = compact ? 220 : 270;
-    const padLeft = compact ? 44 : 60;
+    const padLeft = compact ? 54 : 64;
     const padRight = 12;
     const padTop = 16;
     const padBottom = 34;
@@ -87,7 +104,8 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
     const plotH = height - padTop - padBottom;
     const allValues = series.flatMap((p) => [p.revenueCents, p.expenseCents, Math.max(0, p.cumulativeBalanceCents)]);
     const maxVal = Math.max(100_000, ...allValues);
-    const niceMax = Math.ceil(maxVal / 100_000) * 100_000;
+    const { pasCents, intervalles } = graduations(maxVal);
+    const niceMax = pasCents * intervalles;
     const stepX = series.length > 0 ? plotW / series.length : plotW;
     const yScale = (cents: number) => padTop + plotH - (Math.max(0, cents) / niceMax) * plotH;
     const points = series.map((point, idx) => ({
@@ -98,13 +116,16 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
       balY: yScale(point.cumulativeBalanceCents),
       barW: Math.min(20, Math.max(5, stepX * 0.26)),
     }));
-    const ticks = [0, 0.5, 1].map((ratio) => ({ valueCents: Math.round(niceMax * ratio), y: padTop + plotH - ratio * plotH }));
+    const ticks = Array.from({ length: intervalles + 1 }, (_, i) => ({
+      valueCents: pasCents * i,
+      y: padTop + plotH - (i / intervalles) * plotH,
+    }));
     const revLine = buildSmoothPath(points.map((p) => ({ x: p.cx, y: p.revY })));
     const expLine = buildSmoothPath(points.map((p) => ({ x: p.cx, y: p.expY })));
     const balLine = buildSmoothPath(points.map((p) => ({ x: p.cx, y: p.balY })));
     const revArea = points.length > 0 ? `${revLine} L ${points[points.length - 1].cx} ${padTop + plotH} L ${points[0].cx} ${padTop + plotH} Z` : '';
     // Étiquettes de mois : une sur deux quand la place manque.
-    const pasEtiquette = stepX < 46 ? 2 : 1;
+    const pasEtiquette = stepX < 50 ? 2 : 1;
     return { width, height, padLeft, padRight, padTop, padBottom, plotH, stepX, points, ticks, revLine, expLine, balLine, revArea, pasEtiquette };
   }, [series, largeur, compact]);
 
@@ -177,7 +198,7 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
           {geometry.ticks.map((tick) => (
             <g key={tick.valueCents} aria-hidden="true">
               <line x1={geometry.padLeft} x2={geometry.width - geometry.padRight} y1={tick.y} y2={tick.y} stroke="rgba(23, 21, 46, 0.1)" strokeDasharray="3 5" />
-              <text x={geometry.padLeft - 8} y={tick.y + 4} textAnchor="end" className="chiffres fill-[var(--color-encre-2)] text-[11px]">
+              <text x={geometry.padLeft - 8} y={tick.y + 4} textAnchor="end" className="chiffres fill-[var(--color-encre-2)] text-[12px]">
                 {formatCompactCurrencyFrCA(tick.valueCents, currency)}
               </text>
             </g>
@@ -229,7 +250,7 @@ export function InteractiveRevenueChart({ series, currency, demo = false }: Inte
           {geometry.points.map((point, idx) => (
             <g key={`hit-${point.monthKey}`}>
               {(idx % geometry.pasEtiquette === 0 || idx === safeIndex) && (
-                <text aria-hidden="true" x={point.cx} y={geometry.height - 10} textAnchor="middle" className={`text-[11px] ${idx === safeIndex ? 'fill-[var(--color-encre)] font-semibold' : 'fill-[var(--color-encre-2)]'}`}>
+                <text aria-hidden="true" x={point.cx} y={geometry.height - 10} textAnchor="middle" className={`text-[12px] ${idx === safeIndex ? 'fill-[var(--color-encre)] font-semibold' : 'fill-[var(--color-encre-2)]'}`}>
                   {point.monthLabel}
                 </text>
               )}

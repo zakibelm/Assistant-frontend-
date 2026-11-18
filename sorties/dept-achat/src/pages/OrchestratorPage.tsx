@@ -205,7 +205,7 @@ export function OrchestratorPage({
                   type="button"
                   onClick={() => onRemoveAgent(agent.id)}
                   aria-label={`Retirer ${agent.name} du contexte`}
-                  className="pressable anneau cible inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full bg-[var(--color-lavande)] py-1 pl-3 pr-2 text-[13px] font-semibold text-[var(--color-accent-fort)] hover:bg-[#ddd6ff] whitespace-nowrap"
+                  className="pressable anneau cible inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full bg-[var(--color-lavande)] py-1 pl-3 pr-2 text-[13px] font-semibold text-[var(--color-accent-fort)] hover:bg-[var(--color-lavande-survol)] whitespace-nowrap"
                 >
                   <span>{agent.name}</span>
                   <X className="h-3.5 w-3.5" aria-hidden="true" />

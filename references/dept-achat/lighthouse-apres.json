@@ -1,11 +1,11 @@
 {
   "nom": "dept-achat",
   "etat": "apres",
-  "date": "2026-11-18T02:43:26.255Z",
+  "date": "2026-11-18T02:57:15.828Z",
   "appareils": {
     "mobile": {
       "notes": {
-        "performance": 65,
+        "performance": 64,
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 100
@@ -16,7 +16,7 @@
     },
     "bureau": {
       "notes": {
-        "performance": 96,
+        "performance": 97,
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 100

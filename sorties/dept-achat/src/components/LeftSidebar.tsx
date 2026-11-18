@@ -104,7 +104,7 @@ function SidebarContent({
                 }
               }}
               aria-current={isActive ? 'page' : undefined}
-              className={`pressable anneau-clair relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium whitespace-nowrap ${
+              className={`pressable anneau-clair relative flex min-h-11 w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-left text-sm font-medium whitespace-nowrap ${
                 isActive
                   ? 'text-white'
                   : 'text-[var(--color-sur-menu)]/85 hover:bg-white/10 hover:text-white'
@@ -114,7 +114,7 @@ function SidebarContent({
                 <motion.span
                   layoutId={pillId}
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-xl bg-[var(--color-accent)] shadow-[0_6px_16px_-8px_rgba(91,63,232,0.9)]"
+                  className="absolute inset-0 rounded-xl bg-[var(--color-accent)]"
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                 />
               )}
@@ -206,10 +206,10 @@ export function LeftSidebar({
         aria-label="Volet du menu principal"
         aria-hidden={!desktopVisible}
         inert={!desktopVisible ? true : undefined}
-        style={{ width: isOpen ? 288 : 0 }}
+        style={{ width: isOpen ? 296 : 0 }}
         className="relative z-30 hidden shrink-0 lg:block"
       >
-        <div ref={panneauRef} className="sticky top-0 h-screen h-[100dvh] w-72 p-3">
+        <div ref={panneauRef} className="sticky top-0 h-screen h-[100dvh] w-[18.5rem] p-3">
           <SidebarContent
             pillId="nav-pill-desktop"
             floating
@@ -237,11 +237,11 @@ export function LeftSidebar({
               role="dialog"
               aria-modal="true"
               aria-label="Menu principal (mobile)"
-              initial={{ x: -288 }}
+              initial={{ x: -296 }}
               animate={{ x: 0 }}
-              exit={{ x: -288 }}
+              exit={{ x: -296 }}
               transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 h-full w-72 max-w-[85vw] shadow-xl"
+              className="relative z-10 h-full w-[18.5rem] max-w-[85vw] shadow-xl"
             >
               <SidebarContent
                 pillId="nav-pill-mobile"
