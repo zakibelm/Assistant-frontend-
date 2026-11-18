@@ -5,6 +5,25 @@
 import reponses from './reponses.json';
 
 type Corps = unknown;
+
+// Sur claude.ai, la page publiée tourne dans un cadre isolé sans « allow-same-origin » :
+// lire localStorage ou sessionStorage y lève une erreur. On les remplace alors par un
+// stockage en mémoire (perdu au rechargement), pour que l'application reste utilisable.
+function stockageEnMemoire(): Storage {
+  const m = new Map<string, string>();
+  return {
+    get length() { return m.size; },
+    clear: () => m.clear(),
+    getItem: (k: string) => (m.has(k) ? (m.get(k) as string) : null),
+    key: (i: number) => Array.from(m.keys())[i] ?? null,
+    removeItem: (k: string) => { m.delete(k); },
+    setItem: (k: string, v: string) => { m.set(k, String(v)); },
+  };
+}
+for (const nom of ['localStorage', 'sessionStorage'] as const) {
+  try { window[nom].getItem('dept-achat.demo.test'); }
+  catch { Object.defineProperty(window, nom, { value: stockageEnMemoire(), configurable: true }); }
+}
 const CLE_SESSION = 'dept-achat.demo.session';
 const COMPTE = { courriel: 'atelier@example.test', motDePasse: 'Atelier-Test-2026!' };
 
@@ -36,10 +55,15 @@ const attendre = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
 
 const fetchOriginal = window.fetch.bind(window);
 window.fetch = async (entree: RequestInfo | URL, init: RequestInit = {}) => {
-  const url = new URL(typeof entree === 'string' ? entree : entree instanceof URL ? entree.href : entree.url, window.location.href);
-  const i = url.pathname.indexOf('/api/');
+  // Sur claude.ai la page tourne dans un cadre « about:srcdoc » : une adresse relative
+  // ne peut pas y être résolue, donc on lit le chemin sans dépendre de location.
+  const brut = typeof entree === 'string' ? entree : entree instanceof URL ? entree.href : entree.url;
+  let pathname: string;
+  try { pathname = new URL(brut, window.location.href).pathname; } catch { pathname = brut.split(/[?#]/)[0]; }
+  const i = pathname.indexOf('/api/');
   if (i < 0) return fetchOriginal(entree, init);
-  const chemin = url.pathname.slice(i);
+  const chemin = pathname.slice(i);
+  const requete = new URLSearchParams(brut.includes('?') ? brut.split('?')[1].split('#')[0] : '');
   const methode = (init.method || 'GET').toUpperCase();
   await attendre(140); // latence réaliste : les états de chargement restent visibles
 
@@ -56,8 +80,8 @@ window.fetch = async (entree: RequestInfo | URL, init: RequestInit = {}) => {
   if (!session) return json(401, reponses.nonAuthentifie);
   if (chemin === '/api/auth/logout') { ecrireSession(false); return json(200, reponses.deconnexion); }
   if (chemin === '/api/finance/overview') {
-    const mois = url.searchParams.get('months') || '6';
-    const categorie = url.searchParams.get('category') || 'all';
+    const mois = requete.get('months') || '6';
+    const categorie = requete.get('category') || 'all';
     const r = (reponses.apercus as Record<string, Corps>)[`${mois}|${categorie}`];
     return r ? json(200, r) : json(200, (reponses.apercus as Record<string, Corps>)[`${mois}|all`]);
   }
