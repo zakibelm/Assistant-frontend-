@@ -1,16 +1,16 @@
 {
   "nom": "dept-achat",
-  "commit": "ccf149c",
-  "date": "2026-11-18T03:14:16.743Z",
+  "commit": "0b9bfd9",
+  "date": "2026-11-18T10:31:25.473Z",
   "passe": false,
   "etapes": {
     "logique": true,
     "approbation": true,
     "regressions": true,
-    "captures": false,
+    "captures": true,
     "interactions": true,
     "lighthouse": true,
-    "seuils": false,
+    "seuils": true,
     "decision": false
   }
 }

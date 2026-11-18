@@ -1,0 +1,44 @@
+{
+  "nom": "dept-achat",
+  "date": "2026-11-18T10:31:34.628Z",
+  "commit": "1da21d7",
+  "livrable": true,
+  "relecture": {
+    "disposition": "ship",
+    "tours": 2
+  },
+  "approbation": {
+    "date": "2026-11-18T02:21:23.321Z",
+    "texte": "Ok go fait le push direct on corrige après",
+    "variante": "a",
+    "empreinteVariante": "b6d491f99581a7e3c41bea57ab35a98b3e875e2e41dbc1c7252b6a1bc6fcb252",
+    "empreinteEntree": "4e30e54bd272f3b9af0e32e0413bd3209028cb460dfa79f44c1b7ebc984085ee",
+    "options": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "remarques": "Pousser directement sur main de D-partement-A (option 8A) dès que lint, tests et build passent ; relecture et corrections après le push.",
+    "exceptions": [
+      {
+        "observation": "console:status of 401 (Unauthorized)",
+        "raison": "401 de /api/auth/me (vérification de session du serveur) sur la page de connexion sans session, déjà présent dans l'original ; toléré seulement à la même route et taille que dans la mesure avant ; approuvé par l'utilisateur (choix « Exception approuvée »)",
+        "date": "2026-11-18T10:26:20.816Z"
+      }
+    ]
+  },
+  "livrable_empreinte": "19d0ff614177c8b9d7ff254ffd63ebade32012a849b8bbc835808fcd39f9ffd8",
+  "controles": {
+    "commit": "0b9bfd9",
+    "date": "2026-11-18T10:31:25.473Z",
+    "etapes": {
+      "logique": true,
+      "approbation": true,
+      "regressions": true,
+      "captures": true,
+      "interactions": true,
+      "lighthouse": true,
+      "seuils": true
+    }
+  }
+}

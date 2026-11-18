@@ -1,6 +1,6 @@
 {
   "nom": "dept-achat",
-  "date": "2026-11-18T03:11:37.919Z",
+  "date": "2026-11-18T10:28:43.988Z",
   "regressions": [
     {
       "description": "un message vide n'est plus refusé (« Veuillez saisir une demande… » disparaît)",
