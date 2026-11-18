@@ -1,6 +1,6 @@
 {
   "nom": "dept-achat",
-  "date": "2026-11-18T01:27:52.224Z",
+  "date": "2026-11-18T11:16:32.591Z",
   "seuil": 0.85,
   "variantes": {
     "original": {
@@ -19,23 +19,23 @@
         "capture": "references/dept-achat/silhouettes-tableau-de-bord/original-bureau.png"
       }
     },
-    "a": {
+    "c": {
       "mobile": {
         "titre": {
-          "texte": "Tableau de bord achats",
+          "texte": "Bonjour, Administrateur · Tableau de bord achats",
           "zone": {
-            "x": 3,
-            "y": 16,
-            "l": 94,
-            "h": 4
+            "x": 8,
+            "y": 24,
+            "l": 84,
+            "h": 8
           }
         },
         "premiereAction": {
-          "texte": "démonstration : 3 mois",
+          "texte": "3 mois",
           "element": "button",
           "zone": {
-            "x": 4,
-            "y": 32,
+            "x": 9,
+            "y": 41,
             "l": 18,
             "h": 4
           }
@@ -44,124 +44,115 @@
           "element": "section",
           "zone": {
             "x": 3,
-            "y": 45,
+            "y": 98,
             "l": 94,
-            "h": 43
+            "h": 92
           },
-          "partEcran": 40
+          "partEcran": 86
         },
         "actionsVisibles": 7,
-        "capture": "references/dept-achat/silhouettes-tableau-de-bord/a-mobile.png"
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/c-mobile.png"
       },
       "bureau": {
         "titre": {
-          "texte": "Tableau de bord achats",
+          "texte": "Bonjour, Administrateur · Tableau de bord achats",
           "zone": {
-            "x": 22,
-            "y": 13,
-            "l": 42,
-            "h": 6
-          }
-        },
-        "premiereAction": {
-          "texte": "démonstration : 3 mois",
-          "element": "button",
-          "zone": {
-            "x": 65,
-            "y": 16,
-            "l": 5,
-            "h": 4
-          }
-        },
-        "preuve": {
-          "element": "section",
-          "zone": {
-            "x": 22,
-            "y": 28,
-            "l": 48,
-            "h": 29
-          },
-          "partEcran": 14
-        },
-        "actionsVisibles": 17,
-        "capture": "references/dept-achat/silhouettes-tableau-de-bord/a-bureau.png"
-      }
-    },
-    "b": {
-      "mobile": {
-        "titre": {
-          "texte": "Tableau de bord achats",
-          "zone": {
-            "x": 8,
-            "y": 19,
-            "l": 46,
-            "h": 3
-          }
-        },
-        "premiereAction": {
-          "texte": "démonstration : Réalisé174 400,00 $29,9 % du budget",
-          "element": "button",
-          "zone": {
-            "x": 7,
-            "y": 64,
-            "l": 85,
+            "x": 10,
+            "y": 21,
+            "l": 38,
             "h": 5
           }
         },
+        "premiereAction": {
+          "texte": "démonstration : juin 26 : 64 200,00 $",
+          "element": "button",
+          "zone": {
+            "x": 9,
+            "y": 91,
+            "l": 9,
+            "h": 21
+          }
+        },
         "preuve": {
           "element": "section",
           "zone": {
-            "x": 3,
-            "y": 49,
-            "l": 94,
-            "h": 136
+            "x": 8,
+            "y": 71,
+            "l": 62,
+            "h": 91
           },
-          "partEcran": 94
+          "partEcran": 56
         },
-        "actionsVisibles": 5,
-        "capture": "references/dept-achat/silhouettes-tableau-de-bord/b-mobile.png"
-      },
-      "bureau": {
+        "actionsVisibles": 32,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/c-bureau.png"
+      }
+    },
+    "d": {
+      "mobile": {
         "titre": {
-          "texte": "Tableau de bord achats",
+          "texte": "Bonjour, Administrateur.Que réglez-vous aujourd’hui ? · Tabl",
           "zone": {
-            "x": 56,
-            "y": 16,
-            "l": 12,
-            "h": 3
+            "x": 3,
+            "y": 19,
+            "l": 94,
+            "h": 12
           }
         },
         "premiereAction": {
-          "texte": "démonstration : Réalisé174 400,00 $29,9 % du budget",
+          "texte": "Nouvelle demande d’achatDécrire le besoin à l’Assistant IA",
           "element": "button",
           "zone": {
-            "x": 56,
-            "y": 52,
-            "l": 13,
-            "h": 11
+            "x": 0,
+            "y": 41,
+            "l": 62,
+            "h": 18
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 10,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/d-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Bonjour, Administrateur.Que réglez-vous aujourd’hui ? · Tabl",
+          "zone": {
+            "x": 8,
+            "y": 16,
+            "l": 35,
+            "h": 15
+          }
+        },
+        "premiereAction": {
+          "texte": "Nouvelle demande d’achatDécrire le besoin à l’Assistant IA",
+          "element": "button",
+          "zone": {
+            "x": 45,
+            "y": 21,
+            "l": 17,
+            "h": 17
           }
         },
         "preuve": {
           "element": "section",
           "zone": {
-            "x": 55,
-            "y": 38,
-            "l": 43,
-            "h": 123
+            "x": 8,
+            "y": 48,
+            "l": 62,
+            "h": 95
           },
-          "partEcran": 43
+          "partEcran": 59
         },
-        "actionsVisibles": 20,
-        "capture": "references/dept-achat/silhouettes-tableau-de-bord/b-bureau.png"
+        "actionsVisibles": 24,
+        "capture": "references/dept-achat/silhouettes-tableau-de-bord/d-bureau.png"
       }
     }
   },
   "paires": [
     {
-      "a": "a",
-      "b": "b",
-      "mobile": 0.72,
-      "bureau": 0.6,
+      "a": "c",
+      "b": "d",
+      "mobile": 0.7,
+      "bureau": 0.68,
       "axes": {
         "mobile": {
           "composition": true,

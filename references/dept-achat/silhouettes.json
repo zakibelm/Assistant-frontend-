@@ -1,6 +1,6 @@
 {
   "nom": "dept-achat",
-  "date": "2026-11-18T01:28:04.292Z",
+  "date": "2026-11-18T11:17:48.561Z",
   "seuil": 0.85,
   "variantes": {
     "original": {
@@ -19,14 +19,14 @@
         "capture": "references/dept-achat/silhouettes/original-bureau.png"
       }
     },
-    "a": {
+    "c": {
       "mobile": {
         "titre": {
           "texte": "Assistant IA / Orchestrateur",
           "zone": {
-            "x": 6,
-            "y": 17,
-            "l": 71,
+            "x": 7,
+            "y": 20,
+            "l": 74,
             "h": 3
           }
         },
@@ -34,9 +34,9 @@
           "texte": "Configurer les agents",
           "element": "button",
           "zone": {
-            "x": 6,
-            "y": 23,
-            "l": 24,
+            "x": 7,
+            "y": 26,
+            "l": 25,
             "h": 5
           }
         },
@@ -44,22 +44,22 @@
           "element": "div",
           "zone": {
             "x": 3,
-            "y": 38,
+            "y": 41,
             "l": 94,
-            "h": 38
+            "h": 35
           },
-          "partEcran": 36
+          "partEcran": 33
         },
         "actionsVisibles": 10,
-        "capture": "references/dept-achat/silhouettes/a-mobile.png"
+        "capture": "references/dept-achat/silhouettes/c-mobile.png"
       },
       "bureau": {
         "titre": {
           "texte": "Assistant IA / Orchestrateur",
           "zone": {
-            "x": 23,
-            "y": 15,
-            "l": 19,
+            "x": 10,
+            "y": 18,
+            "l": 20,
             "h": 3
           }
         },
@@ -67,8 +67,8 @@
           "texte": "Configurer les agents",
           "element": "button",
           "zone": {
-            "x": 48,
-            "y": 15,
+            "x": 37,
+            "y": 17,
             "l": 13,
             "h": 4
           }
@@ -76,26 +76,26 @@
         "preuve": {
           "element": "div",
           "zone": {
-            "x": 22,
-            "y": 30,
-            "l": 53,
-            "h": 51
+            "x": 9,
+            "y": 33,
+            "l": 67,
+            "h": 49
           },
-          "partEcran": 27
+          "partEcran": 32
         },
         "actionsVisibles": 29,
-        "capture": "references/dept-achat/silhouettes/a-bureau.png"
+        "capture": "references/dept-achat/silhouettes/c-bureau.png"
       }
     },
-    "b": {
+    "d": {
       "mobile": {
         "titre": {
           "texte": "Assistant IA / Orchestrateur",
           "zone": {
             "x": 4,
-            "y": 16,
-            "l": 90,
-            "h": 4
+            "y": 48,
+            "l": 76,
+            "h": 3
           }
         },
         "premiereAction": {
@@ -103,7 +103,7 @@
           "element": "textarea",
           "zone": {
             "x": 6,
-            "y": 27,
+            "y": 24,
             "l": 88,
             "h": 9
           }
@@ -112,22 +112,22 @@
           "element": "div",
           "zone": {
             "x": 3,
-            "y": 64,
+            "y": 68,
             "l": 94,
-            "h": 35
+            "h": 31
           },
-          "partEcran": 33
+          "partEcran": 29
         },
         "actionsVisibles": 10,
-        "capture": "references/dept-achat/silhouettes/b-mobile.png"
+        "capture": "references/dept-achat/silhouettes/d-mobile.png"
       },
       "bureau": {
         "titre": {
           "texte": "Assistant IA / Orchestrateur",
           "zone": {
-            "x": 42,
-            "y": 13,
-            "l": 30,
+            "x": 9,
+            "y": 39,
+            "l": 26,
             "h": 4
           }
         },
@@ -135,33 +135,33 @@
           "texte": "TEXTAREA",
           "element": "textarea",
           "zone": {
-            "x": 43,
-            "y": 25,
-            "l": 31,
+            "x": 10,
+            "y": 19,
+            "l": 64,
             "h": 8
           }
         },
         "preuve": {
           "element": "div",
           "zone": {
-            "x": 42,
+            "x": 9,
             "y": 52,
-            "l": 34,
+            "l": 67,
             "h": 46
           },
-          "partEcran": 15
+          "partEcran": 31
         },
-        "actionsVisibles": 29,
-        "capture": "references/dept-achat/silhouettes/b-bureau.png"
+        "actionsVisibles": 30,
+        "capture": "references/dept-achat/silhouettes/d-bureau.png"
       }
     }
   },
   "paires": [
     {
-      "a": "a",
-      "b": "b",
-      "mobile": 0.65,
-      "bureau": 0.85,
+      "a": "c",
+      "b": "d",
+      "mobile": 0.68,
+      "bureau": 0.68,
       "axes": {
         "mobile": {
           "composition": true,
