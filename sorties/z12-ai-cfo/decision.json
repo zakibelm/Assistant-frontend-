@@ -1,0 +1,49 @@
+{
+  "nom": "z12-ai-cfo",
+  "date": "2026-11-21T14:05:21.686Z",
+  "commit": "d5e08c0",
+  "livrable": true,
+  "relecture": {
+    "disposition": "ship",
+    "tours": 2
+  },
+  "approbation": {
+    "date": "2026-11-21T10:58:37.132Z",
+    "texte": "Je compte sur ton expertise pour prendre la meilleure décision selon les bonnes pratiques",
+    "variante": "a",
+    "empreinteVariante": "5621307779cb23b5e6b9a5afe983f7a079dc361a65292971a6d7fd8032f2195c",
+    "empreinteEntree": "132adff252212b7ae987b205ef85b7ab682f31e504dd9255dad12ccdd99084b6",
+    "options": [
+      "1A",
+      "2A",
+      "3A",
+      "4A",
+      "5A",
+      "6A",
+      "7A",
+      "8A",
+      "9B",
+      "10A",
+      "11A",
+      "12A",
+      "13A"
+    ],
+    "remarques": "Décision déléguée à l'expert. 9B : « 99,8 % Conformité Loi 25 » et « SOC 2 ready » retirés (affirmations de conformité non démontrables) ; les autres chiffres sont gardés et listés à confirmer. 5A : les portraits viennent du dépôt de l'utilisateur et sont déjà en production ; ils sont gardés, et la confirmation des droits figure dans les points restants avant mise en ligne.",
+    "exceptions": []
+  },
+  "livrable_empreinte": "93b3498c95b85bb1f498e7acf1a40fa6937c6f05c582a9be083140a587657488",
+  "controles": {
+    "commit": "d5e08c0",
+    "date": "2026-11-21T14:05:09.688Z",
+    "etapes": {
+      "logique": true,
+      "approbation": true,
+      "regressions": true,
+      "captures": true,
+      "interactions": true,
+      "accessibilite": true,
+      "lighthouse": true,
+      "seuils": true
+    }
+  }
+}

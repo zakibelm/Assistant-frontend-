@@ -1,7 +1,7 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "avant",
-  "date": "2026-11-21T13:15:05.313Z",
+  "date": "2026-11-21T14:02:48.335Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -11,7 +11,7 @@
         "seo": 92
       },
       "mesures": {
-        "lcp": 15753,
+        "lcp": 16054,
         "cls": 0.01,
         "tbt": 0,
         "fcp": 3302,
@@ -28,17 +28,17 @@
       "passages": [
         {
           "performance": 68,
-          "lcp": 15903,
+          "lcp": 15904,
           "cls": 0.01
         },
         {
           "performance": 68,
-          "lcp": 15753,
+          "lcp": 16054,
           "cls": 0.01
         },
         {
-          "performance": 80,
-          "lcp": 4087,
+          "performance": 68,
+          "lcp": 16099,
           "cls": 0.01
         }
       ]
@@ -51,11 +51,11 @@
         "seo": 92
       },
       "mesures": {
-        "lcp": 2723,
+        "lcp": 2725,
         "cls": 0.006,
         "tbt": 0,
-        "fcp": 642,
-        "si": 642,
+        "fcp": 644,
+        "si": 644,
         "poids": 2970320
       },
       "echecs": [
@@ -68,21 +68,21 @@
       "passages": [
         {
           "performance": 85,
-          "lcp": 2723,
-          "cls": 0.006
-        },
-        {
-          "performance": 85,
           "lcp": 2726,
           "cls": 0.006
         },
         {
           "performance": 85,
-          "lcp": 2696,
+          "lcp": 2725,
+          "cls": 0.006
+        },
+        {
+          "performance": 85,
+          "lcp": 2724,
           "cls": 0.006
         }
       ]
     }
   },
-  "page": "http://127.0.0.1:35421/login"
+  "page": "http://127.0.0.1:38301/login"
 }

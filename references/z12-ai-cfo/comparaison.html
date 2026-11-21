@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livraison z12-ai-cfo</title>
+<style>
+:root{--fond:#f6f5f2;--surface:#fff;--texte:#1c1b19;--second:#5b5852;--filet:rgba(28,27,25,.12);--mieux:#1f6f43;--moins:#a3361b;--accent:#1c1b19}
+@media (prefers-color-scheme:dark){:root{--fond:#161615;--surface:#1f1f1d;--texte:#ecebe7;--second:#a9a69f;--filet:rgba(236,235,231,.14);--mieux:#6cc497;--moins:#f08a6c;--accent:#ecebe7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:18px;font-weight:600;margin:40px 0 12px}
+.sous{color:var(--second);margin:0 0 24px}
+.verdict{font-size:20px;font-weight:600;margin:0 0 12px}
+.barre{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.barre button{font:inherit;font-size:14px;background:none;border:1px solid var(--filet);color:var(--second);padding:4px 12px;cursor:pointer}
+.barre button[aria-pressed=true]{color:var(--texte);border-color:var(--accent)}
+button:focus-visible,input[type=range]:focus-visible+.poignee{outline:2px solid var(--accent);outline-offset:2px}
+.dims,.note,.petit{color:var(--second);font-size:14px;margin:0 0 8px}
+.curseur,.seule{position:relative;width:min(100%,var(--largeur));margin:0 auto;border:1px solid var(--filet);background:var(--surface);overflow:hidden;--pos:50%}
+.curseur img,.seule img{display:block;width:100%;height:auto}
+.curseur .avant{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.curseur input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.poignee{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--accent);pointer-events:none}
+.etiquette{position:absolute;top:12px;background:var(--surface);border:1px solid var(--filet);font-size:13px;padding:2px 8px;pointer-events:none}
+.etiquette.g{left:12px}.etiquette.d{right:12px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:640px;background:var(--surface);border:1px solid var(--filet)}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--filet);font-variant-numeric:tabular-nums}
+thead th{font-size:13px;color:var(--second);font-weight:500}
+tbody th{font-weight:400}
+.mieux{color:var(--mieux)}.moins{color:var(--moins)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0;background:var(--surface);border:1px solid var(--filet);padding:16px;max-width:860px}
+dt{color:var(--second)}dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media (max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+.liste{margin:0;padding-left:20px;max-width:860px}
+.etats{display:grid;gap:24px}
+.etat{margin:0;background:var(--surface);border:1px solid var(--filet);padding:16px}
+.etat figcaption{font-weight:600;margin-bottom:8px;text-transform:none}
+.paire{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.paire img{display:block;max-width:100%;max-height:640px;border:1px solid var(--filet);margin-bottom:8px}
+code{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>z12-ai-cfo : livraison</h1>
+<p class="sous">Page générée le 21/11/2026 14:05:08 par <code>outils/comparaison.cjs</code>.</p>
+
+<h2>Décision</h2>
+<p class="verdict moins">Pas encore livrable</p><dl><dt>Variante approuvée</dt><dd><strong>A</strong> le 2026-11-21 · options 1A 2A 3A 4A 5A 6A 7A 8A 9B 10A 11A 12A 13A · empreinte <code>5621307779cb</code></dd><dt>Validation (mot pour mot)</dt><dd><code>Je compte sur ton expertise pour prendre la meilleure décision selon les bonnes pratiques</code></dd><dt>Relecture indépendante</dt><dd class="note">Décision pas encore enregistrée.</dd></dl>
+
+<h2>Avant / après</h2>
+
+<div class="barre" role="group" aria-label="Taille d'écran"><button class="t" data-taille="mobile" aria-pressed="false">Mobile</button><button class="t" data-taille="tablette" aria-pressed="false">Tablette</button><button class="t" data-taille="bureau" aria-pressed="true">Bureau</button></div>
+<section class="panneau" data-route="0" data-taille="mobile" hidden><p class="dims">/ · 390 × 844</p><div class="curseur" style="--largeur:390px">
+        <img src="apres-mobile.png" alt="Après, /, mobile" loading="lazy">
+        <div class="avant"><img src="avant-mobile.png" alt="Avant, /, mobile" loading="lazy"></div>
+        <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Curseur avant/après, /, mobile">
+        <span class="poignee" aria-hidden="true"></span></div></section>
+<section class="panneau" data-route="0" data-taille="tablette" hidden><p class="dims">/ · 820 × 1180</p><div class="curseur" style="--largeur:820px">
+        <img src="apres-tablette.png" alt="Après, /, tablette" loading="lazy">
+        <div class="avant"><img src="avant-tablette.png" alt="Avant, /, tablette" loading="lazy"></div>
+        <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Curseur avant/après, /, tablette">
+        <span class="poignee" aria-hidden="true"></span></div></section>
+<section class="panneau" data-route="0" data-taille="bureau" hidden><p class="dims">/ · 1440 × 900</p><div class="curseur" style="--largeur:1440px">
+        <img src="apres-bureau.png" alt="Après, /, bureau" loading="lazy">
+        <div class="avant"><img src="avant-bureau.png" alt="Avant, /, bureau" loading="lazy"></div>
+        <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Curseur avant/après, /, bureau">
+        <span class="poignee" aria-hidden="true"></span></div></section>
+
+<h2>États interactifs</h2>
+<div class="etats"><figure class="etat"><figcaption>studio reponse</figcaption>
+    <div class="paire"><div><p class="petit">Avant · mobile</p><img src="interactions/avant-studio-reponse-mobile.png" alt="Avant, studio-reponse" loading="lazy"></div>
+    <div><p class="petit">Après · mobile</p><img src="interactions/apres-studio-reponse-mobile.png" alt="Après, studio-reponse" loading="lazy"></div></div></figure><figure class="etat"><figcaption>equipe</figcaption>
+    <div class="paire"><div><p class="petit">Avant · mobile</p><img src="interactions/avant-equipe-mobile.png" alt="Avant, equipe" loading="lazy"></div>
+    <div><p class="petit">Après · mobile</p><img src="interactions/apres-equipe-mobile.png" alt="Après, equipe" loading="lazy"></div></div></figure><figure class="etat"><figcaption>tableau de bord</figcaption>
+    <div class="paire"><div><p class="petit">Avant · mobile</p><img src="interactions/avant-tableau-de-bord-mobile.png" alt="Avant, tableau-de-bord" loading="lazy"></div>
+    <div><p class="petit">Après · mobile</p><img src="interactions/apres-tableau-de-bord-mobile.png" alt="Après, tableau-de-bord" loading="lazy"></div></div></figure><figure class="etat"><figcaption>parametres</figcaption>
+    <div class="paire"><div><p class="petit">Avant · mobile</p><img src="interactions/avant-parametres-mobile.png" alt="Avant, parametres" loading="lazy"></div>
+    <div><p class="petit">Après · mobile</p><img src="interactions/apres-parametres-mobile.png" alt="Après, parametres" loading="lazy"></div></div></figure><figure class="etat"><figcaption>Focus clavier (3 premiers arrêts au Tab)</figcaption><div class="paire">
+      <div><p class="petit">Avant</p><img src="interactions/avant-focus-1.png" alt="Avant, focus 1" loading="lazy"><img src="interactions/avant-focus-2.png" alt="Avant, focus 2" loading="lazy"><img src="interactions/avant-focus-3.png" alt="Avant, focus 3" loading="lazy"></div>
+      <div><p class="petit">Après</p><img src="interactions/apres-focus-1.png" alt="Après, focus 1" loading="lazy"><img src="interactions/apres-focus-2.png" alt="Après, focus 2" loading="lazy"><img src="interactions/apres-focus-3.png" alt="Après, focus 3" loading="lazy"></div></div></figure></div>
+
+<h2>Notes Lighthouse</h2>
+<div class="defile"><table><thead><tr><th scope="col">Note</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Écart</th></tr></thead><tbody><tr><th scope="row">Mobile · Performance</th><td>68</td><td>98</td><td class="mieux">+30</td></tr><tr><th scope="row">Mobile · Accessibilité</th><td>87</td><td>100</td><td class="mieux">+13</td></tr><tr><th scope="row">Mobile · Bonnes pratiques</th><td>100</td><td>100</td><td class="">0</td></tr><tr><th scope="row">Mobile · SEO</th><td>92</td><td>92</td><td class="">0</td></tr><tr><th scope="row">Bureau · Performance</th><td>85</td><td>100</td><td class="mieux">+15</td></tr><tr><th scope="row">Bureau · Accessibilité</th><td>87</td><td>100</td><td class="mieux">+13</td></tr><tr><th scope="row">Bureau · Bonnes pratiques</th><td>100</td><td>100</td><td class="">0</td></tr><tr><th scope="row">Bureau · SEO</th><td>92</td><td>92</td><td class="">0</td></tr></tbody></table></div>
+
+<h2>Mesures de chargement</h2>
+<div class="defile"><table><thead><tr><th scope="col">Mesure</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Budget</th></tr></thead><tbody><tr><th scope="row">Mobile · LCP</th><td>16,05 s</td><td class="mieux">2,20 s</td><td>≤ 2,50 s</td></tr><tr><th scope="row">Mobile · CLS</th><td>0,01</td><td class="mieux">0</td><td>≤ 0,1</td></tr><tr><th scope="row">Mobile · TBT</th><td>0 ms</td><td class="">18 ms</td><td>≤ 200 ms</td></tr><tr><th scope="row">Mobile · Poids transféré</th><td>2,8 Mo</td><td class="mieux">395 Ko</td><td>≤ 1,6 Mo</td></tr><tr><th scope="row">Bureau · LCP</th><td>2,73 s</td><td class="mieux">0,47 s</td><td>≤ 2,50 s</td></tr><tr><th scope="row">Bureau · CLS</th><td>0,006</td><td class="mieux">0</td><td>≤ 0,1</td></tr><tr><th scope="row">Bureau · TBT</th><td>0 ms</td><td class="">0 ms</td><td>≤ 200 ms</td></tr><tr><th scope="row">Bureau · Poids transféré</th><td>2,8 Mo</td><td class="mieux">407 Ko</td><td>≤ 1,6 Mo</td></tr></tbody></table></div>
+
+<h2>Contrôles</h2>
+<dl>
+<dt>Pages avant</dt><dd><span class="moins">/landing.html (sans connexion) · Mobile : 2 message(s) console<br>/landing.html (sans connexion) · Tablette : 2 message(s) console<br>/landing.html (sans connexion) · Bureau : 2 message(s) console</span></dd>
+<dt>Pages après</dt><dd><span class="mieux">2 page(s) × 3 tailles : propre</span></dd>
+<dt>Interactions avant</dt><dd><span class="moins">Clavier : 15 arrêt(s), 1 sans focus visible</span><br><span class="mieux">Zoom 200 % : sans débordement</span><br><span class="mieux">Zoom 400 % : sans débordement</span><br><span class="mieux">Mouvement réduit : respecté</span></dd>
+<dt>Interactions après</dt><dd><span class="mieux">Clavier : 29 arrêt(s), 0 sans focus visible</span><br><span class="mieux">Zoom 200 % : sans débordement</span><br><span class="mieux">Zoom 400 % : sans débordement</span><br><span class="mieux">Mouvement réduit : respecté</span></dd>
+<dt>WCAG 2.2 avant</dt><dd><span class="moins">axe-core 4.14.0 : 1 critique(s), 3 grave(s), 0 modérée(s), 0 mineure(s)</span><br><span class="note">critique · button-name<br>grave · color-contrast<br>grave · label-content-name-mismatch<br>grave · scrollable-region-focusable</span></dd>
+<dt>WCAG 2.2 après</dt><dd><span class="mieux">axe-core 4.14.0 : 0 critique(s), 0 grave(s), 0 modérée(s), 0 mineure(s)</span></dd>
+<dt>Logique métier</dt><dd><span class="mieux">Identique avant et après, 28 attente(s) respectée(s)</span></dd>
+</dl>
+
+<h2>Preuve : les régressions volontaires sont bloquées</h2>
+<ul class="liste"><li class="mieux">✓ bloquée · un formulaire de connexion vide part au serveur, dans l'original ET la refonte <span class="note">(injectée dans l'original ET la refonte)</span></li><li class="mieux">✓ bloquée · le bouton « Se déconnecter » ne ferme plus la session côté serveur</li><li class="mieux">✓ bloquée · les appels à s'inscrire de la page d'accueil pointent vers une route qui n'existe pas</li><li class="mieux">✓ bloquée · la FAQ de la page d'accueil ne s'ouvre plus (script de la FAQ non branché)</li><li class="mieux">✓ bloquée · le bouton « + Client » n'envoie plus la création du dossier client</li></ul>
+</main>
+<script>
+document.querySelectorAll('.curseur').forEach(function (c) {
+  var r = c.querySelector('input');
+  r.addEventListener('input', function () { c.style.setProperty('--pos', r.value + '%'); });
+});
+var route = '0', taille = 'bureau';
+function rendre() {
+  document.querySelectorAll('.panneau').forEach(function (p) { p.hidden = !(p.dataset.route === route && p.dataset.taille === taille); });
+  document.querySelectorAll('.barre .r').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.route === route); });
+  document.querySelectorAll('.barre .t').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.taille === taille); });
+}
+document.querySelectorAll('.barre .r').forEach(function (b) { b.addEventListener('click', function () { route = b.dataset.route; rendre(); }); });
+document.querySelectorAll('.barre .t').forEach(function (b) { b.addEventListener('click', function () { taille = b.dataset.taille; rendre(); }); });
+rendre();
+</script>
+</body>
+</html>
