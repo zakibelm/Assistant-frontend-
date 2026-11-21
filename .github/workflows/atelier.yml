@@ -1,15 +1,25 @@
 name: Contrôles de l'atelier
 
-# Rejoue, à chaque commit, le test de logique de chaque interface et, pour celles qui ont une
-# sortie, les captures, Lighthouse avant/après et les seuils de qualité. Les captures, rapports
-# et pages de comparaison sont publiés en artefact du commit.
+# Rejoue, à chaque commit, les tests unitaires des outils, puis tous les contrôles de chaque
+# interface présente sur la branche :
+#   - branche principale : l'interface d'exemple `demo` (elle prouve que la chaîne complète marche) ;
+#   - branche travaux/<nom> : `demo` et le travail <nom>.
+# Les captures et rapports sont publiés en artefact du commit quand un contrôle échoue (7 jours).
+# Les branches archives/** (travaux figés) ne sont pas rejouées.
 on:
   push:
+    branches-ignore:
+      - 'archives/**'
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Un nouveau commit sur la même branche annule les contrôles encore en cours du précédent.
+concurrency:
+  group: atelier-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   controles:
@@ -26,18 +36,45 @@ jobs:
       - name: Installer les dépendances (versions figées par package-lock.json)
         run: npm ci
 
+      # Chromium (~170 Mo) gardé en cache, clé = version figée de Playwright dans package-lock.json.
+      - name: Cache du navigateur Playwright
+        id: cache-playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Installer Chromium pour Playwright
+        if: steps.cache-playwright.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+
+      - name: Dépendances système de Chromium (navigateur déjà en cache)
+        if: steps.cache-playwright.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      # Dépendances des interfaces à serveur (tests/<nom>/serveur.cjs les installe dans .cache/).
+      - name: Cache des dépendances des interfaces
+        uses: actions/cache@v4
+        with:
+          path: .cache/
+          key: interfaces-${{ runner.os }}-${{ hashFiles('entrees/*/package-lock.json', 'sorties/*/package-lock.json') }}
+
+      - name: Tests unitaires des outils
+        run: npm test
 
       - name: Rejouer les contrôles
         run: node outils/ci.cjs
 
-      - name: Publier les captures et rapports
-        if: always()
+      # Captures et rapports publiés seulement quand un contrôle échoue : ils servent à comprendre
+      # l'échec. Quand tout passe, le résumé du run (tableau des contrôles) suffit, et les références
+      # d'une livraison sont déjà versionnées dans references/<nom>/. Conservation : 7 jours.
+      # (Publier à chaque run remplissait le quota de stockage d'artefacts du compte.)
+      - name: Publier les captures et rapports (en cas d'échec)
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: controles-${{ github.sha }}
           path: |
             references/
             tests/*/resultat-*.json
-          retention-days: 30
+          retention-days: 7

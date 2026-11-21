@@ -1,7 +1,0 @@
-{
-  "installation": "npm ci",
-  "build": "npx vite build --config vite.demo.config.ts && node demo/inline.mjs dist",
-  "dist": "dist",
-  "spa": true,
-  "note": "Build de DÉMONSTRATION (bac à sable) : API remplacée par demo/reponses.json, session simulée. La version serveur se construit avec npm run build et se lance avec npm start."
-}

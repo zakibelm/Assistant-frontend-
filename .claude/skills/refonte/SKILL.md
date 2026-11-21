@@ -26,6 +26,8 @@ Arguments : `$ARGUMENTS`
 - `/refonte <nom> variante …` (l'utilisateur veut voir autre chose avant de choisir) → renvoie la demande à `expert-frontend` pour modifier ou ajouter une variante du bac à sable, relance `apercu.cjs`, remontre.
 - Sans nom : liste les dossiers de `entrees/` et demande lequel traiter.
 
+**Une refonte = une branche `travaux/<nom>`.** La branche principale ne contient que la solution (outils, agents, skills, modèles) et l'interface d'exemple `demo`. Avant toute écriture pour `<nom>` (références, tests, bac à sable, approbation, sortie, commit), place-toi sur `travaux/<nom>` : `git switch travaux/<nom>` si elle existe, sinon `git switch -c travaux/<nom>` depuis la branche principale à jour. Si l'interface a été déposée sur la branche principale, emporte-la (elle n'est pas encore commitée : `git switch -c` la garde) et ne la commite que sur `travaux/<nom>`. Une amélioration de l'outil découverte en chemin (dans `outils/`, `.claude/`, `modeles/`) se fait sur la branche principale, dans un commit séparé, puis se récupère sur la branche du travail avec `git merge`.
+
 Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
 
 ## Phase 1 : audit et directions (point de validation 1, rien n'est codé)
@@ -63,7 +65,7 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
 3. **Corrections** : si la disposition est `fix`, `rebuild` ou `recapture`, renvoie la liste `material_fixes` à `expert-frontend` (SendMessage vers son identifiant). Il corrige, recontrôle, recapture avec `--revue` et fait un commit `refonte(<nom>): corrections de relecture`. Puis relance le relecteur en **passe de verdict** (mêmes chemins de captures). Au plus **2 tours** : au-delà, garde les points ouverts pour « Points restants ». Rapporte le mot de disposition tel quel, sans l'adoucir.
 4. **Documentation** : lance **`impeccable-documenter`** avec la racine `sorties/<nom>/` comme frontière d'écriture, la direction validée, le brief à la place de PRODUCT.md et le chemin `.claude/skills/impeccable/reference/document.md`. Il écrit `sorties/<nom>/DESIGN.md`.
 5. **Contrôles et décision** :
-   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, Lighthouse et seuils ;
+   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, accessibilité WCAG 2.2 (axe-core), Lighthouse avec budgets Core Web Vitals, seuils, et la page de comparaison. Il refuse une livraison sans scénario, sans `regressions.cjs` ou sans livrable ;
    - s'il échoue, renvoie le problème à `expert-frontend` ;
    - s'il passe, enregistre la décision avec le mot exact du relecteur :
      `node outils/decision.cjs enregistrer <nom> --relecture <ship|fix|…> --tours <n>`.

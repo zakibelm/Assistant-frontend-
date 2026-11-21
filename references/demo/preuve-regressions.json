@@ -1,6 +1,6 @@
 {
   "nom": "demo",
-  "date": "2026-11-15T02:41:38.825Z",
+  "date": "2026-11-21T02:08:09.450Z",
   "regressions": [
     {
       "description": "le champ email est renommé (le formulaire n'envoie plus « email »)",

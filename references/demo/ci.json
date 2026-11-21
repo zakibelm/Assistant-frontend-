@@ -1,7 +1,7 @@
 {
   "nom": "demo",
-  "commit": "27c51e3",
-  "date": "2026-11-15T02:43:14.107Z",
+  "commit": "15f85ad",
+  "date": "2026-11-21T02:09:55.418Z",
   "passe": true,
   "etapes": {
     "logique": true,
@@ -9,6 +9,7 @@
     "regressions": true,
     "captures": true,
     "interactions": true,
+    "accessibilite": true,
     "lighthouse": true,
     "seuils": true,
     "decision": true

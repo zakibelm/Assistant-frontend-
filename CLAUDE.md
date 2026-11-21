@@ -4,6 +4,13 @@
 
 Cet atelier sert à refaire des interfaces existantes. On dépose une interface dans `entrees/`, un agent expert l'audite, propose une direction visuelle, attend la validation, puis livre une version refaite dans `sorties/`. La livraison est mesurée (Lighthouse, console, débordement), sa logique métier est vérifiée par un test, elle est relue par un agent indépendant et son système de design est documenté.
 
+## Solution et travaux : deux choses séparées
+
+- **La solution** (branche principale) : `outils/`, `.claude/`, `modeles/`, la documentation, et une seule interface d'exemple, `demo`, qui sert de banc d'essai à la chaîne complète. Rien d'autre.
+- **Un travail** (la refonte d'une interface) vit sur sa propre branche **`travaux/<nom>`** : `entrees/<nom>`, `bac-a-sable/<nom>`, `sorties/<nom>`, `references/<nom>`, `tests/<nom>`, `approbations/<nom>*.json` et ses commits n'arrivent jamais sur la branche principale. `/refonte` crée la branche au début du travail.
+- **Une amélioration de l'outil** trouvée pendant un travail se fait sur la branche principale (commit séparé), puis se récupère dans la branche du travail avec `git merge`.
+- **Travaux passés** : figés sur `archives/travaux-2026-11` (non rejouée par la CI).
+
 ## Mode d'emploi
 
 1. **Déposer** l'interface dans `entrees/<nom>/` et copier `modeles/BRIEF.md` dans `entrees/<nom>/BRIEF.md`, à remplir (même partiellement).
@@ -29,16 +36,17 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── VEILLE.md              dépôts GitHub repérés, mis de côté pour plus tard
 ├── LICENCES.md            licence et provenance de chaque skill
 ├── .mcp.json              serveur MCP chrome-devtools (contrôle visuel)
-├── package.json           scripts npm des outils (npm run captures | lighthouse | logique | apercu | serveur | comparaison)
+├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | apercu | serveur | comparaison)
 ├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design)
-├── entrees/<nom>/         interfaces déposées + BRIEF.md (jamais modifiées par l'agent)
+├── entrees/<nom>/         interfaces déposées + BRIEF.md (jamais modifiées par l'agent) ; sur la branche principale : demo seulement
 ├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
 ├── sorties/<nom>/         versions refaites + LIVRAISON.md + DESIGN.md
 ├── references/<nom>/      captures, *-controle.json, lighthouse-*.json, apercu.html (décision), comparaison.html (livraison)
 ├── tests/<nom>/           scenario.cjs (attentes, pages, états) et regressions.cjs (régressions volontaires à bloquer)
 ├── approbations/<nom>.json  validation liée à une variante précise (empreintes)
 ├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
-├── outils/                captures, lighthouse, logique, apercu, serveur, comparaison (.cjs) + commun.cjs
+├── outils/                captures, lighthouse, accessibilite, logique, apercu, serveur, comparaison… (.cjs) + commun.cjs
+│   └── tests/             tests unitaires des outils (npm test, sans navigateur)
 └── .claude/
     ├── agents/
     │   ├── expert-frontend.md               audite et refait (le seul qui modifie les sorties)
@@ -64,7 +72,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 - **Deux points de validation, toujours** : la direction (point 1, avant tout code de variante) puis la variante (point 2, avant la refonte). L'agent ne décide jamais seul de l'identité visuelle ; toute demande de validation donne sa recommandation pour chaque décision. `outils/apercu.cjs` refuse de présenter des variantes sans direction validée.
 - **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte. Chaque scénario de `tests/<nom>/` contient un bloc `attentes` qui écrit en clair les parcours critiques (formulaire incomplet refusé, liens d'inscription…) : ils sont vérifiés sur l'original ET sur la refonte.
 - **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
-- **Contrôles reproductibles** : `npm run ci` rejoue tout (logique, captures, Lighthouse avant/après, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
+- **Contrôles reproductibles** : `npm test` vérifie les outils eux-mêmes ; `npm run ci` rejoue tout (logique, captures, interactions, accessibilité WCAG 2.2 par axe-core, Lighthouse avant/après avec budgets Core Web Vitals, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
 
 ## Langue
 
@@ -73,5 +81,5 @@ Toutes les réponses, rapports, commentaires et messages de commit sont en fran�
 ## Notes pratiques
 
 - **Outils** : Node 18 ou plus récent ; `npm ci` installe Playwright et Lighthouse aux versions figées par `package-lock.json`, puis `npx playwright install chromium`. Pour une interface avec build, lancer son serveur de dev et passer `--url http://localhost:PORT` aux outils.
-- **Chrome DevTools** : le serveur démarre avec `npx chrome-devtools-mcp@latest` et a besoin de Chrome ; Claude Code demande d'approuver les serveurs de `.mcp.json` au premier lancement. Dans un conteneur sans écran ou en root, il ne démarre pas : les scripts de `outils/` font alors les mêmes contrôles.
+- **Chrome DevTools** : le serveur démarre avec `npx chrome-devtools-mcp@1.12.0` et a besoin de Chrome ; Claude Code demande d'approuver les serveurs de `.mcp.json` au premier lancement. Dans un conteneur sans écran ou en root, il ne démarre pas : les scripts de `outils/` font alors les mêmes contrôles.
 - **Hooks d'impeccable** (contrôle de design après chaque modification) : ils sont dans `.claude/settings.local.json`, fichier personnel non versionné. Sur un nouveau poste, relancer `npx impeccable install --providers=claude --scope=project`.
