@@ -1,0 +1,51 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "etat": "avant",
+  "date": "2026-11-21T03:57:43.408Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 61,
+        "accessibilite": 93,
+        "bonnesPratiques": 100,
+        "seo": 91
+      },
+      "mesures": {
+        "lcp": 15605,
+        "cls": 0,
+        "tbt": 286,
+        "fcp": 3051,
+        "si": 4339,
+        "poids": 6107031
+      },
+      "echecs": [
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Heading elements are not in a sequentially-descending order",
+        "Links are not crawlable"
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 81,
+        "accessibilite": 88,
+        "bonnesPratiques": 100,
+        "seo": 91
+      },
+      "mesures": {
+        "lcp": 2763,
+        "cls": 0.038,
+        "tbt": 0,
+        "fcp": 988,
+        "si": 1737,
+        "poids": 6662340
+      },
+      "echecs": [
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Heading elements are not in a sequentially-descending order",
+        "Touch targets do not have sufficient size or spacing.",
+        "Links are not crawlable"
+      ]
+    }
+  },
+  "page": "http://127.0.0.1:4301/landing.html"
+}

@@ -1,0 +1,26 @@
+{
+  "observations": {
+    "routesApplication": [
+      "/login",
+      "/register"
+    ],
+    "liensConnexion": 3,
+    "liensInscription": 3,
+    "ancresCassees": [],
+    "video": {
+      "muette": true,
+      "enLigne": true,
+      "poster": true,
+      "source": true
+    },
+    "titre": "L'intelligence artificielle au service du CFO.",
+    "faq": {
+      "avant": false,
+      "apres": true
+    },
+    "versConnexion": "/login",
+    "versInscription": "/register"
+  },
+  "dialogues": [],
+  "erreurs": []
+}

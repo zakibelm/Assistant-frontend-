@@ -1,0 +1,74 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "etat": "avant",
+  "date": "2026-11-21T03:58:23.046Z",
+  "clavier": {
+    "arrets": 49,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « L'intro »",
+      "a « Chiffres »",
+      "a « L'équipe »",
+      "a « Orchestration »",
+      "a « Différence »",
+      "a « Loi 25 / C-27 »",
+      "a « Tarifs »",
+      "a « Lancer »",
+      "a «  »",
+      "a « Équipe »",
+      "a « Orchestration »",
+      "a « Différence »",
+      "a « Loi 25 / C-27 »",
+      "a « Tarifs »",
+      "a « Se connecter »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/landing.html": {
+        "animationsEnBoucle": [
+          "pulse sur span",
+          "scroll-down sur div",
+          "marquee sur div"
+        ],
+        "tweensGsapActifs": 2,
+        "videosEnLecture": 1
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "faq-ouverte",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/accueil/interactions/avant-faq-ouverte-mobile.png"
+    },
+    {
+      "etat": "faq-ouverte",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/accueil/interactions/avant-faq-ouverte-bureau.png"
+    },
+    {
+      "etat": "tarifs",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/accueil/interactions/avant-tarifs-mobile.png"
+    },
+    {
+      "etat": "tarifs",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/accueil/interactions/avant-tarifs-bureau.png"
+    }
+  ]
+}

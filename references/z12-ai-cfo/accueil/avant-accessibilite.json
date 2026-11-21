@@ -1,0 +1,74 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "etat": "avant",
+  "etiquette": "avant",
+  "date": "2026-11-21T03:58:15.055Z",
+  "axe": "4.14.0",
+  "regles": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/landing.html": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 30,
+            "cibles": [
+              ".trust-label",
+              "div[data-step=\"1\"] > .showcase-step-num",
+              "div[data-step=\"2\"] > .showcase-step-num",
+              "div[data-step=\"3\"] > .showcase-step-num",
+              ".diff-card:nth-child(1) > div:nth-child(2) > .diff-num"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 35,
+            "cibles": [
+              ".loader-tag",
+              "#loadPct",
+              ".trust-label",
+              "div[data-step=\"1\"] > .showcase-step-num",
+              "div[data-step=\"2\"] > .showcase-step-num"
+            ]
+          },
+          {
+            "regle": "target-size",
+            "impact": "grave",
+            "aide": "All touch targets must be 24px large, or leave sufficient space",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nombre": 8,
+            "cibles": [
+              "button[aria-label=\"Alexandre Bouchard\"]",
+              "button[aria-label=\"Natalie Chen\"]",
+              "button[aria-label=\"Isabelle Roy\"]",
+              "button[aria-label=\"Marc Tremblay\"]",
+              "button[aria-label=\"Sarah Blackwell\"]"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "total": {
+    "critique": 0,
+    "grave": 2,
+    "modere": 0,
+    "mineur": 0
+  }
+}

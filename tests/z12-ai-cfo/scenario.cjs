@@ -9,6 +9,21 @@
 //   « Envoyer » (bouton d'envoi du Studio), « Se déconnecter » (aria-label).
 // La navigation entre écrans passe par la clé localStorage « z12-view » (état de l'application), pas par le menu.
 const { COMPTE } = require('./serveur.cjs');
+// Page d'accueil publique : mêmes observations et attentes que tests/z12-ai-cfo/accueil/scenario.cjs.
+const { observerAccueil, ATTENTES_ACCUEIL } = require('./accueil/scenario.cjs');
+
+// Vérifie un groupe d'attentes (valeur exacte ou fonction) ; renvoie true ou la liste des écarts.
+function attentesDe(groupe) {
+  return (v) => {
+    const ecarts = [];
+    for (const [cle, attendu] of Object.entries(groupe)) {
+      const val = v ? v[cle] : undefined;
+      const r = typeof attendu === 'function' ? attendu(val) : JSON.stringify(val) === JSON.stringify(attendu) || `attendu ${JSON.stringify(attendu)}`;
+      if (r !== true) ecarts.push(`${cle} : ${r} (obtenu ${JSON.stringify(val)})`);
+    }
+    return ecarts.length ? ecarts.join(' ; ') : true;
+  };
+}
 
 const VUES = ['studio', 'dashboard', 'docs', 'pipeline', 'governance', 'team', 'settings', 'sandbox', 'bankreconciliation'];
 
@@ -47,7 +62,7 @@ async function seConnecter(page, base) {
 }
 
 module.exports = {
-  description: 'Z12 AI CFO Suite : porte d\'entrée, connexion (refus puis succès), inscription sur invitation, '
+  description: 'Z12 AI CFO Suite : porte d\'entrée et page d\'accueil, connexion (refus puis succès), inscription sur invitation, '
     + 'question à l\'orchestrateur et routage vers un spécialiste, écrans et leurs appels API, invitation, dossier client, déconnexion',
 
   // Connexion pour les outils (captures, Lighthouse, accessibilité, interactions).
@@ -57,6 +72,8 @@ module.exports = {
 
   // Écrans capturés une fois connecté (la vue est choisie par ?vue= puis localStorage ; voir etats).
   pages: ['/'],
+  // Pages publiques capturées avant la connexion (outils/captures.cjs).
+  pagesSansConnexion: ['/landing.html'],
 
   async scenario(page) {
     const obs = {};
@@ -70,6 +87,10 @@ module.exports = {
     await page.waitForURL(/landing\.html/, { timeout: 15000, waitUntil: 'commit' })
       .catch(async () => { await page.waitForTimeout(1500); });
     obs.porteEntree = new URL(page.url()).pathname;
+
+    // 1 bis. La page d'accueil : liens d'entrée, ancres, vidéo, titre, FAQ (sans session).
+    await page.goto(new URL('landing.html', base).href, { waitUntil: 'load' });
+    obs.accueil = await observerAccueil(page);
 
     // 2. Connexion : champs vides refusés côté client, mauvais mot de passe refusé par le serveur.
     await page.goto(new URL('login', base).href, { waitUntil: 'networkidle' });
@@ -161,7 +182,8 @@ module.exports = {
     i = api.n;
     await page.getByRole('button', { name: /\+ Client/ }).click();
     await page.waitForTimeout(1200);
-    obs.appelsDossierClient = api.depuis(i);
+    // Seuls les envois comptent : la relecture de la liste (GET) qui suit arrive plus ou moins vite selon la machine.
+    obs.appelsDossierClient = api.depuis(i).filter((a) => !a.startsWith('GET '));
     obs.dossierClientCree = await page.locator('[data-testid="client-folders"]').evaluate((el) => el.textContent.includes('Les Entreprises Atelier'));
 
     // 9. Déconnexion : cookie invalidé, retour à la présentation.
@@ -191,6 +213,7 @@ module.exports = {
 
   attentes: {
     porteEntree: '/landing.html',
+    accueil: attentesDe(ATTENTES_ACCUEIL),
     connexionVide: 'Adresse courriel et mot de passe requis',
     appelsConnexionVide: (v) => !v.includes('POST /api/auth/local/login') || 'un formulaire vide ne doit pas partir au serveur',
     connexionRefusee: 'Email ou mot de passe incorrect',

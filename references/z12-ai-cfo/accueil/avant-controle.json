@@ -1,0 +1,102 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "etat": "avant",
+  "date": "2026-11-21T03:57:23.222Z",
+  "url": "http://127.0.0.1:4301/",
+  "pages": {
+    "/landing.html": {
+      "mobile": {
+        "capture": "references/z12-ai-cfo/accueil/avant-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 2464,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "warning : GSAP target #bannerFrame not found. https://gsap.com",
+          "warning : GSAP target  not found. https://gsap.com"
+        ]
+      },
+      "tablette": {
+        "capture": "references/z12-ai-cfo/accueil/avant-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 3385,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "warning : GSAP target #bannerFrame not found. https://gsap.com",
+          "warning : GSAP target  not found. https://gsap.com"
+        ]
+      },
+      "bureau": {
+        "capture": "references/z12-ai-cfo/accueil/avant-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 3223,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "warning : GSAP target #bannerFrame not found. https://gsap.com",
+          "warning : GSAP target  not found. https://gsap.com"
+        ]
+      }
+    }
+  },
+  "tailles": {
+    "mobile": {
+      "capture": "references/z12-ai-cfo/accueil/avant-mobile.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 390,
+      "largeurEcran": 390,
+      "pret": {
+        "ms": 2464,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": [
+        "warning : GSAP target #bannerFrame not found. https://gsap.com",
+        "warning : GSAP target  not found. https://gsap.com"
+      ]
+    },
+    "tablette": {
+      "capture": "references/z12-ai-cfo/accueil/avant-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "pret": {
+        "ms": 3385,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": [
+        "warning : GSAP target #bannerFrame not found. https://gsap.com",
+        "warning : GSAP target  not found. https://gsap.com"
+      ]
+    },
+    "bureau": {
+      "capture": "references/z12-ai-cfo/accueil/avant-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "pret": {
+        "ms": 3223,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": [
+        "warning : GSAP target #bannerFrame not found. https://gsap.com",
+        "warning : GSAP target  not found. https://gsap.com"
+      ]
+    }
+  }
+}
