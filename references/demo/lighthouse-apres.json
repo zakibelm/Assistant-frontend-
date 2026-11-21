@@ -1,7 +1,7 @@
 {
   "nom": "demo",
   "etat": "apres",
-  "date": "2026-11-15T02:42:51.668Z",
+  "date": "2026-11-21T01:39:33.693Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -9,6 +9,14 @@
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 100
+      },
+      "mesures": {
+        "lcp": 1355,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 959,
+        "si": 959,
+        "poids": 98402
       },
       "echecs": []
     },
@@ -19,7 +27,16 @@
         "bonnesPratiques": 100,
         "seo": 100
       },
+      "mesures": {
+        "lcp": 330,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 262,
+        "si": 262,
+        "poids": 98402
+      },
       "echecs": []
     }
-  }
+  },
+  "page": "http://127.0.0.1:39147/"
 }

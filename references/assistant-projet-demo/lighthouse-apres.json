@@ -1,7 +1,7 @@
 {
   "nom": "assistant-projet-demo",
   "etat": "apres",
-  "date": "2026-11-15T06:10:11.422Z",
+  "date": "2026-11-21T01:37:11.372Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -9,6 +9,14 @@
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 100
+      },
+      "mesures": {
+        "lcp": 1635,
+        "cls": 0,
+        "tbt": 2,
+        "fcp": 1635,
+        "si": 1635,
+        "poids": 332104
       },
       "echecs": []
     },
@@ -19,7 +27,16 @@
         "bonnesPratiques": 100,
         "seo": 100
       },
+      "mesures": {
+        "lcp": 352,
+        "cls": 0.001,
+        "tbt": 0,
+        "fcp": 352,
+        "si": 393,
+        "poids": 331812
+      },
       "echecs": []
     }
-  }
+  },
+  "page": "http://127.0.0.1:45809/"
 }

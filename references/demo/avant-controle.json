@@ -1,7 +1,7 @@
 {
   "nom": "demo",
   "etat": "avant",
-  "date": "2026-11-15T02:41:39.220Z",
+  "date": "2026-11-21T01:38:09.732Z",
   "url": "entrees/demo/",
   "pages": {
     "/": {
@@ -11,7 +11,7 @@
         "largeurContenu": 488,
         "largeurEcran": 390,
         "pret": {
-          "ms": 165,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -23,7 +23,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 159,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +35,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 161,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -50,7 +50,7 @@
       "largeurContenu": 488,
       "largeurEcran": 390,
       "pret": {
-        "ms": 165,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -62,7 +62,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 159,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -74,7 +74,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 161,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

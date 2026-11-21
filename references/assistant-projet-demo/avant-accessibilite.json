@@ -1,0 +1,78 @@
+{
+  "nom": "assistant-projet-demo",
+  "etat": "avant",
+  "etiquette": "avant",
+  "date": "2026-11-21T01:36:40.933Z",
+  "axe": "4.14.0",
+  "regles": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 4,
+            "cibles": [
+              ".late",
+              ".watch",
+              "#card-load\\:Sami > .body > div:nth-child(1) > .meta > .kind",
+              "#card-deliv\\:siteSite\\ en\\ ligne > .body > div:nth-child(1) > .meta > .kind"
+            ]
+          },
+          {
+            "regle": "html-has-lang",
+            "impact": "grave",
+            "aide": "<html> element must have a lang attribute",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "nombre": 1,
+            "cibles": [
+              "html"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 4,
+            "cibles": [
+              ".late",
+              ".watch",
+              "#card-load\\:Sami > .body > div:nth-child(1) > .meta > .kind",
+              "#card-deliv\\:siteSite\\ en\\ ligne > .body > div:nth-child(1) > .meta > .kind"
+            ]
+          },
+          {
+            "regle": "html-has-lang",
+            "impact": "grave",
+            "aide": "<html> element must have a lang attribute",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "nombre": 1,
+            "cibles": [
+              "html"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "total": {
+    "critique": 0,
+    "grave": 2,
+    "modere": 0,
+    "mineur": 0
+  }
+}

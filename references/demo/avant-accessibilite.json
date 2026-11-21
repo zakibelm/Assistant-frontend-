@@ -1,0 +1,72 @@
+{
+  "nom": "demo",
+  "etat": "avant",
+  "etiquette": "avant",
+  "date": "2026-11-21T01:39:04.104Z",
+  "axe": "4.14.0",
+  "regles": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 7,
+            "cibles": [
+              "#features > .cards > .card:nth-child(1) > p",
+              "#features > .cards > .card:nth-child(2) > p",
+              "#features > .cards > .card:nth-child(3) > p",
+              "#pricing > .cards > .card:nth-child(1) > p",
+              ".popular > p"
+            ]
+          },
+          {
+            "regle": "target-size",
+            "impact": "grave",
+            "aide": "All touch targets must be 24px large, or leave sufficient space",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nombre": 3,
+            "cibles": [
+              "a[href=\"#\"]",
+              "a[href$=\"#pricing\"]",
+              "a[href$=\"#contact\"]"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 7,
+            "cibles": [
+              "#features > .cards > .card:nth-child(1) > p",
+              "#features > .cards > .card:nth-child(2) > p",
+              "#features > .cards > .card:nth-child(3) > p",
+              "#pricing > .cards > .card:nth-child(1) > p",
+              ".popular > p"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "total": {
+    "critique": 0,
+    "grave": 2,
+    "modere": 0,
+    "mineur": 0
+  }
+}

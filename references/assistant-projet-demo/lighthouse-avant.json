@@ -1,7 +1,7 @@
 {
   "nom": "assistant-projet-demo",
   "etat": "avant",
-  "date": "2026-11-15T06:09:46.734Z",
+  "date": "2026-11-21T01:36:48.215Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -9,6 +9,14 @@
         "accessibilite": 89,
         "bonnesPratiques": 86,
         "seo": 90
+      },
+      "mesures": {
+        "lcp": 2062,
+        "cls": 0.074,
+        "tbt": 0,
+        "fcp": 2062,
+        "si": 2062,
+        "poids": 264090
       },
       "echecs": [
         "Browser errors were logged to the console",
@@ -26,6 +34,14 @@
         "bonnesPratiques": 89,
         "seo": 90
       },
+      "mesures": {
+        "lcp": 638,
+        "cls": 0.029,
+        "tbt": 0,
+        "fcp": 638,
+        "si": 638,
+        "poids": 264095
+      },
       "echecs": [
         "Browser errors were logged to the console",
         "Background and foreground colors do not have a sufficient contrast ratio.",
@@ -34,5 +50,6 @@
         "Document does not have a meta description"
       ]
     }
-  }
+  },
+  "page": "http://127.0.0.1:38165/"
 }

@@ -60,6 +60,8 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 
 | Interface | État |
 | --- | --- |
-| `demo` (TaskFlow, HTML statique) | Livrée, cycle complet en CI : approbation liée à la variante A, 5 régressions volontaires bloquées, accessibilité mobile 83 → 100, débordement mobile 98 px → 0, clavier, zoom et mouvement réduit conformes, relecture « ship » |
+| `demo` (TaskFlow, HTML statique) | Livrée, cycle complet en CI : approbation liée à la variante A, 5 régressions volontaires bloquées, accessibilité mobile 83 → 100, débordement mobile 98 px → 0, WCAG 2.2 (axe) 2 violations graves → 0, relecture « ship » |
+| `assistant-projet-demo` (Assistant Projet, HTML statique) | Livrée (variante A, relecture « ship ») : WCAG 2.2 (axe) 2 violations graves → 0, LCP mobile 2,0 s → 1,6 s |
+| `dept-achat` (Express + SQLite + React, connexion) | Livrée (variante D « Le studio indigo », relecture « ship ») ; WCAG 2.2 (axe) 3 règles graves → 1 : reste `scrollable-region-focusable` sur une `.carte` défilante en mobile, à corriger par `/refonte dept-achat` |
 | `react-app` (Frais+, React + Vite, 5 routes) | Déposée : build automatique (`atelier.json`), 19 attentes ; audit à faire |
 | `cfo-landing` (Z12 AI CFO Suite) | Audit et variantes faits, en attente de validation |

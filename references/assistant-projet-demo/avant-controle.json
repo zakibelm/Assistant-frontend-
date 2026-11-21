@@ -1,7 +1,7 @@
 {
   "nom": "assistant-projet-demo",
   "etat": "avant",
-  "date": "2026-11-15T06:07:46.912Z",
+  "date": "2026-11-21T01:34:40.660Z",
   "url": "entrees/assistant-projet-demo/",
   "pages": {
     "/": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 159,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +35,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 159,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -50,7 +50,7 @@
       "largeurContenu": 390,
       "largeurEcran": 390,
       "pret": {
-        "ms": 159,
+        "ms": 157,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -74,7 +74,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 159,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

@@ -1,8 +1,8 @@
 {
   "nom": "dept-achat",
   "etat": "apres",
-  "date": "2026-11-18T12:27:44.740Z",
-  "url": "http://127.0.0.1:37043/",
+  "date": "2026-11-21T01:42:42.407Z",
+  "url": "http://127.0.0.1:42367/",
   "pages": {
     "/ (sans connexion)": {
       "mobile": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 173,
+          "ms": 155,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -39,7 +39,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -55,7 +55,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 614,
+          "ms": 618,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -67,7 +67,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 925,
+          "ms": 922,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -105,7 +105,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -117,7 +117,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 156,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -132,7 +132,7 @@
       "largeurContenu": 390,
       "largeurEcran": 390,
       "pret": {
-        "ms": 614,
+        "ms": 618,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -144,7 +144,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 925,
+        "ms": 922,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

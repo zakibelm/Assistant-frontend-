@@ -47,10 +47,10 @@ code{font-size:14px}
 <body>
 <main>
 <h1>assistant-projet-demo : livraison</h1>
-<p class="sous">Page générée le 15/11/2026 06:10:36 par <code>outils/comparaison.cjs</code>.</p>
+<p class="sous">Page générée le 21/11/2026 01:37:35 par <code>outils/comparaison.cjs</code>.</p>
 
 <h2>Décision</h2>
-<p class="verdict moins">Pas encore livrable</p><dl><dt>Variante approuvée</dt><dd><strong>A</strong> le 2026-11-15 · options 1A 2A · empreinte <code>90404b823b1f</code></dd><dt>Validation (mot pour mot)</dt><dd><code>A « Le poste » ; pousser sur une branche du produit ; intégrer le logo et le favicon fournis</code></dd><dt>Relecture indépendante</dt><dd class="note">Décision pas encore enregistrée.</dd></dl>
+<p class="verdict moins">Pas encore livrable</p><dl><dt>Variante approuvée</dt><dd><strong>A</strong> le 2026-11-15 · options 1A 2A · empreinte <code>90404b823b1f</code></dd><dt>Validation (mot pour mot)</dt><dd><code>A « Le poste » ; pousser sur une branche du produit ; intégrer le logo et le favicon fournis</code></dd><dt>Relecture indépendante</dt><dd class="mieux">« ship » après 2 tour(s)</dd><dt>Contrôles</dt><dd><span class="mieux">✓ logique</span> · <span class="mieux">✓ approbation</span> · <span class="mieux">✓ regressions</span> · <span class="mieux">✓ captures</span> · <span class="mieux">✓ interactions</span> · <span class="mieux">✓ lighthouse</span> · <span class="mieux">✓ seuils</span> · <span class="moins">✗ decision</span><br><span class="note">commit 6a6fa6b, 2026-11-15 06:10</span></dd></dl>
 
 <h2>Avant / après</h2>
 
@@ -100,12 +100,17 @@ code{font-size:14px}
 <h2>Notes Lighthouse</h2>
 <div class="defile"><table><thead><tr><th scope="col">Note</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Écart</th></tr></thead><tbody><tr><th scope="row">Mobile · Performance</th><td>96</td><td>99</td><td class="mieux">+3</td></tr><tr><th scope="row">Mobile · Accessibilité</th><td>89</td><td>100</td><td class="mieux">+11</td></tr><tr><th scope="row">Mobile · Bonnes pratiques</th><td>86</td><td>100</td><td class="mieux">+14</td></tr><tr><th scope="row">Mobile · SEO</th><td>90</td><td>100</td><td class="mieux">+10</td></tr><tr><th scope="row">Bureau · Performance</th><td>100</td><td>100</td><td class="">0</td></tr><tr><th scope="row">Bureau · Accessibilité</th><td>89</td><td>100</td><td class="mieux">+11</td></tr><tr><th scope="row">Bureau · Bonnes pratiques</th><td>89</td><td>100</td><td class="mieux">+11</td></tr><tr><th scope="row">Bureau · SEO</th><td>90</td><td>100</td><td class="mieux">+10</td></tr></tbody></table></div>
 
+<h2>Mesures de chargement</h2>
+<div class="defile"><table><thead><tr><th scope="col">Mesure</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Budget</th></tr></thead><tbody><tr><th scope="row">Mobile · LCP</th><td>2,06 s</td><td class="mieux">1,64 s</td><td>≤ 2,50 s</td></tr><tr><th scope="row">Mobile · CLS</th><td>0,074</td><td class="mieux">0</td><td>≤ 0,1</td></tr><tr><th scope="row">Mobile · TBT</th><td>0 ms</td><td class="">2 ms</td><td>≤ 200 ms</td></tr><tr><th scope="row">Mobile · Poids transféré</th><td>258 Ko</td><td class="">324 Ko</td><td>≤ 1,6 Mo</td></tr><tr><th scope="row">Bureau · LCP</th><td>0,64 s</td><td class="mieux">0,35 s</td><td>≤ 2,50 s</td></tr><tr><th scope="row">Bureau · CLS</th><td>0,029</td><td class="mieux">0,001</td><td>≤ 0,1</td></tr><tr><th scope="row">Bureau · TBT</th><td>0 ms</td><td class="">0 ms</td><td>≤ 200 ms</td></tr><tr><th scope="row">Bureau · Poids transféré</th><td>258 Ko</td><td class="">324 Ko</td><td>≤ 1,6 Mo</td></tr></tbody></table></div>
+
 <h2>Contrôles</h2>
 <dl>
 <dt>Pages avant</dt><dd><span class="mieux">1 page(s) × 3 tailles : propre</span></dd>
 <dt>Pages après</dt><dd><span class="mieux">1 page(s) × 3 tailles : propre</span></dd>
 <dt>Interactions avant</dt><dd><span class="moins">Clavier : 28 arrêt(s), 1 sans focus visible</span><br><span class="mieux">Zoom 200 % : sans débordement</span><br><span class="mieux">Zoom 400 % : sans débordement</span><br><span class="mieux">Mouvement réduit : respecté</span></dd>
 <dt>Interactions après</dt><dd><span class="mieux">Clavier : 32 arrêt(s), 0 sans focus visible</span><br><span class="mieux">Zoom 200 % : sans débordement</span><br><span class="mieux">Zoom 400 % : sans débordement</span><br><span class="mieux">Mouvement réduit : respecté</span></dd>
+<dt>WCAG 2.2 avant</dt><dd><span class="moins">axe-core 4.14.0 : 0 critique(s), 2 grave(s), 0 modérée(s), 0 mineure(s)</span><br><span class="note">grave · color-contrast<br>grave · html-has-lang</span></dd>
+<dt>WCAG 2.2 après</dt><dd><span class="mieux">axe-core 4.14.0 : 0 critique(s), 0 grave(s), 0 modérée(s), 0 mineure(s)</span></dd>
 <dt>Logique métier</dt><dd><span class="mieux">Identique avant et après, 65 attente(s) respectée(s)</span></dd>
 </dl>
 

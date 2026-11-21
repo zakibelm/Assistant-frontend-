@@ -1,14 +1,22 @@
 {
   "nom": "dept-achat",
   "etat": "apres",
-  "date": "2026-11-18T12:29:35.710Z",
+  "date": "2026-11-21T01:44:47.024Z",
   "appareils": {
     "mobile": {
       "notes": {
-        "performance": 87,
+        "performance": 94,
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 100
+      },
+      "mesures": {
+        "lcp": 2339,
+        "cls": 0.001,
+        "tbt": 189,
+        "fcp": 2020,
+        "si": 2020,
+        "poids": 300353
       },
       "echecs": []
     },
@@ -19,8 +27,16 @@
         "bonnesPratiques": 100,
         "seo": 100
       },
+      "mesures": {
+        "lcp": 855,
+        "cls": 0.004,
+        "tbt": 0,
+        "fcp": 541,
+        "si": 712,
+        "poids": 300355
+      },
       "echecs": []
     }
   },
-  "page": "http://127.0.0.1:37043/tableau-de-bord"
+  "page": "http://127.0.0.1:42367/tableau-de-bord"
 }
