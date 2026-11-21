@@ -182,8 +182,8 @@ test('décision : un contrôle en échec dans le rapport de CI est refusé ; un 
     const raison = 'Outil interne sans clavier ni lecteur d\'écran, accepté par écrit le 2026-11-21.';
     ecrireCi(r, { passe: true, manques: [], exemptions: { accessibilite: raison }, etapes: { logique: true, approbation: true, regressions: true, accessibilite: 'exempte', comparaison: true } });
     assert.equal(decider(r).code, 0);
-    const d = JSON.parse(fs.readFileSync(path.join(r, 'sorties', NOM, 'decision.json'), 'utf8'));
-    assert.equal(d.controles.etapes.accessibilite, 'exempte');
-    assert.equal(d.controles.exemptions.accessibilite, raison, 'la raison de l\'exemption est gardée dans la décision');
+    const enregistree = JSON.parse(fs.readFileSync(path.join(r, 'sorties', NOM, 'decision.json'), 'utf8'));
+    assert.equal(enregistree.controles.etapes.accessibilite, 'exempte');
+    assert.equal(enregistree.controles.exemptions.accessibilite, raison, 'la raison de l\'exemption est gardée dans la décision');
   } finally { nettoyer(r); }
 });
