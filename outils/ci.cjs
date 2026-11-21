@@ -73,7 +73,6 @@ for (const nom of noms) {
     for (const k of ['captures', 'interactions', 'accessibilite', 'lighthouse']) r[k] = !!r[k];
     r.seuils = r.lighthouse && await etape('Seuils de qualité', 'seuils.cjs', [nom]);
     r.decision = await etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
-    await etape('Page de comparaison', 'comparaison.cjs', [nom]);
   }
   } finally {
     for (const s of Object.values(serveurs)) await s.fermer();
@@ -82,6 +81,8 @@ for (const nom of noms) {
   if (!passe) toutPasse = false;
   fs.mkdirSync(path.join(RACINE, 'references', nom), { recursive: true });
   fs.writeFileSync(path.join(RACINE, 'references', nom, 'ci.json'), JSON.stringify({ nom, commit, date: new Date().toISOString(), passe, etapes: r }, null, 2));
+  // La page de comparaison lit ci.json : elle est produite après son écriture, sinon elle montre la série précédente.
+  if (aSortie) await etape('Page de comparaison', 'comparaison.cjs', [nom]);
   lignes.push(`| ${nom} | ${COLONNES.map((c) => ok(r[c])).join(' | ')} |`);
 }
 
