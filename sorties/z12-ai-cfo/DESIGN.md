@@ -241,12 +241,13 @@ Une encre et un vert par thème. L'or et l'orange sont réservés aux statuts. L
 - **Émeraude de nuit** (`emeraude`) : l'accent du thème sombre. Il sert aux actions principales, au focus, aux onglets et menus actifs, aux anneaux « au travail », aux mots en italique accentués des titres et à la sélection de texte. Le texte posé dessus prend `sur-emeraude`.
 - **Vert sapin** (`vert-sapin`) : le même rôle dans le thème clair, avec du blanc (`sur-sapin`) posé dessus.
 - **Émeraude sur panneau** (`emeraude-sur-panneau`, `--accent-on-panel`) : l'accent dans le panneau de nuit en thème clair. Le sapin y serait illisible. En thème sombre, ce jeton vaut l'émeraude.
+- **Jetons du panneau** : quatre jetons, identiques dans les deux thèmes sauf `--on-warn`, remplacent les couleurs écrites en dur. `--on-accent-panel` (`sur-emeraude`) est le texte posé sur `--accent-on-panel` : boutons d'accent de la vidéo, de la navigation et de l'appel final, demande choisie, badge de coche sur le panneau. `--or-panel` (`nuit-or`) et `--alerte-panel` (`nuit-alerte`) servent aux pastilles « Prioritaire » et « Urgent » dans la scène de l'orchestrateur. `--on-warn` est le texte du badge d'erreur posé sur l'orange : `livre-encre` en sombre, blanc en clair.
 
 ### Secondary
 - **Or de registre** (`nuit-or` / `livre-or`) : l'étiquette « démo » en tirets, la pastille « Prioritaire » et le reflet chaud de la lumière des fenêtres. Il signale, il ne décore pas.
 
 ### Tertiary
-- **Orange d'alerte** (`nuit-alerte` / `livre-alerte`) : les erreurs, l'anneau en erreur, l'urgence, les champs refusés. Il est toujours accompagné de son fond `--warn-soft` (12 à 13 % en sombre, 9 % en clair).
+- **Orange d'alerte** (`nuit-alerte` / `livre-alerte`) : les erreurs, l'anneau en erreur, l'urgence, les champs refusés. Il est toujours accompagné de son fond `--warn-soft` (12 à 13 % en sombre, 9 % en clair). Le texte posé sur un aplat orange prend `--on-warn`.
 
 ### Neutral
 - **Encre de nuit / Crème du livre** (`nuit-encre-fond` / `livre-creme`) : le fond de page (`--bg`) et la couleur `theme-color` du navigateur.
@@ -261,7 +262,7 @@ Les accents translucides sont dérivés, pas des teintes de plus : `--accent-sof
 ### Named Rules
 **La règle des jetons seuls.** On change de thème en changeant les valeurs des jetons, jamais les composants. Une règle propre à un thème ne vise que `--titre-graisse`, `--ombre*`, `--portrait-filtre` ou un jeton de couleur.
 
-**La règle du panneau de nuit.** Tout ce qui montre l'équipe au travail se trouve dans le panneau, sombre dans les deux thèmes. Dans le panneau, l'accent est `--accent-on-panel` et le contour de focus aussi, jamais `--accent`.
+**La règle du panneau de nuit.** Tout ce qui montre l'équipe au travail se trouve dans le panneau, sombre dans les deux thèmes. Dans le panneau, l'accent est `--accent-on-panel` et le contour de focus aussi, jamais `--accent`. Le texte posé sur cet accent est `--on-accent-panel`, l'or et l'orange y sont `--or-panel` et `--alerte-panel`. Aucune couleur n'est écrite en dur.
 
 **La règle de la quatrième encre.** `--ink-4` donne environ 2,5:1 : il trace des pastilles et des connecteurs, il ne porte jamais de texte.
 
@@ -351,12 +352,12 @@ Le système est hybride. Le grand livre est plat : les filets et le papier tienn
 - **Error :** l'alerte a un fond `--warn-soft`, un filet orange et du texte orange.
 
 ### Navigation
-- **Menu de l'application :** dans le panneau. Titres de groupe à 11 px, éléments de 40 px (44 px sur téléphone), 14 px en `--on-panel-2`. Au survol, le fond passe à `--panel-2`. L'élément actif a un fond `--panel-2`, une graisse de 600 et un trait de 3 px à `--accent-on-panel` au bord gauche. Le bas du menu porte l'utilisateur, la bascule de thème et la sortie.
+- **Menu de l'application :** dans le panneau. Titres de groupe à 12 px / 600 en casse normale, éléments de 40 px (44 px sur téléphone), 14 px en `--on-panel-2`. Au survol, le fond passe à `--panel-2`. L'élément actif a un fond `--panel-2`, une graisse de 600 et un trait de 3 px à `--accent-on-panel` au bord gauche. Le bas du menu porte l'utilisateur, la bascule de thème et la sortie.
 - **Navigation de l'accueil :** une barre flottante à 12 px du haut, en verre de panneau (86 %, flou de 14 px), avec un rayon de 16 px. Liens de 44 px. Les liens disparaissent sous 1080 px. Sous 560 px, la bascule ne garde que son icône.
 - **Bascule de thème :** une pilule de 36 px avec un filet de panneau. L'icône soleil s'affiche en sombre, la lune en clair. Elle porte `aria-pressed`. Le changement passe par une View Transition (fondu) quand le mouvement est permis.
 
 ### Portrait (signature)
-Le cadre `--s` (40 px par défaut) contient une photo ronde (moins 6 px), traitée par `--portrait-filtre` (un peu désaturée, éclaircie en sombre). Le monogramme en Newsreader est le repli. L'anneau SVG fait 1,5 px. En attente, il est en pointillé. Au travail, un arc de 30 % tourne en 1,1 s. Terminé, il devient un cercle plein et un badge de coche apparaît (opacité et échelle de 0,4 à 1). En erreur, il passe à l'orange. Le portrait annonce son statut en `aria-label` (« Nom, au travail »). Il est décoratif (`aria-hidden`) quand le texte voisin le dit déjà.
+Le cadre `--s` (40 px par défaut) contient une photo ronde (moins 6 px), traitée par `--portrait-filtre` (un peu désaturée, éclaircie en sombre). Le monogramme en Newsreader est le repli. L'anneau SVG fait 1,5 px. En attente, il est en pointillé. Au travail, un arc de 30 % tourne en 1,1 s. Terminé, il devient un cercle plein et un badge de coche apparaît (opacité et échelle de 0,4 à 1). En erreur, il passe à l'orange, avec un badge dont le texte est `--on-warn`. Sur le panneau, le badge de coche prend `--accent-on-panel` et `--on-accent-panel`. Le portrait annonce son statut en `aria-label` (« Nom, au travail »). Il est décoratif (`aria-hidden`) quand le texte voisin le dit déjà.
 
 ### Registre (signature du grand livre)
 Une liste de lignes à filets. L'en-tête est en italique Newsreader 13 px sur un filet fort. Chaque ligne aligne un libellé à gauche et une valeur en Plex Mono à droite, en chiffres tabulaires. Le registre se ferme par un double filet de total (`4px double var(--line-strong)`). Il sert aux chiffres de l'accueil, au plafond des sanctions, au montant des tarifs (la formule vedette a un double filet d'accent en haut) et à l'équipe (deux colonnes de portrait, nom et titre sous un filet d'encre de 2 px, pas neuf cartes).
@@ -368,7 +369,7 @@ Dans le Studio, un banc des neuf spécialistes sur le panneau, au-dessus du fil.
 La scène d'ouverture est un panneau épinglé de `100svh`. La vidéo couvre tout l'écran, puis le défilement (120 % de la hauteur sur ordinateur, 90 % sur téléphone, `scrub` 0,8) la range dans sa baie de la façade, en `transform` seulement avec une contre-échelle de recadrage. Pendant ce recul, le texte du titre remonte et s'efface, et les fenêtres arrivent depuis le centre (opacité de 0,35 à 1, échelle de 0,9 à 1). Une fois la vidéo rangée, chaque fenêtre s'éclaire de l'intérieur. La lumière monte du bas (`clip-path` et opacité, 0,9 s), en vert émeraude avec un reflet or, à une intensité propre à chaque bureau (`--eclat` de 0,24 à 0,62). Les étages s'allument en décalé. Une demande de démonstration met au travail les bons spécialistes : leur fenêtre prend la pleine lumière et leur anneau tourne puis se coche. Les autres baissent à 0,45. Avec un pointeur fin, la façade suit la souris en perspective (6° au plus). En mouvement réduit, la façade est d'emblée allumée, avec le poster fixe dans la baie, et la vidéo n'est jamais lue.
 
 ### Chronologie épinglée (accueil)
-Les trois phases à gauche, un trait d'accent de 2 px sur la phase active. À droite, un panneau qui ressemble à un journal d'exécution : un minuteur en mono, des pistes par spécialiste dont les barres se tracent (`scaleX`), puis la synthèse arrive avec un léger rebond. La section est épinglée sur ordinateur (140 %) et joue une seule fois à l'entrée sur téléphone. En mouvement réduit, toutes les phases sont actives.
+Les trois phases à gauche, un trait d'accent de 2 px sur la phase active. Chaque titre de phase est suivi, en dessous, de son repère en mono 12 px (« Phase 1 · 1,4 s »). À droite, un panneau qui ressemble à un journal d'exécution : un minuteur en mono, des pistes par spécialiste dont les barres se tracent (`scaleX`), puis la synthèse arrive avec un léger rebond. Le point vivant de l'en-tête ne pulse que pendant le déroulement (`.en-cours`) et reste immobile avant et après. La section est épinglée sur ordinateur (140 %) et joue une seule fois à l'entrée sur téléphone. En mouvement réduit, toutes les phases sont actives.
 
 ### Motion
 - **Jetons :** `--sortie` `cubic-bezier(.22,1,.36,1)` pour les entrées et les états, `--entree-sortie` `cubic-bezier(.65,0,.35,1)` pour les boucles. Durées : 160 ms (survol, appui), 240 ms (statut, rotation), 420 ms (tiroir, FAQ, jauges).
@@ -376,7 +377,7 @@ Les trois phases à gauche, un trait d'accent de 2 px sur la phase active. À dr
 - **Entrées et révélations :** un élément part toujours d'un état visible. Révélation à 24 ou 28 px et opacité 0,35, sur 0,7 à 0,8 s. Entrée du premier écran en CSS (0,8 s, 90 ms entre deux éléments, moins de 1,2 s au total). Titres en SplitText (mots ou lignes masqués), le titre de l'écran restant lisible à pleine opacité.
 - **Compteurs :** la valeur finale est dans le HTML, le script la fait rouler une fois (0,9 à 1,6 s).
 - **Propriétés animées :** GSAP n'anime que `transform` et `opacity`. Les transitions d'état CSS touchent aussi les couleurs, le `clip-path` de la lumière des fenêtres et `grid-template-rows` pour ouvrir la FAQ (pas de `max-height`).
-- **Mouvement réduit :** `gsap.matchMedia` donne l'état final directement. En CSS, les durées tombent à 0,01 ms, le bandeau et la pulsation s'arrêtent, la vidéo est masquée. L'arc « au travail » devient un cercle plein, et le statut reste lisible sans rotation.
+- **Mouvement réduit :** `gsap.matchMedia` donne l'état final directement. En CSS, les durées tombent à 0,01 ms, le bandeau et la pulsation du point vivant s'arrêtent, la vidéo est masquée. L'arc « au travail » devient un cercle plein, et le statut reste lisible sans rotation.
 
 ### Accessibility
 - Le focus visible est un contour de 2 px à l'accent, décalé de 2 px. Dans le panneau, sur la vidéo et dans le pied de page, il prend `--accent-on-panel` ou #3fd49a. Le vitrage de la façade a un contour intérieur (-4 px).
@@ -387,7 +388,7 @@ Les trois phases à gauche, un trait d'accent de 2 px sur la phase active. À dr
 ## Do's and Don'ts
 
 ### Do:
-- **Do** passer par les jetons de rôle (`--bg`, `--ink`, `--accent`, `--panel`…) pour qu'un composant serve aux deux thèmes sans règle propre.
+- **Do** passer par les jetons de rôle (`--bg`, `--ink`, `--accent`, `--panel`, `--on-accent-panel`, `--on-warn`…) pour qu'un composant serve aux deux thèmes sans règle propre, et ne jamais recopier un hex.
 - **Do** placer dans le panneau de nuit toute scène où l'équipe travaille, et y employer `--accent-on-panel`, y compris pour le focus.
 - **Do** composer chaque nombre en IBM Plex Mono à chiffres tabulaires, aligné à droite dans un registre, et fermer un total par `4px double var(--line-strong)`.
 - **Do** ouvrir une section de l'accueil par un filet fort et son folio « f° NN » en marge.
@@ -402,4 +403,5 @@ Les trois phases à gauche, un trait d'accent de 2 px sur la phase active. À dr
 - **Don't** présenter l'équipe en grille de cartes à ombre : c'est un registre à filets.
 - **Don't** animer `width`, `height`, `top` ou `left` avec GSAP, ni faire partir un élément d'une opacité nulle.
 - **Don't** charger GSAP ou Lenis avant le premier affichage, ni une police depuis un CDN (CSP `font-src 'self'`).
+- **Don't** faire pulser un élément en continu : une pulsation signale un travail en cours et s'arrête avec lui.
 - **Don't** ajouter une quatrième famille de caractères ni une couleur de titre autre que l'italique accentué.

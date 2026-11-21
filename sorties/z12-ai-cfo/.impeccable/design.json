@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T13:01:43.102Z",
+  "generatedAt": "2026-11-21T13:28:09.695Z",
   "title": "Design System: Z12 AI CFO Suite",
   "extensions": {
     "colorMeta": {
@@ -644,6 +644,26 @@
         "warn-soft": {
           "dark": "rgba(240,160,106,.13)",
           "light": "rgba(164,70,27,.09)"
+        },
+        "on-accent-panel": {
+          "dark": "#04170f",
+          "light": "#04170f",
+          "purpose": "Texte sur --accent-on-panel (boutons d'accent du panneau, demande choisie, badge de coche)."
+        },
+        "or-panel": {
+          "dark": "#e3c06a",
+          "light": "#e3c06a",
+          "purpose": "Pastille Prioritaire dans la scène de l'orchestrateur."
+        },
+        "alerte-panel": {
+          "dark": "#f0a06a",
+          "light": "#f0a06a",
+          "purpose": "Pastilles Urgent et Routage automatique dans la scène."
+        },
+        "on-warn": {
+          "dark": "#17150f",
+          "light": "#ffffff",
+          "purpose": "Texte du badge d'erreur posé sur --warn."
         }
       },
       "titreGraisse": {
@@ -799,6 +819,11 @@
         "name": "mouvement-reduit",
         "value": "gsap.matchMedia + durées CSS 0.01ms",
         "purpose": "État final direct ; vidéo jamais lue ; arc plein."
+      },
+      {
+        "name": "point-vivant",
+        "value": "respire 2.4s entree-sortie, seulement sous .en-cours",
+        "purpose": "Pulsation du témoin de la chronologie pendant le déroulement ; aucune en mouvement réduit."
       }
     ],
     "breakpoints": [
@@ -924,7 +949,7 @@
       },
       {
         "name": "La règle du panneau de nuit",
-        "body": "Tout ce qui montre l'équipe au travail se trouve dans le panneau, sombre dans les deux thèmes. Dans le panneau, l'accent est `--accent-on-panel` et le contour de focus aussi, jamais `--accent`.",
+        "body": "Tout ce qui montre l'équipe au travail se trouve dans le panneau, sombre dans les deux thèmes. Dans le panneau, l'accent est `--accent-on-panel` et le contour de focus aussi, jamais `--accent`. Le texte posé sur cet accent est `--on-accent-panel`, l'or et l'orange y sont `--or-panel` et `--alerte-panel`. Aucune couleur n'est écrite en dur.",
         "section": "colors"
       },
       {
@@ -959,7 +984,7 @@
       }
     ],
     "dos": [
-      "Do passer par les jetons de rôle (`--bg`, `--ink`, `--accent`, `--panel`…) pour qu'un composant serve aux deux thèmes sans règle propre.",
+      "Do passer par les jetons de rôle (`--bg`, `--ink`, `--accent`, `--panel`, `--on-accent-panel`, `--on-warn`…) pour qu'un composant serve aux deux thèmes sans règle propre, et ne jamais recopier un hex.",
       "Do placer dans le panneau de nuit toute scène où l'équipe travaille, et y employer `--accent-on-panel`, y compris pour le focus.",
       "Do composer chaque nombre en IBM Plex Mono à chiffres tabulaires, aligné à droite dans un registre, et fermer un total par `4px double var(--line-strong)`.",
       "Do ouvrir une section de l'accueil par un filet fort et son folio « f° NN » en marge.",
@@ -974,6 +999,7 @@
       "Don't présenter l'équipe en grille de cartes à ombre : c'est un registre à filets.",
       "Don't animer `width`, `height`, `top` ou `left` avec GSAP, ni faire partir un élément d'une opacité nulle.",
       "Don't charger GSAP ou Lenis avant le premier affichage, ni une police depuis un CDN (CSP `font-src 'self'`).",
+      "Don't faire pulser un élément en continu : une pulsation signale un travail en cours et s'arrête avec lui.",
       "Don't ajouter une quatrième famille de caractères ni une couleur de titre autre que l'italique accentué."
     ]
   }
