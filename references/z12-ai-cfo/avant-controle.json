@@ -1,8 +1,8 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "avant",
-  "date": "2026-11-21T14:00:47.134Z",
-  "url": "http://127.0.0.1:38301/login",
+  "date": "2026-11-21T14:13:38.526Z",
+  "url": "http://127.0.0.1:37547/login",
   "pages": {
     "/landing.html (sans connexion)": {
       "mobile": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 2477,
+          "ms": 2463,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -26,7 +26,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 3230,
+          "ms": 3389,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -41,7 +41,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 3401,
+          "ms": 3428,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -70,7 +70,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -109,7 +109,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 155,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

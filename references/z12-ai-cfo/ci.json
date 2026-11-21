@@ -1,8 +1,8 @@
 {
   "nom": "z12-ai-cfo",
-  "commit": "d5e08c0",
-  "date": "2026-11-21T14:05:09.688Z",
-  "passe": false,
+  "commit": "8214ba7",
+  "date": "2026-11-21T14:18:04.013Z",
+  "passe": true,
   "etapes": {
     "logique": true,
     "approbation": true,
@@ -12,6 +12,6 @@
     "accessibilite": true,
     "lighthouse": true,
     "seuils": true,
-    "decision": false
+    "decision": true
   }
 }

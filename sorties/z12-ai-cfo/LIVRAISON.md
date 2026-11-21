@@ -41,7 +41,7 @@ Autres captures :
 
 | Note | Application avant | Application après | Accueil avant | Accueil après |
 | --- | --- | --- | --- | --- |
-| Mobile · Performance | 68 | **98** | 67 | **99** |
+| Mobile · Performance | 68 | **94** | 67 | **99** |
 | Mobile · Accessibilité | 87 | **100** | 93 | **100** |
 | Mobile · Bonnes pratiques | 100 | 100 | 100 | 100 |
 | Mobile · SEO | 92 | 92 | 83 | **92** |
@@ -55,12 +55,14 @@ pris avant l'arrivée de la médiane de 3 passages.
 
 | Mesure | Budget | Application avant | Application après | Accueil avant | Accueil après |
 | --- | --- | --- | --- | --- | --- |
-| LCP | ≤ 2 500 ms | 16 054 ms | **2 201 ms** | 15 606 ms | **2 027 ms** |
+| LCP | ≤ 2 500 ms | 16 054 ms | **2 928 ms** (toléré) | 15 606 ms | **2 027 ms** |
 | CLS | ≤ 0,1 | 0,01 | **0** | 0 | 0,015 |
-| TBT | ≤ 200 ms | 0 ms | 18 ms | 100 ms | **0 ms** |
+| TBT | ≤ 200 ms | 0 ms | 48 ms | 100 ms | **0 ms** |
 | Poids transféré | ≤ 1,6 Mo | 2,8 Mo | **395 Ko** | 16,4 Mo | **635 Ko** |
 
-En bureau, le LCP de l'application passe de 2 725 à 471 ms, celui de l'accueil de 2 762 à 502 ms.
+Chiffres de l'application tirés de la dernière CI (commit d5e08c0 + décision) : LCP mobile des 3 passages 2 199, 2 928 et 3 079 ms, médiane 2 928 ms. La série précédente donnait 2 201, 2 213 et 2 201 ms (médiane 2 201 ms, note 98). Le budget de 2 500 ms est donc tenu ou dépassé selon le passage ; `seuils.cjs` passe en le tolérant, l'original étant à 16 054 ms.
+
+En bureau, le LCP de l'application passe de 2 725 à 524 ms, celui de l'accueil de 2 762 à 502 ms.
 
 ## Contrôles
 
@@ -175,8 +177,10 @@ Voir [`DESIGN.md`](DESIGN.md).
 - **DSN Sentry codé en dur dans l'original** (`App.tsx`) : à passer en variable d'environnement.
 - **`nginx -t` non vérifié** : nginx n'est pas disponible dans le conteneur ; la configuration gzip est à
   valider au déploiement.
-- **Marge du LCP mobile de l'application** : environ 300 ms sous le budget (2 201 ms pour 2 500 ms). Tout ajout
-  sur le chemin du premier affichage est à mesurer.
+- **LCP mobile de l'application à la limite du budget** : selon le passage, 2,2 s ou 2,9 à 3,1 s pour un budget de
+  2,5 s (médiane de la dernière CI : 2 928 ms, toléré car l'original était à 16 s). Pour le tenir de façon stable :
+  réduire le CSS bloquant du premier affichage (FCP vers 1,8 s) et découper App.tsx. Tout ajout sur le chemin du
+  premier affichage est à mesurer.
 - **App.tsx monolithique** (environ 3 000 lignes) : à découper (porte d'entrée et suite séparées) pour réduire le
   script principal.
 - **Titre de la coquille** : il doit rester identique dans `index.html` et dans l'écran de chargement d'App
