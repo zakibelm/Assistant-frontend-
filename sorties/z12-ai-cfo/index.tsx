@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import './src/atelier/fonts.css';
+import './src/atelier/base.css';
 
 class ErrorBoundary extends React.Component<{children: React.ReactNode}, {error: string | null}> {
   constructor(props: any) { super(props); this.state = { error: null }; }

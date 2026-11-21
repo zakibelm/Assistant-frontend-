@@ -5,14 +5,14 @@ import { PageHead, Spark } from './PageHead';
 export function PipelineView({lang, t}) {
   const fr = lang === "fr";
   const stages = [
-    {tag:"BRONZE", name:fr?"Ingestion":"Ingestion", tech:"FastAPI à S3 ca-central-1", m:[["latence","1,2 s"],["sla","99,8%"],["files","412"]]},
-    {tag:"SILVER", name:fr?"Traitement":"Processing", tech:"PyPDF2 à python-docx à NLP", m:[["latence","3,8 s"],["sla","99,5%"],["chunks","8 412"]]},
-    {tag:"GOLD",   name:"Embedding",                tech:"HF e5-large à 1024d",       m:[["latence","2,1 s"],["sla","99,9%"],["vectors","8 412"]]},
-    {tag:"READY",  name:fr?"Requête":"Query",       tech:"pgvector à cosine",         m:[["latence","0,4 s"],["sla","100%"],["queries","2,1k"]]},
+    {tag:"BRONZE", name:fr?"Ingestion":"Ingestion", tech:"FastAPI · S3 ca-central-1", m:[["latence","1,2 s"],["sla","99,8%"],["files","412"]]},
+    {tag:"SILVER", name:fr?"Traitement":"Processing", tech:"PyPDF2 · python-docx · NLP", m:[["latence","3,8 s"],["sla","99,5%"],["chunks","8 412"]]},
+    {tag:"GOLD",   name:"Embedding",                tech:"HF e5-large · 1024d",       m:[["latence","2,1 s"],["sla","99,9%"],["vectors","8 412"]]},
+    {tag:"READY",  name:fr?"Requête":"Query",       tech:"pgvector · cosine",         m:[["latence","0,4 s"],["sla","100%"],["queries","2,1k"]]},
   ];
   return (
     <main className="page" data-screen-label="RAG Pipeline">
-      <PageHead title={fr?"Pipeline RAG":"RAG Pipeline"} sub={fr?"Bronze à Silver à Gold à Ready à Loi 25 conforme":"Bronze à Silver à Gold à Ready à Law 25 compliant"}
+      <PageHead demo title={fr?"Pipeline RAG":"RAG Pipeline"} sub={fr?"Bronze → Silver → Gold → Ready · Loi 25 conforme":"Bronze → Silver → Gold → Ready · Law 25 compliant"}
         actions={<button className="btn">{fr?"Voir logs":"View logs"}</button>}/>
       <div className="page-body">
         <div className="pipe-flow">
@@ -29,7 +29,7 @@ export function PipelineView({lang, t}) {
 
         <div className="col-2">
           <div className="panel">
-            <div className="panel-head"><div className="panel-title">{fr?"Throughput à 24 h":"Throughput à 24h"}</div><span className="cal-tag">{fr?"temps réel":"live"}</span></div>
+            <div className="panel-head"><div className="panel-title">{fr?"Throughput · 24 h":"Throughput · 24h"}</div><span className="cal-tag">{fr?"temps réel":"live"}</span></div>
             <div style={{padding:"18px 20px"}}>
               <svg viewBox="0 0 320 120" width="100%" height="120" style={{display:"block"}}>
                 <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity="0.3"/><stop offset="1" stopColor="var(--accent)" stopOpacity="0"/></linearGradient></defs>

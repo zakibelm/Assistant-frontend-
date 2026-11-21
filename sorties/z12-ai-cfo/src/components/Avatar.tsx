@@ -1,5 +1,6 @@
 import React from 'react';
 import { AgentStudioEntry } from '../utils/agentsConfig';
+import { Portrait } from '../atelier/Portrait';
 
 interface AvatarProps {
   agent: AgentStudioEntry;
@@ -8,51 +9,8 @@ interface AvatarProps {
   key?: string | number;
 }
 
+// Portrait réel du spécialiste dans le cadre commun ; l'anneau porte le statut.
 export default function Avatar({ agent, size = 24, status }: AvatarProps) {
-  const s = size;
-  const fontSize = Math.round(s * 0.38);
-  const dotSize = Math.round(s * 0.28);
-
-  const dotColor =
-    status === 'busy' ? '#F59E0B' :
-    status === 'done' ? '#10B981' :
-    undefined;
-
-  return (
-    <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: s,
-        height: s,
-        borderRadius: '50%',
-        background: agent.color || '#6B7280',
-        color: '#fff',
-        fontSize: fontSize,
-        fontWeight: 700,
-        fontFamily: 'inherit',
-        flexShrink: 0,
-        position: 'relative',
-        userSelect: 'none',
-      }}
-      title={agent.name}
-    >
-      {agent.short}
-      {dotColor && (
-        <span
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            right: 0,
-            width: dotSize,
-            height: dotSize,
-            borderRadius: '50%',
-            background: dotColor,
-            border: '1.5px solid var(--bg-1, #1a1a2e)',
-          }}
-        />
-      )}
-    </span>
-  );
+  return <Portrait agentId={(agent as any)?.id || ''} taille={size}
+    statut={status === 'busy' ? 'working' : status === 'done' ? 'done' : undefined} />;
 }

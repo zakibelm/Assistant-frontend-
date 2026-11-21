@@ -15,6 +15,10 @@ import MemoryPanel from "./src/components/MemoryPanel";
 import WhatsAppPanel from "./src/components/WhatsAppPanel";
 import ConsentBanner from "./src/components/ConsentBanner";
 import PrivacyPolicy from "./src/components/PrivacyPolicy";
+import { Portrait } from "./src/atelier/Portrait";
+import LOGO_Z12 from "./src/atelier/img/logo-z12.webp";
+import APP_CSS from "./src/atelier/app.css?raw";
+import VARIANTE_CSS from "./src/atelier/variante.css?raw";
 
 
 const CSS_STYLES = `
@@ -2032,17 +2036,25 @@ const A_STUDIO: Record<string,any> = Object.fromEntries(AGENTS_STUDIO.map(a => [
 
 //  AVATAR COMPONENT 
 function Avatar({ agent, size=30, status }: any) {
-  return (
-    <div className={"avatar " + (status==="busy"?"busy":status==="done"?"done":"")}
-         style={{width:size,height:size,fontSize:size*0.34,background:agent?.color||"var(--accent)",flex:`0 0 ${size}px`,flexShrink:0}}>
-      {agent?.short||"?"}
-      {status && <span className={"avatar-status " + status}/>}
-    </div>
-  );
+  // Portrait réel dans le cadre commun (l'anneau porte le statut).
+  return <Portrait agentId={agent?.id || ""} taille={size} statut={status==="busy" ? "working" : status==="done" ? "done" : undefined} />;
 }
 
 //  ROSTER SIDEBAR 
-function Roster({ lang, busyIds, doneIds, assignedIds, activeNav, setNav, compact, setCompact, darkMode, setDarkMode, tweaks, setTweak }: any) {
+// Menu principal : vrais boutons (clavier, aria-current), spécialistes à l'œuvre en portraits,
+// utilisateur, bascule de thème et déconnexion. Sur téléphone, le même menu devient un tiroir.
+function BasculeTheme({ sombre, basculer, compacte }: any) {
+  return (
+    <button type="button" className={"bascule-theme" + (compacte ? " compacte" : "")} aria-pressed={sombre} onClick={basculer}
+      title={sombre ? "Passer au thème clair" : "Passer au thème sombre"}>
+      <svg className="soleil" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 9.6A4.5 4.5 0 0 1 6.4 3.5a4.5 4.5 0 1 0 4.1 6.1z"/></svg>
+      <svg className="lune" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+      <span className={compacte ? "visuellement-cache" : ""}>Thème sombre</span>
+    </button>
+  );
+}
+
+function Roster({ lang, busyIds, doneIds, assignedIds, activeNav, setNav, compact, setCompact, darkMode, setDarkMode, tweaks, setTweak, tiroirOuvert, fermerTiroir }: any) {
   const auth = React.useContext(AuthContext);
   const navItems: [string,string,any][] = [
     ["studio",   lang==="fr"?"Studio":"Studio",               <svg viewBox="0 0 16 16" className="i"><path d="M2 4h12M2 8h12M2 12h7"/></svg>],
@@ -2057,84 +2069,68 @@ function Roster({ lang, busyIds, doneIds, assignedIds, activeNav, setNav, compac
   ];
 
   const activeRoster = AGENTS_STUDIO.filter((a: any) => busyIds.has(a.id) || doneIds.has(a.id) || assignedIds?.has(a.id));
+  const aller = (id: string) => { setNav(id); fermerTiroir?.(); };
+  const entree = ([id,label,icon]: [string,string,any]) => (
+    <button key={id} type="button" className={"nav-item " + (activeNav===id?"active":"")} aria-current={activeNav===id ? "page" : undefined}
+      onClick={()=>aller(id)} title={compact?label:undefined}>
+      <span className="nav-icon-w" aria-hidden="true">{icon}</span><span className="nav-libelle">{label}</span>
+    </button>
+  );
 
   return (
-    <aside className="roster">
+    <aside className={"roster" + (tiroirOuvert ? " ouvert" : "")} id="menu-principal" aria-label={lang==="fr"?"Menu principal":"Main menu"}>
       <div className="brand">
-        {!compact && (
-          <div style={{minWidth:0,flex:1}}>
-            <div className="brand-name" style={{display:"none"}}></div>
-            <div className="brand-sub" style={{display:"none"}}></div>
-            <img src="/logo.png" alt="Z12 AI CFO Suite" style={{height:42,maxWidth:160,objectFit:"contain"}} />
-          </div>
-        )}
-        <button onClick={()=>setCompact((v: boolean)=>!v)}
-          style={{width:28,height:28,borderRadius:6,border:"1px solid var(--line)",background:"transparent",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:4,flexShrink:0,marginLeft:"auto"}}>
-          <span style={{display:"block",width:12,height:1.5,background:"var(--ink-3)",borderRadius:2,transition:"all .22s",transform:compact?"none":"rotate(45deg) translate(2px,3px)"}}/>
-          <span style={{display:"block",width:12,height:1.5,background:"var(--ink-3)",borderRadius:2,transition:"all .22s",opacity:compact?1:0}}/>
-          <span style={{display:"block",width:12,height:1.5,background:"var(--ink-3)",borderRadius:2,transition:"all .22s",transform:compact?"none":"rotate(-45deg) translate(2px,-3px)"}}/>
+        <img className="brand-logo" src={LOGO_Z12} alt="Z12 AI CFO Suite" width={112} height={77} />
+        <button type="button" className="brand-replier" onClick={()=>setCompact((v: boolean)=>!v)}
+          aria-label={compact ? (lang==="fr"?"Déplier le menu":"Expand menu") : (lang==="fr"?"Réduire le menu":"Collapse menu")} aria-expanded={!compact}>
+          <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <button type="button" className="brand-fermer" onClick={()=>fermerTiroir?.()} aria-label={lang==="fr"?"Fermer le menu":"Close menu"}>
+          <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
         </button>
       </div>
 
-      {!compact && <div className="nav-section">{lang==="fr"?"Espace de travail":"Workspace"}</div>}
-      <div className="nav-list">
-        {navItems.slice(0,2).map(([id,label,icon])=>(
-          <div key={id} className={"nav-item " + (activeNav===id?"active":"")} onClick={()=>setNav(id)} title={compact?label:undefined}>
-            <span className="nav-icon-w">{icon}</span><span>{label}</span>
-          </div>
-        ))}
-      </div>
-
-      {!compact && <div className="nav-section" style={{marginTop:6}}>{lang==="fr"?"Outils":"Tools"}</div>}
-      <div className="nav-list">
-        {navItems.slice(2).map(([id,label,icon])=>(
-          <div key={id} className={"nav-item " + (activeNav===id?"active":"")} onClick={()=>setNav(id)} title={compact?label:undefined}>
-            <span className="nav-icon-w">{icon}</span><span>{label}</span>
-          </div>
-        ))}
-      </div>
+      <nav className="nav-zone" aria-label={lang==="fr"?"Écrans":"Screens"}>
+        <div className="nav-section">{lang==="fr"?"Espace de travail":"Workspace"}</div>
+        <div className="nav-list">{navItems.slice(0,2).map(entree)}</div>
+        <div className="nav-section">{lang==="fr"?"Outils":"Tools"}</div>
+        <div className="nav-list">{navItems.slice(2).map(entree)}</div>
+      </nav>
 
       {/* Seuls les spécialistes à l'œuvre dans la conversation sont affichés ; l'équipe complète est dans « Équipe ». */}
-      {!compact && activeRoster.length > 0 && <div className="nav-section" style={{marginTop:6}}>{lang==="fr"?"Spécialistes sur votre demande":"Specialists on your request"}</div>}
-      <div className="roster-scroll" data-testid="active-roster" style={{flex:1,overflowY:"auto" as any}}>
+      {activeRoster.length > 0 && <div className="nav-section nav-section-actifs">{lang==="fr"?"Spécialistes sur votre demande":"Specialists on your request"}</div>}
+      <div className="roster-scroll" data-testid="active-roster">
         {activeRoster.map((a: any) => {
-          const status = busyIds.has(a.id) ? "busy" : doneIds.has(a.id) ? "done" : null;
+          const status = busyIds.has(a.id) ? "working" : doneIds.has(a.id) ? "done" : "pending";
           const def = AGENTS_DEF.find((d: any) => d.id === a.id);
           return (
             <div key={a.id} className={"agent-row " + (busyIds.has(a.id)?"busy":"")} title={a.name}>
-              <Avatar agent={a} size={28} status={status}/>
-              {!compact && (
-                <div className="agent-meta">
-                  <div className="agent-name">{a.name}</div>
-                  <div className="agent-title">{def?.personTitle?.fr||""}</div>
-                </div>
-              )}
+              <Portrait agentId={a.id} taille={32} statut={status} decoratif />
+              <div className="agent-meta">
+                <div className="agent-name">{a.name}</div>
+                <div className="agent-title">{status==="working" ? "Au travail…" : status==="done" ? "Terminé" : (def?.personTitle?.fr||"")}</div>
+              </div>
             </div>
           );
         })}
       </div>
 
       <div className="roster-foot">
-        <div className="user-dot">{initials(auth?.user?.name || auth?.user?.email || "?")}</div>
-        {!compact && (
+        <div className="roster-user">
+          <div className="user-dot" aria-hidden="true">{initials(auth?.user?.name || auth?.user?.email || "?")}</div>
           <div className="user-meta">
             <div className="user-name">{auth?.user?.name || auth?.user?.email || ""}</div>
-            {auth?.user?.is_admin && <div data-testid="admin-badge" style={{fontSize:10,color:"var(--accent)",letterSpacing:"0.04em"}}>Administrateur</div>}
+            {auth?.user?.is_admin && <div data-testid="admin-badge" className="user-admin">Administrateur</div>}
             <div className="user-org">Z12 AI CFO Suite</div>
           </div>
-        )}
-        {!compact && (
-          <button onClick={()=>auth?.logout()} title={lang==="fr"?"Se déconnecter":"Sign out"} aria-label={lang==="fr"?"Se déconnecter":"Sign out"}
-            style={{marginLeft:"auto",height:26,padding:"0 8px",borderRadius:6,border:"1px solid var(--line)",background:"transparent",cursor:"pointer",color:"var(--ink-3)",fontSize:11}}>
-            {lang==="fr"?"Quitter":"Sign out"}
+        </div>
+        <div className="roster-actions">
+          <BasculeTheme sombre={darkMode} basculer={()=>setDarkMode((v: boolean)=>!v)} compacte={compact} />
+          <button type="button" className="bouton-sortie" onClick={()=>auth?.logout()} title={compact ? (lang==="fr"?"Se déconnecter":"Sign out") : undefined}>
+            <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M6 3H3v10h3M10 5l3 3-3 3M13 8H6"/></svg>
+            <span className={compact ? "visuellement-cache" : ""}>{lang==="fr"?"Se déconnecter":"Sign out"}</span>
           </button>
-        )}
-        {!compact && (
-          <button onClick={()=>setDarkMode((v: boolean)=>!v)}
-            style={{width:26,height:26,borderRadius:6,border:"1px solid var(--line)",background:"transparent",cursor:"pointer",color:"var(--ink-3)",fontSize:12}}>
-            {darkMode?"":"<"}
-          </button>
-        )}
+        </div>
       </div>
     </aside>
   );
@@ -2204,9 +2200,9 @@ const WORKFLOW_STUDIO = [
   { id:"sophie-tax", agent:"TaxAgent",       phase:3, task:{fr:"Diagnostic fiscal + CDAE",  en:"Tax diagnostic + CDAE"},  dur:1800 },
 ];
 
-const PageHead = ({title, sub, actions}: any) => (
+const PageHead = ({title, sub, actions, demo}: any) => (
   <header className="page-head">
-    <div><div className="page-title serif">{title}</div><div className="page-sub">{sub}</div></div>
+    <div><h1 className="page-title serif" data-entree>{title}</h1><div className="page-sub" data-entree>{sub}{demo && <span className="etiquette-demo">Données de démonstration</span>}</div></div>
 		<div className="page-actions">{actions}</div>
   </header>
 );
@@ -2226,29 +2222,29 @@ import { PipelineView } from './src/components/PipelineView';
 function GovernanceView({lang, t}) {
   const fr = lang === "fr";
   const cards = [
-    {name:"Loi 25", sub:"L.Q. 2021, c.25 à QC", st:"ok", stl:fr?"Conforme":"Compliant", pct:92, items:[
-      ["ok",fr?"CPO nommé à Belmeddah Zakaria":"CPO appointed à Belmeddah Zakaria"],
+    {name:"Loi 25", sub:"L.Q. 2021, c.25 · QC", st:"ok", stl:fr?"Conforme":"Compliant", pct:92, items:[
+      ["ok",fr?"CPO nommé · Belmeddah Zakaria":"CPO appointed · Belmeddah Zakaria"],
       ["ok",fr?"Hébergement S3 ca-central-1":"S3 ca-central-1 hosting"],
       ["ok",fr?"Registre incidents (PI-1)":"Incident register (PI-1)"],
-      ["warn",fr?"EFVP à compléter — collecte RP":"DPIA to complete — PI collection"],
+      ["warn",fr?"EFVP · compléter — collecte RP":"DPIA to complete — PI collection"],
       ["ok",fr?"Audit trail immutable":"Immutable audit trail"],
     ]},
-    {name:"PIPEDA", sub:"L.C. 2000, c.5 à Federal", st:"ok", stl:fr?"Conforme":"Compliant", pct:88, items:[
+    {name:"PIPEDA", sub:"L.C. 2000, c.5 · Federal", st:"ok", stl:fr?"Conforme":"Compliant", pct:88, items:[
       ["ok",fr?"10 principes équitables documentés":"10 Fair Information Principles"],
       ["ok",fr?"Notification atteintes DORS/2018-64":"Breach notification SOR/2018-64"],
       ["ok","Privacy by Design"],
       ["todo",fr?"Suivi Projet C-27":"Bill C-27 monitoring"],
     ]},
-    {name:"CASL", sub:"L.C. 2010, c.23 à CRTC", st:"warn", stl:fr?"Action requise":"Action needed", pct:74, items:[
+    {name:"CASL", sub:"L.C. 2010, c.23 · CRTC", st:"warn", stl:fr?"Action requise":"Action needed", pct:74, items:[
       ["ok",fr?"Double opt-in courriel":"Double opt-in email"],
       ["ok",fr?"Désabonnement < 10 j":"Unsubscribe < 10 days"],
-      ["warn",fr?"Logs consentement à archiver 36 mois":"Consent logs — 36mo retention"],
+      ["warn",fr?"Logs consentement · archiver 36 mois":"Consent logs — 36mo retention"],
       ["todo",fr?"Revue templates marketing 2026":"2026 marketing template review"],
     ]},
   ];
   return (
     <main className="page" data-screen-label="Governance">
-      <PageHead title={fr?"Gouvernance & conformité":"Governance & compliance"} sub={fr?"Cadres canadiens à suivi par Isabelle Roy à LL.M., DPO":"Canadian frameworks à monitored by Isabelle Roy à LL.M., DPO"}
+      <PageHead demo title={fr?"Gouvernance & conformité":"Governance & compliance"} sub={fr?"Cadres canadiens · suivi par Isabelle Roy · LL.M., DPO":"Canadian frameworks · monitored by Isabelle Roy · LL.M., DPO"}
         actions={<><button className="btn">{fr?"Exporter rapport":"Export report"}</button><button className="btn btn-primary">{fr?"Lancer EFVP":"Start DPIA"}</button></>}/>
       <div className="page-body">
         <div className="gov-grid">
@@ -2259,11 +2255,11 @@ function GovernanceView({lang, t}) {
                 <span className={"gov-status " + c.st}>{c.stl}</span>
               </div>
               <div className="gov-progress"><div style={{width:c.pct+"%",background:c.st==="ok"?"var(--accent)":"var(--warn)"}}/></div>
-              <div style={{fontSize:10.5,color:"var(--ink-3)",fontFamily:"Geist Mono",marginBottom:10}}>{c.pct}% à {c.items.filter(i=>i[0]==="ok").length}/{c.items.length} {fr?"contrôles":"controls"}</div>
+              <div style={{fontSize:10.5,color:"var(--ink-3)",fontFamily:"Geist Mono",marginBottom:10}}>{c.pct}% · {c.items.filter(i=>i[0]==="ok").length}/{c.items.length} {fr?"contrôles":"controls"}</div>
               <div className="gov-list">
                 {c.items.map((i,k)=>(
                   <div className="gov-item" key={k}>
-                    <span className={"gov-check " + i[0]}>{i[0]==="ok"?"✅":i[0]==="warn"?"!":"é"}</span>
+                    <span className={"gov-check " + i[0]}>{i[0]==="ok"?"✅":i[0]==="warn"?"!":"–"}</span>
                     <span>{i[1]}</span>
                   </div>
                 ))}
@@ -2273,7 +2269,7 @@ function GovernanceView({lang, t}) {
         </div>
 
         <div className="panel">
-          <div className="panel-head"><div className="panel-title">{fr?"Journal d'audit à accès données personnelles":"Audit log à personal data access"}</div><span className="cal-tag">{fr?"30 jours":"30 days"}</span></div>
+          <div className="panel-head"><div className="panel-title">{fr?"Journal d'audit · accès données personnelles":"Audit log · personal data access"}</div><span className="cal-tag">{fr?"30 jours":"30 days"}</span></div>
           <div className="panel-body">
             {[
               {who:"ComplianceAgent",a:"Read",res:"Releve1_Equipe_Tech_2024.pdf",t:"il y a 12 min"},
@@ -2285,7 +2281,7 @@ function GovernanceView({lang, t}) {
                 <Avatar agent={A[r.who]} size={22}/>
                 <div className="conv-text">
                   <div className="conv-title"><span className="mono" style={{color:"var(--ink-3)",marginRight:8}}>{r.a.toUpperCase()}</span>{r.res}</div>
-                  <div className="conv-info">{A[r.who].name} à {r.t}</div>
+                  <div className="conv-info">{A[r.who].name} · {r.t}</div>
                 </div>
                 <span className="cal-tag">SHA-256 📋</span>
               </div>
@@ -2945,7 +2941,7 @@ export default function App() {
 
   if (loading || mustShowLanding) {
     return (
-      <div style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#0E0D0B",color:"#8a8578",fontFamily:"system-ui, sans-serif",fontSize:13}}>
+      <div className="chargement-app" aria-busy="true">
         Chargement…
       </div>
     );
@@ -2985,6 +2981,9 @@ export default function App() {
   );
 }
 
+const TITRES_VUES: Record<string,string> = { studio:"Studio", dashboard:"Tableau de bord", docs:"Documents", pipeline:"Pipeline RAG",
+  governance:"Gouvernance", team:"Équipe", settings:"Paramètres", sandbox:"Sandbox IA", bankreconciliation:"Rapprochement" };
+
 function Z12CFOSuite() {
   const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
   const lang = tweaks.lang as string;
@@ -2996,6 +2995,17 @@ function Z12CFOSuite() {
   const [agentSettings] = useLocalStorage("z12-agent-settings", {});
   const [sidebarOpen, setSidebarOpen] = useLocalStorage("z12-sidebar", true);
 	  const { authFetch } = useAuth();
+  // Téléphone : le menu devient un tiroir.
+  const [tiroir, setTiroir] = React.useState(false);
+  const boutonMenu = React.useRef<HTMLButtonElement>(null);
+  const fermerTiroir = React.useCallback(() => { setTiroir(false); }, []);
+  React.useEffect(() => {
+    if (!tiroir) return;
+    const surTouche = (e: KeyboardEvent) => { if (e.key === "Escape") { setTiroir(false); boutonMenu.current?.focus(); } };
+    window.addEventListener("keydown", surTouche);
+    (document.querySelector("#menu-principal .nav-item") as HTMLElement | null)?.focus();
+    return () => window.removeEventListener("keydown", surTouche);
+  }, [tiroir]);
 
 	// Phase 4 - Orchestrateur multi-agents
 	const [showOrchestrator, setShowOrchestrator] = React.useState(false);
@@ -3031,19 +3041,34 @@ function Z12CFOSuite() {
   const compact = !sidebarOpen || tweaks.density === "dense";
 
   const viewProps = { lang, openrouterKey, agentSettings, convs, setConvs, activeId, setActiveId };
+  const vueConnue = ["dashboard","docs","pipeline","governance","team","settings","sandbox","bankreconciliation"].includes(view as string);
+  const cleVue = vueConnue ? (view as string) : "studio";
 
   return (
     <>
-    <style>{CSS_STYLES}</style>
-    <div className={"app " + (compact?"compact ":"")} style={{height:"100vh",overflow:"hidden"}}>
+    <style>{CSS_STYLES + "\n" + APP_CSS + "\n" + VARIANTE_CSS}</style>
+    <div className={"app " + (compact?"compact ":"") + (tiroir?"tiroir-ouvert ":"") + "vue-" + cleVue}>
       {/* Roster sidebar */}
       <Roster lang={lang} busyIds={busyIds} doneIds={doneIds} assignedIds={assignedIds}
         activeNav={view as string} setNav={setView}
         compact={compact} setCompact={setSidebarOpen}
         darkMode={darkMode as boolean} setDarkMode={setDarkMode}
-        tweaks={tweaks} setTweak={setTweak}/>
+        tweaks={tweaks} setTweak={setTweak} tiroirOuvert={tiroir} fermerTiroir={fermerTiroir}/>
 
-      {/* Main content area */}
+      {/* Colonne principale : sur téléphone, la barre du haut puis l'écran ; le voile du tiroir. */}
+      <div className="vue-zone">
+        {/* Téléphone : barre du haut (menu, écran courant, thème) */}
+        <header className="barre-haute">
+          <button type="button" ref={boutonMenu} className="barre-menu" aria-expanded={tiroir} aria-controls="menu-principal" onClick={()=>setTiroir(true)}>
+            <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+            <span>Menu</span>
+          </button>
+          <span className="barre-titre">{TITRES_VUES[cleVue]}</span>
+          <BasculeTheme sombre={darkMode} basculer={()=>setDarkMode((v: boolean)=>!v)} compacte />
+        </header>
+
+        <div className="voile" aria-hidden="true" onClick={fermerTiroir}/>
+      <div key={cleVue} className="vue">
       {view==="dashboard"  && <DashboardView  lang={lang} t={STUDIO_T[lang as "fr"|"en"]}/>}
       {view==="docs"       && <Documents      lang={lang} P={{} as any} agentSettings={agentSettings} t={T[lang as "fr"|"en"]} {...{} as any}/>}
       {view==="pipeline"   && <PipelineView   lang={lang} t={STUDIO_T[lang as "fr"|"en"]}/>}
@@ -3052,9 +3077,11 @@ function Z12CFOSuite() {
       {view==="settings"   && <SettingsScreen lang={lang} t={STUDIO_T[lang as "fr"|"en"]} openrouterKey={openrouterKey} agentSettings={agentSettings} authFetch={authFetch}/>}
       {view==="sandbox"    && <Sandbox        lang={lang} P={{accent:"var(--accent)",t1:"var(--ink)",t2:"var(--ink-2)",t3:"var(--ink-3)",card:"var(--surface)",border:"var(--line)",input:"var(--surface-2)",sb:"var(--surface)",bg:"var(--bg)"} as any} agentSettings={agentSettings} openrouterKey={openrouterKey as string} t={STUDIO_T[lang as "fr"|"en"]}/>}
       {view==="bankreconciliation" && <BankReconciliationView lang={lang as string} />}
-          {(view==="studio" || !["dashboard","docs","pipeline","governance","team","settings","sandbox","bankreconciliation"].includes(view as string)) && (
+          {(view==="studio" || !vueConnue) && (
         <Studio {...viewProps} setView={setView} P={{}} onAgentsChange={onAgentsChange}/>
       )}
+      </div>
+      </div>
 		{showOrchestrator && (
 			<OrchestratorPanel
 				question={orchestratorQ}
@@ -3077,4 +3104,3 @@ function Z12CFOSuite() {
     </>
   );
 }
-

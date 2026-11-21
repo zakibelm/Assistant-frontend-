@@ -1,4 +1,7 @@
-// src/components/Studio.tsx
+// src/components/Studio.tsx — VARIANTE A « Le dispatch »
+// Logique (état, envoi, routage, exécution, synthèse, historique) identique à l'original ; seul le rendu change.
+// Composition : le banc des neuf spécialistes en haut, la scène de l'orchestrateur (plan) au-dessus du fil,
+// la saisie en bas, le contexte (Workflow · Sources · Coût) à droite sur ordinateur.
 import React from "react";
 import { executeWorkflow, synthesizeResults, genTitle, agentById, analyzeWorkflow } from '../utils/workflow';
 import { fmtTime, agentName, agentTitle } from '../utils/uiHelpers';
@@ -8,6 +11,8 @@ import { OrchestratorPanel } from './OrchestratorPanel';
 import { getActiveFolder, activeFolderLabel, ACTIVE_FOLDER_EVENT } from '../utils/activeFolder';
 import { BudgetBadge } from './BudgetBadge';
 import { readAttachments, allocate, attachmentsBlock, attachmentSummary } from '../utils/attachments';
+import { Portrait } from "../atelier/Portrait";
+import LOGO_Z12 from "../atelier/img/logo-z12.webp";
 
 export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setConvs, activeId, setActiveId, setView, onAgentsChange }: any) {
   const { useState: _s, useEffect: _e, useRef: _r, useMemo: _m, useCallback: _c } = React;
@@ -127,8 +132,7 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
     try { await navigator.clipboard.writeText(text); setCopied(i); setTimeout(()=>setCopied(null),2000); } catch {}
   }, []);
 
-  //  Render helpers 
-  const renderText = (s: string) => s
+    const renderText = (s: string) => s
     .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
     .replace(/\*(.+?)\*/g,"<em>$1</em>")
@@ -152,194 +156,204 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
   }, [busyIds, doneIds, wfSteps]);
   _e(() => () => { onAgentsChange?.({ busy: [], done: [], assigned: [] }); }, []);
 
-  //  QUICK PROMPTS 
+  //  QUICK PROMPTS (caractères corrompus et émojis retirés : option 7A)
   const quickPrompts = lang==="fr" ? [
-    "📊 Analyse compléte de l\'entreprise",
-    "💹 Diagnostic financier PME",
-    "💰 Subventions disponibles 2026",
-    "📋 Revue conformité Loi 25",
-    "💸 évaluer une acquisition",
+    "Analyse complète de l'entreprise",
+    "Diagnostic financier PME",
+    "Subventions disponibles 2026",
+    "Revue conformité Loi 25",
+    "Évaluer une acquisition",
   ] : [
-    "📊 Full company analysis",
-    "💹 SME financial diagnostic",
-    "💰 Available grants 2026",
-    "📋 Law 25 compliance review",
-    "📊 Evaluate an acquisition",
+    "Full company analysis",
+    "SME financial diagnostic",
+    "Available grants 2026",
+    "Law 25 compliance review",
+    "Evaluate an acquisition",
   ];
 
+  //  ===== Rendu : variante A « Le dispatch » =====
+  const fr = lang === "fr";
+  const racine = _r<HTMLDivElement>(null);
+  const titreRef = _r<HTMLHeadingElement>(null);
+  const nomComplet = (id: string) => (AGENTS_DEF.find((a: any) => a.id === id) as any)?.personName?.[lang] || agentName(id, lang) || id;
+  const prenom = (id: string) => nomComplet(id).split(" ")[0];
+  const titreDe = (id: string) => (AGENTS_DEF.find((a: any) => a.id === id) as any)?.personTitle?.[lang] || "";
+  const TYPES: Record<string,string> = { single: fr?"Un spécialiste":"One specialist", parallel: fr?"En parallèle":"In parallel",
+    sequential: fr?"En séquence":"In sequence", hybrid: fr?"Hybride":"Hybrid" };
+  const ETATS: Record<string,string> = { pending: fr?"En attente":"Queued", working: fr?"Au travail…":"Working…", done: fr?"Terminé":"Done", error: fr?"Erreur":"Error" };
+  const statutDe = (id: string) => wfSteps.find((s: any) => s.agentId === id)?.status as any;
+  const partis = new Set(wfSteps.map((s: any) => s.agentId));
+  const planCle = wfSteps.map((s: any) => s.agentId).join(",");
+  const termines = wfSteps.filter((s: any) => s.status === "done" || s.status === "error").length;
+  const dernierUser = (() => { for (let i = msgs.length - 1; i >= 0; i--) if (msgs[i].role === "user") return i; return -1; })();
+  const etatOrch = routing ? (fr?"Analyse de la demande…":"Analyzing request…")
+    : loading ? (fr?"Spécialistes au travail…":"Specialists working…")
+    : wfSteps.length ? (fr?`Plan exécuté · ${termines}/${wfSteps.length}`:`Plan done · ${termines}/${wfSteps.length}`)
+    : (fr?"En attente de votre demande":"Waiting for your request");
+
+  const scene = (
+    <section className="sa-scene" data-preuve aria-label={fr?"Plan de l'orchestrateur":"Orchestrator plan"} key="scene">
+      <div className="sa-orch">
+        <span className="sa-orch-marque" aria-hidden="true"><img src={LOGO_Z12} alt="" width={36} height={25} /></span>
+        <div className="sa-orch-texte">
+          <div className="sa-orch-titre">{fr?"Orchestrateur":"Orchestrator"}</div>
+          <div className="sa-orch-etat" role="status">{etatOrch}</div>
+        </div>
+        <div className="sa-pastilles">
+          {workflow && <span className="sa-pastille">{TYPES[workflow.type] || workflow.type}</span>}
+          {workflow?.priority==="urgent" && <span className="sa-pastille alerte-p">{fr?"Urgent":"Urgent"}</span>}
+          {workflow?.priority==="high" && <span className="sa-pastille or">{fr?"Prioritaire":"High"}</span>}
+          {workflow?.fallback && <span className="sa-pastille alerte-p" title={workflow.user_message}>{fr?"Routage automatique":"Auto routing"}</span>}
+        </div>
+      </div>
+      {wfSteps.length === 0 ? (
+        <div className="sa-attente orch-card" data-demo>
+          {/* Le message d'accueil de l'orchestrateur (texte d'origine), porté par la scène. */}
+          <p className="sa-attente-texte">{orchWelcome[0].content}</p>
+          <div className="sa-suggestions">
+            {quickPrompts.map((q: string, i: number) => (
+              <button type="button" key={i} className="sa-suggestion" onClick={()=>{ setInput(q); inputRef.current?.focus(); }}>{q}</button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <ol className="sa-plan" data-type={workflow?.type || "single"}>
+          {wfSteps.map((step: any) => (
+            <li className="sa-ligne" key={step.agentId} data-statut={step.status}>
+              <span className="sa-trait" aria-hidden="true" />
+              <Portrait agentId={step.agentId} taille={44} statut={step.status} className="sa-slot" data-slot={step.agentId} decoratif />
+              <div className="sa-ligne-texte">
+                <strong>{nomComplet(step.agentId)}</strong>
+                <span>{titreDe(step.agentId)}</span>
+              </div>
+              <span className="sa-ligne-etat">{ETATS[step.status] || step.status}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+
+  const carteReponse = (m: any, i: number) => {
+    const auteur = m.agent || agentId;
+    const multi = m.wfResults && m.wfResults.length > 1;
+    return (
+      <article className="sa-reponse" key={i}>
+        <header className="sa-reponse-tete">
+          {multi
+            ? <span className="sa-orch-marque petite" aria-hidden="true"><img src={LOGO_Z12} alt="" width={28} height={19} /></span>
+            : <Portrait agentId={auteur} taille={36} statut="done" decoratif />}
+          <div className="sa-reponse-auteur">
+            <strong>{multi ? (fr?"Synthèse de l'orchestrateur":"Orchestrator synthesis") : nomComplet(auteur)}</strong>
+            <span>{multi ? (fr?`${m.wfResults.length} spécialistes consultés`:`${m.wfResults.length} specialists consulted`) : titreDe(auteur)}</span>
+          </div>
+          <time className="sa-heure">{m.ts ? fmtTime(new Date(m.ts).toISOString()) : "—"}</time>
+        </header>
+        <div className="sa-reponse-corps" dangerouslySetInnerHTML={{__html:renderText(m.content)}}/>
+        {multi && (
+          <div className="sa-contributions">
+            {m.wfResults.map((r: any, ri: number) => (
+              <details className="sa-contribution" key={ri}>
+                <summary>
+                  <Portrait agentId={r.agentId} taille={28} statut={r.status==="error"?"error":"done"} decoratif />
+                  <span><strong>{r.name}</strong> · {r.title}</span>
+                </summary>
+                <div className="sa-reponse-corps" dangerouslySetInnerHTML={{__html:renderText(r.reply || "")}}/>
+              </details>
+            ))}
+          </div>
+        )}
+        <div className="sa-reponse-actions">
+          <button type="button" className="sa-lien" onClick={()=>copy(m.content,i)}>
+            {copied===i?(fr?"Copié ✓":"Copied ✓"):(fr?"Copier":"Copy")}
+          </button>
+          <button type="button" className="sa-lien" onClick={()=>{localStorage.setItem("z12-sandbox-prefill",m.content);setView("sandbox");}}>
+            {fr?"Ouvrir dans la Sandbox":"Open in Sandbox"}
+          </button>
+        </div>
+      </article>
+    );
+  };
+
   return (
-    <div style={{display:"flex",flex:1,overflow:"hidden",minWidth:0,position:"relative"}}>
-      {/*  Studio column: header + scrollable thread + sticky composer  */}
-      <div className="studio">
-        <header className="studio-head">
-                  <div className="studio-head-l">
-                    <div style={{minWidth:0}}>
-                      <div className="thread-title">{lang==="fr"?"Orchestration Studio":"Orchestration Studio"}</div>
-                      <div className="thread-meta">
-                        {workflow ? `${workflow.type || "—"} à ${(workflow.agents||[]).length} agent${(workflow.agents||[]).length!==1?"s":""}` : (lang==="fr"?"Prêt — décrivez votre demande":"Ready — describe your request")}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="studio-head-r">
-                <button onClick={() => { const last = [...msgs].reverse().find((m) => m.role === "user"); if (last) { window.dispatchEvent(new CustomEvent("z12-orchestrate", {detail: {question: last.content}})); } }} style={{marginRight:"8px",padding:"4px 10px",borderRadius:"6px",border:"1px solid rgba(139,92,246,0.4)",background:"rgba(139,92,246,0.1)",cursor:"pointer",fontSize:"11px",color:"rgba(139,92,246,0.9)"}} title="Analyse multi-experts">
-                  Multi-experts
-                </button>
-                    <button className="icon-btn" title={showRight?"Hide panel":"Show panel"} onClick={()=>setShowRight(v=>!v)}>
-                      <svg viewBox="0 0 16 16" className="i"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M10 3v10"/></svg>
-                    </button>
-                  </div>
-                </header>
+    <div className={"studio-a" + (showRight ? "" : " sans-contexte")} ref={racine}>
+      <div className="sa-centre">
+        <header className="sa-tete">
+          <div className="sa-titre-bloc">
+            <h1 className="sa-titre" ref={titreRef}>{fr?"Votre bureau CPA, au travail":"Your CPA firm, at work"}</h1>
+            <p className="sa-meta">
+              {workflow ? `${TYPES[workflow.type] || workflow.type} · ${(workflow.agents||[]).length} ${fr?"spécialiste":"specialist"}${(workflow.agents||[]).length!==1?"s":""}` : (fr?"Prêt — décrivez votre demande":"Ready — describe your request")}
+            </p>
+          </div>
+          <div className="sa-tete-actions">
+            <button type="button" className="btn sa-multi" onClick={() => { const last = [...msgs].reverse().find((m) => m.role === "user"); if (last) { window.dispatchEvent(new CustomEvent("z12-orchestrate", {detail: {question: last.content}})); } }} title={fr?"Analyse multi-experts":"Multi-expert analysis"}>
+              Multi-experts
+            </button>
+            <button type="button" className="icon-btn sa-panneau" aria-pressed={showRight} aria-label={fr?"Panneau de contexte":"Context panel"} onClick={()=>setShowRight(v=>!v)}>
+              <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M10 3v10"/></svg>
+            </button>
+          </div>
+        </header>
+
+        {/* Le banc : les neuf spécialistes, chacun à sa place ; ceux qui partent au travail laissent leur place vide */}
+        <section className="sa-banc" aria-label={fr?"L'équipe : 9 spécialistes IA":"The team: 9 AI specialists"}>
+          <ul className="sa-banc-liste">
+            {AGENTS_STUDIO.map((a: any) => (
+              <li key={a.id} className={"sa-place" + (["pending","working"].includes(statutDe(a.id)) ? " partie" : "")} data-bench={a.id}>
+                <Portrait agentId={a.id} taille={52} statut={partis.has(a.id) ? statutDe(a.id) : undefined} />
+                <span className="sa-place-nom">{prenom(a.id)}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="sa-banc-note">{fr?"Spécialistes IA":"AI specialists"}</span>
+        </section>
 
         {/* Scrollable message thread */}
-        <div className="thread" ref={threadRef}>
-          <div className="thread-inner">
-                      {msgs.map((m: any, i: number) => {
-                        const ma = agentById(m.agent || agentId);
-                        const isOrch = m.isOrchestrator;
-                        const studioAgent = AGENTS_STUDIO.find((a: any) => a.id === (m.agent || agentId)) || AGENTS_STUDIO[0];
-          
-                        if (m.role === "user") return (
-                          <div className="msg msg-user" key={i}>
-                            <div className="msg-user-bubble">
-                              {m.files?.length > 0 && (
-                                <div data-testid="msg-files" style={{display:"flex",flexDirection:"column",gap:4,marginBottom:8}}>
-                                  {m.files.map((f:any, k:number) => (
-                                    <div key={k} style={{fontSize:12,color:f.failed?"#e5484d":"var(--ink-2)"}}>📎 {f.name} <span style={{color:f.failed?"#e5484d":"var(--ink-3)"}}>— {f.note}</span></div>
-                                  ))}
-                                </div>
-                              )}
-                              <div dangerouslySetInnerHTML={{__html:renderText(m.display ?? m.content)}}/>
-                            </div>
-                          </div>
-                        );
-          
-                        return (
-                          <div className="msg" key={i}>
-                            {/* Orchestrator card */}
-                            {isOrch ? (
-                              <div className="orch-card">
-                                <div className="orch-head">
-                                  <div className="orch-mark">,</div>
-                                  <div style={{minWidth:0}}>
-                                    <div className="orch-title">{lang==="fr"?"Orchestrateur — Bureau CPA virtuel":"Orchestrator — Virtual CPA firm"}</div>
-                                    {!m.isWelcome && <div className="orch-sub">{lang==="fr"?"Coordination des spécialistes":"Coordinating the specialists"}</div>}
-                                  </div>
-                                </div>
-                                <div style={{padding:"14px 18px",fontSize:13,lineHeight:1.65,color:"var(--ink-2)"}}
-                                     dangerouslySetInnerHTML={{__html:renderText(m.content)}}/>
-                              </div>
-                            ) : (
-                              /* Agent reply card */
-                              <div className="orch-card">
-                                <div className="orch-head">
-                                  <Avatar agent={studioAgent} size={24}/>
-                                  <div style={{minWidth:0}}>
-                                    <div className="orch-title">{agentName(m.agent||agentId, lang)}</div>
-                                    <div className="orch-sub mono">{agentTitle(m.agent||agentId, lang)}</div>
-                                  </div>
-                                  <div style={{marginLeft:"auto",fontSize:10.5,color:"var(--ink-3)",fontFamily:"Geist Mono,monospace"}}>
-                                    {m.ts ? fmtTime(new Date(m.ts).toISOString()) : "—"}
-                                  </div>
-                                </div>
-                                {/* Multi-agent attribution */}
-                                {m.wfResults && m.wfResults.length > 1 && (
-                                  <div style={{padding:"8px 18px 0",display:"flex",gap:6,flexWrap:"wrap" as any}}>
-                                    {m.wfResults.map((r: any, ri: number) => {
-                                      const sa = AGENTS_STUDIO.find((a: any) => a.id === r.agentId) || AGENTS_STUDIO[0];
-                                      return (
-                                        <span key={ri} style={{display:"inline-flex",alignItems:"center",gap:5,padding:"3px 9px",borderRadius:99,fontSize:10.5,fontFamily:"Geist Mono,monospace",background:"var(--surface-2)",border:"1px solid var(--line)",color:"var(--ink-2)"}}>
-                                          <Avatar agent={sa} size={14}/>{sa.name.split(" ")[0]}
-                                        </span>
-                                      );
-                                    })}
-                                  </div>
-                                )}
-                                <div style={{padding:"12px 18px 16px",fontSize:13,lineHeight:1.65,color:"var(--ink-2)"}}
-                                     dangerouslySetInnerHTML={{__html:renderText(m.content)}}/>
-                                {/* Copy button */}
-                                <div style={{padding:"0 18px 12px",display:"flex",gap:8}}>
-                                  <button onClick={()=>copy(m.content,i)} style={{fontSize:10.5,color:"var(--ink-3)",background:"transparent",border:"none",cursor:"pointer",padding:0}}>
-                                    {copied===i?(lang==="fr"?"Copié ✓":"Copied ✓"):(lang==="fr"?"Copier":"Copy")}
-                                  </button>
-                                  <button onClick={()=>{localStorage.setItem("z12-sandbox-prefill",m.content);setView("sandbox");}}
-                                    style={{fontSize:10.5,color:"var(--ink-3)",background:"transparent",border:"none",cursor:"pointer",padding:0}}>
-                                    📊 {lang==="fr"?"Sandbox":"Sandbox"}
-                                  </button>
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-          
-                      {/* Orchestrator analyzing + workflow status */}
-                      {(routing || loading) && (
-                        <div className="msg">
-                          <div className="orch-card">
-                            <div className="orch-head">
-                              <div className="orch-mark">,</div>
-                              <div style={{minWidth:0}}>
-                                <div className="orch-title">
-                                  {routing ? (lang==="fr"?"Analyse de la demande…":"Analyzing request…") : (lang==="fr"?"Spécialistes au travail…":"Specialists working…")}
-                                </div>
-                                <div className="orch-sub mono">
-                                  {workflow ? `${workflow.type} à ${workflow.reason||""}` : ""}
-                                </div>
-                              </div>
-                              {workflow?.priority==="urgent" && <div className="orch-pill" style={{background:"var(--warn-soft)",color:"var(--warn)",borderColor:"var(--warn)"}}>=4 URGENT</div>}
-                              {workflow?.priority==="high"   && <div className="orch-pill" style={{background:"var(--gold-soft)",color:"var(--gold)",borderColor:"var(--gold)"}}>⚠️ {lang==="fr"?"PRIORITAIRE":"HIGH"}</div>}
-                              {workflow && !workflow.priority?.match(/urgent|high/) && <div className="orch-pill">é {workflow.type?.toUpperCase()}</div>}
-                              {workflow?.fallback && <div className="orch-pill" role="status" title={workflow.user_message} style={{background:"var(--warn-soft)",color:"var(--warn)",borderColor:"var(--warn)"}}>⚠️ {lang==="fr"?"ROUTAGE AUTO":"AUTO ROUTING"}</div>}
-                            </div>
-                            {/* Phase plan */}
-                            {wfSteps.length > 0 && (
-                              <div style={{padding:"12px 18px 6px"}}>
-                                <div style={{display:"flex",gap:6,flexWrap:"wrap" as any}}>
-                                  {wfSteps.map((step: any, i: number) => {
-                                    const sa = AGENTS_STUDIO.find((a: any) => a.id === step.agentId) || AGENTS_STUDIO[0];
-                                    const working = step.status==="working";
-                                    const done    = step.status==="done";
-                                    const pend    = step.status==="pending";
-                                    return (
-                                      <div key={i} className={`plan-cell ${working?"busy":done?"done":""}`} style={{position:"relative" as any}}>
-                                        <Avatar agent={sa} size={20} status={working?"busy":done?"done":undefined}/>
-                                        <span className="plan-cell-name">{sa.name.split(" ")[0]}</span>
-                                        <span className="plan-cell-task">
-                                          {working?"⌛ é":done?"✅":pend?"⌛ é":""}
-                                        </span>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            )}
-                            {/* Shimmer lines */}
-                            {loading && (
-                              <div style={{padding:"10px 18px 14px"}}>
-                                <div className="shimmer s60"/><div className="shimmer s40"/><div className="shimmer" style={{width:"75%"}}/>
-                              </div>
-                            )}
-                          </div>
+        <div className="thread sa-fil" ref={threadRef} tabIndex={0} aria-label={fr?"Fil de la conversation":"Conversation thread"}>
+          <div className="thread-inner sa-fil-interne">
+            {dernierUser < 0 && scene}
+            {msgs.map((m: any, i: number) => {
+              if (m.isWelcome) return null; // l'accueil est porté par la scène
+              if (m.role === "user") return (
+                <React.Fragment key={i}>
+                  <div className="msg msg-user">
+                    <div className="msg-user-bubble">
+                      {m.files?.length > 0 && (
+                        <div data-testid="msg-files" className="sa-fichiers">
+                          {m.files.map((f:any, k:number) => (
+                            <div key={k} className={f.failed ? "echec" : ""}>{f.name} <span>— {f.note}</span></div>
+                          ))}
                         </div>
                       )}
-                      <div ref={undefined} style={{height:200}}/>
+                      <div dangerouslySetInnerHTML={{__html:renderText(m.display ?? m.content)}}/>
                     </div>
                   </div>
+                  {i === dernierUser && scene}
+                </React.Fragment>
+              );
+              if (m.isOrchestrator) return (
+                <div className="sa-reponse sa-orch-message" key={i} dangerouslySetInnerHTML={{__html:renderText(m.content)}}/>
+              );
+              return carteReponse(m, i);
+            })}
+            {loading && (
+              <div className="sa-reponse sa-attente-reponse" aria-hidden="true">
+                <div className="shimmer s60"/><div className="shimmer s40"/><div className="shimmer" style={{width:"75%"}}/>
+              </div>
+            )}
+            <div className="sa-fin-fil" aria-hidden="true"/>
+          </div>
+        </div>
 
-        {/* Sticky composer — no position:absolute, lives at bottom of flex column */}
-        <div className="composer-wrap">
-          {msgs.length <= 1 && (
-            <div className="quick-prompts">
-              {quickPrompts.map((q:string,i:number)=>(
-                <button key={i} className="qp" onClick={()=>setInput(q)}>{q}</button>
-              ))}
-            </div>
-          )}
+        {/* Saisie, toujours au bas de la colonne */}
+        <div className="composer-wrap sa-saisie">
           <div className="composer">
+            <label htmlFor="z12-question" className="visuellement-cache">{fr?"Votre demande":"Your request"}</label>
             <textarea
+              id="z12-question"
               ref={inputRef}
               className="composer-input"
-              placeholder={lang==="fr"?"Posez une question, déposez un document, ou lancez une analyse...":"Ask a question, drop a document, or run an analysis&"}
+              placeholder={fr?"Posez une question, déposez un document, ou lancez une analyse…":"Ask a question, drop a document, or run an analysis…"}
               value={input}
               onChange={(e:any)=>setInput(e.target.value)}
               rows={1}
@@ -347,44 +361,46 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
               onKeyDown={(e:any)=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}
             />
             <div className="composer-tools">
+              <div className="outils-saisie">
                 <input ref={fileInputRef} data-testid="attach-input" type="file" accept="*" multiple style={{display:"none"}} onChange={handleFileAttach} />
                 {readingFiles>0 ? (
-              <span className="tool-chip" role="status" data-testid="attach-reading">
-                {lang==="fr" ? `Lecture de ${readingFiles} fichier${readingFiles>1?"s":""}…` : `Reading ${readingFiles} file${readingFiles>1?"s":""}…`}
-              </span>
-            ) : attachedFiles.length>0 ? (
-              <button className="tool-chip attach" data-testid="attach-chip"
-                title={attachedFiles.map((f:any)=>`${f.name} — ${attachmentSummary(f, lang==="fr")}`).join("\n")+"\n"+(lang==="fr"?"Cliquer pour retirer":"Click to remove")}
-                style={attachedFiles.some((f:any)=>f.error||!f.text) ? {borderColor:"#e5484d",color:"#e5484d"} : undefined}
-                onClick={()=>setAttachedFiles([])}>
-                <svg viewBox="0 0 16 16" className="i"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/></svg>
-                <span>📎 {attachedFiles.length} fichier{attachedFiles.length>1?"s":""}
-                  {attachedFiles.some((f:any)=>f.error||!f.text)
-                    ? (lang==="fr" ? ` — ${attachedFiles.filter((f:any)=>f.error||!f.text).length} non lu` : ` — ${attachedFiles.filter((f:any)=>f.error||!f.text).length} not read`)
-                    : (lang==="fr" ? " lus" : " read")} ×</span>
-              </button>
-            ) : (
-              <button className="tool-chip" title={lang==="fr"?"Joindre des fichiers":"Attach files"} onClick={()=>fileInputRef.current&&fileInputRef.current.click()}>
-                    <svg viewBox="0 0 16 16" className="i"><line x1="12" y1="4" x2="4" y2="12"/><path d="M3 9l4 4 6-9"/><path d="M10 2v4h4"/><path d="M4 2h6l4 4v10H4z"/></svg>
-                    <span>{lang==="fr"?"Joindre":"Attach"}</span>
+                  <span className="tool-chip" role="status" data-testid="attach-reading">
+                    {fr ? `Lecture de ${readingFiles} fichier${readingFiles>1?"s":""}…` : `Reading ${readingFiles} file${readingFiles>1?"s":""}…`}
+                  </span>
+                ) : attachedFiles.length>0 ? (
+                  <button type="button" className={"tool-chip attach" + (attachedFiles.some((f:any)=>f.error||!f.text) ? " echec" : "")} data-testid="attach-chip"
+                    title={attachedFiles.map((f:any)=>`${f.name} — ${attachmentSummary(f, fr)}`).join("\n")+"\n"+(fr?"Cliquer pour retirer":"Click to remove")}
+                    onClick={()=>setAttachedFiles([])}>
+                    <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/></svg>
+                    <span>{attachedFiles.length} fichier{attachedFiles.length>1?"s":""}
+                      {attachedFiles.some((f:any)=>f.error||!f.text)
+                        ? (fr ? ` — ${attachedFiles.filter((f:any)=>f.error||!f.text).length} non lu` : ` — ${attachedFiles.filter((f:any)=>f.error||!f.text).length} not read`)
+                        : (fr ? " lus" : " read")} ×</span>
+                  </button>
+                ) : (
+                  <button type="button" className="tool-chip" title={fr?"Joindre des fichiers":"Attach files"} onClick={()=>fileInputRef.current&&fileInputRef.current.click()}>
+                    <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M10.5 4.5l-5 5a1.4 1.4 0 0 0 2 2l5.5-5.5a2.8 2.8 0 0 0-4-4L3.5 7.5a4.2 4.2 0 0 0 6 6l4-4"/></svg>
+                    <span>{fr?"Joindre":"Attach"}</span>
                   </button>
                 )}
-              <button className={`tool-chip ${ragOn?"on":""}`} onClick={()=>setRagOn((v:boolean)=>!v)}>
-                <svg viewBox="0 0 16 16" className="i"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/></svg>
-                <span>{lang==="fr"?"RAG documents":"RAG documents"}</span>
-              </button>
-              <BudgetBadge lang={lang}/>
-              <button className={`tool-chip ${activeFolder?"on":""}`} onClick={()=>setView&&setView("docs")}
-                title={lang==="fr"?"Dossier client dont les agents lisent les documents. Cliquez pour le changer.":"Client folder the agents read. Click to change."}>
-                <span>📁 {activeFolder ? activeFolderLabel(activeFolder) : (lang==="fr"?"Aucun dossier client":"No client folder")}</span>
-              </button>
-              <button className={`tool-chip ${webOn?"on":""}`} onClick={()=>setWebOn((v:boolean)=>!v)}>
-                <svg viewBox="0 0 16 16" className="i"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>
-                <span>{lang==="fr"?"Recherche web":"Web search"}</span>
-              </button>
-              <button className="send-btn" disabled={loading||routing||readingFiles>0||!input.trim()} onClick={send}>
-                {loading||routing?"&":(lang==="fr"?"Envoyer":"Send")}
-                <svg viewBox="0 0 16 16" className="i" style={{width:12,height:12}}><path d="M2 8l12-5-5 12-2-5z"/></svg>
+                <button type="button" className={`tool-chip ${ragOn?"on":""}`} aria-pressed={ragOn} onClick={()=>setRagOn((v:boolean)=>!v)}>
+                  <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/></svg>
+                  <span>{fr?"RAG documents":"RAG documents"}</span>
+                </button>
+                <BudgetBadge lang={lang}/>
+                <button type="button" className={`tool-chip ${activeFolder?"on":""}`} onClick={()=>setView&&setView("docs")}
+                  title={fr?"Dossier client dont les agents lisent les documents. Cliquez pour le changer.":"Client folder the agents read. Click to change."}>
+                  <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M2 4.5h4l1.5 1.5H14v6.5H2z"/></svg>
+                  <span>{activeFolder ? activeFolderLabel(activeFolder) : (fr?"Aucun dossier client":"No client folder")}</span>
+                </button>
+                <button type="button" className={`tool-chip ${webOn?"on":""}`} aria-pressed={webOn} onClick={()=>setWebOn((v:boolean)=>!v)}>
+                  <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>
+                  <span>{fr?"Recherche web":"Web search"}</span>
+                </button>
+              </div>
+              <button type="button" className="send-btn" disabled={loading||routing||readingFiles>0||!input.trim()} onClick={send} aria-busy={loading||routing ? true : undefined}>
+                <span>{fr?"Envoyer":"Send"}</span>
+                <svg viewBox="0 0 16 16" className="i" aria-hidden="true"><path d="M2 8l12-5-5 12-2-5z"/></svg>
               </button>
             </div>
           </div>
@@ -393,91 +409,85 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
 
       {/*  Context panel column  */}
       {showRight && (
-        <aside className="context">
-                  <div className="ctx-tabs">
-                    {(["workflow","sources","cost"] as string[]).map(k => (
-                      <div key={k} className={`ctx-tab ${ctxTab===k?"on":""}`} onClick={()=>setCtxTab(k)}>
-                        {k==="workflow"?(lang==="fr"?"Workflow":"Workflow"):k==="sources"?(lang==="fr"?"Sources":"Sources"):(lang==="fr"?"Coût":"Cost")}
-                        {k==="workflow" && wfSteps.length > 0 && <span className="ct-count">{wfSteps.filter((s:any)=>s.status!=="pending").length}/{wfSteps.length}</span>}
-                        {k==="sources" && <span className="ct-count">{convs.length}</span>}
-                      </div>
-                    ))}
-                  </div>
-                  <div className="ctx-scroll">
-                    {ctxTab==="workflow" && (
-                      <div className="ctx-section">
-                        <div className="ctx-section-title">
-                          {wfSteps.length > 0
-                            ? `${wfSteps.filter((s:any)=>s.status==="working").length} ${lang==="fr"?"agents actifs":"agents working"}`
-                            : (lang==="fr"?"Aucun workflow actif":"No active workflow")}
-                        </div>
-                        <div className="timeline">
-                          {wfSteps.map((step: any, i: number) => {
-                            const sa = AGENTS_STUDIO.find((a:any) => a.id===step.agentId) || AGENTS_STUDIO[0];
-                            return (
-                              <div key={i} className={`tl-item ${step.status==="working"?"busy":step.status==="done"?"done":"pending"}`}>
-                                <div className="tl-name">{sa.name.split(" ")[0]} {sa.name.split(" ").slice(-1)[0][0]}.</div>
-                                <div className="tl-task">{agentTitle(step.agentId, lang)}</div>
-                                <div className="tl-time">{step.status==="done"?"✅":step.status==="working"?"running&":"queued"}</div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                        {/* Conversation history */}
-                        {convs.length > 0 && (
-                          <>
-                            <div className="ctx-section-title" style={{marginTop:20}}>{lang==="fr"?"Historique":"History"}</div>
-                            {convs.slice(0,8).map((conv: any) => {
-                              const sa = AGENTS_STUDIO.find((a:any) => a.id===conv.agentId) || AGENTS_STUDIO[0];
-                              return (
-                                <div key={conv.id} className="doc-row" onClick={()=>{setActiveId(conv.id);setMsgs(withShortWelcome(conv.messages||[]));}}
-                                  style={{padding:"6px 0",cursor:"pointer"}}>
-                                  <Avatar agent={sa} size={20}/>
-                                  <div className="doc-meta">
-                                    <div className="doc-name" style={{fontSize:11.5}}>{conv.title||"Conversation"}</div>
-                                    <div className="doc-info">{fmtTime(conv.updatedAt)}</div>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </>
-                        )}
-                      </div>
-                    )}
-                    {ctxTab==="sources" && (
-                      <div className="ctx-section">
-                        <div className="ctx-section-title">{lang==="fr"?"Conversations":"Conversations"}</div>
-                        {convs.length === 0 && <div style={{fontSize:11,color:"var(--ink-3)"}}>{lang==="fr"?"Aucune conversation":"No conversations yet"}</div>}
-                        {convs.map((conv: any) => {
-                          const sa = AGENTS_STUDIO.find((a:any) => a.id===conv.agentId) || AGENTS_STUDIO[0];
-                          return (
-                            <div key={conv.id} className="doc-row" onClick={()=>{setActiveId(conv.id);setMsgs(withShortWelcome(conv.messages||[]));}}
-                              style={{cursor:"pointer",borderRadius:6,padding:"6px 8px",transition:".1s"}}>
-                              <div className="doc-icon" style={{width:28,height:32,fontSize:10.5}}>
-                                <Avatar agent={sa} size={22}/>
-                              </div>
-                              <div className="doc-meta">
-                                <div className="doc-name">{conv.title||"Untitled"}</div>
-                                <div className="doc-info">{fmtTime(conv.updatedAt)}</div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                    {ctxTab==="cost" && (
-                      <div className="ctx-section">
-                        <div className="meter">
-                          <div className="meter-row"><span>{lang==="fr"?"Tokens utilisés":"Tokens used"}</span><strong>{msgs.reduce((acc: number, m: any) => acc + (m.content?.length||0), 0).toLocaleString()}</strong></div>
-                          <div className="meter-row"><span>{lang==="fr"?"Conversations":"Conversations"}</span><strong>{convs.length}</strong></div>
-                          <div className="meter-row"><span>{lang==="fr"?"Agents actifs":"Active agents"}</span><strong>{wfSteps.filter((s:any)=>s.status==="working").length}</strong></div>
-                          <div className="meter-bar"><div className="meter-fill" style={{width:Math.min(100, convs.length * 5) + "%"}}/></div>
-                          <div className="meter-foot"><span>{lang==="fr"?"session":"session"}</span><span>{lang==="fr"?"OpenRouter":"OpenRouter"}</span></div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </aside>
+        <aside className="context sa-contexte" aria-label={fr?"Contexte de la demande":"Request context"}>
+          <div className="ctx-tabs" role="tablist" aria-label={fr?"Contexte":"Context"}>
+            {(["workflow","sources","cost"] as string[]).map(k => (
+              <button type="button" role="tab" id={`ctx-onglet-${k}`} aria-selected={ctxTab===k} aria-controls="ctx-panneau" key={k} className={`ctx-tab ${ctxTab===k?"on":""}`} onClick={()=>setCtxTab(k)}>
+                {k==="workflow"?"Workflow":k==="sources"?"Sources":(fr?"Coût":"Cost")}
+                {k==="workflow" && wfSteps.length > 0 && <span className="ct-count">{wfSteps.filter((s:any)=>s.status!=="pending").length}/{wfSteps.length}</span>}
+                {k==="sources" && <span className="ct-count">{convs.length}</span>}
+              </button>
+            ))}
+          </div>
+          <div className="ctx-scroll" role="tabpanel" id="ctx-panneau" aria-labelledby={`ctx-onglet-${ctxTab}`}>
+            {ctxTab==="workflow" && (
+              <div className="ctx-section">
+                <h2 className="ctx-section-title">
+                  {wfSteps.length === 0 ? (fr?"Aucun workflow actif":"No active workflow")
+                    : wfSteps.some((s:any)=>s.status==="working") ? `${wfSteps.filter((s:any)=>s.status==="working").length} ${fr?"au travail":"working"}`
+                    : (fr?`Plan · ${termines}/${wfSteps.length} terminé(s)`:`Plan · ${termines}/${wfSteps.length} done`)}
+                </h2>
+                <ol className="timeline sa-timeline">
+                  {wfSteps.map((step: any, i: number) => (
+                    <li key={i} className={`tl-item ${step.status==="working"?"busy":step.status==="done"?"done":"pending"}`}>
+                      <Portrait agentId={step.agentId} taille={24} statut={step.status} decoratif />
+                      <div className="tl-name">{nomComplet(step.agentId)}</div>
+                      <div className="tl-time">{ETATS[step.status] || step.status}</div>
+                    </li>
+                  ))}
+                </ol>
+                {convs.length > 0 && (
+                  <>
+                    <h2 className="ctx-section-title" style={{marginTop:24}}>{fr?"Historique":"History"}</h2>
+                    <ul className="sa-historique">
+                      {convs.slice(0,8).map((conv: any) => (
+                        <li key={conv.id}>
+                          <button type="button" className="doc-row" onClick={()=>{setActiveId(conv.id);setMsgs(withShortWelcome(conv.messages||[]));}}>
+                            <Portrait agentId={conv.agentId} taille={24} decoratif />
+                            <span className="doc-meta">
+                              <span className="doc-name">{conv.title||"Conversation"}</span>
+                              <span className="doc-info">{fmtTime(conv.updatedAt)}</span>
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            )}
+            {ctxTab==="sources" && (
+              <div className="ctx-section">
+                <h2 className="ctx-section-title">Conversations</h2>
+                {convs.length === 0 && <p className="sa-vide">{fr?"Aucune conversation":"No conversations yet"}</p>}
+                <ul className="sa-historique">
+                  {convs.map((conv: any) => (
+                    <li key={conv.id}>
+                      <button type="button" className="doc-row" onClick={()=>{setActiveId(conv.id);setMsgs(withShortWelcome(conv.messages||[]));}}>
+                        <Portrait agentId={conv.agentId} taille={24} decoratif />
+                        <span className="doc-meta">
+                          <span className="doc-name">{conv.title||(fr?"Sans titre":"Untitled")}</span>
+                          <span className="doc-info">{fmtTime(conv.updatedAt)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {ctxTab==="cost" && (
+              <div className="ctx-section">
+                <div className="meter">
+                  <div className="meter-row"><span>{fr?"Tokens utilisés":"Tokens used"}</span><strong className="chiffres">{msgs.reduce((acc: number, m: any) => acc + (m.content?.length||0), 0).toLocaleString()}</strong></div>
+                  <div className="meter-row"><span>Conversations</span><strong className="chiffres">{convs.length}</strong></div>
+                  <div className="meter-row"><span>{fr?"Agents actifs":"Active agents"}</span><strong className="chiffres">{wfSteps.filter((s:any)=>s.status==="working").length}</strong></div>
+                  <div className="meter-bar"><div className="meter-fill" style={{transform:`scaleX(${Math.min(100, convs.length * 5)/100})`}}/></div>
+                  <div className="meter-foot"><span>session</span><span>OpenRouter</span></div>
+                </div>
+              </div>
+            )}
+          </div>
+        </aside>
       )}
     </div>
   );

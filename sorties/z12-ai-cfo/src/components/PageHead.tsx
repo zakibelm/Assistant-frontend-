@@ -1,8 +1,8 @@
 import React from "react";
 
-export const PageHead = ({title, sub, actions}: any) => (
+export const PageHead = ({title, sub, actions, demo}: any) => (
   <header className="page-head">
-    <div><div className="page-title serif">{title}</div><div className="page-sub">{sub}</div></div>
+    <div><h1 className="page-title serif" data-entree>{title}</h1><div className="page-sub" data-entree>{sub}{demo && <span className="etiquette-demo">Données de démonstration</span>}</div></div>
     <div className="page-actions">{actions}</div>
   </header>
 );
