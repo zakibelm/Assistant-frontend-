@@ -1,0 +1,112 @@
+{
+  "nom": "z12-ai-cfo",
+  "etat": "avant",
+  "etiquette": "avant",
+  "date": "2026-11-21T02:25:19.275Z",
+  "axe": "4.14.0",
+  "regles": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "button-name",
+            "impact": "critique",
+            "aide": "Buttons must have discernible text",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              ".brand > button",
+              ".roster-foot > button:nth-child(4)"
+            ]
+          },
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 5,
+            "cibles": [
+              ".nav-section:nth-child(2)",
+              ".nav-section:nth-child(4)",
+              ".user-org",
+              "button[title=\"Se déconnecter\"]",
+              "button[title=\"Analyse multi-experts\"]"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 1,
+            "cibles": [
+              "button[title=\"Se déconnecter\"]"
+            ]
+          },
+          {
+            "regle": "scrollable-region-focusable",
+            "impact": "grave",
+            "aide": "Scrollable region must have keyboard access",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+            "nombre": 1,
+            "cibles": [
+              ".thread"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "button-name",
+            "impact": "critique",
+            "aide": "Buttons must have discernible text",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              ".brand > button",
+              ".roster-foot > button:nth-child(4)"
+            ]
+          },
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 12,
+            "cibles": [
+              ".nav-section:nth-child(2)",
+              ".nav-section:nth-child(4)",
+              ".user-org",
+              "button[title=\"Se déconnecter\"]",
+              ".thread-meta"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 1,
+            "cibles": [
+              "button[title=\"Se déconnecter\"]"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "total": {
+    "critique": 1,
+    "grave": 3,
+    "modere": 0,
+    "mineur": 0
+  }
+}

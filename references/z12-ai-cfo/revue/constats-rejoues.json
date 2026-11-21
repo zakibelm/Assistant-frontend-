@@ -1,0 +1,65 @@
+{
+ "tab20": [
+  "BUTTON:",
+  "BUTTON:Quitter",
+  "BUTTON:",
+  "BUTTON:Multi-experts",
+  "BUTTON.icon-btn:",
+  "BUTTON.qp:📊 Analyse compléte ",
+  "BUTTON.qp:💹 Diagnostic financ",
+  "BUTTON.qp:💰 Subventions dispo",
+  "BUTTON.qp:📋 Revue conformité ",
+  "BUTTON.qp:💸 évaluer une acqui",
+  "TEXTAREA.composer-input:",
+  "BUTTON.tool-chip:Joindre",
+  "BUTTON.tool-chip:RAG documents",
+  "BUTTON.tool-chip:📁 Aucun dossier cli",
+  "BUTTON.tool-chip:Recherche web",
+  "BODY::root{\n  --bg:#0E0D0",
+  "BUTTON:",
+  "BUTTON:Quitter",
+  "BUTTON:",
+  "BUTTON:Multi-experts"
+ ],
+ "navItemsFocusables": [
+  -1,
+  -1,
+  -1,
+  -1,
+  -1,
+  -1,
+  -1,
+  -1,
+  -1
+ ],
+ "navItemsTag": "DIV role=null",
+ "banniereConsentementVisible": 0,
+ "policeCorps": "Geist, ui-sans-serif, system-ui, sans-serif",
+ "geistChargee": true,
+ "policesDocument": [],
+ "logo": {
+  "naturel": "1536x1024",
+  "affiche": "63x42"
+ },
+ "avatarsPhotos": 0,
+ "boutonTheme": {
+  "texte": "",
+  "aria": null,
+  "title": ""
+ },
+ "focusTextarea": "none 3px",
+ "metaFil": "single à 1 agent",
+ "heure": "PG\nPatrick Gagnon\nPG\né l'instant\nErreur : Clé API OpenRouter manquante. Configur",
+ "dashboardSousTitre": "Tableau de bord | Aperçu — Cabinet Belmeddah CPA à 14 mai 2026 | Exporter",
+ "dashboardBoutons": [
+  "Exporter",
+  "+ Nouvelle analyse",
+  "Tout voir"
+ ],
+ "mobile": {
+  "roster": 248,
+  "studio": 142,
+  "composer": 82
+ },
+ "ciblesMobile": 14
+}

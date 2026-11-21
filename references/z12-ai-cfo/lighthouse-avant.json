@@ -1,0 +1,54 @@
+{
+  "nom": "z12-ai-cfo",
+  "etat": "avant",
+  "date": "2026-11-21T02:26:03.324Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 68,
+        "accessibilite": 87,
+        "bonnesPratiques": 100,
+        "seo": 92
+      },
+      "mesures": {
+        "lcp": 16120,
+        "cls": 0.01,
+        "tbt": 31,
+        "fcp": 3367,
+        "si": 3367,
+        "poids": 2970320
+      },
+      "echecs": [
+        "Buttons do not have an accessible name",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Elements with visible text labels do not have matching accessible names.",
+        "robots.txt is not valid",
+        "Page prevented back/forward cache restoration"
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 85,
+        "accessibilite": 87,
+        "bonnesPratiques": 100,
+        "seo": 92
+      },
+      "mesures": {
+        "lcp": 2699,
+        "cls": 0.006,
+        "tbt": 0,
+        "fcp": 657,
+        "si": 657,
+        "poids": 2970320
+      },
+      "echecs": [
+        "Buttons do not have an accessible name",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Elements with visible text labels do not have matching accessible names.",
+        "robots.txt is not valid",
+        "Page prevented back/forward cache restoration"
+      ]
+    }
+  },
+  "page": "http://127.0.0.1:41443/login"
+}

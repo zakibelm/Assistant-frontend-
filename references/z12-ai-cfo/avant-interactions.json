@@ -1,0 +1,92 @@
+{
+  "nom": "z12-ai-cfo",
+  "etat": "avant",
+  "date": "2026-11-21T02:25:25.043Z",
+  "clavier": {
+    "arrets": 15,
+    "sansFocusVisible": [
+      "textarea « TEXTAREA »"
+    ],
+    "piege": false,
+    "ordre": [
+      "button « BUTTON »",
+      "button « Se déconnecter »",
+      "button « BUTTON »",
+      "button « Multi-experts »",
+      "button « BUTTON »",
+      "button « 📊 Analyse compléte de l'entreprise »",
+      "button « 💹 Diagnostic financier PME »",
+      "button « 💰 Subventions disponibles 2026 »",
+      "button « 📋 Revue conformité Loi 25 »",
+      "button « 💸 évaluer une acquisition »",
+      "textarea « TEXTAREA »",
+      "button « Joindre »",
+      "button « RAG documents »",
+      "button « 📁 Aucun dossier client »",
+      "button « Recherche web »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "studio-reponse",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/interactions/avant-studio-reponse-mobile.png"
+    },
+    {
+      "etat": "studio-reponse",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/interactions/avant-studio-reponse-bureau.png"
+    },
+    {
+      "etat": "equipe",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/interactions/avant-equipe-mobile.png"
+    },
+    {
+      "etat": "equipe",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/interactions/avant-equipe-bureau.png"
+    },
+    {
+      "etat": "tableau-de-bord",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/interactions/avant-tableau-de-bord-mobile.png"
+    },
+    {
+      "etat": "tableau-de-bord",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/interactions/avant-tableau-de-bord-bureau.png"
+    },
+    {
+      "etat": "parametres",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/interactions/avant-parametres-mobile.png"
+    },
+    {
+      "etat": "parametres",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/interactions/avant-parametres-bureau.png"
+    }
+  ]
+}

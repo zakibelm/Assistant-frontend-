@@ -1,0 +1,288 @@
+{
+  "tour": 1,
+  "recommandation": "Direction 1, « Le cabinet de nuit », parce que c'est un outil de travail quotidien (surtout sur ordinateur) où l'immersion doit venir des spécialistes à l'œuvre, pas d'un décor : le fond sombre chaud accueille les portraits existants (fonds noirs à anneau néon) sans les détourer, garde le vert du logo Z12, et le « dispatch » rend visible ce que l'application fait déjà (routage, spécialistes au travail, synthèse). La direction 3 est l'alternative si vous voulez un effet vitrine plus spectaculaire, au prix de la densité et du poids sur téléphone.",
+  "specimen": {
+    "titre": "Votre bureau CPA, au travail",
+    "texte": "Acompte T2 — 31 mai · 38 400,00 $ · TPS/TVQ · 9 spécialistes · 0123456789",
+    "bouton": "Poser la question"
+  },
+  "directions": [
+    {
+      "id": "1",
+      "titre": "Le cabinet de nuit",
+      "recommandee": true,
+      "concept": "Un cabinet CPA haut de gamme après les heures : fond d'encre chaude, l'équipe en portraits, et chaque question met visiblement les bons spécialistes au travail, dans l'ordre.",
+      "palette": {
+        "fond": "#0c0f0e",
+        "surface": "#151a18",
+        "texte": "#f1efe8",
+        "texteSecondaire": "#a7ada8",
+        "accent": "#3fd49a",
+        "surAccent": "#04170f",
+        "panneau": "#1c2320",
+        "surPanneau": "#f1efe8",
+        "accentSurPanneau": "#3fd49a"
+      },
+      "typo": {
+        "titres": { "famille": "Instrument Serif", "google": "Instrument+Serif", "graisse": 400 },
+        "texte": { "famille": "Hanken Grotesk", "google": "Hanken+Grotesk:wght@400;500;600", "graisse": 400 },
+        "echelle": "12 / 14 / 16 / 20 / 28 / 44 px ; chiffres en IBM Plex Mono à chiffres tabulaires ; polices auto-hébergées (@fontsource) car la CSP de production interdit Google Fonts"
+      },
+      "ton": "Feutré, précis, vivant. Le luxe est dans le calme et l'exactitude : peu de couleur, des chiffres alignés, et du mouvement seulement quand quelqu'un travaille pour vous.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Studio (orchestrateur)",
+            "blocs": {
+              "nav": "Menu + logo Z12",
+              "equipe": "Bande de 9 portraits (statut animé)",
+              "fil": "Fil : question → plan → réponses",
+              "plan": "Dispatch : portraits reliés à l'orchestrateur",
+              "saisie": "Saisie + Envoyer",
+              "contexte": "Workflow · Sources · Coût"
+            },
+            "accent": "plan",
+            "bureau": { "colonnes": "220px 1fr 300px", "zones": ["nav equipe contexte", "nav plan contexte", "nav fil contexte", "nav saisie contexte"] },
+            "mobile": { "zones": ["equipe", "plan", "fil", "saisie", "nav"] }
+          },
+          {
+            "nom": "Équipe",
+            "blocs": {
+              "nav": "Menu",
+              "titre": "Équipe CPA virtuelle",
+              "portrait": "Portrait choisi, grand format",
+              "grille": "8 autres portraits (Flip au choix)",
+              "fiche": "Titre, domaine, modèle, outils"
+            },
+            "accent": "portrait",
+            "bureau": { "colonnes": "220px 5fr 4fr", "zones": ["nav titre titre", "nav portrait grille", "nav fiche grille"] },
+            "mobile": { "zones": ["titre", "portrait", "fiche", "grille", "nav"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "« Le dispatch » : à l'envoi, l'orchestrateur trace un fil vers chaque spécialiste retenu ; leurs portraits glissent de la bande d'équipe vers le plan (GSAP Flip), leurs anneaux d'état s'allument en séquence pendant qu'ils travaillent, puis chaque réponse se pose sous son auteur.",
+        "declencheur": "Envoyer une question (touche Entrée ou bouton Envoyer) ; sur téléphone, le même geste.",
+        "role": "Montrer qui travaille sur la demande, dans quel ordre (séquentiel ou parallèle) et où en est chacun : ce que l'écran actuel résume en puces à initiales.",
+        "etatFinal": "Le plan reste affiché au-dessus des réponses : portraits reliés, statut « terminé » coché, réponse attribuée à chaque visage ; en mouvement réduit, cet état apparaît directement."
+      },
+      "mouvement": "GSAP 3.13 (Flip pour le dispatch, ScrollTrigger pour l'Équipe et le Tableau de bord) + Motion pour React (transitions entre écrans avec AnimatePresence, apparition des messages, micro-interactions) ; Lenis seulement sur les pages longues, sur ordinateur.",
+      "references": [
+        { "source": "Linear (application)", "principe": "Densité calme : un seul accent, contrastes de surface faibles, tout au clavier", "ou": "Menu latéral, fil du Studio, raccourcis", "apport": "Un outil quotidien qui reste lisible après huit heures" },
+        { "source": "Mercury (banque en ligne)", "principe": "Le premium par la retenue : chiffres tabulaires, beaucoup d'air autour des montants", "ou": "Tableau de bord, coûts et budgets", "apport": "Crédibilité financière sans effet tape-à-l'œil" },
+        { "source": "skill motion-design", "principe": "Le mouvement suit la causalité : ce qui vient de changer attire le regard, 200 à 450 ms, courbes de sortie", "ou": "Dispatch, statuts des spécialistes, transitions d'écran", "apport": "Le mouvement explique le travail au lieu de décorer" }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Le grand livre",
+      "recommandee": false,
+      "concept": "Un cabinet en plein jour, éditorial : chaque question devient un dossier dont les pages, signées par leurs auteurs en portrait, s'empilent jusqu'à la synthèse en couverture.",
+      "palette": {
+        "fond": "#f4f1ea",
+        "surface": "#ffffff",
+        "texte": "#17150f",
+        "texteSecondaire": "#57524a",
+        "accent": "#0f6e4c",
+        "surAccent": "#ffffff",
+        "panneau": "#17150f",
+        "surPanneau": "#f4f1ea",
+        "accentSurPanneau": "#5fd3a2"
+      },
+      "typo": {
+        "titres": { "famille": "Newsreader", "google": "Newsreader:opsz,wght@6..72,500", "graisse": 500 },
+        "texte": { "famille": "Public Sans", "google": "Public+Sans:wght@400;600", "graisse": 400 },
+        "echelle": "13 / 15 / 17 / 22 / 32 / 52 px ; chiffres en Public Sans tabulaires ; polices auto-hébergées (@fontsource)"
+      },
+      "ton": "Posé, savant, rassurant. Une maison de conseil qui écrit bien : des pages, des signatures, des sommaires, et un mouvement de papier qu'on range.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Studio (orchestrateur)",
+            "blocs": {
+              "nav": "Menu sombre",
+              "question": "Question en titre de dossier",
+              "dossier": "Pages empilées, une par spécialiste (portrait en signet)",
+              "sommaire": "Sommaire du dossier + statuts",
+              "saisie": "Saisie + Envoyer"
+            },
+            "accent": "dossier",
+            "bureau": { "colonnes": "220px 1fr 260px", "zones": ["nav question sommaire", "nav dossier sommaire", "nav dossier sommaire", "nav saisie sommaire"] },
+            "mobile": { "zones": ["question", "sommaire", "dossier", "saisie", "nav"] }
+          },
+          {
+            "nom": "Équipe",
+            "blocs": {
+              "nav": "Menu sombre",
+              "titre": "Trombinoscope éditorial",
+              "grille": "9 portraits en colonnes de magazine",
+              "fiche": "Biographie et domaine au survol ou au toucher"
+            },
+            "accent": "grille",
+            "bureau": { "colonnes": "220px 1fr", "zones": ["nav titre", "nav grille", "nav fiche"] },
+            "mobile": { "zones": ["titre", "grille", "fiche", "nav"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "« Le dossier qui se monte » : chaque réponse arrive comme une page qui glisse et se range dans le dossier (Flip), avec le portrait de son auteur en signet ; la synthèse vient se poser en couverture.",
+        "declencheur": "Envoyer une question ; toucher un signet pour ouvrir la page d'un spécialiste.",
+        "role": "Faire sentir que plusieurs experts contribuent à un livrable unique et ordonné, prêt à transmettre au client.",
+        "etatFinal": "Un dossier fermé avec sa couverture (synthèse) et ses signets-portraits ; en mouvement réduit, les pages sont déjà rangées."
+      },
+      "mouvement": "Motion pour React (layout, AnimatePresence pour les pages) + GSAP (Flip pour le rangement, ScrollTrigger pour le trombinoscope) ; Lenis sur ordinateur dans les pages longues.",
+      "references": [
+        { "source": "Stripe Press", "principe": "Typographie éditoriale à fort contraste titre/texte, beaucoup de marge", "ou": "Titres de dossier, trombinoscope", "apport": "Le sérieux d'une publication professionnelle" },
+        { "source": "Notion (pages)", "principe": "Le document comme unité de travail", "ou": "Réponses rangées en pages", "apport": "Un livrable lisible et partageable plutôt qu'un fil de messages" },
+        { "source": "skill motion-design", "principe": "Mouvement physique et lent du papier : 300 à 500 ms, légère inertie", "ou": "Pages qui se rangent", "apport": "Une matérialité qui rassure" }
+      ]
+    },
+    {
+      "id": "3",
+      "titre": "La table ronde",
+      "recommandee": false,
+      "concept": "L'immersion maximale : le Studio s'ouvre sur les neuf spécialistes en arc autour de l'orchestrateur ; à chaque question, l'arc pivote pour amener les experts choisis au centre de la scène.",
+      "palette": {
+        "fond": "#070b14",
+        "surface": "#101828",
+        "texte": "#eef2f8",
+        "texteSecondaire": "#9da9bc",
+        "accent": "#5cc8f2",
+        "surAccent": "#031520",
+        "panneau": "#162036",
+        "surPanneau": "#eef2f8",
+        "accentSurPanneau": "#5cc8f2"
+      },
+      "typo": {
+        "titres": { "famille": "Schibsted Grotesk", "google": "Schibsted+Grotesk:wght@700", "graisse": 700 },
+        "texte": { "famille": "Figtree", "google": "Figtree:wght@400;500;600", "graisse": 400 },
+        "echelle": "12 / 14 / 16 / 22 / 36 / 60 px ; polices auto-hébergées (@fontsource)"
+      },
+      "ton": "Cinématique, technologique, spectaculaire. Une salle de commandement où l'on voit l'équipe se mettre en mouvement.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Studio (orchestrateur)",
+            "blocs": {
+              "nav": "Menu",
+              "scene": "Arc de 9 portraits autour de l'orchestrateur (glissable)",
+              "fil": "Réponses sous la scène",
+              "saisie": "Saisie flottante + Envoyer"
+            },
+            "accent": "scene",
+            "bureau": { "colonnes": "72px 1fr", "zones": ["nav scene", "nav scene", "nav fil", "nav saisie"] },
+            "mobile": { "zones": ["scene", "fil", "saisie", "nav"] }
+          },
+          {
+            "nom": "Équipe",
+            "blocs": {
+              "nav": "Menu",
+              "carrousel": "Portraits plein cadre, défilement horizontal épinglé",
+              "fiche": "Fiche du spécialiste au centre"
+            },
+            "accent": "carrousel",
+            "bureau": { "colonnes": "72px 1fr", "zones": ["nav carrousel", "nav fiche"] },
+            "mobile": { "zones": ["carrousel", "fiche", "nav"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "« La table ronde » : à l'envoi, l'arc des portraits pivote (GSAP, Draggable pour le parcourir à la main) et amène au centre les spécialistes retenus, qui s'éclairent pendant qu'ils travaillent.",
+        "declencheur": "Envoyer une question ; glisser l'arc du doigt pour parcourir l'équipe.",
+        "role": "Donner une présence physique à l'équipe et rendre spectaculaire le choix des experts.",
+        "etatFinal": "Les experts retenus au centre, éclairés et cochés ; les autres en retrait ; en mouvement réduit, cet arrangement apparaît directement."
+      },
+      "mouvement": "GSAP (Draggable + Inertia pour l'arc, ScrollTrigger épinglé pour l'Équipe) + Motion pour React (transitions d'écran) ; fond en dégradé animé possible (@shadergradient/react) seulement si vous choisissez l'immersion « vitrine ».",
+      "references": [
+        { "source": "Apple (pages produit)", "principe": "Un moment épinglé et scrubé par écran, portraits plein cadre", "ou": "Équipe en carrousel épinglé", "apport": "Le sentiment de spectacle demandé" },
+        { "source": "Raycast", "principe": "Interface sombre bleutée, accents lumineux sur l'élément actif", "ou": "Anneaux d'état des portraits", "apport": "Une lecture immédiate de qui est actif" },
+        { "source": "skill motion-site", "principe": "Geste animé avec Draggable + Inertia, alternative au clic et au clavier", "ou": "Arc des portraits", "apport": "Une démonstration qu'on manipule" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Portraits des 9 spécialistes : les fichiers ne correspondent pas aux personnes (team-member-1, un homme, est attribué à Sophie Mercier ; team-member-1 et team-member-5 montrent le même homme ; 4 visages féminins pour 5 spécialistes femmes). Que fait-on ?",
+      "options": [
+        { "id": "A", "texte": "Réattribuer par cohérence (Alexandre ← 2, Marc ← 1, Jean-François ← 7, Patrick ← 9, Natalie ← 3, Isabelle ← 4, Sarah ← 6, Émilie ← 8) ; Sophie garde un monogramme dans le même cadre jusqu'à ce que vous fournissiez son portrait" },
+        { "id": "B", "texte": "Réattribuer de même et produire un 9e portrait de synthèse pour Sophie dans le même style (outil d'image, coût en crédits à confirmer)" },
+        { "id": "C", "texte": "Garder l'ordre actuel des fichiers (Sophie montrée en homme, Marc en double)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Un visage qui ne correspond pas au nom ruine la crédibilité d'un cabinet ; A est sûr tout de suite, B ajoute un portrait dont vous devez valider l'apparence et les droits."
+    },
+    {
+      "question": "Traitement visuel des portraits (300×300 px, fond noir, anneau néon de couleur différente incrusté dans chaque image) ?",
+      "options": [
+        { "id": "A", "texte": "Recadrer pour retirer l'anneau incrusté, puis un cadre unique dessiné en CSS dont l'anneau anime le statut (en attente, au travail, terminé) ; formats WebP 1× et 2×" },
+        { "id": "B", "texte": "Garder les images telles quelles, anneaux néon de couleurs différentes compris" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Les anneaux incrustés ne peuvent pas porter le statut et se battent avec l'interface ; un cadre commun rend l'équipe homogène et premium."
+    },
+    {
+      "question": "Ces portraits sont des images de synthèse (personnes fictives). Comment les présenter ?",
+      "options": [
+        { "id": "A", "texte": "Mention discrète « spécialiste IA » sur la fiche et au survol, sans changer les noms ni les titres" },
+        { "id": "B", "texte": "Aucune mention" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Des photos réalistes avec titres CPA/CFA peuvent laisser croire à de vraies personnes ; une mention légère protège la confiance et reste cohérente avec la Loi 25."
+    },
+    {
+      "question": "Droits d'utilisation des portraits public/team-member-*.jpg (provenance inconnue : profil couleur Google, aucun crédit) ?",
+      "options": [
+        { "id": "A", "texte": "Vous confirmez qu'ils sont à vous (générés pour Z12 ou sous licence commerciale) : je les utilise" },
+        { "id": "B", "texte": "Doute sur les droits : je conserve des monogrammes dans le cadre et vous fournissez des portraits sous licence" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Ils sont déjà publiés sur votre page de présentation ; mais je ne peux pas vérifier leur provenance, seule votre confirmation l'établit."
+    },
+    {
+      "question": "Niveau d'immersion ?",
+      "options": [
+        { "id": "A", "texte": "« Au travail » : mouvement au service des états (entrées, transitions d'écran, dispatch, statuts, compteurs), aucun fond animé permanent" },
+        { "id": "B", "texte": "« Vitrine » : en plus, fond animé (dégradé shader) et parallaxe sur les portraits" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "On travaille des heures dans cet outil : un fond qui bouge fatigue et coûte en batterie ; l'immersion vient des visages qui travaillent."
+    },
+    {
+      "question": "Thème ?",
+      "options": [
+        { "id": "A", "texte": "Sombre par défaut, clair disponible et réellement accessible (le bouton de thème actuel est vide et sans effet)" },
+        { "id": "B", "texte": "Sombre seulement" },
+        { "id": "C", "texte": "Clair par défaut" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le thème clair existe déjà dans le code mais n'est joignable que par un panneau d'édition invisible ; le réparer coûte peu et sert le travail de jour."
+    },
+    {
+      "question": "Textes visiblement corrompus (« à » à la place de « → » ou « · », « é l'instant », « =4 URGENT », « running& », une virgule en guise de logo d'orchestrateur) ?",
+      "options": [
+        { "id": "A", "texte": "Corriger ces seuls caractères cassés (aucun autre texte réécrit)" },
+        { "id": "B", "texte": "Ne rien toucher" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Ce sont des erreurs d'encodage visibles partout dans l'interface, pas des choix de contenu ; aucun texte juridique n'est concerné."
+    },
+    {
+      "question": "Le tableau de bord, la gouvernance et l'équipe affichent des données et libellés fictifs ou faux (« Cabinet Belmeddah CPA », 147 conversations, « Claude Sonnet 4.5 » alors que le modèle configuré est deepseek-v4-pro, boutons « Exporter », « Nouvelle analyse », « éditer prompt » sans action) ?",
+      "options": [
+        { "id": "A", "texte": "Les garder tels quels (hors périmètre design) et les lister dans les points restants" },
+        { "id": "B", "texte": "Ajouter une étiquette « Données de démonstration » sur ces écrans, sans toucher aux chiffres" }
+      ],
+      "recommandation": "B",
+      "pourquoi": "Un écran premium qui affiche de faux chiffres comme vrais trompe l'utilisateur ; l'étiquette est honnête sans toucher à la logique."
+    },
+    {
+      "question": "La bannière de consentement Loi 25, la politique de confidentialité, la mémoire et WhatsApp ne sont jamais visibles : elles sont rendues à l'intérieur du panneau « Tweaks », qui ne s'ouvre que depuis un outil d'édition externe. Que fait-on ?",
+      "options": [
+        { "id": "A", "texte": "Ne pas y toucher (logique et consentement intouchables selon le brief) et le signaler en tête des points restants" },
+        { "id": "B", "texte": "Autoriser à les sortir du panneau pour qu'ils s'affichent, sans changer leur contenu ni leur comportement" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief interdit de toucher au consentement ; c'est un défaut de conformité à corriger par vous ou votre développeur, mais je ne change pas un comportement juridique sans votre accord explicite (choisissez B si vous me le confiez)."
+    }
+  ]
+}
