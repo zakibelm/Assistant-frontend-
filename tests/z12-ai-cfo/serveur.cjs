@@ -14,7 +14,7 @@
 //   5. Compte de test inséré directement en base (bcrypt), administrateur (ADMIN_USER_IDS=1) ;
 //      l'inscription reste en mode « invite », comme en production.
 //   6. Un petit serveur Node sert dist/ (repli SPA sur index.html, comme nginx.conf) et relaie /api/*
-//      vers uvicorn.
+//      vers uvicorn ; il compresse en gzip seulement si le nginx.conf de la version servie le fait.
 //   L'URL rendue est /login : « / » sans session renvoie vers public/landing.html, dont les ressources
 //   externes (polices, vidéo) n'atteignent jamais « networkidle » dans le conteneur ; /login est l'entrée de l'app.
 // Prérequis : PostgreSQL 16 (/usr/lib/postgresql/16/bin) avec pgvector (paquet postgresql-16-pgvector),
@@ -85,7 +85,12 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.woff': 'font/woff', '.webp': 'image/webp' };
 
-function frontal(dist, portApi) {
+// Compression : comme nginx.conf de la version servie. Si elle déclare « gzip on », les types texte
+// partent compressés (gzip) quand le navigateur l'accepte ; sinon, rien n'est compressé (comme l'original).
+const COMPRESSIBLES = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest', '.ico']);
+function frontal(dist, portApi, gzip = false) {
+  const zlib = require('zlib');
+  const cache = new Map();
   return http.createServer((req, res) => {
     if (req.url.startsWith('/api/')) {
       const amont = http.request({ host: '127.0.0.1', port: portApi, path: req.url, method: req.method,
@@ -100,7 +105,14 @@ function frontal(dist, portApi) {
     const chemin = decodeURIComponent(req.url.split('?')[0]);
     let fichier = path.join(dist, chemin);
     if (!fichier.startsWith(dist) || !fs.existsSync(fichier) || fs.statSync(fichier).isDirectory()) fichier = path.join(dist, 'index.html');
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(fichier)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    const entetes = { 'Content-Type': TYPES[path.extname(fichier)] || 'application/octet-stream', 'Cache-Control': 'no-store' };
+    if (gzip && COMPRESSIBLES.has(path.extname(fichier)) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+      if (!cache.has(fichier)) cache.set(fichier, zlib.gzipSync(fs.readFileSync(fichier), { level: 6 }));
+      res.writeHead(200, { ...entetes, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
+      res.end(cache.get(fichier));
+      return;
+    }
+    res.writeHead(200, entetes);
     fs.createReadStream(fichier).pipe(res);
   });
 }
@@ -179,7 +191,8 @@ async function servir(source) {
 
     // 5. Frontal
     const port = await portLibre();
-    serveurHttp = frontal(path.join(app, 'dist'), portApi);
+    const gzip = /^\s*gzip\s+on\s*;/m.test(fs.existsSync(path.join(app, 'nginx.conf')) ? fs.readFileSync(path.join(app, 'nginx.conf'), 'utf8') : '');
+    serveurHttp = frontal(path.join(app, 'dist'), portApi, gzip);
     await new Promise((r) => serveurHttp.listen(port, '127.0.0.1', r));
     return { url: `http://127.0.0.1:${port}/login`, racine: `http://127.0.0.1:${port}/`, fermer, journal: path.join(tmp, 'backend.log') };
   } catch (e) {
