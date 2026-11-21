@@ -28,33 +28,11 @@ class ErrorBoundary extends React.Component<{children: React.ReactNode}, {error:
   }
 }
 
-// La coquille statique d'index.html (marque et titre) est d'abord peinte, puis React la remplace.
-// Le montage attend que le navigateur signale l'affichage de son titre (entrée « largest-contentful-paint »),
-// au plus 400 ms ; navigateurs sans cette mesure : 250 ms. Filet de sécurité : 1 s (onglet en arrière-plan).
-let monte = false;
-function monter() {
-  if (monte) return;
-  monte = true;
-  ReactDOM.createRoot(document.getElementById('root')!).render(
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
-  );
-}
-function apresPeintureCoquille(suite: () => void) {
-  let fait = false;
-  const une = () => { if (!fait) { fait = true; requestAnimationFrame(suite); } };
-  try {
-    if (PerformanceObserver.supportedEntryTypes?.includes('largest-contentful-paint')) {
-      const obs = new PerformanceObserver((liste) => {
-        if (liste.getEntries().some((e: any) => e.element?.closest?.('.coquille'))) { obs.disconnect(); une(); }
-      });
-      obs.observe({ type: 'largest-contentful-paint', buffered: true });
-      setTimeout(() => { obs.disconnect(); une(); }, 400);
-      return;
-    }
-  } catch { /* mesure indisponible */ }
-  setTimeout(une, 250);
-}
-apresPeintureCoquille(monter);
-setTimeout(monter, 1000);
+// Montage direct, sans délai. La coquille statique d'index.html a exactement le balisage du premier rendu
+// d'App (écran de chargement : même titre, même boîte, même police) : React l'adopte (hydrateRoot) au lieu
+// de la remplacer, rien n'est repeint.
+ReactDOM.hydrateRoot(document.getElementById('root')!,
+  <ErrorBoundary>
+    <App />
+  </ErrorBoundary>
+);

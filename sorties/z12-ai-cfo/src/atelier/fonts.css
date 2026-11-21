@@ -14,3 +14,7 @@
   src:url(./polices/ibm-plex-mono-400.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500 700;
   src:url(./polices/ibm-plex-mono-500.woff2) format("woff2")}
+/* Repli ajusté pendant le chargement de Newsreader : un serif système aux métriques recalées (largeur,
+   jambages) pour que le titre garde sa boîte et ses retours à la ligne quand la police arrive. */
+@font-face{font-family:"Newsreader repli";src:local("Times New Roman"),local("Liberation Serif"),local("Tinos");
+  size-adjust:104.6%;ascent-override:70.3%;descent-override:25.3%;line-gap-override:0%}

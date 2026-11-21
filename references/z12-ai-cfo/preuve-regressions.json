@@ -1,6 +1,6 @@
 {
   "nom": "z12-ai-cfo",
-  "date": "2026-11-21T12:14:12.514Z",
+  "date": "2026-11-21T12:54:43.831Z",
   "regressions": [
     {
       "description": "un formulaire de connexion vide part au serveur, dans l'original ET la refonte",

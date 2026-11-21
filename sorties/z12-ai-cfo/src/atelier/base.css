@@ -83,7 +83,7 @@
 }
 
 :root{
-  --f-titre:"Newsreader",ui-serif,Georgia,serif;
+  --f-titre:"Newsreader","Newsreader repli",ui-serif,Georgia,serif;
   --f-texte:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
   --f-chiffres:"IBM Plex Mono",ui-monospace,monospace;
   --t-xs:12px; --t-s:14px; --t-m:16px; --t-l:20px; --t-xl:28px; --t-xxl:44px;
@@ -110,7 +110,8 @@ a{color:inherit}
    (connexion ou Studio) ; React la remplace au montage. */
 .coquille{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:28px;padding:32px 24px;background:var(--bg);color:var(--ink);text-align:center}
 .coquille-logo{width:112px;height:auto;display:block}
-.coquille-titre{margin:0;font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:clamp(36px,7vw,64px);line-height:1.08;letter-spacing:-.015em;max-width:12ch}
+.coquille-titre{margin:0;font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:clamp(36px,7vw,64px);line-height:1.08;letter-spacing:-.015em;max-width:min(100%,18ch);text-wrap:balance}
+/* « Votre bureau CPA, » puis « au travail. » (retour à la ligne dans le balisage : un seul bloc de texte). */
 .coquille-titre em{font-style:italic;color:var(--accent)}
 
 /* ===== Portrait : cadre commun, l'anneau porte le statut ===== */

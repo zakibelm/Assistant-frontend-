@@ -2443,10 +2443,10 @@ export default function App() {
 
   if (loading || mustShowLanding) {
     return (
-      // Même marque, même titre et même géométrie que la coquille statique d'index.html : aucun saut au montage.
+      // Balisage identique à la coquille statique d'index.html (adoptée par hydrateRoot) : ne pas modifier l'un sans l'autre.
       <div className="coquille" aria-busy="true">
         <img className="coquille-logo" src={LOGO_Z12} alt="Z12 AI CFO Suite" width={112} height={77} />
-        <p className="coquille-titre">Votre bureau CPA, <em>au travail.</em></p>
+        <p className="coquille-titre">Votre bureau CPA,<br /> <em>au travail.</em></p>
         <p className="visuellement-cache">Chargement…</p>
       </div>
     );

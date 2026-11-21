@@ -1,22 +1,22 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "apres",
-  "date": "2026-11-21T12:31:45.669Z",
+  "date": "2026-11-21T12:47:22.968Z",
   "appareils": {
     "mobile": {
       "notes": {
-        "performance": 97,
+        "performance": 96,
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 92
       },
       "mesures": {
-        "lcp": 2228,
+        "lcp": 2402,
         "cls": 0,
-        "tbt": 8,
-        "fcp": 1853,
-        "si": 1853,
-        "poids": 403627
+        "tbt": 6,
+        "fcp": 1952,
+        "si": 1952,
+        "poids": 404434
       },
       "echecs": [
         "robots.txt is not valid",
@@ -31,12 +31,12 @@
         "seo": 92
       },
       "mesures": {
-        "lcp": 456,
+        "lcp": 629,
         "cls": 0,
         "tbt": 0,
-        "fcp": 416,
-        "si": 419,
-        "poids": 416118
+        "fcp": 411,
+        "si": 411,
+        "poids": 416925
       },
       "echecs": [
         "robots.txt is not valid",
@@ -44,5 +44,5 @@
       ]
     }
   },
-  "page": "http://127.0.0.1:44103/login"
+  "page": "http://127.0.0.1:40399/login"
 }

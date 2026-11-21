@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0f0e" />
+    <!-- Thème initial avant toute feuille de style (choix mémorisé « z12-dark ») : pas d'éclair de thème. -->
+    <script src="/theme-initial.js"></script>
     <meta name="description" content="Z12 AI CFO Suite — ZAKI OS Platform · Financial intelligence for Quebec SMEs" />
     <title>Z12 AI CFO Suite</title>
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1779132335" />
@@ -13,17 +16,11 @@
     <!-- Polices du premier écran (connexion, Studio) : préchargées, auto-hébergées (CSP font-src 'self'). -->
     <link rel="preload" href="./src/atelier/polices/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./src/atelier/polices/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#0c0f0e" />
   </head>
   <body>
-    <div id="root">
-      <!-- Coquille statique (aucun script) : marque et titre peints tout de suite, remplacés par React au montage. -->
-      <div class="coquille" aria-busy="true">
-        <img class="coquille-logo" src="./src/atelier/img/logo-z12.webp" alt="Z12 AI CFO Suite" width="112" height="77" />
-        <p class="coquille-titre">Votre bureau CPA, <em>au travail.</em></p>
-        <p class="visuellement-cache">Chargement…</p>
-      </div>
-    </div>
+    <!-- Coquille statique (aucun script) : marque et titre peints tout de suite. Balisage identique au premier
+         rendu d'App (écran de chargement) : React l'adopte (hydrateRoot) au lieu de la remplacer. -->
+    <div id="root"><div class="coquille" aria-busy="true"><img class="coquille-logo" src="./src/atelier/img/logo-z12.webp" alt="Z12 AI CFO Suite" width="112" height="77" /><p class="coquille-titre">Votre bureau CPA,<br /> <em>au travail.</em></p><p class="visuellement-cache">Chargement…</p></div></div>
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>
