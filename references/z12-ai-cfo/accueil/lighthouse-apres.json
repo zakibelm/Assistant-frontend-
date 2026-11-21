@@ -1,0 +1,48 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "etat": "apres",
+  "date": "2026-11-21T11:29:45.438Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 99,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 92
+      },
+      "mesures": {
+        "lcp": 2026,
+        "cls": 0.029,
+        "tbt": 0,
+        "fcp": 1502,
+        "si": 1502,
+        "poids": 667974
+      },
+      "echecs": [
+        "robots.txt is not valid",
+        "Page prevented back/forward cache restoration"
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 92
+      },
+      "mesures": {
+        "lcp": 502,
+        "cls": 0.002,
+        "tbt": 0,
+        "fcp": 323,
+        "si": 420,
+        "poids": 1751665
+      },
+      "echecs": [
+        "robots.txt is not valid",
+        "Page prevented back/forward cache restoration"
+      ]
+    }
+  },
+  "page": "http://127.0.0.1:36047/landing.html"
+}

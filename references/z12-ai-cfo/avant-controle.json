@@ -1,9 +1,56 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "avant",
-  "date": "2026-11-21T02:25:13.472Z",
-  "url": "http://127.0.0.1:43807/login",
+  "date": "2026-11-21T11:22:49.375Z",
+  "url": "http://127.0.0.1:40333/login",
   "pages": {
+    "/landing.html (sans connexion)": {
+      "mobile": {
+        "capture": "references/z12-ai-cfo/avant-sans-connexion-landing-html-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 1988,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "warning : GSAP target #bannerFrame not found. https://gsap.com",
+          "warning : GSAP target  not found. https://gsap.com"
+        ]
+      },
+      "tablette": {
+        "capture": "references/z12-ai-cfo/avant-sans-connexion-landing-html-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 2750,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "warning : GSAP target #bannerFrame not found. https://gsap.com",
+          "warning : GSAP target  not found. https://gsap.com"
+        ]
+      },
+      "bureau": {
+        "capture": "references/z12-ai-cfo/avant-sans-connexion-landing-html-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 3242,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "warning : GSAP target #bannerFrame not found. https://gsap.com",
+          "warning : GSAP target  not found. https://gsap.com"
+        ]
+      }
+    },
     "/": {
       "mobile": {
         "capture": "references/z12-ai-cfo/avant-mobile.png",
@@ -11,7 +58,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 157,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +82,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 157,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -50,7 +97,7 @@
       "largeurContenu": 390,
       "largeurEcran": 390,
       "pret": {
-        "ms": 157,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -74,11 +121,14 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 157,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
       "console": []
     }
-  }
+  },
+  "pagesSansConnexion": [
+    "/landing.html"
+  ]
 }

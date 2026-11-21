@@ -1,0 +1,36 @@
+{
+  "nom": "z12-ai-cfo",
+  "date": "2026-11-21T11:36:10.880Z",
+  "regressions": [
+    {
+      "description": "un formulaire de connexion vide part au serveur, dans l'original ET la refonte",
+      "cote": "les-deux",
+      "bloquee": true,
+      "raison": "connexionVide : attendu \"Adresse courriel et mot de passe requis\", obtenu \"Email ou mot de passe incorrect\""
+    },
+    {
+      "description": "le bouton « Se déconnecter » ne ferme plus la session côté serveur",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "appelsDeconnexion : déconnexion côté serveur attendue (obtenu [])"
+    },
+    {
+      "description": "les appels à s'inscrire de la page d'accueil pointent vers une route qui n'existe pas",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "erreurs : scénario interrompu : locator.scrollIntoViewIfNeeded: Timeout 8000ms exceeded."
+    },
+    {
+      "description": "la FAQ de la page d'accueil ne s'ouvre plus (script de la FAQ non branché)",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "accueil : faq : une réponse de la FAQ, fermée au départ, s'ouvre d'un geste (obtenu {\"avant\":false,\"apres\":false}) (obtenu {\"routesApplication\":[\"/login\",\"/reg"
+    },
+    {
+      "description": "le bouton « + Client » n'envoie plus la création du dossier client",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "appelsDossierClient : création de dossier client attendue (obtenu [])"
+    }
+  ]
+}

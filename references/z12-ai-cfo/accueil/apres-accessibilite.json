@@ -1,0 +1,30 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "etat": "apres",
+  "etiquette": "apres",
+  "date": "2026-11-21T11:30:09.802Z",
+  "axe": "4.14.0",
+  "regles": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/landing.html": {
+      "mobile": {
+        "violations": []
+      },
+      "bureau": {
+        "violations": []
+      }
+    }
+  },
+  "total": {
+    "critique": 0,
+    "grave": 0,
+    "modere": 0,
+    "mineur": 0
+  }
+}

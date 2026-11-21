@@ -1,0 +1,90 @@
+{
+  "nom": "z12-ai-cfo",
+  "etat": "apres",
+  "date": "2026-11-21T11:36:27.030Z",
+  "clavier": {
+    "arrets": 29,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "button « Réduire le menu »",
+      "button « Studio »",
+      "button « Tableau de bord »",
+      "button « Documents »",
+      "button « Pipeline RAG »",
+      "button « Gouvernance »",
+      "button « Équipe »",
+      "button « Paramètres »",
+      "button « Sandbox IA »",
+      "button « Rapprochement »",
+      "button « Thème sombre »",
+      "button « Se déconnecter »",
+      "button « Multi-experts »",
+      "button « Panneau de contexte »",
+      "ul « Les 9 spécialistes (faire défiler) »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "studio-reponse",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/interactions/apres-studio-reponse-mobile.png"
+    },
+    {
+      "etat": "studio-reponse",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/interactions/apres-studio-reponse-bureau.png"
+    },
+    {
+      "etat": "equipe",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/interactions/apres-equipe-mobile.png"
+    },
+    {
+      "etat": "equipe",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/interactions/apres-equipe-bureau.png"
+    },
+    {
+      "etat": "tableau-de-bord",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/interactions/apres-tableau-de-bord-mobile.png"
+    },
+    {
+      "etat": "tableau-de-bord",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/interactions/apres-tableau-de-bord-bureau.png"
+    },
+    {
+      "etat": "parametres",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/interactions/apres-parametres-mobile.png"
+    },
+    {
+      "etat": "parametres",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/interactions/apres-parametres-bureau.png"
+    }
+  ]
+}
