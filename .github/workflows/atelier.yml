@@ -26,9 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -39,7 +39,7 @@ jobs:
       # Chromium (~170 Mo) gardé en cache, clé = version figée de Playwright dans package-lock.json.
       - name: Cache du navigateur Playwright
         id: cache-playwright
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -54,7 +54,7 @@ jobs:
 
       # Dépendances des interfaces à serveur (tests/<nom>/serveur.cjs les installe dans .cache/).
       - name: Cache des dépendances des interfaces
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/
           key: interfaces-${{ runner.os }}-${{ hashFiles('entrees/*/package-lock.json', 'sorties/*/package-lock.json') }}
@@ -71,7 +71,7 @@ jobs:
       # (Publier à chaque run remplissait le quota de stockage d'artefacts du compte.)
       - name: Publier les captures et rapports (en cas d'échec)
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: controles-${{ github.sha }}
           path: |
