@@ -45,7 +45,7 @@ Chaque refonte réalisée avec l'atelier est **un travail**, sur sa propre branc
 | `npm run decision verifier <nom>` | Une décision « ship » existe et porte sur ce livrable exact et cette approbation. |
 | `npm run silhouettes <nom>` | Compare les premiers écrans des variantes en niveaux de gris sur 4 axes (composition, hiérarchie, preuve, premier geste) : au moins 3 distincts, dont la composition. |
 | `npm run mouvement <nom> <id>` | Rejoue l'animation signature d'une variante (mobile tactile, bureau, mouvement réduit) : images avant/pendant/après, réponse au geste, décalages, information conservée. |
-| `npm run ci` | Tout ce qui précède (hors bac à sable), pour chaque interface de `tests/`. |
+| `npm run ci` | Tout ce qui précède (hors bac à sable), pour chaque interface de `tests/` ou de `sorties/`. Refuse une sortie sans scénario, une livraison sans `regressions.cjs` ou sans livrable, et une page de comparaison qui n'a pas pu être produite. |
 | `npm test` | Tests unitaires des outils eux-mêmes (arguments, empreintes, règles des seuils), sans navigateur. |
 
 **Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit (un nouveau commit annule les contrôles en cours du précédent ; Chromium et les dépendances des interfaces sont mis en cache) et publie captures, rapports et pages de comparaison en artefact du commit. Dependabot (`.github/dependabot.yml`) propose chaque semaine une PR groupée pour les outils et une pour les actions : elle passe par les mêmes contrôles.
