@@ -1,50 +1,48 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "apres",
-  "date": "2026-11-21T11:28:54.398Z",
+  "date": "2026-11-21T12:07:26.609Z",
   "appareils": {
     "mobile": {
       "notes": {
-        "performance": 80,
+        "performance": 92,
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 92
       },
       "mesures": {
-        "lcp": 4360,
+        "lcp": 3155,
         "cls": 0,
-        "tbt": 95,
-        "fcp": 2707,
-        "si": 2707,
-        "poids": 545424
+        "tbt": 11,
+        "fcp": 1803,
+        "si": 1803,
+        "poids": 402825
       },
       "echecs": [
-        "Missing source maps for large first-party JavaScript",
         "robots.txt is not valid",
         "Page prevented back/forward cache restoration"
       ]
     },
     "bureau": {
       "notes": {
-        "performance": 99,
+        "performance": 100,
         "accessibilite": 100,
         "bonnesPratiques": 100,
         "seo": 92
       },
       "mesures": {
-        "lcp": 825,
+        "lcp": 644,
         "cls": 0,
         "tbt": 0,
-        "fcp": 579,
-        "si": 604,
-        "poids": 560607
+        "fcp": 402,
+        "si": 402,
+        "poids": 415316
       },
       "echecs": [
-        "Missing source maps for large first-party JavaScript",
         "robots.txt is not valid",
         "Page prevented back/forward cache restoration"
       ]
     }
   },
-  "page": "http://127.0.0.1:36047/login"
+  "page": "http://127.0.0.1:39753/login"
 }

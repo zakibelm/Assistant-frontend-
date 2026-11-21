@@ -5,7 +5,7 @@ import React from "react";
 import { AGENTS_STUDIO, AGENTS_DEF } from '../utils/agentsConfig';
 import { PageHead } from './PageHead';
 import { Portrait } from '../atelier/Portrait';
-import { gsap, Flip, mouvementReduit, revelerAuDefilement, defilementFluide, entreeEcran } from '../atelier/motion';
+import { chargerMouvement, moteurPret, mouvementReduit } from '../atelier/mouvement';
 
 export function TeamView({lang, t}) {
   const fr = lang === "fr";
@@ -17,22 +17,32 @@ export function TeamView({lang, t}) {
   const def = (id: string) => AGENTS_DEF.find(d => d.id === id);
   const choisir = (id: string) => {
     if (id === choisi) return;
-    if (!mouvementReduit()) etatFlip.current = Flip.getState(".ta-equipe [data-flip-id]");
+    const M = moteurPret();
+    if (M && !mouvementReduit()) etatFlip.current = M.Flip.getState(".ta-equipe [data-flip-id]");
     setChoisi(id);
   };
   React.useLayoutEffect(() => {
     if (!etatFlip.current) return;
     const etat = etatFlip.current; etatFlip.current = null;
+    const M = moteurPret(); if (!M) return;
+    const { gsap, Flip } = M;
     Flip.from(etat, { targets: ".ta-equipe [data-flip-id]", duration: 0.6, ease: "power3.inOut", scale: true, absolute: false,
       onEnter: (els: Element[]) => gsap.fromTo(els, { opacity: 0.4, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 }) });
     gsap.from(".ta-fiche-texte > *", { y: 10, opacity: 0.4, duration: 0.4, stagger: 0.05 });
   }, [choisi]);
   React.useEffect(() => {
     if (!corps.current) return;
-    const stopEntree = entreeEcran(racine.current);
-    const stop = revelerAuDefilement(corps.current);
-    const stopLenis = contenu.current ? defilementFluide(corps.current, contenu.current) : () => {};
-    return () => { stopEntree(); stop(); stopLenis(); };
+    // Entrée seulement si le moteur est déjà là ; défilement révélé et Lenis dès qu'il arrive.
+    const pret = moteurPret();
+    const stopEntree = pret ? pret.entreeEcran(racine.current) : () => {};
+    let arret = () => {}; let fini = false;
+    chargerMouvement().then(({ revelerAuDefilement, defilementFluide }) => {
+      if (fini || !corps.current) return;
+      const stop = revelerAuDefilement(corps.current);
+      const stopLenis = contenu.current ? defilementFluide(corps.current, contenu.current) : () => {};
+      arret = () => { stop(); stopLenis(); };
+    }).catch(() => {});
+    return () => { fini = true; stopEntree(); arret(); };
   }, []);
   const a = def(choisi)!;
   return (
@@ -62,7 +72,7 @@ export function TeamView({lang, t}) {
               {AGENTS_STUDIO.filter((x:any) => x.id !== choisi).map((x:any) => (
                 <li key={x.id} data-revele>
                   <button type="button" className="ta-carte" onClick={() => choisir(x.id)} aria-label={`${def(x.id)?.personName?.[lang as "fr"|"en"]}, ${def(x.id)?.personTitle?.[lang as "fr"|"en"] || ""}`}>
-                    <Portrait agentId={x.id} taille={72} flipId={x.id} decoratif />
+                    <Portrait agentId={x.id} taille={48} flipId={x.id} decoratif />
                     <span className="ta-carte-nom">{def(x.id)?.personName?.[lang as "fr"|"en"]}</span>
                     <span className="ta-carte-role">{def(x.id)?.personTitle?.[lang as "fr"|"en"]}</span>
                   </button>

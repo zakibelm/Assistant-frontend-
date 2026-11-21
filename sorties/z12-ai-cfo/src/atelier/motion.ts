@@ -45,7 +45,8 @@ export function entreeEcran(racine: HTMLElement | null) {
   if (!racine || mouvementReduit()) return () => {};
   const els = racine.querySelectorAll("[data-entree]");
   if (!els.length) return () => {};
-  const tw = gsap.from(els, { y: 14, opacity: 0.4, duration: 0.55, stagger: 0.06, clearProps: "transform,opacity" });
+  // Opacité pleine dès le départ : le titre de l'écran (souvent l'élément LCP) est lisible tout de suite.
+  const tw = gsap.from(els, { y: 12, duration: 0.5, stagger: 0.06, clearProps: "transform" });
   return () => { tw.progress(1).kill(); };
 }
 

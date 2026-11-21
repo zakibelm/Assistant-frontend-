@@ -1,8 +1,8 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "avant",
-  "date": "2026-11-21T11:22:49.375Z",
-  "url": "http://127.0.0.1:40333/login",
+  "date": "2026-11-21T12:04:30.173Z",
+  "url": "http://127.0.0.1:39047/login",
   "pages": {
     "/landing.html (sans connexion)": {
       "mobile": {
@@ -26,7 +26,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 2750,
+          "ms": 3216,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -41,7 +41,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 3242,
+          "ms": 3368,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -58,7 +58,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 156,
+          "ms": 154,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -70,7 +70,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 157,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -82,7 +82,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 156,
+          "ms": 154,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -97,7 +97,7 @@
       "largeurContenu": 390,
       "largeurEcran": 390,
       "pret": {
-        "ms": 156,
+        "ms": 154,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -109,7 +109,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 157,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -121,7 +121,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 156,
+        "ms": 154,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

@@ -68,9 +68,9 @@
   --portrait-filtre:saturate(.8) contrast(1.02);
 }
 :root{
-  --f-titre:"Newsreader","Instrument Serif",ui-serif,Georgia,serif;
-  --f-texte:"Hanken Grotesk","Geist",ui-sans-serif,system-ui,sans-serif;
-  --f-chiffres:"IBM Plex Mono","Geist Mono",ui-monospace,monospace;
+  --f-titre:"Newsreader",ui-serif,Georgia,serif;
+  --f-texte:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-chiffres:"IBM Plex Mono",ui-monospace,monospace;
   --t-xs:12px; --t-s:14px; --t-m:16px; --t-l:20px; --t-xl:28px; --t-xxl:44px;
   --r-s:6px; --r-m:10px; --r-l:16px;
   --sortie:cubic-bezier(.22,1,.36,1);
@@ -129,7 +129,7 @@ a{color:inherit}
 .connexion-equipe{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;max-width:520px}
 .connexion-equipe .portrait{--s:52px;width:100%;height:auto;aspect-ratio:1}
 .connexion-equipe .portrait .fond{stroke:var(--panel-line)}
-.connexion-legende{font-size:var(--t-xs);color:var(--on-panel-2);margin-top:12px;font-family:var(--f-chiffres);letter-spacing:.02em}
+.connexion-legende{font-size:var(--t-s);color:var(--on-panel-2);margin-top:12px}
 .connexion-cote{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px}
 .connexion-carte{width:100%;max-width:400px}
 .connexion-carte h1{font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:var(--t-xl);line-height:1.15;letter-spacing:-.01em;margin:0 0 4px}

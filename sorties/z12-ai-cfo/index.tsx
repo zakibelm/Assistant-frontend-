@@ -1,8 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
+// Styles dans l'ordre de la cascade : polices, jetons et base, feuille historique, coque, écrans.
 import './src/atelier/fonts.css';
 import './src/atelier/base.css';
+import './src/atelier/historique.css';
+import './src/atelier/app.css';
+import './src/atelier/variante.css';
+import App from './App';
 import { appliquerTheme, themeSombreInitial } from './src/atelier/theme';
 
 // Thème appliqué avant le premier rendu (aucun flash) : choix mémorisé, sinon préférence du système.

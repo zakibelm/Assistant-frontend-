@@ -40,6 +40,11 @@ export function vie() {
       ScrollTrigger.create({ trigger: el, start: "top 90%", once: true,
         onEnter: () => gsap.fromTo(o, { v: 0 }, { v: fin, duration: 1.6, ease: "expo.out", onUpdate: () => ecrire(o.v) }) });
     });
+    // La tour de l'appel final : ses fenêtres s'allument d'étage en étage à son arrivée (CSS, déclenché ici).
+    document.querySelectorAll<HTMLElement>("[data-tour]").forEach((tour) => {
+      tour.classList.add("eteinte");
+      ScrollTrigger.create({ trigger: tour, start: "top 85%", once: true, onEnter: () => tour.classList.remove("eteinte") });
+    });
     // Rotation de mots du premier écran.
     document.querySelectorAll<HTMLElement>("[data-rotation]").forEach((boite) => {
       const mots = [...boite.children] as HTMLElement[];

@@ -11,9 +11,9 @@ import { OrchestratorPanel } from './OrchestratorPanel';
 import { getActiveFolder, activeFolderLabel, ACTIVE_FOLDER_EVENT } from '../utils/activeFolder';
 import { BudgetBadge } from './BudgetBadge';
 import { readAttachments, allocate, attachmentsBlock, attachmentSummary } from '../utils/attachments';
-import { motion } from "motion/react";
+import { m as anim } from "motion/react"; // « m » est déjà le nom des messages dans ce fichier
 import { Portrait } from "../atelier/Portrait";
-import { gsap, Flip, SplitText, mouvementReduit } from "../atelier/motion";
+import { chargerMouvement, moteurPret, mouvementReduit } from "../atelier/mouvement";
 import LOGO_Z12 from "../atelier/img/logo-z12.webp";
 
 export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setConvs, activeId, setActiveId, setView, onAgentsChange }: any) {
@@ -187,6 +187,16 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
   const partis = new Set(wfSteps.map((s: any) => s.agentId));
   const planCle = wfSteps.map((s: any) => s.agentId).join(",");
   const termines = wfSteps.filter((s: any) => s.status === "done" || s.status === "error").length;
+  // Dernier plan de la conversation ouverte (lecture seule, d'après les réponses déjà reçues).
+  const dernierPlan: { agentId: string; status: string }[] = (() => {
+    for (let i = msgs.length - 1; i >= 0; i--) {
+      const mm = msgs[i];
+      if (mm.role !== "assistant" || mm.isOrchestrator) continue;
+      if (mm.wfResults?.length) return mm.wfResults.map((r: any) => ({ agentId: r.agentId, status: r.status === "error" ? "error" : "done" }));
+      if (mm.agent || mm.agentId) return [{ agentId: mm.agent || mm.agentId, status: "done" }];
+    }
+    return [];
+  })();
   const dernierUser = (() => { for (let i = msgs.length - 1; i >= 0; i--) if (msgs[i].role === "user") return i; return -1; })();
   const etatOrch = routing ? (fr?"Analyse de la demande…":"Analyzing request…")
     : loading ? (fr?"Spécialistes au travail…":"Specialists working…")
@@ -195,14 +205,18 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
 
   // Entrée du premier écran : le titre se compose, puis le banc, puis la scène (moins de 1 s).
   React.useLayoutEffect(() => {
-    if (mouvementReduit() || !racine.current) return;
+    // Moteur chargé à part : sans lui (premier affichage), l'écran reste tel quel, entièrement visible.
+    const M = moteurPret();
+    if (!M || mouvementReduit() || !racine.current) return;
+    const { gsap, SplitText } = M;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      // Le titre se compose mot à mot une fois la police prête (sinon le découpage serait faux).
+      // Le titre se pose mot à mot une fois la police prête ; il reste lisible tout du long
+      // (opacité pleine, léger décalage) : c'est souvent le plus grand élément de l'écran.
       (document.fonts?.ready ?? Promise.resolve()).then(() => ctx.add(() => {
         if (!titreRef.current) return;
-        const split = SplitText.create(titreRef.current, { type: "words", mask: "words" });
-        gsap.from(split.words, { yPercent: 100, opacity: 0.4, duration: 0.6, stagger: 0.05, onComplete: () => split.revert() });
+        const split = SplitText.create(titreRef.current, { type: "words" });
+        gsap.from(split.words, { yPercent: 35, duration: 0.5, stagger: 0.04, onComplete: () => split.revert() });
       }));
       tl.from(".sa-place", { y: 12, opacity: 0.4, duration: 0.45, stagger: 0.035, clearProps: "transform,opacity" })
         .from(".sa-scene", { y: 16, opacity: 0.4, duration: 0.5, clearProps: "transform,opacity" }, "-=0.3");
@@ -215,6 +229,9 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
   // porte son statut (au travail → terminé). Mouvement réduit : état final direct.
   React.useLayoutEffect(() => {
     if (!planCle || mouvementReduit() || !racine.current) return;
+    const M = moteurPret();
+    if (!M) { chargerMouvement().catch(() => {}); return; } // pas encore là : état final direct, le moteur arrive pour la suite
+    const { gsap, Flip } = M;
     const ctx = gsap.context(() => {
       const ids = planCle.split(",");
       ids.forEach((id, i) => {
@@ -277,7 +294,7 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
     const auteur = m.agent || agentId;
     const multi = m.wfResults && m.wfResults.length > 1;
     return (
-      <motion.article className="sa-reponse" key={i} initial={{ opacity: 0.4, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22,1,0.36,1] }}>
+      <anim.article className="sa-reponse" key={i} initial={{ opacity: 0.4, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22,1,0.36,1] }}>
         <header className="sa-reponse-tete">
           {multi
             ? <span className="sa-orch-marque petite" aria-hidden="true"><img src={LOGO_Z12} alt="" width={28} height={19} /></span>
@@ -310,7 +327,7 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
             {fr?"Ouvrir dans la Sandbox":"Open in Sandbox"}
           </button>
         </div>
-      </motion.article>
+      </anim.article>
     );
   };
 
@@ -344,7 +361,6 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
               </li>
             ))}
           </ul>
-          <span className="sa-banc-note">{fr?"Spécialistes IA":"AI specialists"}</span>
         </section>
 
         {/* Scrollable message thread */}
@@ -461,11 +477,33 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
           <div className="ctx-scroll" role="tabpanel" id="ctx-panneau" aria-labelledby={`ctx-onglet-${ctxTab}`}>
             {ctxTab==="workflow" && (
               <div className="ctx-section">
+                {wfSteps.length === 0 ? (
+                  <div className="ctx-vide">
+                    <h2 className="ctx-vide-titre">{fr?"Aucune demande en cours":"No request in progress"}</h2>
+                    <p className="ctx-vide-texte">{fr
+                      ? "Posez votre question en bas de l'écran, ou touchez une demande type. L'orchestrateur choisit les spécialistes ; leur plan s'affiche ici, étape par étape."
+                      : "Ask your question at the bottom of the screen, or tap a sample request. The orchestrator picks the specialists; their plan shows here, step by step."}</p>
+                    {dernierPlan.length > 0 && (
+                      <>
+                        <h3 className="ctx-section-title ctx-vide-sous">{fr?"Dernier plan":"Last plan"}</h3>
+                        <ol className="timeline sa-timeline">
+                          {dernierPlan.map((step, i) => (
+                            <li key={i} className="tl-item done">
+                              <Portrait agentId={step.agentId} taille={24} statut={step.status as any} decoratif />
+                              <div className="tl-name">{nomComplet(step.agentId)}</div>
+                              <div className="tl-time">{ETATS[step.status] || step.status}</div>
+                            </li>
+                          ))}
+                        </ol>
+                      </>
+                    )}
+                  </div>
+                ) : (
                 <h2 className="ctx-section-title">
-                  {wfSteps.length === 0 ? (fr?"Aucun workflow actif":"No active workflow")
-                    : wfSteps.some((s:any)=>s.status==="working") ? `${wfSteps.filter((s:any)=>s.status==="working").length} ${fr?"au travail":"working"}`
+                  {wfSteps.some((s:any)=>s.status==="working") ? `${wfSteps.filter((s:any)=>s.status==="working").length} ${fr?"au travail":"working"}`
                     : (fr?`Plan · ${termines}/${wfSteps.length} terminé(s)`:`Plan · ${termines}/${wfSteps.length} done`)}
                 </h2>
+                )}
                 <ol className="timeline sa-timeline">
                   {wfSteps.map((step: any, i: number) => (
                     <li key={i} className={`tl-item ${step.status==="working"?"busy":step.status==="done"?"done":"pending"}`}>

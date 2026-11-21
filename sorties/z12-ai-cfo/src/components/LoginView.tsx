@@ -19,7 +19,7 @@ const C = {
   ink: "#F5F2E8", ink2: "#B8B2A0", ink3: "#8A8474", accent: "#10B981",
   warn: "#F0865A", warnBg: "rgba(220,60,0,.12)",
 };
-const FONT = "'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const FONT = "'Hanken Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
 type Mode = "login" | "register";
 

@@ -1,21 +1,16 @@
-/* Polices auto-hébergées (CSP de production : font-src 'self').
-   Newsreader (titres, variable, tailles optiques) · Hanken Grotesk (texte, variable) · IBM Plex Mono (chiffres).
-   Sous-ensemble latin seulement (français complet). Licences : SIL Open Font License 1.1.
-   Les anciens noms déclarés partout dans l'application (« Instrument Serif », « Geist », « Geist Mono »,
-   jamais chargés) sont rattachés aux nouvelles polices : un seul système, sans retoucher chaque style en ligne. */
-@font-face{font-family:"Newsreader";font-style:normal;font-display:swap;font-weight:200 800;
-  src:url(../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2) format("woff2-variations")}
-@font-face{font-family:"Instrument Serif";font-style:normal;font-display:swap;font-weight:200 800;
-  src:url(../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2) format("woff2-variations")}
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-display:swap;font-weight:100 900;
-  src:url(../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2) format("woff2-variations")}
-@font-face{font-family:"Geist";font-style:normal;font-display:swap;font-weight:100 900;
-  src:url(../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2) format("woff2-variations")}
+/* Polices auto-hébergées (CSP de production : font-src 'self'), communes à l'application et à la
+   page d'accueil (src/atelier/polices/, mêmes fichiers, donc un seul téléchargement mis en cache) :
+   Newsreader (titres, taille optique 48, graisses 400-500) · Hanken Grotesk (texte, 300-700) ·
+   IBM Plex Mono (chiffres, 400 et 500). Sous-ensemble latin + ponctuation française, produits avec
+   fontTools (varLib.instancer puis pyftsubset) à partir des paquets @fontsource de package.json :
+   84 Ko au lieu de 196 Ko. Licences : SIL Open Font License 1.1.
+   Les anciens noms jamais chargés (« Instrument Serif », « Geist », « Geist Mono ») ont été remplacés
+   par ces trois familles dans les styles : une seule déclaration par fichier, donc un seul téléchargement. */
+@font-face{font-family:"Newsreader";font-style:normal;font-display:swap;font-weight:400 500;
+  src:url(./polices/newsreader.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-display:swap;font-weight:300 700;
+  src:url(./polices/hanken-grotesk.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:400;
-  src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500;
-  src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400;
-  src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:500 700;
-  src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+  src:url(./polices/ibm-plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500 700;
+  src:url(./polices/ibm-plex-mono-500.woff2) format("woff2")}

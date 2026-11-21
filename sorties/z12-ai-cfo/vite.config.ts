@@ -20,7 +20,11 @@ export default defineConfig({
       // à /landing.html comme avant), toutes deux sans script externe ni en ligne (CSP script-src 'self').
       input: { main: resolve(__dirname, 'index.html'), landing: resolve(__dirname, 'landing.html') },
       output: {
-        // manualChunks disabled to force cache bust
+        // Moteurs d'animation dans leurs propres morceaux, chargés après le premier rendu :
+        // GSAP (+ plugins, Lenis) par import() ; les fonctions de Motion par LazyMotion.
+        manualChunks(id: string) {
+          if (/node_modules\/(gsap|lenis)\//.test(id)) return 'gsap';
+        },
       }
     }
   },

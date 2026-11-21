@@ -3,7 +3,7 @@ import React from "react";
 import Avatar from './Avatar';
 import { AGENTS_STUDIO, A_STUDIO } from '../utils/agentsConfig';
 import { PageHead, Spark } from './PageHead';
-import { revelerAuDefilement, animerCompteurs, entreeEcran } from '../atelier/motion';
+import { chargerMouvement, moteurPret } from '../atelier/mouvement';
 
 export function DashboardView({lang, t}) {
   const fr = lang === "fr";
@@ -13,8 +13,12 @@ export function DashboardView({lang, t}) {
     const corps = racine.current?.querySelector(".page-body") as HTMLElement | null;
     if (!corps) return;
     corps.querySelectorAll(".tile, .panel").forEach((el) => el.setAttribute("data-revele", ""));
-    const a = entreeEcran(racine.current), b = animerCompteurs(corps), c = revelerAuDefilement(corps);
-    return () => { a(); b(); c(); };
+    // Entrée et compteurs seulement si le moteur est déjà là (sinon les valeurs finales restent affichées).
+    const M = moteurPret();
+    const a = M ? M.entreeEcran(racine.current) : () => {}, b = M ? M.animerCompteurs(corps) : () => {};
+    let c = () => {}; let fini = false;
+    chargerMouvement().then((m) => { if (!fini) c = m.revelerAuDefilement(corps); }).catch(() => {});
+    return () => { fini = true; a(); b(); c(); };
   }, []);
   return (
     <main className="page" data-screen-label="Dashboard" ref={racine}>

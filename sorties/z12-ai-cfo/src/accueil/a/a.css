@@ -7,31 +7,60 @@
 .scene{padding:0!important;background:var(--panel);color:var(--on-panel)}
 .scene-collant{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
 
-/* Façade : 4 × 3 sur ordinateur, 3 × 4 sur téléphone ; la vidéo y a sa fenêtre. */
+/* Façade : une vraie trame de bâtiment, pas une grille de cartes. 4 travées × 3 étages sur ordinateur,
+   3 × 4 sur téléphone. Chaque fenêtre : un trumeau (mur) autour, un vitrage sans rayon, une imposte,
+   une allège sous l'appui et le filet d'étage ; les meneaux séparent les travées. La vidéo occupe
+   une baie double. Panneau sombre dans les deux thèmes. */
 .facade{--cell:min(calc((100vw - 160px) / 4), calc((100svh - 300px) / 3), 210px);
-  position:absolute;left:0;right:0;width:max-content;top:96px;margin:0 auto;padding:0;list-style:none;
-  display:grid;grid-template-columns:repeat(4,var(--cell));grid-auto-rows:var(--cell);gap:12px;transform-style:preserve-3d}
-.fenetre{position:relative;border-radius:var(--r-m);background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--panel-line);overflow:hidden}
+  --mur:#181e1b; --filet:#323d37; --vitre:#060908; --appui:#222a26;
+  position:absolute;left:0;right:0;width:max-content;top:96px;margin:0 auto;padding:0 6px;list-style:none;
+  display:grid;grid-template-columns:repeat(4,var(--cell));grid-auto-rows:var(--cell);gap:0;transform-style:preserve-3d;
+  background:var(--mur);border-inline:1px solid var(--filet);box-shadow:0 -6px 0 0 var(--filet),0 -7px 0 0 #3a463f}
+.fenetre{position:relative;padding:8px 8px 26px;background:var(--mur);
+  background-image:linear-gradient(var(--filet),var(--filet));background-size:1px 100%;background-position:100% 0;background-repeat:no-repeat}
+.fenetre:nth-child(4n){background-image:none}
+/* Allège (panneau sous l'appui) et filet d'étage */
+.fenetre::before{content:"";position:absolute;left:8px;right:8px;bottom:9px;height:11px;background:var(--appui);border-top:1px solid var(--filet);pointer-events:none}
+.fenetre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--filet);pointer-events:none}
 .f1{grid-area:1/1}.f2{grid-area:1/2}.f3{grid-area:1/3}.f4{grid-area:1/4}
-.fenetre-video{grid-area:2/2/3/4;border:0;background:transparent}
-.fenetre-orch{grid-area:2/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;text-align:center}
+.fenetre-video{grid-area:2/2/3/4}
+.fenetre-orch{grid-area:2/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+  background:linear-gradient(var(--vitre),var(--vitre)) content-box,var(--mur)}
 .f5{grid-area:2/4}.f6{grid-area:3/1}.f7{grid-area:3/2}.f8{grid-area:3/3}.f9{grid-area:3/4}
 .fenetre-orch img{width:56px;height:auto}
-.fenetre-bouton{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;
-  background:none;border:0;color:var(--on-panel);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale var(--d-court) var(--sortie)}
-.fenetre-bouton:active{scale:.97}
-.fenetre-bouton:focus-visible{outline:2px solid var(--accent-on-panel);outline-offset:-4px;border-radius:var(--r-m)}
-.fenetre-lumiere{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,rgba(63,212,154,.22),transparent 70%);opacity:0;transition:opacity .6s var(--sortie)}
-.fenetre-bouton[aria-current="true"] .fenetre-lumiere,.fenetre.allumee .fenetre-lumiere{opacity:1}
-.fenetre .portrait{--s:88px;width:min(var(--s),62%);height:auto;aspect-ratio:1;flex:none}
-.fenetre .portrait .fond{stroke:var(--panel-line)}
+/* Baie de la vidéo : vitrage double, un meneau central une fois la vidéo rangée */
+.baie{position:absolute;inset:8px 8px 26px;display:block;border:1px solid var(--filet);background:var(--vitre)}
+/* Vitrage : arêtes vives, cadre au trait, imposte en haut */
+.fenetre-bouton{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 8px 10px;
+  background:var(--vitre);border:1px solid var(--filet);border-radius:0;color:var(--on-panel);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;
+  transition:scale var(--d-court) var(--sortie)}
+.fenetre-bouton::before{content:"";position:absolute;left:0;right:0;top:12%;height:1px;background:var(--filet);z-index:1;pointer-events:none}
+.fenetre-bouton:active{scale:.98}
+.fenetre-bouton:focus-visible{outline:2px solid var(--accent-on-panel);outline-offset:-4px;border-radius:0}
+/* Éclairage intérieur : la lumière monte du bas derrière le portrait (clip-path + opacité) */
+.fenetre-lumiere{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(58% 48% at 50% 40%,rgba(227,192,106,.16),transparent 72%),
+    linear-gradient(0deg,rgba(63,212,154,.30) 0%,rgba(63,212,154,.12) 50%,transparent 92%);
+  clip-path:inset(100% 0 0 0);opacity:.2;transition:clip-path .9s var(--sortie),opacity .9s var(--sortie)}
+/* La façade s'éclaire une fois la vidéo rangée : étage par étage, d'une lumière douce ; une fenêtre
+   mise au travail (dispatch) ou choisie prend la pleine lumière. */
+.scene.range .fenetre-lumiere{clip-path:inset(0 0 0 0);opacity:var(--eclat,.45)}
+/* Comme une tour la nuit : chaque bureau a sa lumière, pas un aplat uniforme. */
+.f1{--eclat:.6}.f2{--eclat:.28}.f3{--eclat:.5}.f4{--eclat:.36}.f5{--eclat:.62}.f6{--eclat:.3}.f7{--eclat:.55}.f8{--eclat:.42}.f9{--eclat:.24}
+.scene.range .f1 .fenetre-lumiere,.scene.range .f2 .fenetre-lumiere,.scene.range .f3 .fenetre-lumiere,.scene.range .f4 .fenetre-lumiere{transition-delay:.3s}
+.scene.range .f5 .fenetre-lumiere{transition-delay:.15s}
+.fenetre-bouton[aria-current="true"] .fenetre-lumiere,.fenetre.allumee .fenetre-lumiere{clip-path:inset(0 0 0 0);opacity:1}
+.fenetre-bouton > :not(.fenetre-lumiere){position:relative;z-index:2}
+.fenetre .portrait{--s:88px;width:min(var(--s),58%);height:auto;aspect-ratio:1;flex:none}
+.fenetre .portrait .fond{stroke:var(--filet)}
 .fenetre .portrait .arc{stroke:var(--accent-on-panel)}
-.fenetre .portrait-badge{background:var(--accent-on-panel);color:#04170f;border-color:var(--panel)}
+.fenetre .portrait-badge{background:var(--accent-on-panel);color:#04170f;border-color:var(--vitre)}
 .fenetre .portrait-mono{background:linear-gradient(160deg,#26302b,#151a18);color:#d8dcd8}
 .fenetre-nom{font-weight:600;font-size:14px;line-height:1.2;position:relative}
 .fenetre-role{font-size:12px;line-height:1.3;color:var(--on-panel-2);position:relative}
 .fenetre{transition:opacity .5s var(--sortie)}
-.facade.en-cours .fenetre:not(.choisie):not(.fenetre-orch):not(.fenetre-video){opacity:.4}
+.facade.en-cours .fenetre:not(.choisie):not(.fenetre-orch):not(.fenetre-video){opacity:.45}
+.facade.en-cours .fenetre:not(.allumee) .fenetre-lumiere{opacity:.12}
 
 .fiche{position:absolute;left:50%;transform:translateX(-50%);bottom:132px;width:min(760px,calc(100% - 32px));margin:0;text-align:center;font-size:13px;color:var(--on-panel-2);min-height:20px}
 
@@ -42,7 +71,6 @@
 .ecran-voile{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(12,15,14,.55) 0%,rgba(12,15,14,.15) 32%,rgba(12,15,14,.55) 62%,rgba(12,15,14,.94) 100%)}
 .hero-texte{position:absolute;z-index:3;left:max(24px,calc((100vw - 1180px) / 2));right:24px;bottom:184px;max-width:760px;color:#f1efe8}
-.hero-texte .surtitre{color:#c9cec9}
 .hero-texte .hero-titre{font-size:clamp(44px,6.2vw,88px)}
 .hero-texte .hero-titre em{color:#3fd49a}
 .hero-texte .hero-chapo{color:#d6dad6}
@@ -57,7 +85,7 @@
 
 /* Demande de démonstration : toujours au premier plan, en bas de la scène. */
 .dispatch{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:16px max(24px,calc((100vw - 1180px) / 2)) 24px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 16px}
-.dispatch-label{margin:0;font-family:var(--f-chiffres);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c9cec9}
+.dispatch-label{margin:0;font-family:var(--f-titre);font-style:italic;font-size:17px;color:#c9cec9}
 .dispatch-demandes{display:flex;gap:8px;flex-wrap:wrap}
 .demande{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,239,232,.3);background:rgba(21,26,24,.72);color:#f1efe8;font-size:14px;cursor:pointer;
   touch-action:manipulation;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background-color var(--d-court),border-color var(--d-court),color var(--d-court),scale var(--d-court) var(--sortie)}
@@ -70,18 +98,24 @@
 .scene-video-bascule span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media (max-width:899px){
-  .facade{--cell:min(calc((100vw - 56px) / 3), calc((100svh - 330px) / 4), 150px);grid-template-columns:repeat(3,var(--cell));gap:8px;top:84px}
+  .facade{--cell:min(calc((100vw - 48px) / 3), calc((100svh - 330px) / 4), 150px);grid-template-columns:repeat(3,var(--cell));gap:0;top:84px;padding:0 4px}
   .f1{grid-area:1/1}.f2{grid-area:1/2}.f3{grid-area:1/3}
   .fenetre-video{grid-area:2/1/3/3}.f9{grid-area:2/3}
   .f4{grid-area:3/1}.fenetre-orch{grid-area:3/2}.f5{grid-area:3/3}
   .f6{grid-area:4/1}.f7{grid-area:4/2}.f8{grid-area:4/3}
+  .fenetre:nth-child(4n){background-image:linear-gradient(var(--filet),var(--filet))}
+  .f3,.f9,.f5,.f8{background-image:none}
+  .fenetre{padding:5px 5px 18px}
+  .fenetre::before{left:5px;right:5px;bottom:6px;height:8px}
+  .baie{inset:5px 5px 18px}
+  .fenetre-bouton{padding:12px 4px 6px}
   .fenetre-role{display:none}
   .fenetre-nom{font-size:12px}
   .fenetre-orch img{width:40px}
+  .fenetre .portrait-mono{font-size:20px}
   .fenetre-orch .fenetre-role{display:block;font-size:11px}
   .hero-texte{left:16px;right:16px;bottom:168px}
   .hero-texte .hero-chapo{font-size:15px;margin-top:12px}
-  .hero-texte .surtitre{font-size:11px;margin-bottom:12px}
   .hero-actions{margin-top:20px;gap:8px}
   .hero-actions .bouton-grand{min-height:48px;padding:0 18px;font-size:15px}
   .hero-actions .bouton-loi{display:none}
@@ -93,24 +127,23 @@
   .scene-video-bascule{bottom:92px;right:16px}
 }
 
-/* ===== Chiffres (bande sombre) ===== */
+/* ===== Chiffres : registre sur la bande sombre ===== */
 .stats-a{background:var(--panel);color:var(--on-panel);padding:96px 0!important;border-top:1px solid var(--panel-line)}
-.stats-a .stat-label,.stats-a .stat-desc,.stats-a .stats-confiance{color:var(--on-panel-2)}
-.stats-a .stat-suf{color:var(--accent-on-panel)}
-.stats-a .stat{padding-left:20px;border-left:1px solid var(--panel-line)}
+.stats-a .registre-entete,.stats-a .registre-note,.stats-a .stats-confiance,.stats-a .registre-unite{color:var(--on-panel-2)}
+.stats-a .registre-entete{border-bottom-color:var(--on-panel-2)}
+.stats-a .registre-lignes{border-bottom-color:var(--on-panel-2)}
+.stats-a .registre-ligne{border-bottom-color:var(--panel-line)}
 
-/* ===== Équipe : le banc ===== */
-.equipe-grille{list-style:none;margin:0 auto;padding:0;width:min(1180px,100% - 40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.carte-agent{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;padding:20px;border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line);
-  transition:border-color var(--d-moyen),translate var(--d-moyen) var(--sortie)}
-.carte-agent:hover{border-color:var(--accent-line);translate:0 -2px}
-.carte-agent .portrait{--s:72px}
+/* ===== Équipe : un registre à filets (portrait, nom et titre, domaine), pas neuf cartes ===== */
+.equipe-grille{list-style:none;margin:0 auto;padding:0;width:min(1180px,100% - 40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;
+  border-top:2px solid var(--ink)}
+.carte-agent{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.carte-agent .portrait{--s:56px}
 .carte-nom{font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:22px;line-height:1.15;margin:0}
-.carte-titre{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--accent)}
-.carte-domaine{margin:8px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
-.carte-ia{margin:12px 0 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-@media (max-width:980px){.equipe-grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.equipe-grille{grid-template-columns:1fr}}
+.carte-titre{margin:4px 0 0;font-size:14px;font-weight:600;color:var(--accent)}
+.carte-domaine{margin:6px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
+.carte-ia{margin:6px 0 0;font-size:13px;font-style:italic;color:var(--ink-2)}
+@media (max-width:760px){.equipe-grille{grid-template-columns:1fr}}
 
 /* ===== Orchestration : la chronologie du workflow ===== */
 .orchestration-collant{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 48px}

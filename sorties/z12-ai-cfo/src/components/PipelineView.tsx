@@ -36,7 +36,7 @@ export function PipelineView({lang, t}) {
                 <polyline fill="none" stroke="var(--accent)" strokeWidth="2" points="0,90 24,84 48,72 72,76 96,60 120,68 144,46 168,54 192,38 216,44 240,28 264,32 288,20 320,26"/>
                 <polygon fill="url(#g1)" points="0,90 24,84 48,72 72,76 96,60 120,68 144,46 168,54 192,38 216,44 240,28 264,32 288,20 320,26 320,120 0,120"/>
               </svg>
-              <div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"var(--ink-3)",fontFamily:"Geist Mono",marginTop:6}}>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"var(--ink-3)",fontFamily:"IBM Plex Mono",marginTop:6}}>
                 <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>NOW</span>
               </div>
             </div>
