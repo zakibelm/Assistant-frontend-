@@ -139,6 +139,18 @@ async function cible(nom, etat, opts) {
 //   4. plus aucune animation finie en cours : animations et transitions CSS (Web Animations API)
 //      et tweens GSAP (les animations en boucle infinie sont ignorées : elles ne finissent jamais).
 // Deux relevés calmes consécutifs = prête. Plafond de sécurité : `limite` ms (noté dans le rapport).
+// Fait défiler la page jusqu'en bas puis remonte, et attend la fin des animations : déclenche les
+// révélations au défilement (ScrollTrigger once), sans quoi une capture ou un audit voit des sections
+// jamais révélées ou figées à mi-chemin (opacité partielle, d'où de faux défauts de contraste).
+async function reveler(page) {
+  await page.evaluate(async () => {
+    const pas = Math.max(200, innerHeight * 0.8);
+    for (let y = 0; y < document.documentElement.scrollHeight; y += pas) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
+    window.scrollTo(0, 0);
+  }).catch(() => {});
+  return attendrePret(page);
+}
+
 async function attendrePret(page, limite = 10000) {
   const debut = Date.now();
   await page.evaluate(async () => {
@@ -188,12 +200,7 @@ async function capturerTailles(navigateur, url, dossier, prefixe) {
     let pret = await attendrePret(page);
     // Fait défiler la page jusqu'en bas puis remonte : déclenche les révélations au défilement
     // (ScrollTrigger once), sans quoi une capture pleine page montre des sections jamais révélées.
-    await page.evaluate(async () => {
-      const pas = Math.max(200, innerHeight * 0.8);
-      for (let y = 0; y < document.documentElement.scrollHeight; y += pas) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
-      window.scrollTo(0, 0);
-    }).catch(() => {});
-    pret = await attendrePret(page);
+    pret = await reveler(page);
     const mesure = await page.evaluate(() => ({
       largeurContenu: document.documentElement.scrollWidth,
       largeurEcran: document.documentElement.clientWidth,
@@ -309,4 +316,4 @@ function empreintes(dossier, horsSource = ['BRIEF.md']) {
 }
 
 
-module.exports = { preparer, connecter, empreintes, slugRoute, attendrePret, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, trierConsole, envoyerFichier };
+module.exports = { preparer, connecter, empreintes, slugRoute, attendrePret, reveler, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, trierConsole, envoyerFichier };
