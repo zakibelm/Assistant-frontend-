@@ -1,0 +1,142 @@
+{
+  "nom": "z12-ai-cfo",
+  "tour": 1,
+  "date": "2026-11-21T02:33:16.664Z",
+  "commit": "964d64c",
+  "texte": "Je crois version hybrid avec light et dark avec 1 & 2",
+  "choix": "1",
+  "recommandee": true,
+  "options": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A",
+    "7A",
+    "8B",
+    "9A"
+  ],
+  "ajustements": "Hybride des directions 1 et 2, en thème sombre ET clair : le thème sombre suit la direction 1 « Le cabinet de nuit » (encre chaude, émeraude), le thème clair suit la direction 2 « Le grand livre » (crème, vert sapin) ; une seule famille de composants et de mouvements pour les deux thèmes ; bascule de thème visible et fonctionnelle. Options non précisées par l'utilisateur : recommandations appliquées (4A = droits des portraits à confirmer par l'utilisateur).",
+  "empreinteDirections": "f8909e2462061c8135f65bacf1add787d3b462289d02ea49ab4b76be884e05ed",
+  "direction": {
+    "id": "1",
+    "titre": "Le cabinet de nuit",
+    "recommandee": true,
+    "concept": "Un cabinet CPA haut de gamme après les heures : fond d'encre chaude, l'équipe en portraits, et chaque question met visiblement les bons spécialistes au travail, dans l'ordre.",
+    "palette": {
+      "fond": "#0c0f0e",
+      "surface": "#151a18",
+      "texte": "#f1efe8",
+      "texteSecondaire": "#a7ada8",
+      "accent": "#3fd49a",
+      "surAccent": "#04170f",
+      "panneau": "#1c2320",
+      "surPanneau": "#f1efe8",
+      "accentSurPanneau": "#3fd49a"
+    },
+    "typo": {
+      "titres": {
+        "famille": "Instrument Serif",
+        "google": "Instrument+Serif",
+        "graisse": 400
+      },
+      "texte": {
+        "famille": "Hanken Grotesk",
+        "google": "Hanken+Grotesk:wght@400;500;600",
+        "graisse": 400
+      },
+      "echelle": "12 / 14 / 16 / 20 / 28 / 44 px ; chiffres en IBM Plex Mono à chiffres tabulaires ; polices auto-hébergées (@fontsource) car la CSP de production interdit Google Fonts"
+    },
+    "ton": "Feutré, précis, vivant. Le luxe est dans le calme et l'exactitude : peu de couleur, des chiffres alignés, et du mouvement seulement quand quelqu'un travaille pour vous.",
+    "composition": {
+      "ecrans": [
+        {
+          "nom": "Studio (orchestrateur)",
+          "blocs": {
+            "nav": "Menu + logo Z12",
+            "equipe": "Bande de 9 portraits (statut animé)",
+            "fil": "Fil : question → plan → réponses",
+            "plan": "Dispatch : portraits reliés à l'orchestrateur",
+            "saisie": "Saisie + Envoyer",
+            "contexte": "Workflow · Sources · Coût"
+          },
+          "accent": "plan",
+          "bureau": {
+            "colonnes": "220px 1fr 300px",
+            "zones": [
+              "nav equipe contexte",
+              "nav plan contexte",
+              "nav fil contexte",
+              "nav saisie contexte"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "equipe",
+              "plan",
+              "fil",
+              "saisie",
+              "nav"
+            ]
+          }
+        },
+        {
+          "nom": "Équipe",
+          "blocs": {
+            "nav": "Menu",
+            "titre": "Équipe CPA virtuelle",
+            "portrait": "Portrait choisi, grand format",
+            "grille": "8 autres portraits (Flip au choix)",
+            "fiche": "Titre, domaine, modèle, outils"
+          },
+          "accent": "portrait",
+          "bureau": {
+            "colonnes": "220px 5fr 4fr",
+            "zones": [
+              "nav titre titre",
+              "nav portrait grille",
+              "nav fiche grille"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "titre",
+              "portrait",
+              "fiche",
+              "grille",
+              "nav"
+            ]
+          }
+        }
+      ]
+    },
+    "signature": {
+      "idee": "« Le dispatch » : à l'envoi, l'orchestrateur trace un fil vers chaque spécialiste retenu ; leurs portraits glissent de la bande d'équipe vers le plan (GSAP Flip), leurs anneaux d'état s'allument en séquence pendant qu'ils travaillent, puis chaque réponse se pose sous son auteur.",
+      "declencheur": "Envoyer une question (touche Entrée ou bouton Envoyer) ; sur téléphone, le même geste.",
+      "role": "Montrer qui travaille sur la demande, dans quel ordre (séquentiel ou parallèle) et où en est chacun : ce que l'écran actuel résume en puces à initiales.",
+      "etatFinal": "Le plan reste affiché au-dessus des réponses : portraits reliés, statut « terminé » coché, réponse attribuée à chaque visage ; en mouvement réduit, cet état apparaît directement."
+    },
+    "mouvement": "GSAP 3.13 (Flip pour le dispatch, ScrollTrigger pour l'Équipe et le Tableau de bord) + Motion pour React (transitions entre écrans avec AnimatePresence, apparition des messages, micro-interactions) ; Lenis seulement sur les pages longues, sur ordinateur.",
+    "references": [
+      {
+        "source": "Linear (application)",
+        "principe": "Densité calme : un seul accent, contrastes de surface faibles, tout au clavier",
+        "ou": "Menu latéral, fil du Studio, raccourcis",
+        "apport": "Un outil quotidien qui reste lisible après huit heures"
+      },
+      {
+        "source": "Mercury (banque en ligne)",
+        "principe": "Le premium par la retenue : chiffres tabulaires, beaucoup d'air autour des montants",
+        "ou": "Tableau de bord, coûts et budgets",
+        "apport": "Crédibilité financière sans effet tape-à-l'œil"
+      },
+      {
+        "source": "skill motion-design",
+        "principe": "Le mouvement suit la causalité : ce qui vient de changer attire le regard, 200 à 450 ms, courbes de sortie",
+        "ou": "Dispatch, statuts des spécialistes, transitions d'écran",
+        "apport": "Le mouvement explique le travail au lieu de décorer"
+      }
+    ]
+  }
+}
