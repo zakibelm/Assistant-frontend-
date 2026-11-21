@@ -1,0 +1,119 @@
+{
+  "tour": 1,
+  "direction": "hybride 1 + 2 (sombre « Le cabinet de nuit », clair « Le grand livre »)",
+  "recommandation": "Variante A, « Le dispatch » : c'est un outil de travail quotidien où l'immersion doit venir des spécialistes à l'œuvre ; A montre les neuf visages dès le premier écran et rend visible, au moment même de l'envoi, qui travaille, dans quel ordre et où en est chacun, ce que l'écran actuel résumait en puces à initiales. B est plus éditorial et produit un livrable plus « client », mais sa preuve n'apparaît qu'après la première question.",
+  "variantes": [
+    {
+      "id": "a",
+      "titre": "Le dispatch",
+      "recommandee": true,
+      "resume": "Banc des 9 portraits en haut, scène de l'orchestrateur au-dessus du fil, saisie en bas, contexte à droite ; GSAP Flip quand le plan arrive.",
+      "concept": "Un poste de travail où l'équipe est toujours là : à chaque question, l'orchestrateur appelle les bons spécialistes, qui quittent le banc pour sa scène, travaillent sous vos yeux, puis reviennent avec leur réponse signée.",
+      "premierEcran": {
+        "comprendre": "Neuf spécialistes IA (portraits réels) et un orchestrateur sont prêts à travailler sur la demande, et l'on verra qui s'en charge.",
+        "voir": "Le titre « Votre bureau CPA, au travail », le banc des neuf portraits avec leurs prénoms, la scène de l'orchestrateur avec cinq demandes types, la saisie en bas (et, sur ordinateur, le panneau Workflow · Sources · Coût).",
+        "faire": "Toucher une demande type (un seul geste, sans clavier) puis Envoyer, ou écrire sa question dans la saisie du bas."
+      },
+      "axes": {
+        "composition": "Poste de pilotage en bandes horizontales : banc de portraits en haut, scène (plan) puis fil au centre, saisie collée en bas ; colonne de contexte à droite sur ordinateur, menu en tiroir sur téléphone.",
+        "hierarchie": "Les visages d'abord (le banc), puis l'état de l'orchestrateur ; le titre est modeste (28 px), la masse visuelle est l'équipe.",
+        "preuve": "Opérationnelle et immédiate : le plan de l'orchestrateur (qui, en parallèle ou en séquence, statut de chacun) se joue sur la scène au moment de l'envoi, puis chaque contribution reste attribuée à son visage sous la synthèse.",
+        "premiereInteraction": "Toucher une demande type sur la scène ([data-demo]) : elle remplit la saisie, Envoyer lance le dispatch."
+      },
+      "signature": "Le dispatch : à l'arrivée du plan, chaque spécialiste retenu glisse de sa place sur le banc jusqu'à la scène (GSAP Flip), le fil de l'orchestrateur se trace vers lui, son anneau tourne pendant qu'il travaille puis se ferme d'une coche ; il retrouve sa place sur le banc avec la coche, et sa réponse se range sous son visage.",
+      "geste": "Sur téléphone, touchez « Subventions disponibles 2026 » sur la scène, puis Envoyer : trois portraits quittent le banc et travaillent sous vos yeux.",
+      "references": [
+        { "source": "Direction 1 « Le cabinet de nuit » (thème sombre) et direction 2 « Le grand livre » (thème clair)", "principe": "un seul système de composants ; seuls les jetons changent (encre chaude et émeraude, crème et vert sapin), menu en panneau sombre dans les deux thèmes", "ou": "toute l'application, bascule « Thème sombre » dans le menu et dans la barre du haut sur téléphone", "apport": "le travail de nuit et le travail de jour sans deux maquettes à maintenir" },
+        { "source": "Linear (application)", "principe": "densité calme : un seul accent, surfaces à faible contraste, tout au clavier", "ou": "menu en vrais boutons (aria-current), onglets du contexte en role=tab, fil focalisable", "apport": "un outil quotidien lisible après huit heures" },
+        { "source": "Mercury (banque en ligne)", "principe": "le premium par la retenue : chiffres tabulaires et beaucoup d'air autour des montants", "ou": "compteurs du tableau de bord (IBM Plex Mono tabulaire, qui roulent jusqu'à leur valeur), budget dans la saisie, coût", "apport": "crédibilité financière sans effet tape-à-l'œil" },
+        { "source": "skill motion-design", "principe": "le mouvement suit la causalité : ce qui vient de changer attire le regard, 240 à 750 ms, courbes de sortie", "ou": "dispatch (Flip), anneaux de statut, transitions d'écran (Motion pour React, AnimatePresence)", "apport": "le mouvement explique le travail au lieu de décorer" },
+        { "source": "skill motion-site (GSAP 3.13, SplitText, ScrollTrigger, Lenis)", "principe": "entrée chorégraphiée du premier écran, révélations au défilement depuis un état visible, défilement fluide sur ordinateur seulement, état final direct en mouvement réduit", "ou": "titre qui se compose mot à mot, banc qui arrive en décalé, Équipe et Tableau de bord dévoilés au défilement", "apport": "une application vivante sans contenu caché ni décalage de mise en page" }
+      ]
+    },
+    {
+      "id": "b",
+      "titre": "Le dossier qui se monte",
+      "recommandee": false,
+      "resume": "Colonne de lecture éditoriale : la question en grand titre, la saisie comme intitulé, le dossier empilé dessous avec signets-portraits ; sommaire à droite.",
+      "concept": "Un cabinet qui écrit : chaque question ouvre un dossier dont elle devient le titre ; les spécialistes y signent chacun leur page, et la synthèse de l'orchestrateur vient se poser en couverture, prête à transmettre au client.",
+      "premierEcran": {
+        "comprendre": "On confie une question au cabinet ; elle deviendra un dossier signé par les spécialistes, avec une synthèse en couverture.",
+        "voir": "Le grand titre « Quelle question confiez-vous au cabinet ? », la saisie juste dessous, cinq exemples en liens, puis le dossier vide (une feuille réglée) avec les neuf portraits en signets dans la marge ; le sommaire à droite sur ordinateur.",
+        "faire": "Écrire sa question dans l'intitulé (ou toucher un exemple) puis Envoyer."
+      },
+      "axes": {
+        "composition": "Éditoriale, en une colonne de lecture centrée : surtitre, grand titre, saisie, puis le dossier (pile de feuilles et signets en marge) ; sommaire en colonne à droite ; sur téléphone, les signets deviennent des onglets au-dessus de la pile.",
+        "hierarchie": "Le titre d'abord (44 px, serif) : la question de l'utilisateur, puis l'endroit où l'écrire ; les visages viennent ensuite, en signets.",
+        "preuve": "Un livrable qui se construit au fil du travail : pages qui se rangent une à une, signées par leur auteur, et couverture de synthèse ; le sommaire tient la liste à jour.",
+        "premiereInteraction": "Écrire dans l'intitulé du dossier ([data-demo] autour de la saisie) ; les exemples sont des liens de texte, secondaires."
+      },
+      "signature": "Le dossier qui se monte : la question se pose en titre (lignes qui montent, SplitText), une feuille par spécialiste apparaît en attente, chaque page rédigée glisse et se range dans la pile, la synthèse se pose en couverture ; toucher un signet ramène sa page devant (GSAP Flip).",
+      "geste": "Sur téléphone, touchez l'exemple « Subventions disponibles 2026 » puis Envoyer ; quand la couverture est posée, touchez un portrait-signet au-dessus de la pile pour ouvrir sa page.",
+      "references": [
+        { "source": "Direction 2 « Le grand livre » (thème clair) et direction 1 « Le cabinet de nuit » (thème sombre)", "principe": "un seul système de composants, deux jeux de jetons ; menu en panneau sombre dans les deux thèmes", "ou": "toute l'application, bascule « Thème sombre » dans le menu et la barre du haut", "apport": "la même expérience éditoriale de jour comme de nuit" },
+        { "source": "Stripe Press", "principe": "typographie éditoriale à fort contraste titre/texte, beaucoup de marge", "ou": "grand titre du dossier, chapô et colonnes de l'Équipe (trombinoscope)", "apport": "le sérieux d'une publication professionnelle" },
+        { "source": "Notion (pages)", "principe": "le document comme unité de travail", "ou": "réponses rangées en pages signées, couverture, sommaire", "apport": "un livrable lisible et transmissible plutôt qu'un fil de messages" },
+        { "source": "skill motion-design", "principe": "mouvement physique et lent du papier : 450 à 700 ms, légère rotation qui se pose", "ou": "pages qui se rangent, couverture qui se pose, signets (Flip)", "apport": "une matérialité qui rassure" },
+        { "source": "skill motion-site (SplitText, ScrollTrigger scrub, Lenis)", "principe": "titre en lignes masquées, portraits qui se posent au défilement (scrub), défilement fluide sur ordinateur, état final direct en mouvement réduit", "ou": "titre du dossier, page Équipe (trombinoscope)", "apport": "une lecture vivante sans gadget" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Quelle expérience retenir pour la refonte ?",
+      "options": [
+        { "id": "A", "texte": "A, « Le dispatch » : le banc des neuf visages et la scène de l'orchestrateur, au travail sous vos yeux" },
+        { "id": "B", "texte": "B, « Le dossier qui se monte » : une question, un dossier signé, une couverture de synthèse" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Pour un outil utilisé des heures, la preuve doit être là dès le premier écran et au moment de l'envoi ; A le fait, B la réserve à la fin du travail."
+    },
+    {
+      "question": "Typographie unique pour les deux thèmes ?",
+      "options": [
+        { "id": "A", "texte": "Newsreader (titres, tailles optiques) + Hanken Grotesk (texte) + IBM Plex Mono (chiffres tabulaires), auto-hébergées" },
+        { "id": "B", "texte": "Instrument Serif + Hanken Grotesk + IBM Plex Mono (direction 1 pure)" },
+        { "id": "C", "texte": "Newsreader + Public Sans (direction 2 pure, chiffres en Public Sans tabulaires)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Newsreader a de vraies graisses et des tailles optiques : il tient sur crème (graisse 500) comme sur encre (400), du titre de 44 px au nom de 14 px, là où Instrument Serif n'a qu'une graisse d'affichage ; Hanken Grotesk est plus compact que Public Sans pour une interface dense ; Plex Mono aligne les montants."
+    },
+    {
+      "question": "Thème au premier lancement ?",
+      "options": [
+        { "id": "A", "texte": "Suivre la préférence du système (sombre si elle est inconnue), puis mémoriser le choix fait avec le bouton « Thème sombre »" },
+        { "id": "B", "texte": "Toujours sombre au premier lancement" },
+        { "id": "C", "texte": "Toujours clair au premier lancement" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Les deux thèmes sont réels ; respecter le réglage de l'appareil évite un écran noir en plein jour ou blanc la nuit, et le choix reste mémorisé ensuite (clé existante « z12-dark »)."
+    },
+    {
+      "question": "Le contrôle du mouvement (motion-lint) signale des animations de mise en page hors de la surface choisie (public/landing.html, studio-demo/tweaks-panel.jsx) et des « transition: all » dans la bannière Loi 25, la mémoire et le panneau multi-experts. Que fait-on ?",
+      "options": [
+        { "id": "A", "texte": "Corrections de mouvement seulement : propriétés de transition explicites, keyframes en transform, révélations depuis une opacité visible ; aucun texte, contenu ni comportement modifié (déjà fait dans les deux variantes)" },
+        { "id": "B", "texte": "Laisser ces fichiers strictement identiques à l'original (le contrôle motion-lint restera rouge sur eux)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Ce sont des corrections de performance invisibles (plus de reflow à chaque image) ; la bannière Loi 25 n'est ni déplacée ni réécrite (option 9A respectée), seule sa propriété de transition change."
+    },
+    {
+      "question": "Droits d'utilisation des portraits public/team-member-*.jpg (option 4A validée sous réserve) : confirmez-vous qu'ils vous appartiennent ou sont sous licence commerciale ?",
+      "options": [
+        { "id": "A", "texte": "Oui, je confirme : on les garde (recadrés, WebP)" },
+        { "id": "B", "texte": "Non ou incertain : monogrammes dans le même cadre en attendant des portraits sous licence" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Ils sont déjà publiés sur votre page de présentation, mais seule votre confirmation établit les droits : sans elle, la livraison passera en monogrammes (le cadre et l'anneau de statut restent identiques)."
+    },
+    {
+      "question": "Boutons sans action de l'original (Exporter, Nouvelle analyse, Diagramme d'équipe, Modifier le prompt, Lancer EFVP) ?",
+      "options": [
+        { "id": "A", "texte": "Les garder tels quels (aucun comportement ajouté), sous l'étiquette « Données de démonstration », et les lister dans les points restants" },
+        { "id": "B", "texte": "Les masquer jusqu'à ce qu'ils soient branchés" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Les masquer change ce que l'écran propose ; les brancher serait de la logique métier : c'est à votre développeur de trancher."
+    }
+  ]
+}

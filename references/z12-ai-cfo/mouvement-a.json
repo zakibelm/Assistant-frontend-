@@ -1,0 +1,93 @@
+{
+  "nom": "z12-ai-cfo",
+  "id": "a",
+  "date": "2026-11-21T03:14:22.670Z",
+  "signature": {
+    "nom": "Le dispatch",
+    "declencheur": "toucher « Subventions disponibles 2026 » sur la scène, puis Envoyer",
+    "role": "montrer qui travaille sur la demande, dans quel ordre, et où en est chacun : chaque spécialiste retenu quitte sa place sur le banc pour la scène de l'orchestrateur, relié par un fil, et son anneau porte son statut",
+    "etatFinal": "la scène garde le plan (portraits reliés, statut « Terminé ») au-dessus de la synthèse ; sur le banc, chaque spécialiste consulté a retrouvé sa place avec une coche ; la synthèse cite chaque contribution sous le visage de son auteur"
+  },
+  "mobile": {
+    "reponseMs": 6,
+    "cls": 0,
+    "images": 262,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "plan": [
+        "SubventionsAgent:done",
+        "TaxAgent:done",
+        "CashFlowAgent:done"
+      ],
+      "bancTermines": [
+        "TaxAgent",
+        "CashFlowAgent",
+        "SubventionsAgent"
+      ],
+      "contributions": [
+        "SubventionsAgent",
+        "TaxAgent",
+        "CashFlowAgent"
+      ]
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 5,
+    "cls": 0.001,
+    "images": 262,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "plan": [
+        "SubventionsAgent:done",
+        "TaxAgent:done",
+        "CashFlowAgent:done"
+      ],
+      "bancTermines": [
+        "TaxAgent",
+        "CashFlowAgent",
+        "SubventionsAgent"
+      ],
+      "contributions": [
+        "SubventionsAgent",
+        "TaxAgent",
+        "CashFlowAgent"
+      ]
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 6,
+    "cls": 0,
+    "images": 262,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "plan": [
+        "SubventionsAgent:done",
+        "TaxAgent:done",
+        "CashFlowAgent:done"
+      ],
+      "bancTermines": [
+        "TaxAgent",
+        "CashFlowAgent",
+        "SubventionsAgent"
+      ],
+      "contributions": [
+        "SubventionsAgent",
+        "TaxAgent",
+        "CashFlowAgent"
+      ]
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

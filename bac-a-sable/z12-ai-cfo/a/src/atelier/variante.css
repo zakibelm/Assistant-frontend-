@@ -1,0 +1,223 @@
+/* ===== VARIANTE A « Le dispatch » =====
+   Le banc des spécialistes en haut, la scène de l'orchestrateur au-dessus des réponses,
+   la saisie en bas ; contexte à droite sur ordinateur. Grille de 4 px. */
+.studio-a{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 304px;min-width:0;min-height:0;background:var(--bg)}
+.studio-a.sans-contexte{grid-template-columns:minmax(0,1fr)}
+.sa-centre{display:flex;flex-direction:column;min-width:0;min-height:0}
+
+/* En-tête */
+.sa-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px 32px 12px}
+.sa-titre{font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:var(--t-xl);line-height:1.1;letter-spacing:-.012em;margin:0}
+.sa-meta{font-family:var(--f-chiffres);font-size:12px;color:var(--ink-3);margin:6px 0 0}
+.sa-tete-actions{display:flex;gap:8px;align-items:center}
+.sa-multi{min-height:36px}
+.icon-btn{width:36px;height:36px;border-radius:var(--r-s);border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink-2);
+  transition:background-color var(--d-court),color var(--d-court),scale var(--d-court)}
+.icon-btn:hover{color:var(--ink);background:var(--surface-2)}
+.icon-btn:active{scale:.95}
+.icon-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent-line)}
+
+/* Le banc des neuf spécialistes */
+.sa-banc{display:flex;align-items:center;gap:16px;padding:8px 32px 16px;border-bottom:1px solid var(--line)}
+.sa-banc-liste{list-style:none;margin:0;padding:4px 2px;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.sa-banc-liste::-webkit-scrollbar{display:none}
+.sa-place{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;flex:0 0 64px;transition:opacity var(--d-long) var(--sortie)}
+.sa-place.partie{opacity:.32}
+.sa-place-nom{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.sa-banc-note{margin-left:auto;font-family:var(--f-chiffres);font-size:11px;color:var(--ink-3);white-space:nowrap;letter-spacing:.02em}
+
+/* Fil */
+.thread.sa-fil{flex:1;min-height:0;overflow-y:auto;padding:24px 0 0;scroll-behavior:smooth}
+.sa-fil:focus-visible{outline-offset:-2px}
+.sa-fil-interne{max-width:760px;margin:0 auto;padding:0 32px}
+.sa-fin-fil{height:40px}
+.msg{margin-bottom:20px}
+.msg-user{display:flex;justify-content:flex-end}
+.msg-user-bubble{background:var(--surface-2);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:560px;font-size:15px;line-height:1.55;color:var(--ink)}
+.sa-fichiers{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;font-size:12px;color:var(--ink-2)}
+.sa-fichiers span{color:var(--ink-3)}
+.sa-fichiers .echec,.sa-fichiers .echec span{color:var(--warn)}
+
+/* La scène de l'orchestrateur (preuve) */
+.sa-scene{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;margin-bottom:24px;box-shadow:var(--ombre-douce)}
+.sa-orch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sa-orch-marque{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--panel);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--panel-line)}
+.sa-orch-marque img{width:34px;height:auto;display:block}
+.sa-orch-marque.petite{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+.sa-orch-marque.petite img{width:26px}
+.sa-orch-texte{min-width:0;flex:1}
+.sa-orch-titre{font-weight:600;font-size:14px}
+.sa-orch-etat{font-size:13px;color:var(--ink-2)}
+.sa-pastilles{display:flex;gap:6px;flex-wrap:wrap}
+.sa-pastille{font-family:var(--f-chiffres);font-size:11px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.sa-pastille.or{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
+.sa-pastille.alerte-p{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.sa-attente{margin-top:16px}
+.sa-attente-texte{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:56ch;margin:0 0 16px}
+.sa-suggestions{display:flex;flex-wrap:wrap;gap:8px}
+.sa-suggestion{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);font-size:13px;color:var(--ink);cursor:pointer;
+  transition:border-color var(--d-court),background-color var(--d-court),scale var(--d-court) var(--sortie)}
+.sa-suggestion:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.sa-suggestion:active{scale:.97}
+
+/* Le plan : un fil de l'orchestrateur vers chaque spécialiste */
+.sa-plan{list-style:none;margin:16px 0 0;padding:0 0 0 22px;position:relative;display:flex;flex-direction:column;gap:12px}
+.sa-plan::before{content:"";position:absolute;left:21px;top:-16px;bottom:22px;width:1.5px;background:var(--line-2)}
+.sa-ligne{display:grid;grid-template-columns:28px 44px minmax(0,1fr) auto;align-items:center;gap:12px;position:relative;min-height:48px}
+.sa-ligne .sa-trait{height:1.5px;background:var(--line-2);transform-origin:left center;margin-right:-12px}
+.sa-ligne[data-statut="working"] .sa-trait,.sa-ligne[data-statut="done"] .sa-trait{background:var(--accent)}
+.sa-ligne-texte{min-width:0}
+.sa-ligne-texte strong{display:block;font-size:14px;font-weight:600}
+.sa-ligne-texte span{display:block;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-ligne-etat{font-family:var(--f-chiffres);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.sa-ligne[data-statut="working"] .sa-ligne-etat{color:var(--accent)}
+.sa-ligne[data-statut="done"] .sa-ligne-etat{color:var(--ink-2)}
+.sa-ligne[data-statut="error"] .sa-ligne-etat{color:var(--warn)}
+.sa-plan[data-type="sequential"]{counter-reset:etape}
+.sa-plan[data-type="sequential"] .sa-ligne-texte strong::before{counter-increment:etape;content:counter(etape) " · ";font-family:var(--f-chiffres);font-weight:500;color:var(--ink-3)}
+
+/* Réponses, attribuées à leur auteur */
+.sa-reponse{background:var(--papier);border:1px solid var(--line);border-radius:var(--r-l);padding:20px 24px;margin-bottom:24px;box-shadow:var(--ombre-douce)}
+.sa-orch-message{font-size:15px;color:var(--ink-2)}
+.sa-reponse-tete{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.sa-reponse-auteur{min-width:0;flex:1}
+.sa-reponse-auteur strong{display:block;font-size:14px}
+.sa-reponse-auteur span{display:block;font-size:12px;color:var(--ink-3)}
+.sa-heure{font-family:var(--f-chiffres);font-size:11px;color:var(--ink-3)}
+.sa-reponse-corps{font-size:15px;line-height:1.65;color:var(--ink);max-width:68ch}
+.sa-reponse-corps h3,.sa-reponse-corps h4{font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:20px;margin:8px 0 4px;line-height:1.25}
+.sa-reponse-corps ul{margin:8px 0;padding-left:20px}
+.sa-reponse-corps ul br,.sa-reponse-corps h3 + br,.sa-reponse-corps h4 + br{display:none}
+.sa-reponse-corps li{margin:2px 0}
+.sa-reponse-corps strong{font-weight:650}
+.sa-contributions{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.sa-contribution{border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.sa-contribution summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-size:13px;color:var(--ink-2);list-style:none;min-height:44px}
+.sa-contribution summary::-webkit-details-marker{display:none}
+.sa-contribution summary strong{color:var(--ink)}
+.sa-contribution[open] summary{border-bottom:1px solid var(--line)}
+.sa-contribution .sa-reponse-corps{padding:12px 16px;font-size:14px}
+.sa-reponse-actions{display:flex;gap:16px;margin-top:12px}
+.sa-attente-reponse{display:flex;flex-direction:column;gap:10px}
+
+/* Saisie */
+.composer-wrap.sa-saisie{flex-shrink:0;padding:12px 32px 20px;background:var(--bg);border-top:1px solid var(--line)}
+/* Contexte */
+.context.sa-contexte{width:auto;min-height:0;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line)}
+.ctx-tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}
+.ctx-tab{min-height:48px;padding:0 10px;background:none;border:0;font-size:13px;font-weight:500;color:var(--ink-3);position:relative;cursor:pointer;transition:color var(--d-court)}
+.ctx-tab:hover{color:var(--ink)}
+.ctx-tab.on{color:var(--ink)}
+.ctx-tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+.ctx-tab .ct-count{font-family:var(--f-chiffres);font-size:11px;color:var(--ink-3);margin-left:6px}
+.ctx-scroll{flex:1;min-height:0;overflow-y:auto;padding:16px}
+.ctx-section-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 12px}
+.timeline.sa-timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.timeline.sa-timeline::before{display:none}
+.sa-timeline .tl-item{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:10px;padding:4px 0;font-size:13px}
+.sa-timeline .tl-item::before,.sa-timeline .tl-item.busy .tl-name::after{display:none}
+.sa-timeline .tl-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-timeline .tl-time{font-family:var(--f-chiffres);font-size:11px;color:var(--ink-3);margin:0}
+.sa-historique{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sa-historique .doc-row{width:100%;display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r-s);background:none;border:0;text-align:left;cursor:pointer;transition:background-color var(--d-court)}
+.sa-historique .doc-row:hover{background:var(--surface-2)}
+.doc-meta{display:flex;flex-direction:column;min-width:0;flex:1}
+.doc-name{font-size:13px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-info{font-family:var(--f-chiffres);font-size:11px;color:var(--ink-3)}
+.sa-vide{font-size:13px;color:var(--ink-3);margin:0}
+.meter{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-m);padding:16px}
+.meter-row{font-family:var(--f-texte);font-size:13px;color:var(--ink-2)}
+.meter-row strong{font-family:var(--f-chiffres);font-size:14px}
+.meter-fill{width:100%;transform-origin:left center;transition:transform var(--d-long) var(--sortie);background:var(--accent)}
+
+@media (max-width:1180px){
+  .studio-a{grid-template-columns:minmax(0,1fr)}
+  .studio-a .sa-contexte{display:none}
+  .sa-panneau{display:none}
+}
+@media (max-width:899px){
+  .sa-tete{padding:16px 16px 8px;align-items:center}
+  .sa-titre{font-size:24px}
+  .sa-meta{font-size:11px}
+  .sa-banc{padding:4px 0 12px 12px}
+  .sa-banc-note{display:none}
+  .sa-place{width:56px;flex-basis:56px}
+  .sa-place .portrait{--s:44px!important}
+  .sa-banc-liste{gap:8px;padding-right:16px}
+  .thread.sa-fil{padding-top:16px}
+  .sa-fil-interne{padding:0 16px}
+  .sa-scene{padding:16px;border-radius:var(--r-m)}
+  .sa-attente-texte{font-size:14px;margin-bottom:12px}
+  .sa-suggestions{gap:6px}
+  .sa-suggestion{min-height:40px;padding:0 12px;font-size:13px}
+  .sa-orch-marque{width:40px;height:40px;flex-basis:40px}
+  .sa-plan{padding-left:20px}
+  .sa-plan::before{left:21px}
+  .sa-ligne{grid-template-columns:20px 40px minmax(0,1fr);row-gap:2px}
+  .sa-ligne .portrait{--s:40px!important}
+  .sa-ligne-etat{grid-column:3;font-size:11px;margin-top:-4px}
+  .sa-reponse{padding:16px}
+  .sa-reponse-corps{font-size:15px}
+  .composer-wrap.sa-saisie{padding:8px 12px 12px}
+  .composer{padding:10px 10px 8px 12px}
+  .sa-multi{display:none}
+}
+
+/* ===== Équipe (variante A) : portrait choisi + grille ===== */
+.ta-equipe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:32px;align-items:start;max-width:1180px}
+.ta-fiche{position:sticky;top:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:28px;box-shadow:var(--ombre-douce)}
+.ta-fiche-texte{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.ta-mention{font-family:var(--f-chiffres);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.ta-nom{font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:36px;line-height:1.05;letter-spacing:-.015em;margin:0}
+.ta-role{font-size:14px;color:var(--ink-2);margin:0}
+.ta-domaine{font-size:15px;line-height:1.55;margin:4px 0 0;max-width:40ch}
+.ta-details{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:8px 0 8px;font-size:13px}
+.ta-details div{display:contents}
+.ta-details dt{color:var(--ink-3)}
+.ta-details dd{margin:0}
+.ta-grille ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ta-carte{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);text-align:left;cursor:pointer;
+  transition:border-color var(--d-court),background-color var(--d-court),scale var(--d-court) var(--sortie)}
+.ta-carte:hover{border-color:var(--accent-line)}
+.ta-carte:active{scale:.98}
+.ta-carte-nom{font-weight:600;font-size:14px}
+.ta-carte-role{font-size:12px;color:var(--ink-3);line-height:1.4}
+@media (max-width:1180px){
+  .ta-equipe{grid-template-columns:minmax(0,1fr)}
+  .ta-fiche{position:static}
+}
+@media (max-width:899px){
+  .ta-fiche{grid-template-columns:minmax(0,1fr);padding:20px;gap:16px}
+  .ta-fiche-portrait .portrait{--s:132px!important}
+  .ta-nom{font-size:28px}
+  .ta-carte .portrait{--s:56px!important}
+}
+
+/* ----- La pièce de l'équipe : le banc et la scène sont dans le panneau (sombre dans les deux thèmes),
+   comme le menu ; en thème clair, l'équipe travaille dans « le cabinet de nuit » au cœur du « grand livre ». */
+.sa-banc{background:var(--panel);border-bottom:1px solid var(--panel-line);color:var(--on-panel);padding-top:16px;padding-bottom:16px}
+.sa-place-nom{color:var(--on-panel-2)}
+.sa-banc-note{color:var(--on-panel-2)}
+.sa-banc .portrait .fond{stroke:var(--panel-line)}
+.sa-banc .portrait .arc{stroke:var(--accent-on-panel)}
+.sa-banc .portrait-badge{background:var(--accent-on-panel);color:#04170f;border-color:var(--panel)}
+.sa-banc .portrait-mono{background:linear-gradient(160deg,var(--panel-2),var(--panel));color:var(--on-panel-2)}
+.sa-scene{background:var(--panel);border-color:var(--panel-line);color:var(--on-panel);box-shadow:var(--ombre)}
+.sa-scene .sa-orch-etat,.sa-scene .sa-attente-texte,.sa-scene .sa-ligne-texte span,.sa-scene .sa-ligne-etat{color:var(--on-panel-2)}
+.sa-scene .sa-orch-marque{background:var(--panel-2)}
+.sa-scene .sa-pastille{background:transparent;color:var(--accent-on-panel);border-color:var(--accent-on-panel)}
+.sa-scene .sa-suggestion{background:var(--panel-2);border-color:var(--panel-line);color:var(--on-panel)}
+.sa-scene .sa-suggestion:hover{border-color:var(--accent-on-panel);background:var(--panel-2)}
+.sa-scene .sa-plan::before{background:var(--panel-line)}
+.sa-scene .sa-ligne .sa-trait{background:var(--panel-line)}
+.sa-scene .sa-ligne[data-statut="working"] .sa-trait,.sa-scene .sa-ligne[data-statut="done"] .sa-trait{background:var(--accent-on-panel)}
+.sa-scene .sa-ligne[data-statut="working"] .sa-ligne-etat{color:var(--accent-on-panel)}
+.sa-scene .sa-ligne[data-statut="done"] .sa-ligne-etat{color:var(--on-panel)}
+.sa-scene .portrait .fond{stroke:var(--panel-line)}
+.sa-scene .portrait .arc{stroke:var(--accent-on-panel)}
+.sa-scene .portrait-badge{background:var(--accent-on-panel);color:#04170f;border-color:var(--panel)}
+.sa-scene .portrait-mono{background:linear-gradient(160deg,var(--panel-2),var(--panel));color:var(--on-panel-2)}
+.sa-scene :focus-visible{outline-color:var(--accent-on-panel)}
+.sa-banc :focus-visible{outline-color:var(--accent-on-panel)}
+.sa-scene .sa-pastille.or{color:#e3c06a;border-color:#e3c06a}
+.sa-scene .sa-pastille.alerte-p{color:#f0a06a;border-color:#f0a06a}

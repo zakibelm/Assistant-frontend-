@@ -1,0 +1,75 @@
+{
+  "nom": "z12-ai-cfo",
+  "id": "b",
+  "date": "2026-11-21T03:14:44.384Z",
+  "signature": {
+    "nom": "Le dossier qui se monte",
+    "declencheur": "toucher l'exemple « Subventions disponibles 2026 », puis Envoyer",
+    "role": "faire sentir que plusieurs experts contribuent à un livrable unique et ordonné : la question devient le titre du dossier, chaque page rédigée glisse et se range dans la pile, signée du portrait de son auteur, puis la synthèse se pose en couverture",
+    "etatFinal": "un dossier titré par la question, couverture (synthèse) devant, pages signées rangées dessous, signets-portraits en marge et sommaire à jour ; toucher un signet ramène sa page devant"
+  },
+  "mobile": {
+    "reponseMs": 9,
+    "cls": 0,
+    "images": 262,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "titre": "Subventions disponibles 2026",
+      "pages": [
+        "couverture:done",
+        "SubventionsAgent:done",
+        "TaxAgent:done",
+        "CashFlowAgent:done"
+      ],
+      "devant": "couverture",
+      "signets": 4
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 10,
+    "cls": 0.005,
+    "images": 262,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "titre": "Subventions disponibles 2026",
+      "pages": [
+        "couverture:done",
+        "SubventionsAgent:done",
+        "TaxAgent:done",
+        "CashFlowAgent:done"
+      ],
+      "devant": "couverture",
+      "signets": 4
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 7,
+    "cls": 0.002,
+    "images": 262,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "titre": "Subventions disponibles 2026",
+      "pages": [
+        "couverture:done",
+        "SubventionsAgent:done",
+        "TaxAgent:done",
+        "CashFlowAgent:done"
+      ],
+      "devant": "couverture",
+      "signets": 4
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

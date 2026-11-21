@@ -64,8 +64,11 @@ module.exports = {
     const base = new URL('/', page.url()).href;
 
     // 1. Sans session, « / » renvoie vers la présentation statique (sans attendre ses ressources externes).
-    await page.goto(base, { waitUntil: 'commit' });
-    await page.waitForURL(/landing\.html/, { timeout: 15000, waitUntil: 'commit' });
+    // La redirection (location.replace) peut interrompre la navigation en cours (net::ERR_ABORTED) :
+    // ce n'est pas un échec de l'application, on relit alors l'adresse atteinte.
+    await page.goto(base, { waitUntil: 'commit' }).catch(() => {});
+    await page.waitForURL(/landing\.html/, { timeout: 15000, waitUntil: 'commit' })
+      .catch(async () => { await page.waitForTimeout(1500); });
     obs.porteEntree = new URL(page.url()).pathname;
 
     // 2. Connexion : champs vides refusés côté client, mauvais mot de passe refusé par le serveur.
@@ -165,7 +168,8 @@ module.exports = {
     await allerVue(page, 'studio');
     i = api.n;
     await page.getByRole('button', { name: 'Se déconnecter' }).click();
-    await page.waitForURL(/landing\.html/, { timeout: 10000, waitUntil: 'commit' });
+    await page.waitForURL(/landing\.html/, { timeout: 10000, waitUntil: 'commit' })
+      .catch(async () => { await page.waitForTimeout(1500); });
     obs.appelsDeconnexion = api.depuis(i).filter((a) => a.includes('/auth/'));
     obs.apresDeconnexion = new URL(page.url()).pathname;
     obs.sessionApresDeconnexion = (await page.request.get(new URL('api/auth/local/me', base).href)).status();

@@ -1,0 +1,1 @@
+{ "installation": "npm ci --no-audit --no-fund", "build": "npm run build:demo", "dist": "dist", "spa": true }
