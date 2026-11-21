@@ -16,51 +16,14 @@ import WhatsAppPanel from "./src/components/WhatsAppPanel";
 import ConsentBanner from "./src/components/ConsentBanner";
 import PrivacyPolicy from "./src/components/PrivacyPolicy";
 import { Portrait } from "./src/atelier/Portrait";
+import { appliquerTheme, themeSombreInitial } from "./src/atelier/theme";
 import LOGO_Z12 from "./src/atelier/img/logo-z12.webp";
 import APP_CSS from "./src/atelier/app.css?raw";
 import VARIANTE_CSS from "./src/atelier/variante.css?raw";
 
 
 const CSS_STYLES = `
-:root{
-  --bg:#0E0D0B;
-  --surface:#16140F;
-  --surface-2:#1C1A14;
-  --line:#26231C;
-  --line-2:#33301F;
-  --ink:#F5F2E8;
-  --ink-2:#B8B2A0;
-  --ink-3:#7A7567;
-  --ink-4:#4A4639;
-  --accent: oklch(0.74 0.13 152);
-  --accent-soft: oklch(0.74 0.13 152 / .14);
-  --accent-line: oklch(0.74 0.13 152 / .35);
-  --gold: oklch(0.78 0.13 78);
-  --gold-soft: oklch(0.78 0.13 78 / .14);
-  --warn: oklch(0.72 0.13 40);
-  --warn-soft: oklch(0.72 0.13 40 / .14);
-  --radius: 10px;
-  --radius-sm: 6px;
-  --shadow: 0 1px 0 rgba(255,255,255,.02) inset, 0 12px 40px rgba(0,0,0,.4);
-}
-.theme-light{
-  --bg:#F4F1EA;
-  --surface:#FBF9F4;
-  --surface-2:#FFFFFF;
-  --line:#E5E0D2;
-  --line-2:#D4CDBB;
-  --ink:#191712;
-  --ink-2:#5C5648;
-  --ink-3:#86806F;
-  --ink-4:#B5AE9C;
-  --accent: oklch(0.55 0.13 152);
-  --accent-soft: oklch(0.55 0.13 152 / .12);
-  --accent-line: oklch(0.55 0.13 152 / .35);
-  --gold: oklch(0.62 0.13 78);
-  --gold-soft: oklch(0.62 0.13 78 / .14);
-  --warn: oklch(0.58 0.16 40);
-  --warn-soft: oklch(0.58 0.16 40 / .14);
-}
+/* Jetons de couleur : src/atelier/base.css (thème sombre et thème clair). */
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-feature-settings:"ss01","cv11";font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
@@ -2988,7 +2951,8 @@ function Z12CFOSuite() {
   const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
   const lang = tweaks.lang as string;
   const [view,        setView]       = useLocalStorage("z12-view", "studio");
-  const [darkMode,    setDarkMode]   = useLocalStorage("z12-dark", true);
+  // Thème : choix mémorisé, sinon préférence du système au premier lancement.
+  const [darkMode,    setDarkMode]   = useLocalStorage("z12-dark", themeSombreInitial());
   const [convs,       setConvs]      = useLocalStorage("z12-conversations", []);
   const [activeId,    setActiveId]   = useLocalStorage("z12-active-conv", null);
   const [openrouterKey] = useLocalStorage("z12-openrouter-key", "");
@@ -3022,10 +2986,10 @@ function Z12CFOSuite() {
 		return () => window.removeEventListener("z12-orchestrate", handler);
 	}, []);
 
-  // Apply theme
+  // Apply theme (sombre : direction 1 ; clair : direction 2)
   React.useEffect(() => {
-    document.body.className = tweaks.theme === "light" ? "theme-light" : "";
-  }, [tweaks.theme]);
+    appliquerTheme(darkMode !== false, true);
+  }, [darkMode]);
 
   // Spécialistes à l'œuvre dans la conversation en cours, signalés par le Studio.
   type ActiveAgents = { busy: string[]; done: string[]; assigned: string[] };
@@ -3094,7 +3058,7 @@ function Z12CFOSuite() {
     </div>
     <TweaksPanel title="Z12 Tweaks">
       <TweakSection label="Theme">
-        <TweakRadio label="Mode" value={tweaks.theme} options={["dark","light"]} onChange={(v: string)=>setTweak("theme",v)}/>
+        <TweakRadio label="Mode" value={darkMode === false ? "light" : "dark"} options={["dark","light"]} onChange={(v: string)=>{ setTweak("theme",v); setDarkMode(v === "dark"); }}/>
         <TweakRadio label="Density" value={tweaks.density} options={["comfortable","dense"]} onChange={(v: string)=>setTweak("density",v)}/>
       </TweakSection>
       <TweakSection label="Language">

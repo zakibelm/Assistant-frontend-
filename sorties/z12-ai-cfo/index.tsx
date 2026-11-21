@@ -3,6 +3,10 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './src/atelier/fonts.css';
 import './src/atelier/base.css';
+import { appliquerTheme, themeSombreInitial } from './src/atelier/theme';
+
+// Thème appliqué avant le premier rendu (aucun flash) : choix mémorisé, sinon préférence du système.
+appliquerTheme(themeSombreInitial());
 
 class ErrorBoundary extends React.Component<{children: React.ReactNode}, {error: string | null}> {
   constructor(props: any) { super(props); this.state = { error: null }; }
