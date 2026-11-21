@@ -25,3 +25,11 @@ Le fichier de licence de chaque dépôt est copié dans le dossier du skill (`LI
 - **Unslop** : le README recommande une installation en plugin (`claude plugin install unslop@heydamir --scope project`), ce qui ne place rien dans `.claude/skills/`. Comme l'atelier demande des skills dans le projet, le dossier `skills/unslop` a été copié. Si le plugin est installé un jour, supprimer cette copie : sinon `/unslop` lance la copie au lieu du plugin.
 - **Impeccable** : l'installateur a aussi ajouté 4 sous-agents (`.claude/agents/impeccable-*.md`) et des hooks de contrôle de design dans `.claude/settings.local.json` (fichier personnel, non versionné). Son moteur binaire (`scripts/bin/`, 23 Mo) est ignoré par git ; le lanceur `scripts/impeccable` le retélécharge et vérifie sa somme de contrôle. Pour le remettre à jour : `npx impeccable update`.
 - **Hallmark et Motion design** : l'outil `skills` tient un registre dans `skills-lock.json` (source et empreinte de chaque skill), versionné pour pouvoir réinstaller les mêmes versions.
+
+## Références lues, non installées
+
+Sources consultées par l'agent sans être installées comme skill ni ajoutées en dépendance.
+
+| Source | Usage dans l'atelier | Licence | Obligation |
+| --- | --- | --- | --- |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (`fcc7028`, 84 entrées) | `DESIGN.md` de référence nommé dans un brief : copié dans `references/<nom>/design-md-reference.md`, lu avant les directions | MIT | garder en tête de la copie la source, le commit et « Licence MIT, © VoltAgent ». Les fichiers décrivent des marques tierces : on en reprend des principes, jamais les couleurs, polices propriétaires, logos ou textes. |

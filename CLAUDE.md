@@ -72,6 +72,6 @@ Toutes les réponses, rapports, commentaires et messages de commit sont en fran�
 
 ## Notes pratiques
 
-- **Outils** : Node 18 ou plus récent ; `npm ci` installe Playwright et Lighthouse aux versions figées par `package-lock.json`, puis `npx playwright install chromium`. Pour une interface avec build, lancer son serveur de dev et passer `--url http://localhost:PORT` aux outils.
+- **Outils** : Node 22 ou plus récent (version figée dans `.nvmrc`, exigée par `package.json`) ; `npm ci` installe Playwright et Lighthouse aux versions figées par `package-lock.json`, puis `npx playwright install chromium`. Pour une interface avec build, lancer son serveur de dev et passer `--url http://localhost:PORT` aux outils.
 - **Chrome DevTools** : le serveur démarre avec `npx chrome-devtools-mcp@latest` et a besoin de Chrome ; Claude Code demande d'approuver les serveurs de `.mcp.json` au premier lancement. Dans un conteneur sans écran ou en root, il ne démarre pas : les scripts de `outils/` font alors les mêmes contrôles.
 - **Hooks d'impeccable** (contrôle de design après chaque modification) : ils sont dans `.claude/settings.local.json`, fichier personnel non versionné. Sur un nouveau poste, relancer `npx impeccable install --providers=claude --scope=project`.
