@@ -18,7 +18,7 @@
 // $GITHUB_STEP_SUMMARY quand il tourne dans GitHub Actions. Code de sortie : 0 si tout passe, 1 sinon.
 const fs = require('fs');
 const path = require('path');
-const { spawnSync, execSync } = require('child_process');
+const { spawn, execSync } = require('child_process');
 const { RACINE } = require('./commun.cjs');
 
 const noms = process.argv.slice(2).length
@@ -27,10 +27,15 @@ const noms = process.argv.slice(2).length
 let commit = null;
 try { commit = execSync('git rev-parse --short HEAD', { cwd: RACINE }).toString().trim(); } catch { /* hors git */ }
 
+// Asynchrone obligatoirement : un serveur fourni par tests/<nom>/serveur.cjs tourne dans ce même
+// processus (frontal HTTP). Un spawnSync gèlerait sa boucle d'événements et chaque page expirerait.
 function etape(titre, script, args) {
   console.log(`\n▶ ${titre}`);
-  const r = spawnSync(process.execPath, [path.join(RACINE, 'outils', script), ...args], { cwd: RACINE, stdio: 'inherit' });
-  return r.status === 0;
+  return new Promise((ok) => {
+    const enfant = spawn(process.execPath, [path.join(RACINE, 'outils', script), ...args], { cwd: RACINE, stdio: 'inherit' });
+    enfant.on('error', () => ok(false));
+    enfant.on('close', (code) => ok(code === 0));
+  });
 }
 
 const COLONNES = ['logique', 'approbation', 'regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision'];
@@ -57,18 +62,18 @@ for (const nom of noms) {
   const urlLogique = [...(serveurs.avant ? ['--url-avant', serveurs.avant.url] : []), ...(serveurs.apres ? ['--url-apres', serveurs.apres.url] : [])];
   const r = {};
   try {
-  r.logique = etape('Logique métier', 'logique.cjs', [nom, ...urlLogique]);
+  r.logique = await etape('Logique métier', 'logique.cjs', [nom, ...urlLogique]);
   if (aSortie) {
-    r.approbation = etape('Approbation liée à la variante', 'approbation.cjs', ['verifier', nom]);
-    if (fs.existsSync(path.join(RACINE, 'tests', nom, 'regressions.cjs'))) r.regressions = etape('Preuve : les régressions sont bloquées', 'preuve-regressions.cjs', [nom]);
-    r.captures = etape('Captures avant', 'captures.cjs', [nom, 'avant', ...url.avant]) & etape('Captures après', 'captures.cjs', [nom, 'apres', ...url.apres]);
-    r.interactions = etape('Interactions avant', 'interactions.cjs', [nom, 'avant', ...url.avant]) & etape('Interactions après', 'interactions.cjs', [nom, 'apres', ...url.apres]);
-    r.accessibilite = etape('Accessibilité WCAG 2.2 avant (axe-core)', 'accessibilite.cjs', [nom, 'avant', ...url.avant]) & etape('Accessibilité WCAG 2.2 après (axe-core)', 'accessibilite.cjs', [nom, 'apres', ...url.apres]);
-    r.lighthouse = etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant', ...url.avant]) & etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres', ...url.apres]);
+    r.approbation = await etape('Approbation liée à la variante', 'approbation.cjs', ['verifier', nom]);
+    if (fs.existsSync(path.join(RACINE, 'tests', nom, 'regressions.cjs'))) r.regressions = await etape('Preuve : les régressions sont bloquées', 'preuve-regressions.cjs', [nom]);
+    r.captures = (await etape('Captures avant', 'captures.cjs', [nom, 'avant', ...url.avant])) & await etape('Captures après', 'captures.cjs', [nom, 'apres', ...url.apres]);
+    r.interactions = (await etape('Interactions avant', 'interactions.cjs', [nom, 'avant', ...url.avant])) & await etape('Interactions après', 'interactions.cjs', [nom, 'apres', ...url.apres]);
+    r.accessibilite = (await etape('Accessibilité WCAG 2.2 avant (axe-core)', 'accessibilite.cjs', [nom, 'avant', ...url.avant])) & await etape('Accessibilité WCAG 2.2 après (axe-core)', 'accessibilite.cjs', [nom, 'apres', ...url.apres]);
+    r.lighthouse = (await etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant', ...url.avant])) & await etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres', ...url.apres]);
     for (const k of ['captures', 'interactions', 'accessibilite', 'lighthouse']) r[k] = !!r[k];
-    r.seuils = r.lighthouse && etape('Seuils de qualité', 'seuils.cjs', [nom]);
-    r.decision = etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
-    etape('Page de comparaison', 'comparaison.cjs', [nom]);
+    r.seuils = r.lighthouse && await etape('Seuils de qualité', 'seuils.cjs', [nom]);
+    r.decision = await etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
+    await etape('Page de comparaison', 'comparaison.cjs', [nom]);
   }
   } finally {
     for (const s of Object.values(serveurs)) await s.fermer();
