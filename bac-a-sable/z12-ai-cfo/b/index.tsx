@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import './src/atelier/fonts.css';
 import './src/atelier/base.css';
 import { appliquerTheme, themeSombreInitial } from './src/atelier/theme';
 

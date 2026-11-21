@@ -1,0 +1,237 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "date": "2026-11-21T05:08:51.723Z",
+  "seuil": 0.85,
+  "variantes": {
+    "original": {
+      "mobile": {
+        "titre": {
+          "texte": "L'intelligence artificielle au service du CFO.",
+          "zone": {
+            "x": 20,
+            "y": 22,
+            "l": 59,
+            "h": 14
+          }
+        },
+        "premiereAction": {
+          "texte": "Démarrer une analyse",
+          "element": "a",
+          "zone": {
+            "x": 22,
+            "y": 52,
+            "l": 55,
+            "h": 6
+          }
+        },
+        "preuve": {
+          "element": "video",
+          "zone": {
+            "x": 0,
+            "y": 0,
+            "l": 100,
+            "h": 92
+          },
+          "partEcran": 92
+        },
+        "actionsVisibles": 6,
+        "capture": "references/z12-ai-cfo/accueil/silhouettes-landing-html/original-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "L'intelligence artificielle au service du CFO.",
+          "zone": {
+            "x": 35,
+            "y": 25,
+            "l": 31,
+            "h": 25
+          }
+        },
+        "premiereAction": {
+          "texte": "Démarrer une analyse",
+          "element": "a",
+          "zone": {
+            "x": 23,
+            "y": 61,
+            "l": 15,
+            "h": 6
+          }
+        },
+        "preuve": {
+          "element": "video",
+          "zone": {
+            "x": 0,
+            "y": 0,
+            "l": 100,
+            "h": 92
+          },
+          "partEcran": 92
+        },
+        "actionsVisibles": 19,
+        "capture": "references/z12-ai-cfo/accueil/silhouettes-landing-html/original-bureau.png"
+      }
+    },
+    "a": {
+      "mobile": {
+        "titre": {
+          "texte": "L'intelligence artificielle au service du CFO.",
+          "zone": {
+            "x": 4,
+            "y": 33,
+            "l": 92,
+            "h": 16
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : Subventions disponibles 2026",
+          "element": "button",
+          "zone": {
+            "x": 0,
+            "y": 89,
+            "l": 56,
+            "h": 5
+          }
+        },
+        "preuve": {
+          "element": "ol",
+          "zone": {
+            "x": 5,
+            "y": 10,
+            "l": 90,
+            "h": 56
+          },
+          "partEcran": 50
+        },
+        "actionsVisibles": 20,
+        "capture": "references/z12-ai-cfo/accueil/silhouettes-landing-html/a-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "L'intelligence artificielle au service du CFO.",
+          "zone": {
+            "x": 9,
+            "y": 19,
+            "l": 53,
+            "h": 29
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : Subventions disponibles 2026",
+          "element": "button",
+          "zone": {
+            "x": 27,
+            "y": 89,
+            "l": 15,
+            "h": 5
+          }
+        },
+        "preuve": {
+          "element": "ol",
+          "zone": {
+            "x": 21,
+            "y": 11,
+            "l": 58,
+            "h": 69
+          },
+          "partEcran": 40
+        },
+        "actionsVisibles": 26,
+        "capture": "references/z12-ai-cfo/accueil/silhouettes-landing-html/a-bureau.png"
+      }
+    },
+    "b": {
+      "mobile": {
+        "titre": {
+          "texte": "L'intelligence artificielle au service du CFO.",
+          "zone": {
+            "x": 4,
+            "y": 20,
+            "l": 92,
+            "h": 15
+          }
+        },
+        "premiereAction": {
+          "texte": "Démarrer une analyse",
+          "element": "a",
+          "zone": {
+            "x": 4,
+            "y": 54,
+            "l": 54,
+            "h": 6
+          }
+        },
+        "preuve": {
+          "element": "figure",
+          "zone": {
+            "x": 4,
+            "y": 68,
+            "l": 92,
+            "h": 29
+          },
+          "partEcran": 27
+        },
+        "actionsVisibles": 7,
+        "capture": "references/z12-ai-cfo/accueil/silhouettes-landing-html/b-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "L'intelligence artificielle au service du CFO.",
+          "zone": {
+            "x": 9,
+            "y": 24,
+            "l": 46,
+            "h": 33
+          }
+        },
+        "premiereAction": {
+          "texte": "Démarrer une analyse",
+          "element": "a",
+          "zone": {
+            "x": 9,
+            "y": 76,
+            "l": 16,
+            "h": 6
+          }
+        },
+        "preuve": {
+          "element": "figure",
+          "zone": {
+            "x": 58,
+            "y": 20,
+            "l": 33,
+            "h": 66
+          },
+          "partEcran": 22
+        },
+        "actionsVisibles": 13,
+        "capture": "references/z12-ai-cfo/accueil/silhouettes-landing-html/b-bureau.png"
+      }
+    }
+  },
+  "paires": [
+    {
+      "a": "a",
+      "b": "b",
+      "mobile": 0.71,
+      "bureau": 0.52,
+      "axes": {
+        "mobile": {
+          "composition": true,
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 4
+        },
+        "bureau": {
+          "composition": true,
+          "hierarchie": false,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 3
+        }
+      },
+      "tropProches": false
+    }
+  ],
+  "chemin": "landing.html"
+}

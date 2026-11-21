@@ -1,0 +1,72 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "id": "a",
+  "date": "2026-11-21T05:08:03.673Z",
+  "signature": {
+    "nom": "Le dispatch de nuit",
+    "declencheur": "toucher « Subventions disponibles 2026 » sous la vidéo",
+    "role": "montrer qu'une demande met au travail les bons spécialistes, dans l'ordre du plan de l'orchestrateur",
+    "etatFinal": "la façade est rangée, Patrick, Sophie et Natalie portent la coche, les autres fenêtres sont en retrait, le plan affiche « synthèse prête »"
+  },
+  "mobile": {
+    "reponseMs": 6,
+    "cls": 0.005,
+    "images": 192,
+    "p95Ms": 17,
+    "partSaccadee": 4,
+    "etat": {
+      "termines": [
+        "CashFlowAgent",
+        "SubventionsAgent",
+        "TaxAgent"
+      ],
+      "plan": "Parallèle · Patrick, Sophie, Natalie · synthèse prête (≈ 20 s en réel)",
+      "orchestrateur": "Synthèse prête",
+      "demande": "subventions"
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 224,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "termines": [
+        "CashFlowAgent",
+        "SubventionsAgent",
+        "TaxAgent"
+      ],
+      "plan": "Parallèle · Patrick, Sophie, Natalie · synthèse prête (≈ 20 s en réel)",
+      "orchestrateur": "Synthèse prête",
+      "demande": "subventions"
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 203,
+    "p95Ms": 17,
+    "partSaccadee": 1,
+    "etat": {
+      "termines": [
+        "CashFlowAgent",
+        "SubventionsAgent",
+        "TaxAgent"
+      ],
+      "plan": "Parallèle · Patrick, Sophie, Natalie · synthèse prête (≈ 20 s en réel)",
+      "orchestrateur": "Synthèse prête",
+      "demande": "subventions"
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

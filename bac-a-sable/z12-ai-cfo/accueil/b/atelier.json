@@ -1,0 +1,1 @@
+{ "build": "cd ../../b && npm run build:demo", "dist": "../../b/dist", "spa": true }

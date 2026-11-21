@@ -126,6 +126,6 @@ export function installerDemo() {
   const ruban = document.createElement("div");
   ruban.className = "ruban-demo";
   ruban.setAttribute("role", "note");
-  ruban.innerHTML = "<b>Démo</b> Données simulées dans le navigateur · aucun appel réseau";
+  ruban.innerHTML = "<b>Démo</b> <span>Données simulées<span class=\"ruban-long\"> dans le navigateur · aucun appel réseau</span></span> · <a href=\"./landing.html\">Page d'accueil</a>";
   document.body.prepend(ruban);
 }

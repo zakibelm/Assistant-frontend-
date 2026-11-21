@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const dist = path.join(__dirname, '..', 'dist');
-const garder = new Set(['index.html', 'assets', 'favicon.ico', 'favicon-32x32.png']);
+const garder = new Set(['index.html', 'landing.html', 'assets', 'favicon.ico', 'favicon-32x32.png']);
 for (const n of fs.readdirSync(dist)) if (!garder.has(n)) fs.rmSync(path.join(dist, n), { recursive: true, force: true });
 const index = path.join(dist, 'index.html');
 let html = fs.readFileSync(index, 'utf8');

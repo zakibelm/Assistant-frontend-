@@ -23,12 +23,82 @@
       "signature": "Le dispatch : à l'arrivée du plan, chaque spécialiste retenu glisse de sa place sur le banc jusqu'à la scène (GSAP Flip), le fil de l'orchestrateur se trace vers lui, son anneau tourne pendant qu'il travaille puis se ferme d'une coche ; il retrouve sa place sur le banc avec la coche, et sa réponse se range sous son visage.",
       "geste": "Sur téléphone, touchez « Subventions disponibles 2026 » sur la scène, puis Envoyer : trois portraits quittent le banc et travaillent sous vos yeux.",
       "references": [
-        { "source": "Direction 1 « Le cabinet de nuit » (thème sombre) et direction 2 « Le grand livre » (thème clair)", "principe": "un seul système de composants ; seuls les jetons changent (encre chaude et émeraude, crème et vert sapin), menu en panneau sombre dans les deux thèmes", "ou": "toute l'application, bascule « Thème sombre » dans le menu et dans la barre du haut sur téléphone", "apport": "le travail de nuit et le travail de jour sans deux maquettes à maintenir" },
-        { "source": "Linear (application)", "principe": "densité calme : un seul accent, surfaces à faible contraste, tout au clavier", "ou": "menu en vrais boutons (aria-current), onglets du contexte en role=tab, fil focalisable", "apport": "un outil quotidien lisible après huit heures" },
-        { "source": "Mercury (banque en ligne)", "principe": "le premium par la retenue : chiffres tabulaires et beaucoup d'air autour des montants", "ou": "compteurs du tableau de bord (IBM Plex Mono tabulaire, qui roulent jusqu'à leur valeur), budget dans la saisie, coût", "apport": "crédibilité financière sans effet tape-à-l'œil" },
-        { "source": "skill motion-design", "principe": "le mouvement suit la causalité : ce qui vient de changer attire le regard, 240 à 750 ms, courbes de sortie", "ou": "dispatch (Flip), anneaux de statut, transitions d'écran (Motion pour React, AnimatePresence)", "apport": "le mouvement explique le travail au lieu de décorer" },
-        { "source": "skill motion-site (GSAP 3.13, SplitText, ScrollTrigger, Lenis)", "principe": "entrée chorégraphiée du premier écran, révélations au défilement depuis un état visible, défilement fluide sur ordinateur seulement, état final direct en mouvement réduit", "ou": "titre qui se compose mot à mot, banc qui arrive en décalé, Équipe et Tableau de bord dévoilés au défilement", "apport": "une application vivante sans contenu caché ni décalage de mise en page" }
-      ]
+        {
+          "source": "Direction 1 « Le cabinet de nuit » (thème sombre) et direction 2 « Le grand livre » (thème clair)",
+          "principe": "un seul système de composants ; seuls les jetons changent (encre chaude et émeraude, crème et vert sapin), menu en panneau sombre dans les deux thèmes",
+          "ou": "toute l'application, bascule « Thème sombre » dans le menu et dans la barre du haut sur téléphone",
+          "apport": "le travail de nuit et le travail de jour sans deux maquettes à maintenir"
+        },
+        {
+          "source": "Linear (application)",
+          "principe": "densité calme : un seul accent, surfaces à faible contraste, tout au clavier",
+          "ou": "menu en vrais boutons (aria-current), onglets du contexte en role=tab, fil focalisable",
+          "apport": "un outil quotidien lisible après huit heures"
+        },
+        {
+          "source": "Mercury (banque en ligne)",
+          "principe": "le premium par la retenue : chiffres tabulaires et beaucoup d'air autour des montants",
+          "ou": "compteurs du tableau de bord (IBM Plex Mono tabulaire, qui roulent jusqu'à leur valeur), budget dans la saisie, coût",
+          "apport": "crédibilité financière sans effet tape-à-l'œil"
+        },
+        {
+          "source": "skill motion-design",
+          "principe": "le mouvement suit la causalité : ce qui vient de changer attire le regard, 240 à 750 ms, courbes de sortie",
+          "ou": "dispatch (Flip), anneaux de statut, transitions d'écran (Motion pour React, AnimatePresence)",
+          "apport": "le mouvement explique le travail au lieu de décorer"
+        },
+        {
+          "source": "skill motion-site (GSAP 3.13, SplitText, ScrollTrigger, Lenis)",
+          "principe": "entrée chorégraphiée du premier écran, révélations au défilement depuis un état visible, défilement fluide sur ordinateur seulement, état final direct en mouvement réduit",
+          "ou": "titre qui se compose mot à mot, banc qui arrive en décalé, Équipe et Tableau de bord dévoilés au défilement",
+          "apport": "une application vivante sans contenu caché ni décalage de mise en page"
+        }
+      ],
+      "accueil": {
+        "titre": "La façade s'éclaire",
+        "page": "landing.html",
+        "concept": "Le cabinet de nuit, au travail : on entre par la vidéo de la tour, la caméra recule jusqu'à la façade du cabinet où neuf fenêtres s'allument sur les spécialistes, et une demande choisie les met au travail sous vos yeux.",
+        "premierEcran": {
+          "comprendre": "Z12 est un cabinet CPA virtuel : neuf spécialistes IA et un orchestrateur, hébergé au Québec.",
+          "voir": "La vidéo du cabinet en plein écran (panneau sombre dans les deux thèmes), le grand titre « L'intelligence artificielle au service du CFO. », le chapô, les actions, et en bas les quatre demandes types.",
+          "faire": "Toucher une demande type (« Subventions disponibles 2026 »…) : la caméra recule et les bons spécialistes se mettent au travail ; ou « Démarrer une analyse »."
+        },
+        "axes": {
+          "composition": "Plein cadre : la vidéo couvre la scène, texte en bas à gauche, demandes en bande au pied ; au défilement (épinglé) la vidéo se range dans une fenêtre d'une façade 4 × 3 (3 × 4 sur téléphone).",
+          "hierarchie": "L'image d'abord (la tour, l'équipe), puis le titre en surimpression ; ensuite les visages de la façade.",
+          "preuve": "Opérationnelle : la façade des neuf visages et le dispatch d'une demande (anneaux, fenêtres qui s'allument, coche, plan « synthèse prête »), puis la chronologie du workflow phase par phase.",
+          "premiereInteraction": "Une demande type ([data-demo]) au pied de la vidéo."
+        },
+        "moments": [
+          "Ouverture : la vidéo de la tour, zoom lent, titre qui se compose mot à mot (SplitText).",
+          "La caméra recule (défilement épinglé, scrub) : la vidéo se range dans sa fenêtre, la façade des neuf spécialistes s'éclaire ; sur ordinateur, la façade suit légèrement le pointeur.",
+          "Le dispatch (geste, signature) : la demande touchée met au travail les bons spécialistes, dans l'ordre du plan.",
+          "La chronologie du workflow (épinglée sur ordinateur) : les barres de chaque phase se tracent, le minuteur roule jusqu'à 38,0 s, la synthèse se pose."
+        ],
+        "signature": "Le dispatch de nuit : à la demande touchée, la caméra finit de reculer jusqu'à la façade, l'orchestrateur annonce son plan, les fenêtres des spécialistes retenus s'allument, leur anneau tourne puis se ferme d'une coche, les autres passent en retrait.",
+        "geste": "Sur téléphone, touchez « Subventions disponibles 2026 » sous la vidéo : la vidéo se range dans la façade et Patrick, Sophie et Natalie se mettent au travail.",
+        "themeDefaut": "La scène d'ouverture et la navigation restent sombres dans les deux thèmes (jetons --panel, comme le menu de l'application) ; le reste de la page suit le thème de l'application (même clé « z12-dark »).",
+        "references": [
+          {
+            "source": "Direction hybride validée (cabinet de nuit / grand livre)",
+            "principe": "mêmes jetons, polices et cadre de portrait que l'application ; panneau sombre dans les deux thèmes",
+            "ou": "navigation, scène d'ouverture, façade, chronologie, pied de page",
+            "apport": "l'accueil et l'application sont un seul produit"
+          },
+          {
+            "source": "skill motion-site (GSAP 3.13 ScrollTrigger, SplitText, Lenis)",
+            "principe": "un moment épinglé et lié au défilement, entrée chorégraphiée, révélations depuis un état visible, Lenis sur ordinateur seulement",
+            "ou": "recul de la caméra, chronologie du workflow, sections",
+            "apport": "l'effet « waouh » raconte le produit au lieu de décorer"
+          },
+          {
+            "source": "Variante A de l'application « Le dispatch »",
+            "principe": "le même geste (demande type → spécialistes au travail) et les mêmes statuts d'anneau",
+            "ou": "bande des demandes et façade",
+            "apport": "ce qu'on essaie sur l'accueil est exactement ce qu'on retrouve dans le Studio"
+          }
+        ]
+      }
     },
     {
       "id": "b",
@@ -50,30 +120,125 @@
       "signature": "Le dossier qui se monte : la question se pose en titre (lignes qui montent, SplitText), une feuille par spécialiste apparaît en attente, chaque page rédigée glisse et se range dans la pile, la synthèse se pose en couverture ; toucher un signet ramène sa page devant (GSAP Flip).",
       "geste": "Sur téléphone, touchez l'exemple « Subventions disponibles 2026 » puis Envoyer ; quand la couverture est posée, touchez un portrait-signet au-dessus de la pile pour ouvrir sa page.",
       "references": [
-        { "source": "Direction 2 « Le grand livre » (thème clair) et direction 1 « Le cabinet de nuit » (thème sombre)", "principe": "un seul système de composants, deux jeux de jetons ; menu en panneau sombre dans les deux thèmes", "ou": "toute l'application, bascule « Thème sombre » dans le menu et la barre du haut", "apport": "la même expérience éditoriale de jour comme de nuit" },
-        { "source": "Stripe Press", "principe": "typographie éditoriale à fort contraste titre/texte, beaucoup de marge", "ou": "grand titre du dossier, chapô et colonnes de l'Équipe (trombinoscope)", "apport": "le sérieux d'une publication professionnelle" },
-        { "source": "Notion (pages)", "principe": "le document comme unité de travail", "ou": "réponses rangées en pages signées, couverture, sommaire", "apport": "un livrable lisible et transmissible plutôt qu'un fil de messages" },
-        { "source": "skill motion-design", "principe": "mouvement physique et lent du papier : 450 à 700 ms, légère rotation qui se pose", "ou": "pages qui se rangent, couverture qui se pose, signets (Flip)", "apport": "une matérialité qui rassure" },
-        { "source": "skill motion-site (SplitText, ScrollTrigger scrub, Lenis)", "principe": "titre en lignes masquées, portraits qui se posent au défilement (scrub), défilement fluide sur ordinateur, état final direct en mouvement réduit", "ou": "titre du dossier, page Équipe (trombinoscope)", "apport": "une lecture vivante sans gadget" }
-      ]
+        {
+          "source": "Direction 2 « Le grand livre » (thème clair) et direction 1 « Le cabinet de nuit » (thème sombre)",
+          "principe": "un seul système de composants, deux jeux de jetons ; menu en panneau sombre dans les deux thèmes",
+          "ou": "toute l'application, bascule « Thème sombre » dans le menu et la barre du haut",
+          "apport": "la même expérience éditoriale de jour comme de nuit"
+        },
+        {
+          "source": "Stripe Press",
+          "principe": "typographie éditoriale à fort contraste titre/texte, beaucoup de marge",
+          "ou": "grand titre du dossier, chapô et colonnes de l'Équipe (trombinoscope)",
+          "apport": "le sérieux d'une publication professionnelle"
+        },
+        {
+          "source": "Notion (pages)",
+          "principe": "le document comme unité de travail",
+          "ou": "réponses rangées en pages signées, couverture, sommaire",
+          "apport": "un livrable lisible et transmissible plutôt qu'un fil de messages"
+        },
+        {
+          "source": "skill motion-design",
+          "principe": "mouvement physique et lent du papier : 450 à 700 ms, légère rotation qui se pose",
+          "ou": "pages qui se rangent, couverture qui se pose, signets (Flip)",
+          "apport": "une matérialité qui rassure"
+        },
+        {
+          "source": "skill motion-site (SplitText, ScrollTrigger scrub, Lenis)",
+          "principe": "titre en lignes masquées, portraits qui se posent au défilement (scrub), défilement fluide sur ordinateur, état final direct en mouvement réduit",
+          "ou": "titre du dossier, page Équipe (trombinoscope)",
+          "apport": "une lecture vivante sans gadget"
+        }
+      ],
+      "accueil": {
+        "titre": "La pièce au dossier",
+        "page": "landing.html",
+        "concept": "Le grand livre : une couverture de dossier éditoriale où la vidéo est la pièce n° 1 posée sur sa feuille ; on l'ouvre en grand, on parcourt le registre des spécialistes, puis le dossier se monte page à page jusqu'à sa synthèse.",
+        "premierEcran": {
+          "comprendre": "Un cabinet qui livre un dossier : la promesse en grand titre, la vidéo comme pièce au dossier.",
+          "voir": "L'en-tête de dossier (N° 001), le grand titre en colonne éditoriale, le chapô et les actions ; à droite (ou dessous sur téléphone) la vidéo encadrée sur sa feuille, légendée « Pièce 1 ».",
+          "faire": "« Démarrer une analyse », ou défiler pour ouvrir la pièce en grand."
+        },
+        "axes": {
+          "composition": "Éditoriale en deux colonnes (titre 60 %, pièce encadrée 40 %), sur fond qui suit le thème ; au défilement, la pièce quitte sa feuille et remplit l'écran.",
+          "hierarchie": "Le titre d'abord (jusqu'à 112 px), la vidéo ensuite, comme une illustration de couverture.",
+          "preuve": "Documentaire : le registre des neuf spécialistes (filets, numéros, portrait qui suit le pointeur), puis le dossier qui se monte (trois pages signées par leurs portraits, couverture de synthèse et tampon).",
+          "premiereInteraction": "L'action « Démarrer une analyse » ; plus bas, les onglets du dossier ([data-demo])."
+        },
+        "moments": [
+          "Ouverture : le titre monte ligne par ligne (SplitText, masque), la feuille et la pièce se posent.",
+          "On ouvre la pièce (défilement épinglé, scrub) : la vidéo quitte sa feuille et remplit l'écran, une phrase se pose sur l'image ; sur ordinateur, la pièce s'incline vers le pointeur.",
+          "Le registre : sur ordinateur, le portrait du spécialiste survolé suit le pointeur de ligne en ligne, un filet se trace sous son nom.",
+          "Le dossier qui se monte (épinglé sur ordinateur, signature) : trois feuilles glissent et se rangent, la synthèse se pose en couverture avec son tampon ; les onglets ramènent une page devant."
+        ],
+        "signature": "Le dossier qui se monte : la page de chaque phase glisse et se range dans la pile, signée par les portraits de ses spécialistes, la couverture « Synthèse exécutive » se pose avec son tampon P1 · P2 · P3 ; toucher un onglet ramène sa page devant.",
+        "geste": "Sur téléphone, descendez jusqu'à « Du document brut à la décision exécutive » : les pages se rangent seules ; touchez « Phase 2 » pour ressortir la page des quatre experts.",
+        "themeDefaut": "Toute la page suit le thème de l'application (même clé « z12-dark ») : crème et vert sapin le jour, encre et émeraude la nuit ; seuls la navigation et la couverture de synthèse sont des panneaux sombres.",
+        "references": [
+          {
+            "source": "Direction hybride validée (cabinet de nuit / grand livre)",
+            "principe": "mêmes jetons, polices et cadre de portrait que l'application",
+            "ou": "toute la page",
+            "apport": "l'accueil et l'application sont un seul produit"
+          },
+          {
+            "source": "Stripe Press",
+            "principe": "typographie éditoriale à fort contraste titre/texte, filets plutôt que cartes",
+            "ou": "couverture, registre, sections Différence et Loi 25",
+            "apport": "le sérieux d'une publication professionnelle, digne d'un grand cabinet"
+          },
+          {
+            "source": "Variante B de l'application « Le dossier qui se monte »",
+            "principe": "le livrable qui se construit en pages signées, couverture de synthèse",
+            "ou": "section Orchestration",
+            "apport": "ce qu'on voit sur l'accueil est ce que le Studio produit"
+          },
+          {
+            "source": "skill motion-site (ScrollTrigger, SplitText lignes masquées, Lenis, quickTo)",
+            "principe": "moments épinglés et liés au défilement, portrait qui suit le pointeur, état final direct en mouvement réduit",
+            "ou": "ouverture de la pièce, registre, dossier",
+            "apport": "une lecture vivante et immersive sans gadget"
+          }
+        ]
+      }
     }
   ],
   "questions": [
     {
-      "question": "Quelle expérience retenir pour la refonte ?",
+      "question": "Quelle expérience retenir pour la refonte (application + page d'accueil) ?",
       "options": [
-        { "id": "A", "texte": "A, « Le dispatch » : le banc des neuf visages et la scène de l'orchestrateur, au travail sous vos yeux" },
-        { "id": "B", "texte": "B, « Le dossier qui se monte » : une question, un dossier signé, une couverture de synthèse" }
+        {
+          "id": "A",
+          "texte": "A, « Le dispatch » + accueil « La façade s'éclaire » : les neuf visages au travail, dans le Studio comme sur l'accueil"
+        },
+        {
+          "id": "B",
+          "texte": "B, « Le dossier qui se monte » + accueil « La pièce au dossier » : une question, un dossier signé, une couverture de synthèse"
+        },
+        {
+          "id": "C",
+          "texte": "Mélange : application A + accueil B (ou l'inverse), à préciser"
+        }
       ],
       "recommandation": "A",
-      "pourquoi": "Pour un outil utilisé des heures, la preuve doit être là dès le premier écran et au moment de l'envoi ; A le fait, B la réserve à la fin du travail."
+      "pourquoi": "Pour un outil utilisé des heures, la preuve doit être là dès le premier écran et au moment de l'envoi ; A le fait dans le Studio, et son accueil fait essayer exactement le même geste (une demande, les bons spécialistes au travail) dès le premier écran."
     },
     {
       "question": "Typographie unique pour les deux thèmes ?",
       "options": [
-        { "id": "A", "texte": "Newsreader (titres, tailles optiques) + Hanken Grotesk (texte) + IBM Plex Mono (chiffres tabulaires), auto-hébergées" },
-        { "id": "B", "texte": "Instrument Serif + Hanken Grotesk + IBM Plex Mono (direction 1 pure)" },
-        { "id": "C", "texte": "Newsreader + Public Sans (direction 2 pure, chiffres en Public Sans tabulaires)" }
+        {
+          "id": "A",
+          "texte": "Newsreader (titres, tailles optiques) + Hanken Grotesk (texte) + IBM Plex Mono (chiffres tabulaires), auto-hébergées"
+        },
+        {
+          "id": "B",
+          "texte": "Instrument Serif + Hanken Grotesk + IBM Plex Mono (direction 1 pure)"
+        },
+        {
+          "id": "C",
+          "texte": "Newsreader + Public Sans (direction 2 pure, chiffres en Public Sans tabulaires)"
+        }
       ],
       "recommandation": "A",
       "pourquoi": "Newsreader a de vraies graisses et des tailles optiques : il tient sur crème (graisse 500) comme sur encre (400), du titre de 44 px au nom de 14 px, là où Instrument Serif n'a qu'une graisse d'affichage ; Hanken Grotesk est plus compact que Public Sans pour une interface dense ; Plex Mono aligne les montants."
@@ -81,9 +246,18 @@
     {
       "question": "Thème au premier lancement ?",
       "options": [
-        { "id": "A", "texte": "Suivre la préférence du système (sombre si elle est inconnue), puis mémoriser le choix fait avec le bouton « Thème sombre »" },
-        { "id": "B", "texte": "Toujours sombre au premier lancement" },
-        { "id": "C", "texte": "Toujours clair au premier lancement" }
+        {
+          "id": "A",
+          "texte": "Suivre la préférence du système (sombre si elle est inconnue), puis mémoriser le choix fait avec le bouton « Thème sombre »"
+        },
+        {
+          "id": "B",
+          "texte": "Toujours sombre au premier lancement"
+        },
+        {
+          "id": "C",
+          "texte": "Toujours clair au premier lancement"
+        }
       ],
       "recommandation": "A",
       "pourquoi": "Les deux thèmes sont réels ; respecter le réglage de l'appareil évite un écran noir en plein jour ou blanc la nuit, et le choix reste mémorisé ensuite (clé existante « z12-dark »)."
@@ -91,8 +265,14 @@
     {
       "question": "Le contrôle du mouvement (motion-lint) signale des animations de mise en page hors de la surface choisie (public/landing.html, studio-demo/tweaks-panel.jsx) et des « transition: all » dans la bannière Loi 25, la mémoire et le panneau multi-experts. Que fait-on ?",
       "options": [
-        { "id": "A", "texte": "Corrections de mouvement seulement : propriétés de transition explicites, keyframes en transform, révélations depuis une opacité visible ; aucun texte, contenu ni comportement modifié (déjà fait dans les deux variantes)" },
-        { "id": "B", "texte": "Laisser ces fichiers strictement identiques à l'original (le contrôle motion-lint restera rouge sur eux)" }
+        {
+          "id": "A",
+          "texte": "Corrections de mouvement seulement : propriétés de transition explicites, keyframes en transform, révélations depuis une opacité visible ; aucun texte, contenu ni comportement modifié (déjà fait dans les deux variantes)"
+        },
+        {
+          "id": "B",
+          "texte": "Laisser ces fichiers strictement identiques à l'original (le contrôle motion-lint restera rouge sur eux)"
+        }
       ],
       "recommandation": "A",
       "pourquoi": "Ce sont des corrections de performance invisibles (plus de reflow à chaque image) ; la bannière Loi 25 n'est ni déplacée ni réécrite (option 9A respectée), seule sa propriété de transition change."
@@ -100,8 +280,14 @@
     {
       "question": "Droits d'utilisation des portraits public/team-member-*.jpg (option 4A validée sous réserve) : confirmez-vous qu'ils vous appartiennent ou sont sous licence commerciale ?",
       "options": [
-        { "id": "A", "texte": "Oui, je confirme : on les garde (recadrés, WebP)" },
-        { "id": "B", "texte": "Non ou incertain : monogrammes dans le même cadre en attendant des portraits sous licence" }
+        {
+          "id": "A",
+          "texte": "Oui, je confirme : on les garde (recadrés, WebP)"
+        },
+        {
+          "id": "B",
+          "texte": "Non ou incertain : monogrammes dans le même cadre en attendant des portraits sous licence"
+        }
       ],
       "recommandation": "A",
       "pourquoi": "Ils sont déjà publiés sur votre page de présentation, mais seule votre confirmation établit les droits : sans elle, la livraison passera en monogrammes (le cadre et l'anneau de statut restent identiques)."
@@ -109,11 +295,120 @@
     {
       "question": "Boutons sans action de l'original (Exporter, Nouvelle analyse, Diagramme d'équipe, Modifier le prompt, Lancer EFVP) ?",
       "options": [
-        { "id": "A", "texte": "Les garder tels quels (aucun comportement ajouté), sous l'étiquette « Données de démonstration », et les lister dans les points restants" },
-        { "id": "B", "texte": "Les masquer jusqu'à ce qu'ils soient branchés" }
+        {
+          "id": "A",
+          "texte": "Les garder tels quels (aucun comportement ajouté), sous l'étiquette « Données de démonstration », et les lister dans les points restants"
+        },
+        {
+          "id": "B",
+          "texte": "Les masquer jusqu'à ce qu'ils soient branchés"
+        }
       ],
       "recommandation": "A",
       "pourquoi": "Les masquer change ce que l'écran propose ; les brancher serait de la logique métier : c'est à votre développeur de trancher."
+    },
+    {
+      "question": "Thème de la page d'accueil au premier chargement ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Même règle et même clé que l'application (préférence du système, puis le choix mémorisé avec « Thème sombre ») ; la scène d'ouverture et la navigation restent des panneaux sombres dans les deux thèmes"
+        },
+        {
+          "id": "B",
+          "texte": "Toujours sombre sur l'accueil (cabinet de nuit), quel que soit le réglage"
+        },
+        {
+          "id": "C",
+          "texte": "Toujours clair sur l'accueil (grand livre)"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Un seul réglage pour tout le produit : le visiteur qui choisit un thème sur l'accueil le retrouve dans l'application ; la vidéo de nuit reste sur fond sombre dans les deux cas."
+    },
+    {
+      "question": "Lecture de la vidéo d'ouverture ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "En boucle, muette, après le chargement de la page, en pause hors écran, avec un bouton pause ; jamais lue en mouvement réduit (poster fixe)"
+        },
+        {
+          "id": "B",
+          "texte": "Une seule lecture puis arrêt sur la dernière image, comme l'original"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "C'est ce que vous avez demandé (animation vidéo immersive) ; la boucle de 10 s est discrète grâce au poster et au fondu, et le bouton pause rend l'accueil conforme WCAG 2.2.2."
+    },
+    {
+      "question": "Chiffres marketing non vérifiables de l'accueil : « 38 s délai moyen workflow », « 27 modèles disponibles », « 99,8 % Conformité Loi 25 », « 412 docs », « SOC 2 ready », « Le plus choisi », « EV 5,5 – 7,2 M$ · 3 risques », « Conçu avec et pour des cabinets CPA québécois » ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Les garder tels quels dans la refonte, et vous me confirmez la source de chacun avant la livraison ; ce qui n'est pas confirmé est retiré (liste dans les points restants)"
+        },
+        {
+          "id": "B",
+          "texte": "Retirer dès maintenant « 99,8 % Conformité Loi 25 » et « SOC 2 ready » (affirmations de conformité) et garder les autres"
+        },
+        {
+          "id": "C",
+          "texte": "Tout garder sans vérification"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Je ne réécris pas vos textes sans accord, mais une affirmation de conformité chiffrée (99,8 %) ou une certification (SOC 2) non démontrable expose le cabinet ; votre confirmation tranche."
+    },
+    {
+      "question": "Titre de l'accueil ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Garder « L'intelligence artificielle au service du CFO. »"
+        },
+        {
+          "id": "B",
+          "texte": "Le reformuler pour parler cabinet CPA, par exemple « Votre cabinet CPA, au travail — même la nuit. » (les autres textes ne changent pas)"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief demande de garder les textes ; le titre actuel fonctionne avec les deux mises en scène. La reformulation B relierait mieux l'accueil au Studio (« Votre bureau CPA, au travail ») : à vous de voir."
+    },
+    {
+      "question": "Effets de l'original retirés de l'accueil : écran de chargement (bloque la page en production), curseur personnalisé, toile de particules, bouton magnétique, barre de progression et points de sections, carrousel 3D ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Les retirer : ils sont remplacés par des moments plus forts et utiles (recul de la caméra et façade, dispatch, chronologie ou pièce ouverte, registre, dossier qui se monte, compteurs, bandeau, révélations)"
+        },
+        {
+          "id": "B",
+          "texte": "Garder certains d'entre eux (à préciser)"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La page n'est pas plus statique : elle compte plus de mouvement qu'avant, mais chaque effet raconte le produit ; l'écran de chargement, lui, est la cause de la page bloquée en production."
+    },
+    {
+      "question": "Liens morts de l'accueil d'origine : la carte « Politique de confidentialité + EFVP » (lien vide) et trois liens de pied de page cassés (« Cas clients », « CGU », « Statut » à venir) ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "La carte reste affichée sans lien jusqu'à ce que le PDF existe ; les trois liens cassés sont retirés (déjà fait dans A et B)"
+        },
+        {
+          "id": "B",
+          "texte": "Créer des pages provisoires « à venir »"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Un lien qui ne mène nulle part nuit à la crédibilité ; rien n'est inventé en attendant vos documents."
     }
-  ]
+  ],
+  "accueil": {
+    "surface": "public/landing.html devient une page Vite (landing.html à la racine) : servie à /landing.html comme avant, sans aucun script externe ni en ligne (CSP script-src 'self') ; GSAP 3.13 et Lenis viennent de npm (déjà dans les variantes).",
+    "video": "hero-video.mp4 réencodée sans piste audio : 412 Ko (640 px, téléphone) et 1,5 Mo (1280 px, ordinateur) au lieu de 3,7 Mo ; poster WebP 26 Ko / 58 Ko en image prioritaire ; vidéo chargée après la page, muette, en boucle, playsinline, en pause hors écran, jamais lue en mouvement réduit, bouton pause (WCAG 2.2.2).",
+    "demo": "Copie publiée : ouvrir landing.html à côté de index.html (lien « Page d'accueil » dans le ruban de démonstration) ; dans la démo, Se connecter / S'inscrire ouvrent la démonstration de l'application."
+  }
 }

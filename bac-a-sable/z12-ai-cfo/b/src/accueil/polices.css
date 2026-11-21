@@ -1,0 +1,13 @@
+/* Polices de la page d'accueil : les mêmes familles que l'application (Newsreader, Hanken Grotesk,
+   IBM Plex Mono, licence SIL OFL 1.1), réduites pour le premier affichage sur téléphone :
+   sous-ensemble latin + ponctuation française, Newsreader figée à la taille optique 48 (graisses 400-500),
+   Hanken Grotesk graisses 300-700. 84 Ko au lieu de 196 Ko. Fichiers produits avec fontTools
+   (varLib.instancer puis pyftsubset) à partir des paquets @fontsource de package.json. */
+@font-face{font-family:"Newsreader";font-style:normal;font-display:swap;font-weight:400 500;
+  src:url(./polices/newsreader-accueil.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-display:swap;font-weight:300 700;
+  src:url(./polices/hanken-grotesk-accueil.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:400;
+  src:url(./polices/ibm-plex-mono-400-accueil.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-display:swap;font-weight:500 700;
+  src:url(./polices/ibm-plex-mono-500-accueil.woff2) format("woff2")}

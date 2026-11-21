@@ -115,12 +115,13 @@ h3{margin:16px 0 4px}
 <h2>Références et choix</h2><h3>A · Le dispatch</h3><ul class="refs"><li><strong>Direction 1 « Le cabinet de nuit » (thème sombre) et direction 2 « Le grand livre » (thème clair)</strong> — principe : un seul système de composants ; seuls les jetons changent (encre chaude et émeraude, crème et vert sapin), menu en panneau sombre dans les deux thèmes · où : toute l'application, bascule « Thème sombre » dans le menu et dans la barre du haut sur téléphone · apport : le travail de nuit et le travail de jour sans deux maquettes à maintenir</li><li><strong>Linear (application)</strong> — principe : densité calme : un seul accent, surfaces à faible contraste, tout au clavier · où : menu en vrais boutons (aria-current), onglets du contexte en role=tab, fil focalisable · apport : un outil quotidien lisible après huit heures</li><li><strong>Mercury (banque en ligne)</strong> — principe : le premium par la retenue : chiffres tabulaires et beaucoup d'air autour des montants · où : compteurs du tableau de bord (IBM Plex Mono tabulaire, qui roulent jusqu'à leur valeur), budget dans la saisie, coût · apport : crédibilité financière sans effet tape-à-l'œil</li><li><strong>skill motion-design</strong> — principe : le mouvement suit la causalité : ce qui vient de changer attire le regard, 240 à 750 ms, courbes de sortie · où : dispatch (Flip), anneaux de statut, transitions d'écran (Motion pour React, AnimatePresence) · apport : le mouvement explique le travail au lieu de décorer</li><li><strong>skill motion-site (GSAP 3.13, SplitText, ScrollTrigger, Lenis)</strong> — principe : entrée chorégraphiée du premier écran, révélations au défilement depuis un état visible, défilement fluide sur ordinateur seulement, état final direct en mouvement réduit · où : titre qui se compose mot à mot, banc qui arrive en décalé, Équipe et Tableau de bord dévoilés au défilement · apport : une application vivante sans contenu caché ni décalage de mise en page</li></ul><h3>B · Le dossier qui se monte</h3><ul class="refs"><li><strong>Direction 2 « Le grand livre » (thème clair) et direction 1 « Le cabinet de nuit » (thème sombre)</strong> — principe : un seul système de composants, deux jeux de jetons ; menu en panneau sombre dans les deux thèmes · où : toute l'application, bascule « Thème sombre » dans le menu et la barre du haut · apport : la même expérience éditoriale de jour comme de nuit</li><li><strong>Stripe Press</strong> — principe : typographie éditoriale à fort contraste titre/texte, beaucoup de marge · où : grand titre du dossier, chapô et colonnes de l'Équipe (trombinoscope) · apport : le sérieux d'une publication professionnelle</li><li><strong>Notion (pages)</strong> — principe : le document comme unité de travail · où : réponses rangées en pages signées, couverture, sommaire · apport : un livrable lisible et transmissible plutôt qu'un fil de messages</li><li><strong>skill motion-design</strong> — principe : mouvement physique et lent du papier : 450 à 700 ms, légère rotation qui se pose · où : pages qui se rangent, couverture qui se pose, signets (Flip) · apport : une matérialité qui rassure</li><li><strong>skill motion-site (SplitText, ScrollTrigger scrub, Lenis)</strong> — principe : titre en lignes masquées, portraits qui se posent au défilement (scrub), défilement fluide sur ordinateur, état final direct en mouvement réduit · où : titre du dossier, page Équipe (trombinoscope) · apport : une lecture vivante sans gadget</li></ul>
 <h2>Décisions à prendre</h2><ol class="questions">
     <li>
-      <p class="q">Quelle expérience retenir pour la refonte ?</p>
+      <p class="q">Quelle expérience retenir pour la refonte (application + page d'accueil) ?</p>
       <ul class="options">
-        <li class="choisie"><span class="lettre">1A</span> A, « Le dispatch » : le banc des neuf visages et la scène de l'orchestrateur, au travail sous vos yeux <strong>← recommandé</strong></li>
-        <li><span class="lettre">1B</span> B, « Le dossier qui se monte » : une question, un dossier signé, une couverture de synthèse</li>
+        <li class="choisie"><span class="lettre">1A</span> A, « Le dispatch » + accueil « La façade s'éclaire » : les neuf visages au travail, dans le Studio comme sur l'accueil <strong>← recommandé</strong></li>
+        <li><span class="lettre">1B</span> B, « Le dossier qui se monte » + accueil « La pièce au dossier » : une question, un dossier signé, une couverture de synthèse</li>
+        <li><span class="lettre">1C</span> Mélange : application A + accueil B (ou l'inverse), à préciser</li>
       </ul>
-      <p class="pourquoi">Pourquoi : Pour un outil utilisé des heures, la preuve doit être là dès le premier écran et au moment de l'envoi ; A le fait, B la réserve à la fin du travail.</p>
+      <p class="pourquoi">Pourquoi : Pour un outil utilisé des heures, la preuve doit être là dès le premier écran et au moment de l'envoi ; A le fait dans le Studio, et son accueil fait essayer exactement le même geste (une demande, les bons spécialistes au travail) dès le premier écran.</p>
     </li>
     <li>
       <p class="q">Typographie unique pour les deux thèmes ?</p>
@@ -163,6 +164,56 @@ h3{margin:16px 0 4px}
         <li><span class="lettre">6B</span> Les masquer jusqu'à ce qu'ils soient branchés</li>
       </ul>
       <p class="pourquoi">Pourquoi : Les masquer change ce que l'écran propose ; les brancher serait de la logique métier : c'est à votre développeur de trancher.</p>
+    </li>
+    <li>
+      <p class="q">Thème de la page d'accueil au premier chargement ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">7A</span> Même règle et même clé que l'application (préférence du système, puis le choix mémorisé avec « Thème sombre ») ; la scène d'ouverture et la navigation restent des panneaux sombres dans les deux thèmes <strong>← recommandé</strong></li>
+        <li><span class="lettre">7B</span> Toujours sombre sur l'accueil (cabinet de nuit), quel que soit le réglage</li>
+        <li><span class="lettre">7C</span> Toujours clair sur l'accueil (grand livre)</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Un seul réglage pour tout le produit : le visiteur qui choisit un thème sur l'accueil le retrouve dans l'application ; la vidéo de nuit reste sur fond sombre dans les deux cas.</p>
+    </li>
+    <li>
+      <p class="q">Lecture de la vidéo d'ouverture ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">8A</span> En boucle, muette, après le chargement de la page, en pause hors écran, avec un bouton pause ; jamais lue en mouvement réduit (poster fixe) <strong>← recommandé</strong></li>
+        <li><span class="lettre">8B</span> Une seule lecture puis arrêt sur la dernière image, comme l'original</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : C'est ce que vous avez demandé (animation vidéo immersive) ; la boucle de 10 s est discrète grâce au poster et au fondu, et le bouton pause rend l'accueil conforme WCAG 2.2.2.</p>
+    </li>
+    <li>
+      <p class="q">Chiffres marketing non vérifiables de l'accueil : « 38 s délai moyen workflow », « 27 modèles disponibles », « 99,8 % Conformité Loi 25 », « 412 docs », « SOC 2 ready », « Le plus choisi », « EV 5,5 – 7,2 M$ · 3 risques », « Conçu avec et pour des cabinets CPA québécois » ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">9A</span> Les garder tels quels dans la refonte, et vous me confirmez la source de chacun avant la livraison ; ce qui n'est pas confirmé est retiré (liste dans les points restants) <strong>← recommandé</strong></li>
+        <li><span class="lettre">9B</span> Retirer dès maintenant « 99,8 % Conformité Loi 25 » et « SOC 2 ready » (affirmations de conformité) et garder les autres</li>
+        <li><span class="lettre">9C</span> Tout garder sans vérification</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Je ne réécris pas vos textes sans accord, mais une affirmation de conformité chiffrée (99,8 %) ou une certification (SOC 2) non démontrable expose le cabinet ; votre confirmation tranche.</p>
+    </li>
+    <li>
+      <p class="q">Titre de l'accueil ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">10A</span> Garder « L'intelligence artificielle au service du CFO. » <strong>← recommandé</strong></li>
+        <li><span class="lettre">10B</span> Le reformuler pour parler cabinet CPA, par exemple « Votre cabinet CPA, au travail — même la nuit. » (les autres textes ne changent pas)</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Le brief demande de garder les textes ; le titre actuel fonctionne avec les deux mises en scène. La reformulation B relierait mieux l'accueil au Studio (« Votre bureau CPA, au travail ») : à vous de voir.</p>
+    </li>
+    <li>
+      <p class="q">Effets de l'original retirés de l'accueil : écran de chargement (bloque la page en production), curseur personnalisé, toile de particules, bouton magnétique, barre de progression et points de sections, carrousel 3D ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">11A</span> Les retirer : ils sont remplacés par des moments plus forts et utiles (recul de la caméra et façade, dispatch, chronologie ou pièce ouverte, registre, dossier qui se monte, compteurs, bandeau, révélations) <strong>← recommandé</strong></li>
+        <li><span class="lettre">11B</span> Garder certains d'entre eux (à préciser)</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : La page n'est pas plus statique : elle compte plus de mouvement qu'avant, mais chaque effet raconte le produit ; l'écran de chargement, lui, est la cause de la page bloquée en production.</p>
+    </li>
+    <li>
+      <p class="q">Liens morts de l'accueil d'origine : la carte « Politique de confidentialité + EFVP » (lien vide) et trois liens de pied de page cassés (« Cas clients », « CGU », « Statut » à venir) ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">12A</span> La carte reste affichée sans lien jusqu'à ce que le PDF existe ; les trois liens cassés sont retirés (déjà fait dans A et B) <strong>← recommandé</strong></li>
+        <li><span class="lettre">12B</span> Créer des pages provisoires « à venir »</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Un lien qui ne mène nulle part nuit à la crédibilité ; rien n'est inventé en attendant vos documents.</p>
     </li></ol>
 
 <h2>Pour valider</h2>

@@ -1,0 +1,70 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "etat": "apres",
+  "date": "2026-11-21T05:05:36.416Z",
+  "clavier": {
+    "arrets": 45,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "a « #hero »",
+      "a « Équipe »",
+      "a « Orchestration »",
+      "a « Différence »",
+      "a « Loi 25 / C-27 »",
+      "a « Tarifs »",
+      "button « Thème sombre »",
+      "a « Se connecter »",
+      "a « S'inscrire »",
+      "button « SM Sophie Fiscaliste »",
+      "button « Alexandre Auditeur senior »",
+      "button « Natalie Trésorerie »",
+      "button « Isabelle Conformité »",
+      "button « Marc Analyse financière »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/landing.html": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "faq-ouverte",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/accueil/interactions/a-faq-ouverte-mobile.png"
+    },
+    {
+      "etat": "faq-ouverte",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/accueil/interactions/a-faq-ouverte-bureau.png"
+    },
+    {
+      "etat": "tarifs",
+      "taille": "mobile",
+      "capture": "references/z12-ai-cfo/accueil/interactions/a-tarifs-mobile.png"
+    },
+    {
+      "etat": "tarifs",
+      "taille": "bureau",
+      "capture": "references/z12-ai-cfo/accueil/interactions/a-tarifs-bureau.png"
+    }
+  ]
+}

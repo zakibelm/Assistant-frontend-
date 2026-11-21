@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Z12 AI CFO Suite — Anticipez. Analysez. Décidez. Performez.</title>
+<meta name="description" content="Z12 AI CFO Suite — Bureau CPA virtuel propulsé par 9 spécialistes IA (CPA, CFA, DPO) pour PME québécoises. Fiscalité, audit, trésorerie, M&amp;A, conformité Loi 25. Hébergé au Québec.">
+<meta name="theme-color" content="#0c0f0e">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<!-- Accueil, variante A « Le cabinet de nuit, au travail » : tout est servi par le site (CSP script-src 'self'), aucun script en ligne. -->
+<link rel="preload" href="./src/accueil/polices/newsreader-accueil.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="./src/accueil/a/main.ts"></script>
+</head>
+<body class="accueil accueil-a">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="nav" data-nav>
+  <div class="nav-inner">
+    <a class="nav-marque" href="#hero"><img src="./src/atelier/img/logo-z12.webp" alt="Z12 AI CFO Suite" width="58" height="40"></a>
+    <nav class="nav-liens" aria-label="Sections">
+      <a href="#agents">Équipe</a>
+      <a href="#orchestration">Orchestration</a>
+      <a href="#difference">Différence</a>
+      <a href="#pledge">Loi 25 / C-27</a>
+      <a href="#pricing">Tarifs</a>
+    </nav>
+    <span class="nav-langue" aria-hidden="true">FR / EN</span>
+    <button type="button" class="bascule-theme nav-theme" data-bascule-theme aria-pressed="true"><svg class="soleil" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M3 13l1.1-1.1M11.9 4.1L13 3"/></svg><svg class="lune" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg><span class="nav-theme-texte">Thème sombre</span></button>
+    <a class="nav-connexion" href="/login">Se connecter</a>
+    <a class="nav-inscription bouton bouton-accent" href="/register"><span>S'inscrire</span><svg class="ic" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+<section class="scene" id="hero" data-scene aria-labelledby="titre-hero">
+  <div class="espaceur" data-espaceur><div class="scene-collant" data-scene-collant>
+    <ol class="facade" data-facade data-preuve aria-label="La façade du cabinet : les neuf spécialistes IA et l'orchestrateur">
+      <li class="fenetre f1"><button type="button" class="fenetre-bouton" data-fenetre="TaxAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="TaxAgent" style="--s:88px" role="img" aria-label="Sophie Mercier, spécialiste IA"><span class="portrait-mono" aria-hidden="true">SM</span><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Sophie</span>
+          <span class="fenetre-role">Fiscaliste</span>
+        </button></li>
+      <li class="fenetre f2"><button type="button" class="fenetre-bouton" data-fenetre="AuditAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="AuditAgent" style="--s:88px" role="img" aria-label="Alexandre Bouchard, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/AuditAgent-96.webp" srcset="./src/atelier/img/AuditAgent-96.webp 96w, ./src/atelier/img/AuditAgent-192.webp 192w, ./src/atelier/img/AuditAgent-236.webp 236w" sizes="(min-width: 900px) 88px, 64px" width="88" height="88" alt="" decoding="async" fetchpriority="low" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Alexandre</span>
+          <span class="fenetre-role">Auditeur senior</span>
+        </button></li>
+      <li class="fenetre f3"><button type="button" class="fenetre-bouton" data-fenetre="CashFlowAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="CashFlowAgent" style="--s:88px" role="img" aria-label="Natalie Chen, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/CashFlowAgent-96.webp" srcset="./src/atelier/img/CashFlowAgent-96.webp 96w, ./src/atelier/img/CashFlowAgent-192.webp 192w, ./src/atelier/img/CashFlowAgent-236.webp 236w" sizes="(min-width: 900px) 88px, 64px" width="88" height="88" alt="" decoding="async" fetchpriority="low" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Natalie</span>
+          <span class="fenetre-role">Trésorerie</span>
+        </button></li>
+      <li class="fenetre f4"><button type="button" class="fenetre-bouton" data-fenetre="ComplianceAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="ComplianceAgent" style="--s:88px" role="img" aria-label="Isabelle Roy, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/ComplianceAgent-96.webp" srcset="./src/atelier/img/ComplianceAgent-96.webp 96w, ./src/atelier/img/ComplianceAgent-192.webp 192w, ./src/atelier/img/ComplianceAgent-236.webp 236w" sizes="(min-width: 900px) 88px, 64px" width="88" height="88" alt="" decoding="async" fetchpriority="low" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Isabelle</span>
+          <span class="fenetre-role">Conformité</span>
+        </button></li>
+      <li class="fenetre fenetre-video" data-place-video aria-hidden="true"></li>
+      <li class="fenetre fenetre-orch" data-orch>
+        <img src="./src/atelier/img/logo-z12.webp" alt="" width="58" height="40">
+        <span class="fenetre-nom">Orchestrateur</span>
+        <span class="fenetre-role" data-orch-etat>En attente de votre demande</span>
+      </li>
+      <li class="fenetre f5"><button type="button" class="fenetre-bouton" data-fenetre="FinancialAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="FinancialAgent" style="--s:88px" role="img" aria-label="Marc Tremblay, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/FinancialAgent-96.webp" srcset="./src/atelier/img/FinancialAgent-96.webp 96w, ./src/atelier/img/FinancialAgent-192.webp 192w, ./src/atelier/img/FinancialAgent-236.webp 236w" sizes="(min-width: 900px) 88px, 64px" width="88" height="88" alt="" decoding="async" fetchpriority="low" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Marc</span>
+          <span class="fenetre-role">Analyse financière</span>
+        </button></li>
+      <li class="fenetre f6"><button type="button" class="fenetre-bouton" data-fenetre="InvestmentAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="InvestmentAgent" style="--s:88px" role="img" aria-label="Sarah Blackwell, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/InvestmentAgent-96.webp" srcset="./src/atelier/img/InvestmentAgent-96.webp 96w, ./src/atelier/img/InvestmentAgent-192.webp 192w, ./src/atelier/img/InvestmentAgent-236.webp 236w" sizes="(min-width: 900px) 88px, 64px" width="88" height="88" alt="" decoding="async" fetchpriority="low" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Sarah</span>
+          <span class="fenetre-role">M&amp;A</span>
+        </button></li>
+      <li class="fenetre f7"><button type="button" class="fenetre-bouton" data-fenetre="OCRAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="OCRAgent" style="--s:88px" role="img" aria-label="Jean-François Lebel, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/OCRAgent-96.webp" srcset="./src/atelier/img/OCRAgent-96.webp 96w, ./src/atelier/img/OCRAgent-192.webp 192w, ./src/atelier/img/OCRAgent-236.webp 236w" sizes="(min-width: 900px) 88px, 64px" width="88" height="88" alt="" decoding="async" fetchpriority="low" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Jean-François</span>
+          <span class="fenetre-role">Extraction documentaire</span>
+        </button></li>
+      <li class="fenetre f8"><button type="button" class="fenetre-bouton" data-fenetre="VeilleAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="VeilleAgent" style="--s:88px" role="img" aria-label="Émilie Côté, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/VeilleAgent-96.webp" srcset="./src/atelier/img/VeilleAgent-96.webp 96w, ./src/atelier/img/VeilleAgent-192.webp 192w, ./src/atelier/img/VeilleAgent-236.webp 236w" sizes="(min-width: 900px) 88px, 64px" width="88" height="88" alt="" decoding="async" fetchpriority="low" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Émilie</span>
+          <span class="fenetre-role">Veille réglementaire</span>
+        </button></li>
+      <li class="fenetre f9"><button type="button" class="fenetre-bouton" data-fenetre="SubventionsAgent" aria-describedby="fiche-a">
+          <span class="fenetre-lumiere" aria-hidden="true"></span>
+          <span class="portrait" data-statut="idle" data-agent="SubventionsAgent" style="--s:88px" role="img" aria-label="Patrick Gagnon, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/SubventionsAgent-96.webp" srcset="./src/atelier/img/SubventionsAgent-96.webp 96w, ./src/atelier/img/SubventionsAgent-192.webp 192w, ./src/atelier/img/SubventionsAgent-236.webp 236w" sizes="(min-width: 900px) 88px, 64px" width="88" height="88" alt="" decoding="async" fetchpriority="low" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+          <span class="fenetre-nom">Patrick</span>
+          <span class="fenetre-role">Subventions publiques</span>
+        </button></li>
+    </ol>
+    <p class="fiche" id="fiche-a" data-fiche aria-live="polite">Touchez une fenêtre pour voir le domaine du spécialiste.</p>
+
+    <div class="ecran" data-ecran>
+      <div class="ecran-int" data-ecran-int>
+        <div class="cinema ecran-cinema" data-cinema data-entree-image>
+      <img class="cinema-poster" src="./src/accueil/media/cabinet-poster-960.webp" srcset="./src/accueil/media/cabinet-poster-640.webp 640w, ./src/accueil/media/cabinet-poster-960.webp 960w, ./src/accueil/media/cabinet-poster-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="" decoding="async">
+      <video class="cinema-video" muted loop playsinline preload="none" poster="./src/accueil/media/cabinet-poster-960.webp" aria-hidden="true" tabindex="-1" data-video>
+        <source src="./src/accueil/media/cabinet-640.mp4" type="video/mp4" data-src-bureau="./src/accueil/media/cabinet-1280.mp4">
+      </video>
+    </div>
+      </div>
+      <div class="ecran-voile" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-texte" data-hero-texte>
+      <p class="surtitre" data-entree style="--i:0"><span class="point-vivant" aria-hidden="true"></span>v3.3 · 9 spécialistes virtuels · Hébergé au Québec</p>
+      <h1 class="hero-titre" id="titre-hero" data-titre data-entree style="--i:1"><span class="l">L'intelligence</span> <em class="l">artificielle</em> <span class="l">au service du CFO.</span></h1>
+      <p class="hero-chapo" data-entree style="--i:2">Un orchestrateur multi-agents qui mobilise 9 spécialistes virtuels — fiscalité, audit, trésorerie, M&amp;A — pour livrer des décisions financières en secondes, pas en semaines.</p>
+      <p class="hero-rotation" data-entree style="--i:3"><span>Anticipez ·</span> <span class="rotation-mots" data-rotation><span>Analysez</span><span>Décidez</span><span>Performez</span><span>Triomphez</span></span></p>
+      <div class="hero-actions" data-entree style="--i:4">
+        <a class="bouton bouton-accent bouton-grand" href="/register"><span>Démarrer une analyse</span><svg class="ic" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="bouton bouton-ligne bouton-grand" href="#orchestration"><svg class="ic" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>Voir l'orchestrateur en action</a>
+        <a class="bouton bouton-ligne bouton-grand bouton-loi" href="#pledge"><svg class="ic" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l5 2v4c0 3-2.2 5.4-5 6-2.8-.6-5-3-5-6v-4z"/><path d="M5.5 8l2 2 3-3.5"/></svg>Loi 25 / C-27 · notre engagement</a>
+      </div>
+    </div>
+
+    <div class="dispatch" data-demo data-entree style="--i:5">
+      <p class="dispatch-label" id="dispatch-label">Mettez le cabinet au travail :</p>
+      <div class="dispatch-demandes" role="group" aria-labelledby="dispatch-label">
+        <button type="button" class="demande" data-demande="subventions" aria-pressed="false">Subventions disponibles 2026</button>
+        <button type="button" class="demande" data-demande="acquisition" aria-pressed="false">Évaluer une acquisition</button>
+        <button type="button" class="demande" data-demande="loi25" aria-pressed="false">Revue conformité Loi 25</button>
+        <button type="button" class="demande" data-demande="diagnostic" aria-pressed="false">Diagnostic financier PME</button>
+      </div>
+      <p class="dispatch-plan chiffres" data-plan aria-live="polite"></p>
+    </div>
+    <button type="button" class="video-bascule scene-video-bascule" data-video-bascule aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" class="pause"><path d="M5 3.5v9M11 3.5v9"/></svg><svg viewBox="0 0 16 16" aria-hidden="true" class="lecture"><path d="M5 3l8 5-8 5z"/></svg><span>Mettre la vidéo en pause</span></button>
+  </div></div>
+</section>
+
+<section class="stats stats-a" id="stats" aria-label="Chiffres">
+  <div class="stats-inner">
+    <div class="stat" data-revele>
+      <p class="stat-num"><span class="chiffres" data-compteur="9">9</span></p>
+      <p class="stat-label">Spécialistes virtuels</p>
+      <p class="stat-desc">CPA, CFA, CTP, DPO — équipe complète de la fiscalité au M&amp;A.</p>
+    </div>
+    <div class="stat" data-revele>
+      <p class="stat-num"><span class="chiffres" data-compteur="38">38</span><span class="stat-suf">s</span></p>
+      <p class="stat-label">Délai moyen workflow</p>
+      <p class="stat-desc">D'une question complexe à une synthèse exécutive priorisée.</p>
+    </div>
+    <div class="stat" data-revele>
+      <p class="stat-num"><span class="chiffres" data-compteur="27">27</span></p>
+      <p class="stat-label">Modèles disponibles</p>
+      <p class="stat-desc">OpenRouter · Claude, GPT, Gemini, DeepSeek — override par agent.</p>
+    </div>
+    <div class="stat" data-revele>
+      <p class="stat-num"><span class="chiffres" data-compteur="99.8" data-decimales="1">99,8</span><span class="stat-suf">%</span></p>
+      <p class="stat-label">Conformité Loi 25</p>
+      <p class="stat-desc">Hébergement instance dédiée · audit trail SHA-256 · EFVP intégrée.</p>
+    </div>
+  </div>
+  <p class="stats-confiance">Conçu avec et pour des cabinets CPA québécois</p>
+</section>
+
+<section class="equipe" id="agents">
+  <div class="section-tete" data-revele>
+    <p class="section-tag">L'équipe</p>
+    <h2 class="section-titre">9 expertises. <em>Une seule conversation.</em></h2>
+    <p class="section-desc">Chaque agent porte un nom, un titre, une expertise réelle. L'orchestrateur les invoque selon votre question.</p>
+  </div>
+  <ul class="equipe-grille">
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="TaxAgent" style="--s:72px" role="img" aria-label="Sophie Mercier, spécialiste IA"><span class="portrait-mono" aria-hidden="true">SM</span><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Sophie Mercier</h3>
+        <p class="carte-titre">Fiscaliste · CPA, M.Fisc.</p>
+        <p class="carte-domaine">T1/T2 · TPS/TVQ · RS&amp;DE · Planification successorale · CRA &amp; Revenu Québec.</p>
+        <p class="carte-ia chiffres">Spécialiste IA</p>
+      </div>
+    </li>
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="AuditAgent" style="--s:72px" role="img" aria-label="Alexandre Bouchard, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/AuditAgent-96.webp" srcset="./src/atelier/img/AuditAgent-96.webp 96w, ./src/atelier/img/AuditAgent-192.webp 192w, ./src/atelier/img/AuditAgent-236.webp 236w" sizes="72px" width="72" height="72" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Alexandre Bouchard</h3>
+        <p class="carte-titre">Auditeur senior · CPA-CA</p>
+        <p class="carte-domaine">NCA 200-810 · IFRS · ASPE · Contrôles internes · Matérialité.</p>
+        <p class="carte-ia chiffres">Spécialiste IA</p>
+      </div>
+    </li>
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="CashFlowAgent" style="--s:72px" role="img" aria-label="Natalie Chen, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/CashFlowAgent-96.webp" srcset="./src/atelier/img/CashFlowAgent-96.webp 96w, ./src/atelier/img/CashFlowAgent-192.webp 192w, ./src/atelier/img/CashFlowAgent-236.webp 236w" sizes="72px" width="72" height="72" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Natalie Chen</h3>
+        <p class="carte-titre">Trésorerie · CTP</p>
+        <p class="carte-domaine">Rolling forecast 13 sem. · BFR · DSO/DPO · Covenants bancaires.</p>
+        <p class="carte-ia chiffres">Spécialiste IA</p>
+      </div>
+    </li>
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="ComplianceAgent" style="--s:72px" role="img" aria-label="Isabelle Roy, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/ComplianceAgent-96.webp" srcset="./src/atelier/img/ComplianceAgent-96.webp 96w, ./src/atelier/img/ComplianceAgent-192.webp 192w, ./src/atelier/img/ComplianceAgent-236.webp 236w" sizes="72px" width="72" height="72" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Isabelle Roy</h3>
+        <p class="carte-titre">Conformité · LL.M., DPO</p>
+        <p class="carte-domaine">Loi 25 · CASL · PIPEDA · EFVP · Registre incidents CAI.</p>
+        <p class="carte-ia chiffres">Spécialiste IA</p>
+      </div>
+    </li>
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="FinancialAgent" style="--s:72px" role="img" aria-label="Marc Tremblay, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/FinancialAgent-96.webp" srcset="./src/atelier/img/FinancialAgent-96.webp 96w, ./src/atelier/img/FinancialAgent-192.webp 192w, ./src/atelier/img/FinancialAgent-236.webp 236w" sizes="72px" width="72" height="72" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Marc Tremblay</h3>
+        <p class="carte-titre">Analyse financière · CFA</p>
+        <p class="carte-domaine">Ratios · BAIIA normalisé · Benchmarks SCIAN · Tableau de bord CFO.</p>
+        <p class="carte-ia chiffres">Spécialiste IA</p>
+      </div>
+    </li>
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="InvestmentAgent" style="--s:72px" role="img" aria-label="Sarah Blackwell, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/InvestmentAgent-96.webp" srcset="./src/atelier/img/InvestmentAgent-96.webp 96w, ./src/atelier/img/InvestmentAgent-192.webp 192w, ./src/atelier/img/InvestmentAgent-236.webp 236w" sizes="72px" width="72" height="72" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Sarah Blackwell</h3>
+        <p class="carte-titre">M&amp;A · CFA, MBA</p>
+        <p class="carte-domaine">DCF · LBO · TRI/VAN/MOIC · QoE · Due diligence financière.</p>
+        <p class="carte-ia chiffres">Spécialiste IA</p>
+      </div>
+    </li>
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="OCRAgent" style="--s:72px" role="img" aria-label="Jean-François Lebel, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/OCRAgent-96.webp" srcset="./src/atelier/img/OCRAgent-96.webp 96w, ./src/atelier/img/OCRAgent-192.webp 192w, ./src/atelier/img/OCRAgent-236.webp 236w" sizes="72px" width="72" height="72" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Jean-François Lebel</h3>
+        <p class="carte-titre">Extraction documentaire</p>
+        <p class="carte-domaine">OCR factures · T4/RL-1 · Validation arithmétique · Confidence scoring.</p>
+        <p class="carte-ia chiffres">Spécialiste IA</p>
+      </div>
+    </li>
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="VeilleAgent" style="--s:72px" role="img" aria-label="Émilie Côté, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/VeilleAgent-96.webp" srcset="./src/atelier/img/VeilleAgent-96.webp 96w, ./src/atelier/img/VeilleAgent-192.webp 192w, ./src/atelier/img/VeilleAgent-236.webp 236w" sizes="72px" width="72" height="72" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Émilie Côté</h3>
+        <p class="carte-titre">Veille réglementaire</p>
+        <p class="carte-domaine">ARC · IFRS · CAI · CPA Canada · Banque du Canada · Temps réel.</p>
+        <p class="carte-ia chiffres">Spécialiste IA · recherche web</p>
+      </div>
+    </li>
+    <li class="carte-agent" data-revele>
+      <span class="portrait" data-statut="idle" data-agent="SubventionsAgent" style="--s:72px" role="img" aria-label="Patrick Gagnon, spécialiste IA"><img class="portrait-img" src="./src/atelier/img/SubventionsAgent-96.webp" srcset="./src/atelier/img/SubventionsAgent-96.webp 96w, ./src/atelier/img/SubventionsAgent-192.webp 192w, ./src/atelier/img/SubventionsAgent-236.webp 236w" sizes="72px" width="72" height="72" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+      <div>
+        <h3 class="carte-nom">Patrick Gagnon</h3>
+        <p class="carte-titre">Subventions publiques</p>
+        <p class="carte-domaine">RS&amp;DE · IRAP · Investissement Québec · CDAE · BDC · Accélérateurs.</p>
+        <p class="carte-ia chiffres">Spécialiste IA · recherche web</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="orchestration" id="orchestration">
+  <div class="orchestration-collant" data-chrono-collant>
+    <div class="section-tete" data-revele>
+      <p class="section-tag">Orchestration</p>
+      <h2 class="section-titre">Du document brut à la <em>décision exécutive,</em> en trois phases.</h2>
+      <p class="section-desc">Pas un chatbot — un cabinet virtuel. L'orchestrateur lit votre question, planifie un workflow, et fait travailler les bons spécialistes en parallèle ou en séquence.</p>
+    </div>
+    <div class="orchestration-grille">
+      <ol class="phases">
+        <li class="phase" data-phase="1">
+          <p class="phase-num chiffres">PHASE 1 · 1.4s</p>
+          <h3 class="phase-titre">JF Lebel <em>extrait</em> vos documents</h3>
+          <p class="phase-corps">PDF scanné, T4, RL-1, factures, bilans Excel. Validation arithmétique TPS/TVQ croisée, confidence scoring par champ, signalement des zones illisibles. Aucune donnée inventée.</p>
+        </li>
+        <li class="phase" data-phase="2">
+          <p class="phase-num chiffres">PHASE 2 · 8.4s · parallèle</p>
+          <h3 class="phase-titre">Quatre experts <em>analysent en parallèle</em></h3>
+          <p class="phase-corps">Marc normalise le BAIIA, Sarah triangule la valeur (DCF + comparables + CCA), Natalie audite le BFR et les covenants, Patrick repère les subventions cumulables. Tous citent leurs sources.</p>
+        </li>
+        <li class="phase" data-phase="3">
+          <p class="phase-num chiffres">PHASE 3 · 3.2s · synthèse</p>
+          <h3 class="phase-titre">Sophie <em>scelle</em> la stratégie fiscale</h3>
+          <p class="phase-corps">Diagnostic CDAE, structuration roulement art. 85 LIR, validation Loi 25 par Isabelle. Synthèse exécutive priorisée P1/P2/P3 — prête à présenter au client.</p>
+        </li>
+      </ol>
+      <div class="chrono" data-chrono data-revele>
+        <div class="chrono-tete chiffres"><span><span class="point-vivant" aria-hidden="true"></span>Workflow live · #4521</span><span data-minuteur>38.0s</span></div>
+        <p class="chrono-question">Q · Évaluer PME Québec</p>
+        <ol class="chrono-pistes">
+          <li class="chrono-phase"><p class="chrono-phase-nom chiffres">Phase 1</p><ol><li class="piste" data-piste style="--debut:0;--fin:0.11">
+            <span class="portrait" data-statut="idle" data-agent="OCRAgent" style="--s:32px" aria-hidden="true"><img class="portrait-img" src="./src/atelier/img/OCRAgent-96.webp" srcset="./src/atelier/img/OCRAgent-96.webp 96w, ./src/atelier/img/OCRAgent-192.webp 192w, ./src/atelier/img/OCRAgent-236.webp 236w" sizes="32px" width="32" height="32" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+            <span class="piste-nom">Jean-François Lebel</span>
+            <span class="piste-rail" aria-hidden="true"><span class="piste-barre" data-barre></span></span>
+          </li></ol></li>
+          <li class="chrono-phase"><p class="chrono-phase-nom chiffres">Phase 2 · parallèle</p><ol><li class="piste" data-piste style="--debut:0.11;--fin:0.72">
+            <span class="portrait" data-statut="idle" data-agent="FinancialAgent" style="--s:32px" aria-hidden="true"><img class="portrait-img" src="./src/atelier/img/FinancialAgent-96.webp" srcset="./src/atelier/img/FinancialAgent-96.webp 96w, ./src/atelier/img/FinancialAgent-192.webp 192w, ./src/atelier/img/FinancialAgent-236.webp 236w" sizes="32px" width="32" height="32" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+            <span class="piste-nom">Marc Tremblay</span>
+            <span class="piste-rail" aria-hidden="true"><span class="piste-barre" data-barre></span></span>
+          </li><li class="piste" data-piste style="--debut:0.11;--fin:0.76">
+            <span class="portrait" data-statut="idle" data-agent="InvestmentAgent" style="--s:32px" aria-hidden="true"><img class="portrait-img" src="./src/atelier/img/InvestmentAgent-96.webp" srcset="./src/atelier/img/InvestmentAgent-96.webp 96w, ./src/atelier/img/InvestmentAgent-192.webp 192w, ./src/atelier/img/InvestmentAgent-236.webp 236w" sizes="32px" width="32" height="32" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+            <span class="piste-nom">Sarah Blackwell</span>
+            <span class="piste-rail" aria-hidden="true"><span class="piste-barre" data-barre></span></span>
+          </li><li class="piste" data-piste style="--debut:0.11;--fin:0.69">
+            <span class="portrait" data-statut="idle" data-agent="CashFlowAgent" style="--s:32px" aria-hidden="true"><img class="portrait-img" src="./src/atelier/img/CashFlowAgent-96.webp" srcset="./src/atelier/img/CashFlowAgent-96.webp 96w, ./src/atelier/img/CashFlowAgent-192.webp 192w, ./src/atelier/img/CashFlowAgent-236.webp 236w" sizes="32px" width="32" height="32" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+            <span class="piste-nom">Natalie Chen</span>
+            <span class="piste-rail" aria-hidden="true"><span class="piste-barre" data-barre></span></span>
+          </li><li class="piste" data-piste style="--debut:0.11;--fin:0.66">
+            <span class="portrait" data-statut="idle" data-agent="SubventionsAgent" style="--s:32px" aria-hidden="true"><img class="portrait-img" src="./src/atelier/img/SubventionsAgent-96.webp" srcset="./src/atelier/img/SubventionsAgent-96.webp 96w, ./src/atelier/img/SubventionsAgent-192.webp 192w, ./src/atelier/img/SubventionsAgent-236.webp 236w" sizes="32px" width="32" height="32" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+            <span class="piste-nom">Patrick Gagnon</span>
+            <span class="piste-rail" aria-hidden="true"><span class="piste-barre" data-barre></span></span>
+          </li></ol></li>
+          <li class="chrono-phase"><p class="chrono-phase-nom chiffres">Phase 3 · synthèse</p><ol><li class="piste" data-piste style="--debut:0.76;--fin:1">
+            <span class="portrait" data-statut="idle" data-agent="TaxAgent" style="--s:32px" aria-hidden="true"><span class="portrait-mono" aria-hidden="true">SM</span><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+            <span class="piste-nom">Sophie Mercier</span>
+            <span class="piste-rail" aria-hidden="true"><span class="piste-barre" data-barre></span></span>
+          </li><li class="piste" data-piste style="--debut:0.8;--fin:0.97">
+            <span class="portrait" data-statut="idle" data-agent="ComplianceAgent" style="--s:32px" aria-hidden="true"><img class="portrait-img" src="./src/atelier/img/ComplianceAgent-96.webp" srcset="./src/atelier/img/ComplianceAgent-96.webp 96w, ./src/atelier/img/ComplianceAgent-192.webp 192w, ./src/atelier/img/ComplianceAgent-236.webp 236w" sizes="32px" width="32" height="32" alt="" decoding="async" draggable="false"><svg class="portrait-anneau" viewBox="0 0 40 40" aria-hidden="true"><circle class="fond" cx="20" cy="20" r="19.25"/><circle class="arc" cx="20" cy="20" r="19.25" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="portrait-badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4"/></svg></span></span>
+            <span class="piste-nom">Isabelle Roy</span>
+            <span class="piste-rail" aria-hidden="true"><span class="piste-barre" data-barre></span></span>
+          </li></ol></li>
+        </ol>
+        <p class="chrono-synthese" data-synthese><strong>SYNTHÈSE EXÉCUTIVE</strong><span class="chiffres">EV 5,5 – 7,2 M$ · 3 risques</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diff" id="difference">
+  <div class="section-tete" data-revele>
+    <p class="section-tag">La différence Z12</p>
+    <h2 class="section-titre">Trois choses qu'un <em>chatbot générique</em> ne peut pas faire.</h2>
+    <p class="section-desc">Z12 n'est pas un GPT au-dessus de vos PDF. C'est une architecture pensée pour la fiscalité et l'audit canadiens.</p>
+  </div>
+  <div class="diff-grille">
+    <article class="diff-carte" data-revele>
+      <p class="diff-num chiffres">01 · RAG bilingue</p>
+      <h3 class="diff-titre">Vos documents, <em>vraiment</em> lus.</h3>
+      <p class="diff-corps">Pipeline Bronze → Silver → Gold → Ready. Extraction PDF, DOCX, XLSX, OCR factures. Embeddings 1024 dims sur pgvector, hébergé VPS dédié par cabinet.</p>
+      <p class="diff-tags"><span>pgvector</span><span>e5-large</span><span>FR + EN</span><span>412 docs</span></p>
+    </article>
+    <article class="diff-carte" data-revele>
+      <p class="diff-num chiffres">02 · Orchestration adaptative</p>
+      <h3 class="diff-titre">Le bon expert, <em>au bon moment.</em></h3>
+      <p class="diff-corps">L'orchestrateur (Haiku) lit la question, choisit le mode — single, parallèle, séquentiel, hybride — et invoque les spécialistes (Sonnet). Citations croisées entre agents.</p>
+      <p class="diff-tags"><span>9 agents</span><span>4 modes</span><span>streaming SSE</span><span>cost-aware</span></p>
+    </article>
+    <article class="diff-carte" data-revele>
+      <p class="diff-num chiffres">03 · Conformité Loi 25</p>
+      <h3 class="diff-titre">Souverain. <em>Auditable.</em> Québécois.</h3>
+      <p class="diff-corps">Hébergement instance dédiée. CPO nommé. Registre d'incidents PI-1. Journal d'accès immutable SHA-256. EFVP intégrée. Conforme PIPEDA + CASL.</p>
+      <p class="diff-tags"><span>Loi 25 · QC</span><span>PIPEDA</span><span>CASL</span><span>SOC 2 ready</span></p>
+    </article>
+  </div>
+</section>
+
+<section class="pledge" id="pledge">
+  <div class="section-tete" data-revele>
+    <p class="section-tag">Notre engagement</p>
+    <h2 class="section-titre">Vos données restent <em>chez vous.</em></h2>
+    <p class="pledge-chapo">Z12 est conçu au Québec, pour le Québec. Conforme à la <strong>Loi 25</strong> (provinciale) et au <strong>Projet de loi C‑ 27</strong> (fédéral, LPVPC + LIAD) — pas par rattrapage, mais par architecture.</p>
+  </div>
+  <div class="pledge-grille">
+    <article class="pledge-carte" data-revele>
+      <p class="pledge-tag chiffres">L.Q. 2021, c. 25</p>
+      <h3>Loi 25</h3>
+      <p>Protection des renseignements personnels dans le secteur privé. <strong>CPO nommé</strong>, registre d'incidents <strong>PI‑1</strong>, évaluation des facteurs relatifs à la vie privée <strong>(EFVP)</strong> intégrée à chaque nouveau traitement, consentement granulaire, droit à la portabilité et à la désindexation.</p>
+      <p class="pledge-stat"><span class="chiffres">25 M$</span><small>plafond sanctions CAI · ou 4% du CA mondial</small></p>
+    </article>
+    <article class="pledge-carte pledge-carte-forte" data-revele>
+      <p class="pledge-tag chiffres">C‑27 · LPVPC + LIAD</p>
+      <h3>Principes C-27</h3>
+      <p>Suivi actif du Projet de loi C‑27 (Loi sur la protection de la vie privée des consommateurs et Loi sur l'intelligence artificielle et les données). <strong>Documentation des décisions automatisées</strong>, registre d'usage IA, droit à l'explication, biais et impacts évalués à chaque modèle.</p>
+      <p class="pledge-stat"><span class="chiffres">10 M$</span><small>plafond sanctions LIAD · ou 3% des recettes globales</small></p>
+    </article>
+    <article class="pledge-carte" data-revele>
+      <p class="pledge-tag chiffres">PIPEDA + CASL</p>
+      <h3>Cadre fédéral</h3>
+      <p>Conformité aux 10 Principes équitables de la LPRPDE, notification d'atteinte selon DORS/2018‑64, consentement exprès <strong>CASL</strong> documenté, désabonnement &lt; 10 jours. Tous les courriels marketing tracés 36 mois.</p>
+      <p class="pledge-stat"><span class="chiffres">SHA‑256</span><small>journal d'audit immutable · horodatage cryptographique</small></p>
+    </article>
+  </div>
+  <div class="engagements">
+    <h3 class="engagements-titre">Nos sept engagements concrets</h3>
+    <ol class="engagements-liste">
+      <li data-revele><span class="engagement-num chiffres" aria-hidden="true">01</span><p><strong>Hébergement souverain.</strong> Vos documents restent dans l’instance dédiée contrôlée par votre cabinet, sur VPS dédié. Aucune sortie vers un cloud tiers — ni pour calcul, ni pour stockage, ni pour sauvegarde.</p></li>
+      <li data-revele><span class="engagement-num chiffres" aria-hidden="true">02</span><p><strong>Chiffrement bout en bout.</strong> AES‑256 au repos, TLS 1.3 en transit. Chiffrement disque VPS, secrets d’instance isolés, rotation planifiée des clés (90 jours).</p></li>
+      <li data-revele><span class="engagement-num chiffres" aria-hidden="true">03</span><p><strong>Pas d'entraînement sur vos données.</strong> Aucune information client n'est utilisée pour entraîner un modèle — ni le nôtre, ni celui des fournisseurs (Anthropic, OpenAI). Contrats DPA signés.</p></li>
+      <li data-revele><span class="engagement-num chiffres" aria-hidden="true">04</span><p><strong>Minimisation par défaut.</strong> L'orchestrateur n'envoie aux agents que les segments strictement nécessaires — jamais le document entier. Pseudonymisation des identifiants.</p></li>
+      <li data-revele><span class="engagement-num chiffres" aria-hidden="true">05</span><p><strong>Traçabilité totale.</strong> Chaque accès à un renseignement personnel est journalisé (SHA‑256), horodaté et associé à un agent. Export du journal sur demande.</p></li>
+      <li data-revele><span class="engagement-num chiffres" aria-hidden="true">06</span><p><strong>Droit d'effacement honoré en 30 jours.</strong> Suppression réelle (pas seulement masquage) y compris dans les sauvegardes — conforme à l'art. 28.1 Loi 25.</p></li>
+      <li data-revele><span class="engagement-num chiffres" aria-hidden="true">07</span><p><strong>Décisions IA explicables.</strong> Pour toute analyse, l'agent cite ses sources, ses calculs et son raisonnement. Conforme à l'art. 12.1 Loi 25 et anticipation LIAD.</p></li>
+    </ol>
+  </div>
+  <figure class="signature-fondateur" data-revele>
+    <blockquote><p>«&nbsp;La confidentialité n'est pas une fonctionnalité que nous avons ajoutée. C'est l'architecture même du système. Si demain une réglementation devient plus stricte, nous y sommes déjà.&nbsp;»</p></blockquote>
+    <figcaption><span class="signature-nom">Z12 Zakaria</span><span class="signature-role">CPA · Fondateur · CPO désigné</span></figcaption>
+    <p class="pledge-doc"><span class="pledge-doc-t">Politique de confidentialité + EFVP</span><span class="pledge-doc-s chiffres">PDF · 24 pages · v3.2 · mai 2026</span></p>
+  </figure>
+</section>
+
+<section class="how" id="how">
+  <div class="section-tete" data-revele>
+    <p class="section-tag">Simple comme bonjour</p>
+    <h2 class="section-titre">Trois gestes. <em>Une décision.</em></h2>
+    <p class="section-desc">Pas besoin d'être technicien. Déposez, demandez, décidez.</p>
+  </div>
+  <ol class="how-grille">
+    <li class="how-etape" data-revele><span class="how-n chiffres" aria-hidden="true">1</span><h3>Déposez vos documents</h3><p>États financiers, T4, factures, contrats — PDF, Excel ou scans. Tout reste chiffré, au Québec.</p></li>
+    <li class="how-etape" data-revele><span class="how-n chiffres" aria-hidden="true">2</span><h3>Posez votre question</h3><p>En français ou en anglais, en langage courant. L'orchestrateur mobilise les bons spécialistes.</p></li>
+    <li class="how-etape" data-revele><span class="how-n chiffres" aria-hidden="true">3</span><h3>Recevez la synthèse</h3><p>Une réponse sourcée, chiffrée, priorisée P1/P2/P3 — prête à présenter à votre client.</p></li>
+  </ol>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-tete" data-revele>
+    <p class="section-tag">Tarifs</p>
+    <h2 class="section-titre">Un cabinet virtuel, <em>au prix d'un logiciel.</em></h2>
+    <p class="section-desc">Sans engagement. Essai 14 jours, aucune carte requise. Tarifs à valider.</p>
+  </div>
+  <div class="prix-grille">
+    <article class="prix-carte" data-revele>
+      <h3 class="prix-nom">Essai</h3>
+      <p class="prix-montant"><span class="chiffres"><span class="prix-devise">$</span>0</span><span class="prix-per">/ 14 jours</span></p>
+      <p class="prix-accroche">Pour découvrir l'orchestrateur sur vos propres dossiers.</p>
+      <ul class="prix-liste"><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>3 spécialistes au choix</li><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>50 documents indexés</li><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>Hébergement Québec</li></ul>
+      <a class="bouton bouton-ligne" href="#cta">Commencer gratuitement</a>
+    </article>
+    <article class="prix-carte prix-vedette" data-revele>
+      <p class="prix-badge">Le plus choisi</p>
+      <h3 class="prix-nom">Cabinet</h3>
+      <p class="prix-montant"><span class="chiffres"><span class="prix-devise">$</span>349</span><span class="prix-per">/ mois</span></p>
+      <p class="prix-accroche">Pour un cabinet CPA ou un CFO qui veut toute l'équipe.</p>
+      <ul class="prix-liste"><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg><span><strong>Les 9 spécialistes</strong> + orchestrateur</span></li><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>Documents illimités · RAG dédié</li><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>Veille &amp; subventions temps réel</li><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>Journal d'audit Loi 25 / C-27</li></ul>
+      <a class="bouton bouton-accent" href="#cta">Demander un accès bêta</a>
+    </article>
+    <article class="prix-carte" data-revele>
+      <h3 class="prix-nom">Entreprise</h3>
+      <p class="prix-montant prix-montant-texte">Sur mesure</p>
+      <p class="prix-accroche">Pour les groupes multi-entités et les firmes établies.</p>
+      <ul class="prix-liste"><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>SSO · rôles · multi-cabinets</li><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>Prompts d'agents personnalisés</li><li><svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"/></svg>DPA dédié · SLA · accompagnement</li></ul>
+      <a class="bouton bouton-ligne" href="#cta">Parler à l'équipe</a>
+    </article>
+  </div>
+  <p class="prix-note">Tarifs indicatifs · à valider avant publication</p>
+</section>
+
+<section class="faq" id="faq">
+  <div class="section-tete" data-revele>
+    <p class="section-tag">Questions fréquentes</p>
+    <h2 class="section-titre">Ce que <em>tout le monde</em> nous demande.</h2>
+  </div>
+  <div class="faq-liste">
+    <div class="faq-item" data-revele>
+      <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="faq-r1" data-faq>Mes données sont-elles vraiment privées ?<svg class="ic faq-plus" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></button></h3>
+      <div class="faq-r" id="faq-r1" role="region" aria-label="Mes données sont-elles vraiment privées ?"><div class="faq-r-int"><p>Oui. Tous vos documents sont chiffrés (AES-256) et hébergés dans votre instance Z12 dédiée (VPS par cabinet). Les documents restent dans votre environnement — rien n'est envoyé à un stockage tiers, et aucune information client n'est utilisée pour entraîner les modèles. Chaque accès est journalisé (SHA-256), conforme Loi 25 et inspiré des principes de gouvernance C-27.</p></div></div>
+    </div>
+    <div class="faq-item" data-revele>
+      <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="faq-r2" data-faq>Est-ce que Z12 remplace mon comptable ou mon CPA ?<svg class="ic faq-plus" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></button></h3>
+      <div class="faq-r" id="faq-r2" role="region" aria-label="Est-ce que Z12 remplace mon comptable ou mon CPA ?"><div class="faq-r-int"><p>Non — Z12 amplifie votre expertise, il ne la remplace pas. C'est un assistant qui prépare, calcule, repère et synthétise en secondes ce qui prendrait des heures. La décision finale et la signature professionnelle restent toujours entre vos mains.</p></div></div>
+    </div>
+    <div class="faq-item" data-revele>
+      <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="faq-r3" data-faq>Et si l'IA se trompe dans un calcul ou une référence ?<svg class="ic faq-plus" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></button></h3>
+      <div class="faq-r" id="faq-r3" role="region" aria-label="Et si l'IA se trompe dans un calcul ou une référence ?"><div class="faq-r-int"><p>Chaque agent cite ses sources (article de loi, formulaire CRA/RQ, page du document) et montre ses calculs. Vous pouvez vérifier chaque affirmation. L'agent d'extraction effectue des validations arithmétiques croisées (TPS/TVQ) et signale toute zone illisible plutôt que d'inventer une donnée.</p></div></div>
+    </div>
+    <div class="faq-item" data-revele>
+      <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="faq-r4" data-faq>Faut-il être technicien pour l'utiliser ?<svg class="ic faq-plus" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></button></h3>
+      <div class="faq-r" id="faq-r4" role="region" aria-label="Faut-il être technicien pour l'utiliser ?"><div class="faq-r-int"><p>Aucunement. Vous déposez un document et vous posez votre question en français courant. L'orchestrateur s'occupe de mobiliser les bons spécialistes et de coordonner leur travail. C'est aussi simple qu'une conversation.</p></div></div>
+    </div>
+    <div class="faq-item" data-revele>
+      <h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="faq-r5" data-faq>Quels modèles d'IA sont utilisés ?<svg class="ic faq-plus" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></button></h3>
+      <div class="faq-r" id="faq-r5" role="region" aria-label="Quels modèles d'IA sont utilisés ?"><div class="faq-r-int"><p>Z12 s'appuie sur les meilleurs modèles via OpenRouter — Claude, GPT, Gemini, DeepSeek et d'autres (27 au total). Chaque agent peut être assigné au modèle le mieux adapté à sa tâche, et vous gardez le contrôle de ce choix.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="bandeau" aria-hidden="true">
+  <div class="bandeau-piste">
+    <span><b>Anticipez</b> ✦ <b>Analysez</b> ✦ <b>Décidez</b> ✦ <b>Performez</b> ✦ <i>Anticipate</i> ✦ <i>Analyze</i> ✦ <i>Decide</i> ✦ <i>Perform</i> ✦ </span>
+    <span><b>Anticipez</b> ✦ <b>Analysez</b> ✦ <b>Décidez</b> ✦ <b>Performez</b> ✦ <i>Anticipate</i> ✦ <i>Analyze</i> ✦ <i>Decide</i> ✦ <i>Perform</i> ✦ </span>
+  </div>
+</div>
+
+<section class="cta" id="cta">
+  <div class="cta-inner">
+    <h2 class="cta-titre" data-titre-cta><span class="l">Votre prochaine</span> <em class="l">décision financière</em> <em class="l cta-accent">commence ici.</em></h2>
+    <p class="cta-chapo">14 jours d'essai. Aucune carte de crédit. Vos documents restent chez vous — chiffrés, au Québec.</p>
+    <div class="cta-actions">
+      <a class="bouton bouton-accent bouton-grand" href="/register"><span>Démarrer mon accès bêta</span><svg class="ic" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="bouton bouton-ligne bouton-grand" href="/login">Se connecter</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="pied-inner">
+    <div class="pied-marque">
+      <img src="./src/atelier/img/logo-z12.webp" alt="Z12 AI CFO Suite" width="116" height="80">
+      <p>L'intelligence artificielle au service de vos décisions financières. Hébergé au Québec, conforme Loi 25.</p>
+    </div>
+    <nav class="pied-col" aria-label="Produit"><h3>Produit</h3><a href="/login">Studio</a><a href="#orchestration">Orchestration</a><a href="#agents">L'équipe CPA</a></nav>
+    <nav class="pied-col" aria-label="Cabinet"><h3>Cabinet</h3><a href="#hero">À propos</a><a href="#pricing">Tarifs</a><a href="#pledge">Sécurité</a></nav>
+    <nav class="pied-col" aria-label="Légal"><h3>Légal</h3><a href="#pledge">Conformité Loi 25</a><a href="#pledge">Politique vie privée</a></nav>
+  </div>
+  <div class="pied-bas chiffres"><span>© 2026 Z12 AI CFO Suite</span><span>v3.3 · instance dédiée</span></div>
+</footer>
+</body>
+</html>

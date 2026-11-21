@@ -1,0 +1,84 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "etat": "apres",
+  "date": "2026-11-21T05:06:25.608Z",
+  "url": "http://127.0.0.1:4322/",
+  "pages": {
+    "/landing.html": {
+      "mobile": {
+        "capture": "references/z12-ai-cfo/accueil/apres-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 2921,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/z12-ai-cfo/accueil/apres-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 3834,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/z12-ai-cfo/accueil/apres-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 1078,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    }
+  },
+  "tailles": {
+    "mobile": {
+      "capture": "references/z12-ai-cfo/accueil/apres-mobile.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 390,
+      "largeurEcran": 390,
+      "pret": {
+        "ms": 2921,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "tablette": {
+      "capture": "references/z12-ai-cfo/accueil/apres-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "pret": {
+        "ms": 3834,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "bureau": {
+      "capture": "references/z12-ai-cfo/accueil/apres-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "pret": {
+        "ms": 1078,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    }
+  }
+}

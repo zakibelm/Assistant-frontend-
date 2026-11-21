@@ -1,0 +1,146 @@
+/* Accueil B « Le grand livre » : une page éditoriale qui suit le thème (crème et vert sapin le jour,
+   encre et émeraude la nuit) ; la vidéo est une pièce au dossier, posée sur sa feuille. */
+@import "../accueil.css";
+
+.accueil-b .hero-titre em{color:var(--accent)}
+.accueil-b .rotation-mots{color:var(--accent)}
+
+/* ===== Couverture ===== */
+.couverture{padding:0!important}
+.couverture-collant{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:48px;align-items:center;
+  padding:calc(var(--ruban) + 96px) max(24px,calc((100vw - 1180px) / 2)) 40px}
+.couverture-texte{position:relative;z-index:1}
+.couverture-meta{display:flex;justify-content:space-between;gap:16px;margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid var(--line-strong);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.couverture-meta span:first-child{color:var(--accent)}
+.accueil-b .hero-titre{font-size:clamp(48px,7vw,112px);font-weight:var(--titre-graisse);line-height:.98;letter-spacing:-.03em}
+.accueil-b .hero-titre .l{display:inline}
+.couverture-bas{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px}
+.accueil-b .hero-chapo{color:var(--ink-2)}
+.accueil-b .hero-rotation{color:var(--ink-2)}
+.accueil-b .bouton-loi{color:var(--accent);border-color:var(--accent-line)}
+
+.piece{position:relative;margin:0;z-index:2;align-self:center;justify-self:stretch}
+.piece-papier{position:absolute;inset:-16px -16px -56px;background:var(--papier);border:1px solid var(--line);border-radius:4px;box-shadow:var(--ombre);rotate:-2.4deg}
+.piece-fenetre{position:relative;aspect-ratio:4/5;max-height:calc(100svh - 260px);width:100%;overflow:hidden;transform-origin:0 0;background:#0c0f0e}
+.piece-int{position:absolute;inset:0;transform-origin:50% 50%}
+.piece-cinema{position:absolute;inset:0}
+.piece-legende{position:absolute;left:0;right:0;bottom:-44px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.piece-legende span:first-child{color:var(--accent)}
+.couverture-citation{position:absolute;z-index:3;left:max(24px,calc((100vw - 1180px) / 2));right:24px;bottom:12vh;margin:0;max-width:16ch;pointer-events:none;
+  font-family:var(--f-titre);font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:-.02em;color:#f1efe8;opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.couverture-citation em{color:#3fd49a}
+.couverture-video-bascule{position:absolute;z-index:4;right:max(24px,calc((100vw - 1180px) / 2));bottom:24px;width:44px;padding:0;justify-content:center}
+.couverture-video-bascule span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:899px){
+  .couverture-collant{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:20px;align-items:start;padding:calc(var(--ruban) + 84px) 16px 20px}
+  .couverture-meta{margin-bottom:16px;font-size:11px}
+  .accueil-b .hero-titre{font-size:clamp(40px,11vw,56px)}
+  .accueil-b .hero-chapo{font-size:15px;margin-top:12px}
+  .hero-rotation{margin-top:8px}
+  .hero-actions{margin-top:16px;gap:8px}
+  .hero-actions .bouton-grand{min-height:48px;padding:0 18px;font-size:15px}
+  .hero-actions .bouton-loi{display:none}
+  .piece{align-self:stretch;min-height:0;display:flex;flex-direction:column}
+  .piece-fenetre{aspect-ratio:auto;flex:1;min-height:140px;max-height:none}
+  .piece-papier{inset:-8px -8px -36px}
+  .piece-legende{bottom:-28px}
+  .couverture-video-bascule{bottom:28px;right:24px}
+  .couverture-meta{flex-direction:column;gap:2px}
+  .couverture-meta span:last-child{text-align:left}
+  .couverture-citation{bottom:10vh}
+}
+
+/* ===== Chiffres : colonnes du grand livre ===== */
+.stats-b{border-block:1px solid var(--line-strong)}
+.stats-b .stat{border-top:2px solid var(--ink);padding-top:16px}
+.stats-b .stat-num{font-weight:var(--titre-graisse)}
+
+/* ===== Registre de l'équipe ===== */
+.registre-cadre{position:relative;width:min(1180px,100% - 40px);margin:0 auto}
+.registre-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.registre-ligne{position:relative;display:grid;grid-template-columns:40px 56px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.6fr) 120px;gap:20px;align-items:center;
+  padding:20px 0;border-bottom:1px solid var(--line)}
+.registre-n{color:var(--accent);font-size:13px}
+.registre-ligne .portrait{--s:56px}
+.registre-nom{margin:0;font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:clamp(22px,2.4vw,32px);line-height:1.1;letter-spacing:-.01em;transition:translate var(--d-moyen) var(--sortie)}
+.registre-titre{margin:0;font-size:14px;font-weight:600;color:var(--accent)}
+.registre-domaine{margin:0;font-size:14px;color:var(--ink-2)}
+.registre-ia{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:right}
+.registre-trait{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);scale:0 1;transform-origin:0 50%;transition:scale var(--d-long) var(--sortie)}
+.registre-ligne:hover .registre-trait,.registre-ligne.active .registre-trait{scale:1 1}
+.registre-ligne:hover .registre-nom{translate:8px 0}
+.registre-suiveur{position:absolute;left:0;top:0;width:200px;height:200px;pointer-events:none;opacity:0;z-index:2}
+.registre-suiveur .portrait{--s:200px}
+.registre-suiveur .portrait-img,.registre-suiveur .portrait-mono{box-shadow:var(--ombre)}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .registre-ligne{grid-template-columns:40px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.6fr) 120px}
+  .registre-ligne > .portrait{display:none}
+}
+@media (max-width:899px){
+  .registre-ligne{grid-template-columns:56px 1fr;grid-template-areas:"p nom" "p titre" "p domaine" "p ia";gap:4px 16px;align-items:start}
+  .registre-n{display:none}
+  .registre-ligne > .portrait{grid-area:p}
+  .registre-nom{grid-area:nom}
+  .registre-titre{grid-area:titre}
+  .registre-domaine{grid-area:domaine;margin-top:4px}
+  .registre-ia{grid-area:ia;text-align:left;margin-top:8px}
+}
+
+/* ===== Le dossier qui se monte ===== */
+.dossier{padding:0!important;background:var(--surface-2);border-block:1px solid var(--line)}
+.dossier-collant{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 40px}
+.dossier .section-tete{padding-bottom:24px}
+.dossier-scene{width:min(980px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;align-items:start}
+.onglets{display:flex;flex-direction:column;gap:8px;position:sticky;top:120px}
+.onglet{min-height:44px;padding:0 14px;border-radius:var(--r-s);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-family:var(--f-chiffres);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:pointer;
+  touch-action:manipulation;transition:background-color var(--d-court),border-color var(--d-court),color var(--d-court),scale var(--d-court) var(--sortie)}
+.onglet:hover{border-color:var(--accent)}
+.onglet:active{scale:.96}
+.onglet[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pile{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+html.pile-active .pile{display:grid;gap:0}
+html.pile-active .feuille{grid-area:1/1}
+.feuille{position:relative;padding:28px 28px 20px 92px;min-height:300px;background:var(--papier);border:1px solid var(--line);border-radius:4px;box-shadow:var(--ombre-douce);display:flex;flex-direction:column}
+.feuille-signets{position:absolute;left:24px;top:28px;display:flex;flex-direction:column;gap:8px}
+.feuille-signets .portrait{--s:44px}
+.feuille-num{margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.feuille-titre{margin:0 0 12px;font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+.feuille-titre em{color:var(--accent)}
+.feuille-corps{margin:0;color:var(--ink-2);font-size:16px;max-width:52ch}
+.feuille-pied{margin:auto 0 0;padding-top:20px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);border-top:1px dashed var(--line-2)}
+.feuille-couverture{padding:28px;background:var(--panel);color:var(--on-panel);border-color:var(--panel-line);justify-content:center;align-items:flex-start;gap:12px}
+.feuille-couverture .feuille-num{color:var(--on-panel-2)}
+.couverture-synthese{margin:0;display:flex;flex-direction:column;gap:8px}
+.couverture-synthese strong{font-family:var(--f-titre);font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.01em;color:var(--accent-on-panel)}
+.couverture-synthese span{font-size:16px;color:var(--on-panel)}
+.feuille-minuteur{margin:0;font-size:14px;color:var(--on-panel-2)}
+.tampon{position:absolute;right:28px;bottom:28px;padding:8px 14px;border:2px solid var(--accent-on-panel);border-radius:4px;color:var(--accent-on-panel);font-family:var(--f-chiffres);font-size:13px;letter-spacing:.1em;rotate:-6deg}
+@media (max-width:899px){
+  .dossier-collant{min-height:0;padding:80px 0}
+  .dossier-scene{grid-template-columns:1fr;gap:16px}
+  .onglets{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+  .onglet{flex:none}
+  .feuille{padding:20px 20px 16px 72px;min-height:340px}
+  .feuille-signets{left:16px;top:20px}
+  .feuille-signets .portrait{--s:40px}
+  .feuille-corps{font-size:15px}
+}
+
+/* ===== Les sections suivantes, version « grand livre » : filets plutôt que cartes ===== */
+.accueil-b .diff-carte,.accueil-b .pledge-carte{background:transparent;box-shadow:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:24px 0 0}
+.accueil-b .pledge-carte-forte{border-top-color:var(--accent)}
+.accueil-b .section-tete{text-align:left;max-width:1180px;width:min(1180px,100% - 40px);padding-left:0;padding-right:0}
+.accueil-b .section-desc,.accueil-b .pledge-chapo{margin-left:0}
+.accueil-b .how-etape{border-top:2px solid var(--ink);padding:24px 0 0}
+.accueil-b .prix-carte{border-radius:4px;box-shadow:none;background:var(--papier)}
+.accueil-b .cta{border-top:1px solid var(--line-strong)}
+.accueil-b .cta-titre .l{display:block}
+
+/* Entrée en CSS de la feuille de couverture (la pièce elle-même entre avec data-entree). */
+@media (prefers-reduced-motion: no-preference){
+  .piece-papier{animation:papier-pose 1s cubic-bezier(.16,1,.3,1) .15s both}
+  .piece-legende{animation:entree .8s var(--sortie) .6s both}
+}
+@keyframes papier-pose{from{rotate:4deg;translate:0 36px;opacity:.35}}

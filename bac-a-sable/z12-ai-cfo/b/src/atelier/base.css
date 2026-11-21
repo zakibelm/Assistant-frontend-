@@ -1,7 +1,6 @@
 /* Système Z12 — hybride des directions 1 (« Le cabinet de nuit », thème sombre) et 2
    (« Le grand livre », thème clair). Un seul jeu de composants, de grilles et de mouvements :
    seuls les jetons ci-dessous changent d'un thème à l'autre. Grille de 4 px. */
-@import "./fonts.css";
 
 :root,
 :root[data-theme="dark"]{
@@ -97,6 +96,8 @@ a{color:inherit}
 .ruban-demo{position:fixed;inset:0 0 auto 0;height:var(--ruban);z-index:1000;display:flex;align-items:center;justify-content:center;gap:8px;
   background:var(--gold);color:#17150f;font-size:12px;font-weight:600;letter-spacing:.01em}
 :root[data-theme="light"] .ruban-demo{color:#fff}
+.ruban-demo a{color:inherit;text-underline-offset:2px;padding:4px 2px}
+@media (max-width:560px){.ruban-demo .ruban-long{display:none}}
 .ruban-demo b{font-family:var(--f-chiffres);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 
 /* ===== Portrait : cadre commun, l'anneau porte le statut ===== */

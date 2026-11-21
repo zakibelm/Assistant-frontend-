@@ -1,0 +1,60 @@
+{
+  "nom": "z12-ai-cfo/accueil",
+  "id": "b",
+  "date": "2026-11-21T05:15:16.590Z",
+  "signature": {
+    "nom": "Le dossier qui se monte",
+    "declencheur": "toucher l'onglet « Phase 2 » à côté de la pile",
+    "role": "montrer que le travail des spécialistes forme un dossier signé, page par page, et qu'on peut en ressortir chaque page",
+    "etatFinal": "la page « Quatre experts analysent en parallèle » est devant la pile, signée de ses quatre portraits, l'onglet Phase 2 est actif"
+  },
+  "mobile": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 99,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "onglet": "2",
+      "pageDevant": "2",
+      "titreDevant": "Quatre experts analysent en parallèle",
+      "signets": 4
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 99,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "onglet": "2",
+      "pageDevant": "2",
+      "titreDevant": "Quatre experts analysent en parallèle",
+      "signets": 4
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 10,
+    "cls": 0,
+    "images": 98,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "onglet": "2",
+      "pageDevant": "2",
+      "titreDevant": "Quatre experts analysent en parallèle",
+      "signets": 4
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}
