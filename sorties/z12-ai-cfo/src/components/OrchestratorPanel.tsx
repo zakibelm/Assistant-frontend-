@@ -83,7 +83,7 @@ export const OrchestratorPanel: React.FC<Props> = ({ question, context = {}, onC
                 border: `1.5px solid ${av?.color || '#888'}`,
                 opacity: done ? 1 : 0.4,
                 background: done ? `${av?.color}15` : 'transparent',
-                transition: 'all 0.3s',
+                transition: 'background-color 0.3s, color 0.3s, border-color 0.3s',
               }}>
                 {av?.emoji} {av?.label || agent} {done ? ' ✓' : isRunning ? ' ···' : ''}
               </div>

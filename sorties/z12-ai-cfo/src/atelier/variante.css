@@ -11,21 +11,23 @@
 .sa-meta{font-family:var(--f-chiffres);font-size:12px;color:var(--ink-3);margin:6px 0 0}
 .sa-tete-actions{display:flex;gap:8px;align-items:center}
 .sa-multi{min-height:36px}
-.icon-btn{width:36px;height:36px;border-radius:var(--r-s);border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink-2)}
+.icon-btn{width:36px;height:36px;border-radius:var(--r-s);border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink-2);
+  transition:background-color var(--d-court),color var(--d-court),scale var(--d-court)}
 .icon-btn:hover{color:var(--ink);background:var(--surface-2)}
+.icon-btn:active{scale:.95}
 .icon-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent-line)}
 
 /* Le banc des neuf spécialistes */
 .sa-banc{display:flex;align-items:center;gap:16px;padding:8px 32px 16px;border-bottom:1px solid var(--line)}
 .sa-banc-liste{list-style:none;margin:0;padding:4px 2px;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .sa-banc-liste::-webkit-scrollbar{display:none}
-.sa-place{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;flex:0 0 64px}
+.sa-place{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;flex:0 0 64px;transition:opacity var(--d-long) var(--sortie)}
 .sa-place.partie{opacity:.32}
 .sa-place-nom{font-size:12px;color:var(--ink-2);white-space:nowrap}
 .sa-banc-note{margin-left:auto;font-family:var(--f-chiffres);font-size:11px;color:var(--ink-3);white-space:nowrap;letter-spacing:.02em}
 
 /* Fil */
-.thread.sa-fil{flex:1;min-height:0;overflow-y:auto;padding:24px 0 0}
+.thread.sa-fil{flex:1;min-height:0;overflow-y:auto;padding:24px 0 0;scroll-behavior:smooth}
 .sa-fil:focus-visible{outline-offset:-2px}
 .sa-fil-interne{max-width:760px;margin:0 auto;padding:0 32px}
 .sa-fin-fil{height:40px}
@@ -54,8 +56,10 @@
 .sa-scene .orch-card{background:none;border:0;border-radius:0;overflow:visible}
 .sa-attente-texte{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:56ch;margin:0 0 16px}
 .sa-suggestions{display:flex;flex-wrap:wrap;gap:8px}
-.sa-suggestion{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);font-size:13px;color:var(--ink);cursor:pointer}
+.sa-suggestion{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);font-size:13px;color:var(--ink);cursor:pointer;
+  transition:border-color var(--d-court),background-color var(--d-court),scale var(--d-court) var(--sortie)}
 .sa-suggestion:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.sa-suggestion:active{scale:.97}
 
 /* Le plan : un fil de l'orchestrateur vers chaque spécialiste */
 .sa-plan{list-style:none;margin:16px 0 0;padding:0 0 0 22px;position:relative;display:flex;flex-direction:column;gap:12px}
@@ -102,7 +106,7 @@
 /* Contexte */
 .context.sa-contexte{width:auto;min-height:0;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line)}
 .ctx-tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}
-.ctx-tab{min-height:48px;padding:0 10px;background:none;border:0;font-size:13px;font-weight:500;color:var(--ink-3);position:relative;cursor:pointer}
+.ctx-tab{min-height:48px;padding:0 10px;background:none;border:0;font-size:13px;font-weight:500;color:var(--ink-3);position:relative;cursor:pointer;transition:color var(--d-court)}
 .ctx-tab:hover{color:var(--ink)}
 .ctx-tab.on{color:var(--ink)}
 .ctx-tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
@@ -116,7 +120,7 @@
 .sa-timeline .tl-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sa-timeline .tl-time{font-family:var(--f-chiffres);font-size:11px;color:var(--ink-3);margin:0}
 .sa-historique{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.sa-historique .doc-row{width:100%;display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r-s);background:none;border:0;text-align:left;cursor:pointer}
+.sa-historique .doc-row{width:100%;display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r-s);background:none;border:0;text-align:left;cursor:pointer;transition:background-color var(--d-court)}
 .sa-historique .doc-row:hover{background:var(--surface-2)}
 .doc-meta{display:flex;flex-direction:column;min-width:0;flex:1}
 .doc-name{font-size:13px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -125,7 +129,7 @@
 .meter{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-m);padding:16px}
 .meter-row{font-family:var(--f-texte);font-size:13px;color:var(--ink-2)}
 .meter-row strong{font-family:var(--f-chiffres);font-size:14px}
-.meter-fill{width:100%;transform-origin:left center;background:var(--accent)}
+.meter-fill{width:100%;transform-origin:left center;transition:transform var(--d-long) var(--sortie);background:var(--accent)}
 
 @media (max-width:1180px){
   .studio-a{grid-template-columns:minmax(0,1fr)}
@@ -173,8 +177,10 @@
 .ta-details dt{color:var(--ink-3)}
 .ta-details dd{margin:0}
 .ta-grille ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ta-carte{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);text-align:left;cursor:pointer}
+.ta-carte{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);text-align:left;cursor:pointer;
+  transition:border-color var(--d-court),background-color var(--d-court),scale var(--d-court) var(--sortie)}
 .ta-carte:hover{border-color:var(--accent-line)}
+.ta-carte:active{scale:.98}
 .ta-carte-nom{font-weight:600;font-size:14px}
 .ta-carte-role{font-size:12px;color:var(--ink-3);line-height:1.4}
 @media (max-width:1180px){

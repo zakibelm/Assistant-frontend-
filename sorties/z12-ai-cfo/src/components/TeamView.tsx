@@ -5,18 +5,35 @@ import React from "react";
 import { AGENTS_STUDIO, AGENTS_DEF } from '../utils/agentsConfig';
 import { PageHead } from './PageHead';
 import { Portrait } from '../atelier/Portrait';
+import { gsap, Flip, mouvementReduit, revelerAuDefilement, defilementFluide, entreeEcran } from '../atelier/motion';
 
 export function TeamView({lang, t}) {
   const fr = lang === "fr";
   const [choisi, setChoisi] = React.useState<string>(AGENTS_STUDIO[1]?.id || AGENTS_STUDIO[0].id);
+  const etatFlip = React.useRef<any>(null);
   const corps = React.useRef<HTMLDivElement>(null);
   const contenu = React.useRef<HTMLDivElement>(null);
   const racine = React.useRef<HTMLElement>(null);
   const def = (id: string) => AGENTS_DEF.find(d => d.id === id);
   const choisir = (id: string) => {
     if (id === choisi) return;
+    if (!mouvementReduit()) etatFlip.current = Flip.getState(".ta-equipe [data-flip-id]");
     setChoisi(id);
   };
+  React.useLayoutEffect(() => {
+    if (!etatFlip.current) return;
+    const etat = etatFlip.current; etatFlip.current = null;
+    Flip.from(etat, { targets: ".ta-equipe [data-flip-id]", duration: 0.6, ease: "power3.inOut", scale: true, absolute: false,
+      onEnter: (els: Element[]) => gsap.fromTo(els, { opacity: 0.4, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 }) });
+    gsap.from(".ta-fiche-texte > *", { y: 10, opacity: 0.4, duration: 0.4, stagger: 0.05 });
+  }, [choisi]);
+  React.useEffect(() => {
+    if (!corps.current) return;
+    const stopEntree = entreeEcran(racine.current);
+    const stop = revelerAuDefilement(corps.current);
+    const stopLenis = contenu.current ? defilementFluide(corps.current, contenu.current) : () => {};
+    return () => { stopEntree(); stop(); stopLenis(); };
+  }, []);
   const a = def(choisi)!;
   return (
     <main className="page ta-page" data-screen-label="Team" ref={racine}>

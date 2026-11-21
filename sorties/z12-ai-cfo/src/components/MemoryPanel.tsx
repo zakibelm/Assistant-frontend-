@@ -195,7 +195,7 @@ export default function MemoryPanel({ isOpen, onClose, authFetch }: MemoryPanelP
                   border: `1px solid ${filterTier === tier ? cfg.color : '#334155'}`,
                   borderRadius: '20px', padding: '4px 12px',
                   display: 'flex', alignItems: 'center', gap: '6px',
-                  cursor: 'pointer', transition: 'all 0.15s',
+                  cursor: 'pointer', transition: 'background-color 0.15s, color 0.15s, border-color 0.15s',
                 }}>
                 <span style={{ fontSize: '14px' }}>{cfg.icon}</span>
                 <span style={{ color: cfg.color, fontSize: '12px', fontWeight: 600 }}>{cfg.label}</span>

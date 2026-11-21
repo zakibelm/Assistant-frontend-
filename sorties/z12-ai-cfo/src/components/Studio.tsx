@@ -11,7 +11,9 @@ import { OrchestratorPanel } from './OrchestratorPanel';
 import { getActiveFolder, activeFolderLabel, ACTIVE_FOLDER_EVENT } from '../utils/activeFolder';
 import { BudgetBadge } from './BudgetBadge';
 import { readAttachments, allocate, attachmentsBlock, attachmentSummary } from '../utils/attachments';
+import { motion } from "motion/react";
 import { Portrait } from "../atelier/Portrait";
+import { gsap, Flip, SplitText, mouvementReduit } from "../atelier/motion";
 import LOGO_Z12 from "../atelier/img/logo-z12.webp";
 
 export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setConvs, activeId, setActiveId, setView, onAgentsChange }: any) {
@@ -191,6 +193,43 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
     : wfSteps.length ? (fr?`Plan exécuté · ${termines}/${wfSteps.length}`:`Plan done · ${termines}/${wfSteps.length}`)
     : (fr?"En attente de votre demande":"Waiting for your request");
 
+  // Entrée du premier écran : le titre se compose, puis le banc, puis la scène (moins de 1 s).
+  React.useLayoutEffect(() => {
+    if (mouvementReduit() || !racine.current) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      // Le titre se compose mot à mot une fois la police prête (sinon le découpage serait faux).
+      (document.fonts?.ready ?? Promise.resolve()).then(() => ctx.add(() => {
+        if (!titreRef.current) return;
+        const split = SplitText.create(titreRef.current, { type: "words", mask: "words" });
+        gsap.from(split.words, { yPercent: 100, opacity: 0.4, duration: 0.6, stagger: 0.05, onComplete: () => split.revert() });
+      }));
+      tl.from(".sa-place", { y: 12, opacity: 0.4, duration: 0.45, stagger: 0.035, clearProps: "transform,opacity" })
+        .from(".sa-scene", { y: 16, opacity: 0.4, duration: 0.5, clearProps: "transform,opacity" }, "-=0.3");
+    }, racine);
+    return () => ctx.revert();
+  }, []);
+
+  // ANIMATION SIGNATURE « Le dispatch » : à l'arrivée du plan, chaque spécialiste retenu quitte sa place
+  // sur le banc pour la scène (Flip), le fil de l'orchestrateur se trace vers lui, puis son anneau
+  // porte son statut (au travail → terminé). Mouvement réduit : état final direct.
+  React.useLayoutEffect(() => {
+    if (!planCle || mouvementReduit() || !racine.current) return;
+    const ctx = gsap.context(() => {
+      const ids = planCle.split(",");
+      ids.forEach((id, i) => {
+        const cible = racine.current!.querySelector(`.sa-plan [data-slot="${id}"]`) as HTMLElement | null;
+        const depart = racine.current!.querySelector(`[data-bench="${id}"] .portrait`) as HTMLElement | null;
+        if (!cible || !depart) return;
+        const vars: any = Flip.fit(cible, depart, { getVars: true, scale: true });
+        gsap.from(cible, { ...vars, duration: 0.75, delay: i * 0.09, ease: "power3.inOut", immediateRender: true });
+      });
+      gsap.from(".sa-trait", { scaleX: 0, transformOrigin: "left center", duration: 0.5, delay: 0.25, stagger: 0.09, ease: "power2.out" });
+      gsap.from(".sa-ligne-texte, .sa-ligne-etat", { opacity: 0.35, x: -8, duration: 0.45, delay: 0.35, stagger: 0.05 });
+    }, racine);
+    return () => ctx.revert();
+  }, [planCle]);
+
   const scene = (
     <section className="sa-scene" data-preuve aria-label={fr?"Plan de l'orchestrateur":"Orchestrator plan"} key="scene">
       <div className="sa-orch">
@@ -238,7 +277,7 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
     const auteur = m.agent || agentId;
     const multi = m.wfResults && m.wfResults.length > 1;
     return (
-      <article className="sa-reponse" key={i}>
+      <motion.article className="sa-reponse" key={i} initial={{ opacity: 0.4, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22,1,0.36,1] }}>
         <header className="sa-reponse-tete">
           {multi
             ? <span className="sa-orch-marque petite" aria-hidden="true"><img src={LOGO_Z12} alt="" width={28} height={19} /></span>
@@ -271,7 +310,7 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
             {fr?"Ouvrir dans la Sandbox":"Open in Sandbox"}
           </button>
         </div>
-      </article>
+      </motion.article>
     );
   };
 

@@ -76,7 +76,7 @@ export default function ConsentBanner({ onConsent, onShowPolicy }: ConsentBanner
             style={{
               background: 'none', border: '1px solid #475569', color: '#94a3b8',
               borderRadius: '8px', padding: '9px 16px', cursor: 'pointer',
-              fontSize: '13px', fontWeight: 500, transition: 'all 0.15s',
+              fontSize: '13px', fontWeight: 500, transition: 'background-color 0.15s, color 0.15s, border-color 0.15s',
             }}
           >
             En savoir plus
@@ -87,7 +87,7 @@ export default function ConsentBanner({ onConsent, onShowPolicy }: ConsentBanner
               background: 'linear-gradient(135deg, #3b82f6, #2563eb)',
               border: 'none', color: '#fff',
               borderRadius: '8px', padding: '9px 20px', cursor: 'pointer',
-              fontSize: '13px', fontWeight: 600, transition: 'all 0.15s',
+              fontSize: '13px', fontWeight: 600, transition: 'background-color 0.15s, color 0.15s, border-color 0.15s',
               boxShadow: '0 4px 12px rgba(59,130,246,0.4)',
             }}
           >

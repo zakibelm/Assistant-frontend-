@@ -15,6 +15,7 @@ import MemoryPanel from "./src/components/MemoryPanel";
 import WhatsAppPanel from "./src/components/WhatsAppPanel";
 import ConsentBanner from "./src/components/ConsentBanner";
 import PrivacyPolicy from "./src/components/PrivacyPolicy";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Portrait } from "./src/atelier/Portrait";
 import { appliquerTheme, themeSombreInitial } from "./src/atelier/theme";
 import LOGO_Z12 from "./src/atelier/img/logo-z12.webp";
@@ -674,7 +675,7 @@ const __TWEAKS_STYLE = `
     background:rgba(0,0,0,.06);user-select:none}
   .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
     background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
-    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+    transition:opacity .15s}
   .twk-seg.dragging .twk-seg-thumb{transition:none}
   .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
     background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
@@ -3009,7 +3010,7 @@ function Z12CFOSuite() {
   const cleVue = vueConnue ? (view as string) : "studio";
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
     <style>{CSS_STYLES + "\n" + APP_CSS + "\n" + VARIANTE_CSS}</style>
     <div className={"app " + (compact?"compact ":"") + (tiroir?"tiroir-ouvert ":"") + "vue-" + cleVue}>
       {/* Roster sidebar */}
@@ -3032,7 +3033,9 @@ function Z12CFOSuite() {
         </header>
 
         <div className="voile" aria-hidden="true" onClick={fermerTiroir}/>
-      <div key={cleVue} className="vue">
+      <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={cleVue} className="vue" initial={{ opacity: 0.4, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}>
       {view==="dashboard"  && <DashboardView  lang={lang} t={STUDIO_T[lang as "fr"|"en"]}/>}
       {view==="docs"       && <Documents      lang={lang} P={{} as any} agentSettings={agentSettings} t={T[lang as "fr"|"en"]} {...{} as any}/>}
       {view==="pipeline"   && <PipelineView   lang={lang} t={STUDIO_T[lang as "fr"|"en"]}/>}
@@ -3044,7 +3047,8 @@ function Z12CFOSuite() {
           {(view==="studio" || !vueConnue) && (
         <Studio {...viewProps} setView={setView} P={{}} onAgentsChange={onAgentsChange}/>
       )}
-      </div>
+      </motion.div>
+      </AnimatePresence>
       </div>
 		{showOrchestrator && (
 			<OrchestratorPanel
@@ -3065,6 +3069,6 @@ function Z12CFOSuite() {
         <TweakRadio label="Lang" value={tweaks.lang} options={["fr","en"]} onChange={(v: string)=>setTweak("lang",v)}/>
       </TweakSection>
     </TweaksPanel>
-    </>
+    </MotionConfig>
   );
 }

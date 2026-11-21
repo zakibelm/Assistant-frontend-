@@ -73,6 +73,9 @@
   --f-chiffres:"IBM Plex Mono","Geist Mono",ui-monospace,monospace;
   --t-xs:12px; --t-s:14px; --t-m:16px; --t-l:20px; --t-xl:28px; --t-xxl:44px;
   --r-s:6px; --r-m:10px; --r-l:16px;
+  --sortie:cubic-bezier(.22,1,.36,1);
+  --entree-sortie:cubic-bezier(.65,0,.35,1);
+  --d-court:160ms; --d-moyen:240ms; --d-long:420ms;
 }
 
 *{box-sizing:border-box}
@@ -94,20 +97,24 @@ a{color:inherit}
 .portrait-anneau{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .portrait-anneau circle{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .portrait-anneau .fond{stroke:var(--line-2)}
-.portrait-anneau .arc{stroke:var(--accent);stroke-dasharray:0 100;opacity:0}
+.portrait-anneau .arc{stroke:var(--accent);stroke-dasharray:0 100;opacity:0;transition:opacity var(--d-moyen) var(--sortie)}
 .portrait[data-statut="pending"] .fond{stroke:var(--ink-3);stroke-dasharray:3 4}
 .portrait[data-statut="working"] .arc{stroke-dasharray:30 70;opacity:1}
+.portrait[data-statut="working"] .portrait-anneau{animation:portrait-tourne 1.1s linear infinite}
 .portrait[data-statut="done"] .arc{stroke-dasharray:100 0;opacity:1}
 .portrait[data-statut="error"] .fond{stroke:var(--warn)}
 .portrait-badge{position:absolute;right:-2px;bottom:-2px;width:clamp(14px,calc(var(--s) * .32),24px);height:clamp(14px,calc(var(--s) * .32),24px);border-radius:50%;display:grid;place-items:center;
-  background:var(--accent);color:var(--on-accent);border:2px solid var(--bg);opacity:0}
+  background:var(--accent);color:var(--on-accent);border:2px solid var(--bg);opacity:0;scale:.4;transition:opacity var(--d-moyen) var(--sortie),scale var(--d-moyen) var(--sortie)}
 .portrait-badge svg{width:62%;height:62%;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.portrait[data-statut="done"] .portrait-badge{opacity:1}
-.portrait[data-statut="error"] .portrait-badge{opacity:1;background:var(--warn);color:#17150f}
+.portrait[data-statut="done"] .portrait-badge{opacity:1;scale:1}
+.portrait[data-statut="error"] .portrait-badge{opacity:1;scale:1;background:var(--warn);color:#17150f}
+@keyframes portrait-tourne{to{transform:rotate(360deg)}}
 
 /* ===== Bascule de thème ===== */
-.bascule-theme{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--panel-line);background:transparent;color:var(--on-panel-2);font-size:12px;cursor:pointer}
+.bascule-theme{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--panel-line);background:transparent;color:var(--on-panel-2);font-size:12px;cursor:pointer;
+  transition:background-color var(--d-court),color var(--d-court),border-color var(--d-court),scale var(--d-court) var(--sortie)}
 .bascule-theme:hover{color:var(--on-panel);border-color:var(--on-panel-2)}
+.bascule-theme:active{scale:.96}
 .bascule-theme svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .bascule-theme .lune{display:none}
 :root[data-theme="light"] .bascule-theme .soleil{display:none}
@@ -129,14 +136,16 @@ a{color:inherit}
 .connexion-carte .chapo{font-size:var(--t-s);color:var(--ink-2);margin:0 0 28px}
 .connexion-form{display:flex;flex-direction:column;gap:16px}
 .champ label{display:block;font-size:var(--t-xs);font-weight:600;color:var(--ink-2);margin-bottom:6px;letter-spacing:.01em}
-.champ input{width:100%;min-height:44px;padding:10px 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-s);font-size:15px;color:var(--ink)}
+.champ input{width:100%;min-height:44px;padding:10px 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-s);font-size:15px;color:var(--ink);
+  transition:border-color var(--d-court),box-shadow var(--d-court)}
 .champ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .champ input:focus-visible{outline:none}
 .champ .aide{font-size:var(--t-xs);color:var(--ink-3);margin-top:6px}
 .alerte{padding:10px 14px;background:var(--warn-soft);border:1px solid var(--warn);border-radius:var(--r-s);font-size:13px;color:var(--warn)}
 .bouton-principal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-s);border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);
-  font-size:15px;font-weight:600;cursor:pointer}
+  font-size:15px;font-weight:600;cursor:pointer;transition:background-color var(--d-court),scale var(--d-court) var(--sortie),opacity var(--d-court)}
 .bouton-principal:hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink))}
+.bouton-principal:active{scale:.97}
 .bouton-principal:disabled{opacity:.55;cursor:default}
 .lien-bouton{background:none;border:none;padding:4px 2px;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent-line);text-underline-offset:3px}
 .connexion-bascule{font-size:13px;color:var(--ink-2);margin:20px 0 0;text-align:center}
@@ -148,4 +157,9 @@ a{color:inherit}
   .connexion-promesse{font-size:var(--t-xl)}
   .connexion-equipe{grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
   .connexion-cote{padding:28px 16px 40px;justify-content:flex-start}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .portrait[data-statut="working"] .arc{stroke-dasharray:100 0}
 }

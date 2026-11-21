@@ -18,9 +18,10 @@
 .f5{grid-area:2/4}.f6{grid-area:3/1}.f7{grid-area:3/2}.f8{grid-area:3/3}.f9{grid-area:3/4}
 .fenetre-orch img{width:56px;height:auto}
 .fenetre-bouton{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;
-  background:none;border:0;color:var(--on-panel);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  background:none;border:0;color:var(--on-panel);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale var(--d-court) var(--sortie)}
+.fenetre-bouton:active{scale:.97}
 .fenetre-bouton:focus-visible{outline:2px solid var(--accent-on-panel);outline-offset:-4px;border-radius:var(--r-m)}
-.fenetre-lumiere{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,rgba(63,212,154,.22),transparent 70%);opacity:0}
+.fenetre-lumiere{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,rgba(63,212,154,.22),transparent 70%);opacity:0;transition:opacity .6s var(--sortie)}
 .fenetre-bouton[aria-current="true"] .fenetre-lumiere,.fenetre.allumee .fenetre-lumiere{opacity:1}
 .fenetre .portrait{--s:88px;width:min(var(--s),62%);height:auto;aspect-ratio:1;flex:none}
 .fenetre .portrait .fond{stroke:var(--panel-line)}
@@ -29,12 +30,13 @@
 .fenetre .portrait-mono{background:linear-gradient(160deg,#26302b,#151a18);color:#d8dcd8}
 .fenetre-nom{font-weight:600;font-size:14px;line-height:1.2;position:relative}
 .fenetre-role{font-size:12px;line-height:1.3;color:var(--on-panel-2);position:relative}
+.fenetre{transition:opacity .5s var(--sortie)}
 .facade.en-cours .fenetre:not(.choisie):not(.fenetre-orch):not(.fenetre-video){opacity:.4}
 
 .fiche{position:absolute;left:50%;transform:translateX(-50%);bottom:132px;width:min(760px,calc(100% - 32px));margin:0;text-align:center;font-size:13px;color:var(--on-panel-2);min-height:20px}
 
 /* Écran vidéo : couvre la scène au repos, se range dans sa fenêtre au défilement (transform). */
-.ecran{position:absolute;inset:0;z-index:2;transform-origin:0 0;overflow:hidden}
+.ecran{position:absolute;inset:0;z-index:2;transform-origin:0 0;overflow:hidden;will-change:transform}
 .ecran-int{position:absolute;inset:0;transform-origin:50% 50%}
 .ecran-cinema{position:absolute;inset:0}
 .ecran-voile{position:absolute;inset:0;pointer-events:none;
@@ -58,8 +60,9 @@
 .dispatch-label{margin:0;font-family:var(--f-chiffres);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c9cec9}
 .dispatch-demandes{display:flex;gap:8px;flex-wrap:wrap}
 .demande{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,239,232,.3);background:rgba(21,26,24,.72);color:#f1efe8;font-size:14px;cursor:pointer;
-  touch-action:manipulation;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  touch-action:manipulation;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background-color var(--d-court),border-color var(--d-court),color var(--d-court),scale var(--d-court) var(--sortie)}
 .demande:hover{border-color:#3fd49a}
+.demande:active{scale:.95}
 .demande[aria-pressed="true"]{background:#3fd49a;border-color:#3fd49a;color:#04170f}
 .demande:focus-visible{outline:2px solid #3fd49a;outline-offset:2px}
 .dispatch-plan{grid-column:1/-1;margin:0;min-height:20px;font-size:13px;color:#3fd49a}
@@ -98,8 +101,9 @@
 
 /* ===== Équipe : le banc ===== */
 .equipe-grille{list-style:none;margin:0 auto;padding:0;width:min(1180px,100% - 40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.carte-agent{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;padding:20px;border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line)}
-.carte-agent:hover{border-color:var(--accent-line)}
+.carte-agent{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;padding:20px;border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line);
+  transition:border-color var(--d-moyen),translate var(--d-moyen) var(--sortie)}
+.carte-agent:hover{border-color:var(--accent-line);translate:0 -2px}
 .carte-agent .portrait{--s:72px}
 .carte-nom{font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:22px;line-height:1.15;margin:0}
 .carte-titre{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--accent)}
@@ -113,7 +117,7 @@
 .orchestration{padding:0!important}
 .orchestration-grille{width:min(1180px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
 .phases{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.phase{padding:16px 0 16px 20px;border-left:2px solid var(--line)}
+.phase{padding:16px 0 16px 20px;border-left:2px solid var(--line);transition:border-color var(--d-moyen),opacity var(--d-moyen)}
 .phase.active{border-left-color:var(--accent)}
 .phase-num{margin:0 0 4px;font-size:12px;letter-spacing:.08em;color:var(--ink-2)}
 .phase-titre{margin:0 0 8px;font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:24px;line-height:1.15}

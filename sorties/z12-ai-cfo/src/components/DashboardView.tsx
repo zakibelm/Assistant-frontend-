@@ -3,10 +3,19 @@ import React from "react";
 import Avatar from './Avatar';
 import { AGENTS_STUDIO, A_STUDIO } from '../utils/agentsConfig';
 import { PageHead, Spark } from './PageHead';
+import { revelerAuDefilement, animerCompteurs, entreeEcran } from '../atelier/motion';
 
 export function DashboardView({lang, t}) {
   const fr = lang === "fr";
+  // Vie : entrée de l'écran, compteurs qui roulent, panneaux dévoilés au défilement.
   const racine = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    const corps = racine.current?.querySelector(".page-body") as HTMLElement | null;
+    if (!corps) return;
+    corps.querySelectorAll(".tile, .panel").forEach((el) => el.setAttribute("data-revele", ""));
+    const a = entreeEcran(racine.current), b = animerCompteurs(corps), c = revelerAuDefilement(corps);
+    return () => { a(); b(); c(); };
+  }, []);
   return (
     <main className="page" data-screen-label="Dashboard" ref={racine}>
       <PageHead demo title={fr?"Tableau de bord":"Dashboard"} sub={fr?"Aperçu — Cabinet Belmeddah CPA · 14 mai 2026":"Overview — Belmeddah CPA · May 14, 2026"}
