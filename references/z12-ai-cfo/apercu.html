@@ -214,6 +214,14 @@ h3{margin:16px 0 4px}
         <li><span class="lettre">12B</span> Créer des pages provisoires « à venir »</li>
       </ul>
       <p class="pourquoi">Pourquoi : Un lien qui ne mène nulle part nuit à la crédibilité ; rien n'est inventé en attendant vos documents.</p>
+    </li>
+    <li>
+      <p class="q">Compression des fichiers par nginx (gzip on dans nginx.conf, quatre lignes, hors design) ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">13A</span> L'ajouter pendant la refonte <strong>← recommandé</strong></li>
+        <li><span class="lettre">13B</span> Ne pas toucher à nginx.conf</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Sans compression, le LCP mobile de l'accueil est de 2,7 s (budget 2,5 s) ; avec gzip il tombe à 2,0 s (A) et 1,8 s (B), et l'application en profite aussi.</p>
     </li></ol>
 
 <h2>Pour valider</h2>

@@ -404,6 +404,21 @@
       ],
       "recommandation": "A",
       "pourquoi": "Un lien qui ne mène nulle part nuit à la crédibilité ; rien n'est inventé en attendant vos documents."
+    },
+    {
+      "question": "Compression des fichiers par nginx (gzip on dans nginx.conf, quatre lignes, hors design) ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "L'ajouter pendant la refonte"
+        },
+        {
+          "id": "B",
+          "texte": "Ne pas toucher à nginx.conf"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Sans compression, le LCP mobile de l'accueil est de 2,7 s (budget 2,5 s) ; avec gzip il tombe à 2,0 s (A) et 1,8 s (B), et l'application en profite aussi."
     }
   ],
   "accueil": {
