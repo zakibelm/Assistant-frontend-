@@ -1,7 +1,7 @@
 {
   "nom": "z12-ai-cfo/accueil",
   "etat": "apres",
-  "date": "2026-11-21T12:47:46.490Z",
+  "date": "2026-11-21T13:17:24.666Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -11,16 +11,33 @@
         "seo": 92
       },
       "mesures": {
-        "lcp": 2103,
+        "lcp": 2027,
         "cls": 0.015,
         "tbt": 0,
-        "fcp": 1503,
-        "si": 1503,
-        "poids": 650578
+        "fcp": 1354,
+        "si": 1354,
+        "poids": 650609
       },
       "echecs": [
         "robots.txt is not valid",
         "Page prevented back/forward cache restoration"
+      ],
+      "passages": [
+        {
+          "performance": 99,
+          "lcp": 2028,
+          "cls": 0.015
+        },
+        {
+          "performance": 99,
+          "lcp": 2027,
+          "cls": 0.015
+        },
+        {
+          "performance": 99,
+          "lcp": 2026,
+          "cls": 0.015
+        }
       ]
     },
     "bureau": {
@@ -34,15 +51,32 @@
         "lcp": 502,
         "cls": 0.002,
         "tbt": 0,
-        "fcp": 322,
-        "si": 451,
-        "poids": 1739405
+        "fcp": 323,
+        "si": 473,
+        "poids": 1739436
       },
       "echecs": [
         "robots.txt is not valid",
         "Page prevented back/forward cache restoration"
+      ],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 502,
+          "cls": 0.002
+        },
+        {
+          "performance": 100,
+          "lcp": 502,
+          "cls": 0.002
+        },
+        {
+          "performance": 100,
+          "lcp": 503,
+          "cls": 0.002
+        }
       ]
     }
   },
-  "page": "http://127.0.0.1:40399/landing.html"
+  "page": "http://127.0.0.1:36929/landing.html"
 }

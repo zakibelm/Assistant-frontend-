@@ -128,7 +128,7 @@ export function BankReconciliationView({ lang = "fr" }: BankReconciliationViewPr
           <div style={{ background: "var(--surface-2)", border: "2px dashed var(--line)", borderRadius: 10, padding: 20 }}>
             <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 4 }}>&#128196; {isFr ? "Releve Bancaire" : "Bank Statement"}</div>
             <div style={{ fontSize: 11, color: "var(--ink-3)", marginBottom: 8 }}>CSV · Desjardins, BMO, RBC, TD...</div>
-            <input type="file" accept=".csv,.txt" ref={releveRef}
+            <input type="file" accept=".csv,.txt" ref={releveRef} aria-label={isFr ? "Fichier du relevé bancaire (CSV)" : "Bank statement file (CSV)"}
               onChange={e => e.target.files?.[0] && handleFileRead(e.target.files[0], setReleveText)}
               style={{ width: "100%", fontSize: 12 }} />
             {releveText && <div style={{ marginTop: 6, fontSize: 11, color: "var(--accent)" }}>OK — {releveText.split("\n").length} {isFr ? "lignes" : "lines"}</div>}
@@ -139,7 +139,7 @@ export function BankReconciliationView({ lang = "fr" }: BankReconciliationViewPr
           <div style={{ background: "var(--surface-2)", border: "2px dashed var(--line)", borderRadius: 10, padding: 20 }}>
             <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 4 }}>&#128202; {isFr ? "Grand Livre" : "General Ledger"}</div>
             <div style={{ fontSize: 11, color: "var(--ink-3)", marginBottom: 8 }}>CSV · QuickBooks, Sage, Acomba...</div>
-            <input type="file" accept=".csv,.txt" ref={glRef}
+            <input type="file" accept=".csv,.txt" ref={glRef} aria-label={isFr ? "Fichier du grand livre (CSV)" : "General ledger file (CSV)"}
               onChange={e => e.target.files?.[0] && handleFileRead(e.target.files[0], setGrandLivreText)}
               style={{ width: "100%", fontSize: 12 }} />
             {grandLivreText && <div style={{ marginTop: 6, fontSize: 11, color: "var(--accent)" }}>OK — {grandLivreText.split("\n").length} {isFr ? "lignes" : "lines"}</div>}
@@ -153,7 +153,7 @@ export function BankReconciliationView({ lang = "fr" }: BankReconciliationViewPr
       <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
         {!report ? (
           <button onClick={handleReconcile} disabled={loading}
-            style={{ background: "var(--accent)", color: "#fff", border: "none", borderRadius: 8, padding: "10px 24px", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+            style={{ background: "var(--accent)", color: "var(--on-accent)", border: "none", borderRadius: 8, padding: "10px 24px", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
             {loading ? (isFr ? "Analyse en cours..." : "Analyzing...") : (isFr ? "Lancer le Rapprochement" : "Run Reconciliation")}
           </button>
         ) : (

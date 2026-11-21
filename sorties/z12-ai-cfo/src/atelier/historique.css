@@ -110,7 +110,7 @@ input,textarea{font-family:inherit;color:inherit;background:none;border:none;out
 .plan-cell.busy .plan-cell-name{color:var(--ink)}
 .plan-cell-task{font-size:10.5px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace;margin-left:2px}
 
-.plan-conn{display:flex;align-items:center;justify-content:center;color:var(--ink-4);font-size:11px;padding:0 4px}
+.plan-conn{display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:11px;padding:0 4px}
 
 /* Reply blocks */
 .agent-reply{margin-top:14px;padding:14px 18px 16px;border-top:1px solid var(--line)}
@@ -360,7 +360,7 @@ input,textarea{font-family:inherit;color:inherit;background:none;border:none;out
 .team-role{font-size:11px;color:var(--ink-3);margin-top:1px}
 .team-domain{font-size:11.5px;color:var(--ink-2);line-height:1.5;border-top:1px dashed var(--line);padding-top:10px}
 .team-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
-.team-model{font-size:10.5px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+.team-model{font-size:12px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
 .team-edit{font-size:11px;color:var(--accent)}
 
 /* Settings */
@@ -441,7 +441,7 @@ input,textarea{font-family:inherit;color:inherit;background:none;border:none;out
 .gov-check{width:16px;flex:0 0 16px;font-size:10px;font-family:"IBM Plex Mono",monospace}
 .gov-check.ok{color:var(--accent)}
 .gov-check.warn{color:var(--warn)}
-.gov-check.todo{color:var(--ink-4)}
+.gov-check.todo{color:var(--ink-3)}
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .team-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .team-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -449,7 +449,7 @@ input,textarea{font-family:inherit;color:inherit;background:none;border:none;out
 .team-role{font-size:11px;color:var(--ink-3)}
 .team-domain{font-size:11px;color:var(--ink-3);margin-bottom:14px;font-family:"IBM Plex Mono",monospace}
 .team-foot{display:flex;align-items:center;justify-content:space-between}
-.team-model{font-size:10px;color:var(--ink-4);font-family:"IBM Plex Mono",monospace}
+.team-model{font-size:12px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
 .team-edit{font-size:11px;color:var(--accent);cursor:pointer;background:none;border:none;padding:0}
 .set-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:16px}
 .set-h{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:5px}

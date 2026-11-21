@@ -14,7 +14,7 @@ export function PipelineView({lang, t}) {
     <main className="page" data-screen-label="RAG Pipeline">
       <PageHead demo title={fr?"Pipeline RAG":"RAG Pipeline"} sub={fr?"Bronze → Silver → Gold → Ready · Loi 25 conforme":"Bronze → Silver → Gold → Ready · Law 25 compliant"}
         actions={<button className="btn">{fr?"Voir logs":"View logs"}</button>}/>
-      <div className="page-body">
+      <div className="page-body" tabIndex={0} aria-label={fr?"Contenu du pipeline":"Pipeline content"}>
         <div className="pipe-flow">
           {stages.map((s,i)=>(
             <div className="pipe-stage" key={s.tag}>

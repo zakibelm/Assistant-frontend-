@@ -198,7 +198,7 @@ export function UploadZone({ lang, onAdd, contentType = "client_data", placement
 
   return (
     <section data-testid="upload-zone" style={{ marginTop: 14 }}>
-      <div role="button" tabIndex={0} aria-label={fr ? "Choisir des documents" : "Choose documents"}
+      <div role="button" tabIndex={0}
         onDrop={e => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
         onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
         onClick={() => inputRef.current?.click()}

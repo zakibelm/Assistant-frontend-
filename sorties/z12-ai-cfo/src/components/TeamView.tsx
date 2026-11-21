@@ -56,9 +56,8 @@ export function TeamView({lang, t}) {
               <Portrait agentId={choisi} taille={200} flipId={choisi} decoratif />
             </div>
             <div className="ta-fiche-texte">
-              <span className="ta-mention">{fr?"Spécialiste IA":"AI specialist"}</span>
               <h2 className="ta-nom">{a.personName?.[lang as "fr"|"en"] || a.name}</h2>
-              <p className="ta-role">{a.personTitle?.[lang as "fr"|"en"]}</p>
+              <p className="ta-role">{a.personTitle?.[lang as "fr"|"en"]} <span className="ta-mention">· {fr?"spécialiste IA":"AI specialist"}</span></p>
               <p className="ta-domaine">{a.domain?.[lang as "fr"|"en"]}</p>
               <dl className="ta-details">
                 <div><dt>{fr?"Modèle":"Model"}</dt><dd className="chiffres">{a.webSearch?"sonnet-4-5 + web":"sonnet-4-5"}</dd></div>
@@ -71,7 +70,7 @@ export function TeamView({lang, t}) {
             <ul>
               {AGENTS_STUDIO.filter((x:any) => x.id !== choisi).map((x:any) => (
                 <li key={x.id} data-revele>
-                  <button type="button" className="ta-carte" onClick={() => choisir(x.id)} aria-label={`${def(x.id)?.personName?.[lang as "fr"|"en"]}, ${def(x.id)?.personTitle?.[lang as "fr"|"en"] || ""}`}>
+                  <button type="button" className="ta-carte" onClick={() => choisir(x.id)}>
                     <Portrait agentId={x.id} taille={48} flipId={x.id} decoratif />
                     <span className="ta-carte-nom">{def(x.id)?.personName?.[lang as "fr"|"en"]}</span>
                     <span className="ta-carte-role">{def(x.id)?.personTitle?.[lang as "fr"|"en"]}</span>

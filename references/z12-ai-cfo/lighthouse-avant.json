@@ -1,7 +1,7 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "avant",
-  "date": "2026-11-21T12:46:59.504Z",
+  "date": "2026-11-21T13:15:05.313Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -11,11 +11,11 @@
         "seo": 92
       },
       "mesures": {
-        "lcp": 15902,
+        "lcp": 15753,
         "cls": 0.01,
         "tbt": 0,
-        "fcp": 3301,
-        "si": 3301,
+        "fcp": 3302,
+        "si": 3302,
         "poids": 2970320
       },
       "echecs": [
@@ -24,6 +24,23 @@
         "Elements with visible text labels do not have matching accessible names.",
         "robots.txt is not valid",
         "Page prevented back/forward cache restoration"
+      ],
+      "passages": [
+        {
+          "performance": 68,
+          "lcp": 15903,
+          "cls": 0.01
+        },
+        {
+          "performance": 68,
+          "lcp": 15753,
+          "cls": 0.01
+        },
+        {
+          "performance": 80,
+          "lcp": 4087,
+          "cls": 0.01
+        }
       ]
     },
     "bureau": {
@@ -34,11 +51,11 @@
         "seo": 92
       },
       "mesures": {
-        "lcp": 2726,
+        "lcp": 2723,
         "cls": 0.006,
         "tbt": 0,
-        "fcp": 644,
-        "si": 644,
+        "fcp": 642,
+        "si": 642,
         "poids": 2970320
       },
       "echecs": [
@@ -47,8 +64,25 @@
         "Elements with visible text labels do not have matching accessible names.",
         "robots.txt is not valid",
         "Page prevented back/forward cache restoration"
+      ],
+      "passages": [
+        {
+          "performance": 85,
+          "lcp": 2723,
+          "cls": 0.006
+        },
+        {
+          "performance": 85,
+          "lcp": 2726,
+          "cls": 0.006
+        },
+        {
+          "performance": 85,
+          "lcp": 2696,
+          "cls": 0.006
+        }
       ]
     }
   },
-  "page": "http://127.0.0.1:40105/login"
+  "page": "http://127.0.0.1:35421/login"
 }

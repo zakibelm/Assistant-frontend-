@@ -170,9 +170,11 @@ mm.add({ normal: "(prefers-reduced-motion: no-preference)", ordi: "(min-width: 9
     tl.call(() => phases.forEach((p, k) => p.classList.toggle("active", k === i)), [], i)
       .fromTo(barres, { scaleX: 0 }, { scaleX: 1, duration: 0.9, stagger: 0.05, ease: "power2.out" }, i)
       .fromTo(phases[i], { opacity: 0.45 }, { opacity: 1, duration: 0.3 }, i)
-      .to(temps, { s: reperes[i], duration: 0.9, onUpdate: () => { minuteur.textContent = temps.s.toFixed(1) + "s"; } }, i);
+      .to(temps, { s: reperes[i], duration: 0.9, onUpdate: () => { minuteur.textContent = temps.s.toFixed(1).replace(".", ",") + " s"; } }, i);
   });
   tl.fromTo(synthese, { opacity: 0.35, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 3);
+  // Le point « live » ne pulse que pendant que la chronologie se déroule ; immobile avant et après.
+  tl.eventCallback("onUpdate", () => { chrono.classList.toggle("en-cours", tl.progress() > 0 && tl.progress() < 1); });
   if (ctx.conditions!.ordi) {
     ScrollTrigger.create({ trigger: "#orchestration", start: "top top", end: "+=140%", pin: "[data-chrono-collant]", scrub: 0.6, animation: tl, anticipatePin: 1 });
   } else {

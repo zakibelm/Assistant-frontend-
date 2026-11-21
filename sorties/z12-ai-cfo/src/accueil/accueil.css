@@ -55,7 +55,7 @@ polygon.ic,.ic polygon{fill:currentColor;stroke:none}
 .bouton-grand{min-height:52px;padding:0 24px;font-size:16px}
 .bouton-accent{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .bouton-accent:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}
-.nav .bouton-accent{background:var(--accent-on-panel);border-color:var(--accent-on-panel);color:#04170f}
+.nav .bouton-accent{background:var(--accent-on-panel);border-color:var(--accent-on-panel);color:var(--on-accent-panel)}
 .nav .bouton-accent:hover{background:color-mix(in srgb,var(--accent-on-panel) 86%,#fff)}
 .bouton-ligne{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .bouton-ligne:hover{border-color:var(--ink);background:var(--accent-soft)}
@@ -69,7 +69,7 @@ polygon.ic,.ic polygon{fill:currentColor;stroke:none}
   font-size:13px;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background-color var(--d-court),scale var(--d-court) var(--sortie)}
 .video-bascule:hover{background:rgba(12,15,14,.8)}
 .video-bascule:active{scale:.95}
-.video-bascule:focus-visible{outline-color:#3fd49a}
+.video-bascule:focus-visible{outline-color:var(--accent-on-panel)}
 .video-bascule svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .video-bascule .lecture{fill:currentColor;stroke:none;display:none}
 .video-bascule[aria-pressed="true"] .pause{display:none}
@@ -78,7 +78,9 @@ polygon.ic,.ic polygon{fill:currentColor;stroke:none}
 
 /* ===== Titres et éléments récurrents ===== */
 .point-vivant{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;position:relative;flex:none}
-.point-vivant::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:respire 2.4s var(--entree-sortie) infinite}
+/* Pulsation seulement pendant qu'un travail est en cours (classe .en-cours posée par le script), jamais en continu (WCAG 2.2.2). */
+.point-vivant::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:0}
+.en-cours .point-vivant::after{animation:respire 2.4s var(--entree-sortie) infinite}
 @keyframes respire{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(2.6);opacity:0}}
 .hero-titre{font-family:var(--f-titre);font-weight:400;letter-spacing:-.02em;line-height:1;margin:0;font-variation-settings:"opsz" 72}
 .hero-titre em{color:var(--accent-on-panel);font-weight:400}
@@ -263,6 +265,6 @@ main > section{position:relative;padding:112px 0}
 /* Révélations : départ visible (opacité 0,35) posé par le script seulement. */
 @media (prefers-reduced-motion: reduce){
   .bandeau-piste{animation:none}
-  .point-vivant::after{animation:none}
+  .point-vivant::after,.en-cours .point-vivant::after{animation:none}
   .cinema-video{display:none}
 }

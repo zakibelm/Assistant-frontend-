@@ -1746,7 +1746,7 @@ function GovernanceView({lang, t}) {
     <main className="page" data-screen-label="Governance">
       <PageHead demo title={fr?"Gouvernance & conformité":"Governance & compliance"} sub={fr?"Cadres canadiens · suivi par Isabelle Roy · LL.M., DPO":"Canadian frameworks · monitored by Isabelle Roy · LL.M., DPO"}
         actions={<><button className="btn">{fr?"Exporter rapport":"Export report"}</button><button className="btn btn-primary">{fr?"Lancer EFVP":"Start DPIA"}</button></>}/>
-      <div className="page-body">
+      <div className="page-body" tabIndex={0} aria-label={fr?"Contenu de la gouvernance":"Governance content"}>
         <div className="gov-grid">
           {cards.map(c=>(
             <div className="gov-card" key={c.name}>
@@ -2106,7 +2106,7 @@ function Documents({ t, P, lang }: any) {
             placeholder={lang==="fr"?"Rechercher par nom, agent, contenu...":"Search by name, agent, content..."}
             style={{width:"100%",background:P.input,border:`1px solid ${P.border}`,borderRadius:9,padding:"8px 12px 8px 32px",color:P.t1,fontSize:12,outline:"none"}}/>
         </div>
-        <select value={sort} onChange={e=>setSort(e.target.value)}
+        <select value={sort} onChange={e=>setSort(e.target.value)} aria-label={lang==="fr"?"Trier les documents":"Sort documents"}
           style={{background:P.input,border:`1px solid ${P.border}`,borderRadius:9,padding:"8px 10px",color:P.t2,fontSize:12,cursor:"pointer",outline:"none",flexShrink:0}}>
           <option value="date-desc">{lang==="fr"?"Date":"Date"}</option>
           <option value="date-asc">{lang==="fr"?"Date":"Date"}</option>
