@@ -25,6 +25,7 @@ const R = (f) => lire(path.join(refs, f));
 const lhAvant = R('lighthouse-avant.json'); const lhApres = R('lighthouse-apres.json');
 const ctrlAvant = R('avant-controle.json'); const ctrlApres = R('apres-controle.json');
 const intAvant = R('avant-interactions.json'); const intApres = R('apres-interactions.json');
+const axeAvant = R('avant-accessibilite.json'); const axeApres = R('apres-accessibilite.json');
 const preuve = R('preuve-regressions.json'); const ci = R('ci.json');
 const logAvant = lire(path.join(RACINE, 'tests', nom, 'resultat-avant.json'));
 const logApres = lire(path.join(RACINE, 'tests', nom, 'resultat-apres.json'));
@@ -93,6 +94,35 @@ function tableauLighthouse() {
     }
   }
   return `<div class="defile"><table><thead><tr><th scope="col">Note</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Écart</th></tr></thead><tbody>${lignes.join('')}</tbody></table></div>`;
+}
+
+// Mesures Lighthouse (laboratoire) : plus bas = mieux. Budgets = seuils de outils/seuils.cjs.
+const MESURES = [
+  ['lcp', 'LCP', 2500, (v) => `${(v / 1000).toFixed(2).replace('.', ',')}\u00a0s`],
+  ['cls', 'CLS', 0.1, (v) => String(v).replace('.', ',')],
+  ['tbt', 'TBT', 200, (v) => `${v}\u00a0ms`],
+  ['poids', 'Poids transféré', 1.6 * 1024 * 1024, (v) => (v >= 1024 * 1024 ? `${(v / 1024 / 1024).toFixed(1).replace('.', ',')}\u00a0Mo` : `${Math.round(v / 1024)}\u00a0Ko`)],
+];
+function tableauMesures() {
+  if (!lhApres?.appareils?.mobile?.mesures) return '<p class="note">Mesures pas encore relevées (relancer <code>node outils/lighthouse.cjs</code>).</p>';
+  const lignes = [];
+  for (const app of ['mobile', 'bureau']) {
+    for (const [cle, lib, budget, f] of MESURES) {
+      const a = lhAvant?.appareils?.[app]?.mesures?.[cle]; const b = lhApres?.appareils?.[app]?.mesures?.[cle];
+      const classe = b == null ? '' : b > budget ? 'moins' : a != null && b < a ? 'mieux' : '';
+      lignes.push(`<tr><th scope="row">${app === 'mobile' ? 'Mobile' : 'Bureau'} · ${lib}</th><td>${a == null ? '—' : f(a)}</td><td class="${classe}">${b == null ? '—' : f(b)}</td><td>≤\u00a0${f(budget)}</td></tr>`);
+    }
+  }
+  return `<div class="defile"><table><thead><tr><th scope="col">Mesure</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Budget</th></tr></thead><tbody>${lignes.join('')}</tbody></table></div>`;
+}
+function resumeAxe(r) {
+  if (!r) return '—';
+  const t = r.total;
+  const graves = t.critique + t.grave;
+  const regles = new Set();
+  for (const tailles of Object.values(r.pages)) for (const { violations } of Object.values(tailles)) violations.forEach((v) => regles.add(`${v.impact} · ${v.regle}`));
+  const detail = [...regles].slice(0, 6).map(echapper).join('<br>');
+  return `<span class="${graves ? 'moins' : regles.size ? '' : 'mieux'}">axe-core ${echapper(r.axe)} : ${t.critique} critique(s), ${t.grave} grave(s), ${t.modere} modérée(s), ${t.mineur} mineure(s)</span>${detail ? `<br><span class="note">${detail}</span>` : ''}`;
 }
 
 // ---------- Contrôles
@@ -212,12 +242,17 @@ ${galerieEtats()}
 <h2>Notes Lighthouse</h2>
 ${tableauLighthouse()}
 
+<h2>Mesures de chargement</h2>
+${tableauMesures()}
+
 <h2>Contrôles</h2>
 <dl>
 <dt>Pages avant</dt><dd>${resumeControle(ctrlAvant)}</dd>
 <dt>Pages après</dt><dd>${resumeControle(ctrlApres)}</dd>
 <dt>Interactions avant</dt><dd>${resumeInteractions(intAvant)}</dd>
 <dt>Interactions après</dt><dd>${resumeInteractions(intApres)}</dd>
+<dt>WCAG 2.2 avant</dt><dd>${resumeAxe(axeAvant)}</dd>
+<dt>WCAG 2.2 après</dt><dd>${resumeAxe(axeApres)}</dd>
 <dt>Logique métier</dt><dd>${logique}</dd>
 </dl>
 

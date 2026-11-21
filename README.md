@@ -29,8 +29,9 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 | --- | --- |
 | `npm run logique <nom>` | Les **attentes** du scénario `tests/<nom>/scenario.cjs` (ex. « un formulaire incomplet est refusé ») sur l'original et la refonte, puis l'égalité des observations avant/après. |
 | `npm run captures <nom> avant\|apres` | Captures mobile, tablette, bureau ; débordement horizontal ; messages de la console. |
-| `npm run lighthouse <nom> avant\|apres` | Performance, accessibilité, bonnes pratiques, SEO, en mobile et bureau. |
-| `npm run seuils <nom>` | Aucune note en baisse, accessibilité ≥ 95, ni débordement ni console après la refonte. |
+| `npm run lighthouse <nom> avant\|apres` | Performance, accessibilité, bonnes pratiques, SEO, en mobile et bureau, plus les mesures LCP, CLS, TBT, FCP, Speed Index et poids transféré. |
+| `npm run accessibilite <nom> avant\|apres` | Toutes les règles WCAG 2.2 A et AA d'axe-core (Lighthouse n'en lance qu'une partie), sur chaque page en mobile et bureau : chaque violation avec son impact, ses éléments et le lien vers la règle. |
+| `npm run seuils <nom>` | Aucune note en baisse, accessibilité ≥ 95, budgets Core Web Vitals (LCP ≤ 2,5 s, CLS ≤ 0,1, TBT ≤ 200 ms, poids ≤ 1,6 Mo), aucune violation WCAG 2.2 grave ou critique ni nouvelle, ni débordement ni console après la refonte. |
 | `npm run interactions <nom> avant\|apres` | Clavier et focus visible, zoom 200 % et 400 %, mouvement réduit, états interactifs du scénario (formulaire refusé, chargement…). |
 | `npm run preuve <nom>` | Injecte les régressions de `tests/<nom>/regressions.cjs` dans des copies jetables : chacune doit être bloquée. |
 | `npm run approbation verifier <nom>` | La variante validée et les sources de l'entrée n'ont pas changé depuis la validation. |
@@ -39,7 +40,7 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 | `npm run mouvement <nom> <id>` | Rejoue l'animation signature d'une variante (mobile tactile, bureau, mouvement réduit) : images avant/pendant/après, réponse au geste, décalages, information conservée. |
 | `npm run ci` | Tout ce qui précède (hors bac à sable), pour chaque interface de `tests/`. |
 
-**Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit et publie captures, rapports et pages de comparaison en artefact du commit.
+**Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit (un nouveau commit annule les contrôles en cours du précédent ; Chromium et les dépendances des interfaces sont mis en cache) et publie captures, rapports et pages de comparaison en artefact du commit. Dependabot (`.github/dependabot.yml`) propose chaque semaine une PR groupée pour les outils et une pour les actions : elle passe par les mêmes contrôles.
 
 ## Ce que contient le dépôt
 

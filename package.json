@@ -5,6 +5,7 @@
   "scripts": {
     "captures": "node outils/captures.cjs",
     "lighthouse": "node outils/lighthouse.cjs",
+    "accessibilite": "node outils/accessibilite.cjs",
     "logique": "node outils/logique.cjs",
     "apercu": "node outils/apercu.cjs",
     "serveur": "node outils/serveur.cjs",
@@ -22,6 +23,7 @@
     "directions": "node outils/directions.cjs"
   },
   "devDependencies": {
+    "axe-core": "4.14.0",
     "lighthouse": "12.8.2",
     "playwright": "1.63.0"
   },

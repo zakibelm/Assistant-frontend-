@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Notes Lighthouse (performance, accessibilité, bonnes pratiques, SEO) en mobile et bureau.
 // Usage : node outils/lighthouse.cjs <nom> <avant|apres> [--url http://localhost:5173]
-// Écrit references/<nom>/lighthouse-<etat>.json (notes + audits en échec).
+// Écrit references/<nom>/lighthouse-<etat>.json : notes, audits en échec et mesures (Core Web Vitals
+// de laboratoire : LCP, CLS, TBT, plus FCP, Speed Index et poids total transféré).
 // Lighthouse est celui de package.json (version figée, `npm ci`), lancé avec le Chromium de Playwright.
 // À défaut d'installation locale, npx télécharge la même version exacte.
 const fs = require('fs');
@@ -17,6 +18,8 @@ const { RACINE, lireArguments, dossierReferences, arreter, cible, connecter } = 
 const VERSION_LIGHTHOUSE = require('../package.json').devDependencies.lighthouse;
 const LOCAL = path.join(__dirname, '..', 'node_modules', '.bin', 'lighthouse');
 
+// Mesures gardées (valeur numérique de l'audit) : millisecondes, sauf cls (sans unité) et poids (octets).
+const MESURES = { lcp: 'largest-contentful-paint', cls: 'cumulative-layout-shift', tbt: 'total-blocking-time', fcp: 'first-contentful-paint', si: 'speed-index', poids: 'total-byte-weight' };
 const CATEGORIES = { performance: 'performance', accessibility: 'accessibilite', 'best-practices': 'bonnesPratiques', seo: 'seo' };
 
 (async () => {
@@ -62,8 +65,14 @@ const CATEGORIES = { performance: 'performance', accessibility: 'accessibilite',
       const echecs = Object.values(r.audits)
         .filter((a) => a.score !== null && a.score < 0.9 && a.scoreDisplayMode === 'binary')
         .map((a) => a.title);
-      resultat.appareils[appareil] = { notes, echecs };
+      const mesures = {};
+      for (const [cle, audit] of Object.entries(MESURES)) {
+        const v = r.audits[audit]?.numericValue;
+        if (Number.isFinite(v)) mesures[cle] = cle === 'cls' ? Math.round(v * 1000) / 1000 : Math.round(v);
+      }
+      resultat.appareils[appareil] = { notes, mesures, echecs };
       console.log(Object.entries(notes).map(([k, v]) => `${k} ${v}`).join(' · '));
+      console.log(`  LCP ${mesures.lcp} ms · CLS ${mesures.cls} · TBT ${mesures.tbt} ms · poids ${Math.round((mesures.poids || 0) / 1024)} Ko`);
     }
   } finally {
     await fermer();

@@ -1,0 +1,28 @@
+# Mises à jour proposées par Dependabot, une fois par semaine, regroupées en une seule PR par écosystème.
+# Seules les dépendances de l'atelier sont suivies : les interfaces de entrees/ ne sont jamais modifiées.
+# Chaque PR passe par `npm run ci` (workflow atelier.yml) : une mise à jour de Lighthouse ou de
+# Playwright qui ferait bouger les notes est ainsi visible avant d'être fusionnée.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      outils-de-controle:
+        patterns: ["*"]
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"

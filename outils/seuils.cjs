@@ -6,6 +6,11 @@
 //   - une note Lighthouse baisse entre avant et après (tolérance de 2 points pour la performance,
 //     qui varie d'une exécution à l'autre) ;
 //   - l'accessibilité après est sous 95, en mobile ou en bureau ;
+//   - une mesure Lighthouse après dépasse son budget (Core Web Vitals « bons » de Google : LCP ≤ 2,5 s,
+//     CLS ≤ 0,1, TBT ≤ 200 ms en approximation de laboratoire de l'INP ; poids ≤ 1,6 Mo), sauf si
+//     l'original dépassait déjà et que la refonte ne fait pas pire ;
+//   - (si audité par outils/accessibilite.cjs) axe-core trouve après une violation WCAG 2.2 grave ou
+//     critique, ou une règle violée qui ne l'était pas dans l'original ;
 //   - la page après déborde horizontalement ou écrit dans la console, à une des trois tailles, sur une des pages ;
 //   - (si interactions mesurées) focus invisible, piège à clavier, débordement au zoom, animation en boucle
 //     ou vidéo en lecture sous mouvement réduit, état interactif impossible à capturer.
@@ -15,6 +20,8 @@ const { RACINE, lireArguments, arreter, trierConsole } = require('./commun.cjs')
 
 const ACCESSIBILITE_MIN = 95;
 const TOLERANCE = { performance: 2 };
+const BUDGETS = { lcp: 2500, cls: 0.1, tbt: 200, poids: 1.6 * 1024 * 1024 };
+const UNITES = { lcp: ' ms', cls: '', tbt: ' ms', poids: ' octets' };
 
 const { pos } = lireArguments();
 const [nom] = pos;
@@ -35,6 +42,37 @@ for (const [appareil, { notes }] of Object.entries(apres.appareils)) {
   for (const [cle, valeur] of Object.entries(notes)) {
     const baisse = ref[cle] - valeur;
     if (baisse > (TOLERANCE[cle] || 0)) echecs.push(`${appareil} : ${cle} baisse de ${ref[cle]} à ${valeur}`);
+  }
+}
+for (const [appareil, { mesures }] of Object.entries(apres.appareils)) {
+  if (!mesures) continue; // rapport antérieur à l'ajout des mesures
+  const ref = avant?.appareils?.[appareil]?.mesures || {};
+  for (const [cle, budget] of Object.entries(BUDGETS)) {
+    const v = mesures[cle];
+    if (v === undefined || v <= budget) continue;
+    if (ref[cle] !== undefined && ref[cle] > budget && v <= ref[cle]) {
+      console.log(`  toléré (l'original dépassait déjà, sans aggravation) : ${appareil} : ${cle} ${v}${UNITES[cle]} > ${budget}${UNITES[cle]}`);
+      continue;
+    }
+    echecs.push(`${appareil} : ${cle} ${v}${UNITES[cle]} dépasse le budget de ${budget}${UNITES[cle]}`);
+  }
+}
+// Accessibilité WCAG 2.2 (outils/accessibilite.cjs), si elle a été auditée.
+const axeApres = lire('apres-accessibilite.json');
+const axeAvant = lire('avant-accessibilite.json');
+if (axeApres) {
+  const reglesAvant = new Set();
+  for (const tailles of Object.values(axeAvant?.pages || {})) for (const { violations } of Object.values(tailles)) violations.forEach((v) => reglesAvant.add(v.regle));
+  for (const [route, tailles] of Object.entries(axeApres.pages)) {
+    const vues = new Set();
+    for (const [taille, { violations }] of Object.entries(tailles)) {
+      for (const v of violations) {
+        if (vues.has(v.regle)) continue;
+        vues.add(v.regle);
+        if (v.impact === 'critique' || v.impact === 'grave') echecs.push(`axe · ${route} · ${taille} : ${v.impact} · ${v.regle} (${v.aide}) sur ${v.cibles[0] || '?'}`);
+        else if (axeAvant && !reglesAvant.has(v.regle)) echecs.push(`axe · ${route} · ${taille} : nouvelle violation ${v.impact} · ${v.regle} (${v.aide})`);
+      }
+    }
   }
 }
 for (const [route, tailles] of Object.entries(controle.pages || { '/': controle.tailles })) {
@@ -65,4 +103,4 @@ if (echecs.length) {
   echecs.forEach((e) => console.log('  ' + e));
   process.exit(2);
 }
-console.log(`✓ ${nom} : seuils respectés (aucune note en baisse, accessibilité ≥ ${ACCESSIBILITE_MIN}, ni débordement ni console${inter ? ', clavier, zoom et mouvement réduit conformes' : ''})`);
+console.log(`✓ ${nom} : seuils respectés (aucune note en baisse, accessibilité ≥ ${ACCESSIBILITE_MIN}, budgets LCP/CLS/TBT/poids, ni débordement ni console${axeApres ? ', WCAG 2.2 sans violation grave' : ''}${inter ? ', clavier, zoom et mouvement réduit conformes' : ''})`);

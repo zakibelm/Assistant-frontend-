@@ -21,10 +21,20 @@
 | Bureau · Accessibilité | | |
 | … | | |
 
+## Mesures (Lighthouse, mobile)
+
+| Mesure | Budget | Avant | Après |
+| --- | --- | --- | --- |
+| LCP | ≤ 2 500 ms | | |
+| CLS | ≤ 0,1 | | |
+| TBT | ≤ 200 ms | | |
+| Poids transféré | ≤ 1,6 Mo | | |
+
 ## Contrôles
 
 - **Console** : (aucune erreur aux trois tailles / détails)
 - **Débordement horizontal** : (aucun / détails)
+- **Accessibilité WCAG 2.2** (`npm run accessibilite <nom> apres`, axe-core) : (aucune violation / détails par impact)
 - **Logique métier** (`npm run logique <nom>`) : (identique / différences)
 - **Relecture indépendante** (`impeccable-finish-reviewer`) : disposition `…` ; corrections appliquées : …
 

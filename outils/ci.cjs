@@ -6,7 +6,7 @@
 //   - toujours : test de logique (attentes + comparaison si une sortie existe) ;
 //   - si sorties/<nom>/ existe (une livraison) :
 //       approbation liée à la variante et sources intactes, preuve que les régressions volontaires
-//       sont bloquées, captures, interactions et Lighthouse avant ET après (refaits dans le même
+//       sont bloquées, captures, interactions, accessibilité WCAG 2.2 (axe-core) et Lighthouse avant ET après (refaits dans le même
 //       environnement pour être comparables), seuils de qualité, décision de livraison enregistrée,
 //       page de comparaison.
 // Interface à serveur (API, base de données) : si tests/<nom>/serveur.cjs exporte
@@ -33,7 +33,7 @@ function etape(titre, script, args) {
   return r.status === 0;
 }
 
-const COLONNES = ['logique', 'approbation', 'regressions', 'captures', 'interactions', 'lighthouse', 'seuils', 'decision'];
+const COLONNES = ['logique', 'approbation', 'regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision'];
 const lignes = [`| Interface | ${COLONNES.join(' | ')} |`, `| --- |${COLONNES.map(() => ' --- |').join('')}`];
 let toutPasse = true;
 const ok = (b) => (b === undefined ? '—' : b ? '✓' : '✗');
@@ -63,8 +63,9 @@ for (const nom of noms) {
     if (fs.existsSync(path.join(RACINE, 'tests', nom, 'regressions.cjs'))) r.regressions = etape('Preuve : les régressions sont bloquées', 'preuve-regressions.cjs', [nom]);
     r.captures = etape('Captures avant', 'captures.cjs', [nom, 'avant', ...url.avant]) & etape('Captures après', 'captures.cjs', [nom, 'apres', ...url.apres]);
     r.interactions = etape('Interactions avant', 'interactions.cjs', [nom, 'avant', ...url.avant]) & etape('Interactions après', 'interactions.cjs', [nom, 'apres', ...url.apres]);
+    r.accessibilite = etape('Accessibilité WCAG 2.2 avant (axe-core)', 'accessibilite.cjs', [nom, 'avant', ...url.avant]) & etape('Accessibilité WCAG 2.2 après (axe-core)', 'accessibilite.cjs', [nom, 'apres', ...url.apres]);
     r.lighthouse = etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant', ...url.avant]) & etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres', ...url.apres]);
-    for (const k of ['captures', 'interactions', 'lighthouse']) r[k] = !!r[k];
+    for (const k of ['captures', 'interactions', 'accessibilite', 'lighthouse']) r[k] = !!r[k];
     r.seuils = r.lighthouse && etape('Seuils de qualité', 'seuils.cjs', [nom]);
     r.decision = etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
     etape('Page de comparaison', 'comparaison.cjs', [nom]);

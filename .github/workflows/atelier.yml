@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Un nouveau commit sur la même branche annule les contrôles encore en cours du précédent.
+concurrency:
+  group: atelier-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   controles:
     runs-on: ubuntu-latest
@@ -26,8 +31,28 @@ jobs:
       - name: Installer les dépendances (versions figées par package-lock.json)
         run: npm ci
 
+      # Chromium (~170 Mo) gardé en cache, clé = version figée de Playwright dans package-lock.json.
+      - name: Cache du navigateur Playwright
+        id: cache-playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Installer Chromium pour Playwright
+        if: steps.cache-playwright.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+
+      - name: Dépendances système de Chromium (navigateur déjà en cache)
+        if: steps.cache-playwright.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      # Dépendances des interfaces à serveur (tests/<nom>/serveur.cjs les installe dans .cache/).
+      - name: Cache des dépendances des interfaces
+        uses: actions/cache@v4
+        with:
+          path: .cache/
+          key: interfaces-${{ runner.os }}-${{ hashFiles('entrees/*/package-lock.json', 'sorties/*/package-lock.json') }}
 
       - name: Rejouer les contrôles
         run: node outils/ci.cjs
