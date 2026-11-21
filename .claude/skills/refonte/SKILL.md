@@ -26,6 +26,8 @@ Arguments : `$ARGUMENTS`
 - `/refonte <nom> variante …` (l'utilisateur veut voir autre chose avant de choisir) → renvoie la demande à `expert-frontend` pour modifier ou ajouter une variante du bac à sable, relance `apercu.cjs`, remontre.
 - Sans nom : liste les dossiers de `entrees/` et demande lequel traiter.
 
+**Une refonte = une branche `travaux/<nom>`.** La branche principale ne contient que la solution (outils, agents, skills, modèles) et l'interface d'exemple `demo`. Avant toute écriture pour `<nom>` (références, tests, bac à sable, approbation, sortie, commit), place-toi sur `travaux/<nom>` : `git switch travaux/<nom>` si elle existe, sinon `git switch -c travaux/<nom>` depuis la branche principale à jour. Si l'interface a été déposée sur la branche principale, emporte-la (elle n'est pas encore commitée : `git switch -c` la garde) et ne la commite que sur `travaux/<nom>`. Une amélioration de l'outil découverte en chemin (dans `outils/`, `.claude/`, `modeles/`) se fait sur la branche principale, dans un commit séparé, puis se récupère sur la branche du travail avec `git merge`.
+
 Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
 
 ## Phase 1 : audit et directions (point de validation 1, rien n'est codé)

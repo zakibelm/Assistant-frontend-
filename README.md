@@ -10,6 +10,7 @@ Prérequis : Node 22 (version exacte dans `.nvmrc`), et [Claude Code](https://co
 git clone <ce dépôt> && cd Assistant-frontend-
 npm ci                                  # versions figées par package-lock.json
 npx playwright install chromium         # navigateur des contrôles
+npm test                                # tests unitaires des outils
 npm run ci                              # rejoue tous les contrôles : doit afficher « Tout passe. »
 ```
 
@@ -22,6 +23,12 @@ Puis, dans Claude Code, à la racine du dépôt :
 5. À la fin : `npm run serveur <nom>`, puis ouvrez `/references/<nom>/comparaison.html` (curseur avant/après, notes Lighthouse).
 
 Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
+
+## Solution et travaux
+
+Ce dépôt est **l'outil**. Sa branche principale ne contient que l'atelier (outils, agents, skills, modèles) et une interface d'exemple, `demo`, qui prouve en CI que toute la chaîne fonctionne.
+
+Chaque refonte réalisée avec l'atelier est **un travail**, sur sa propre branche `travaux/<nom>` (créée par `/refonte`) : l'interface déposée, les variantes, la livraison et les mesures y restent et ne sont jamais fusionnées dans la solution. Les travaux antérieurs à cette séparation sont figés sur la branche `archives/travaux-2026-11`.
 
 ## Les contrôles
 
@@ -39,6 +46,7 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 | `npm run silhouettes <nom>` | Compare les premiers écrans des variantes en niveaux de gris sur 4 axes (composition, hiérarchie, preuve, premier geste) : au moins 3 distincts, dont la composition. |
 | `npm run mouvement <nom> <id>` | Rejoue l'animation signature d'une variante (mobile tactile, bureau, mouvement réduit) : images avant/pendant/après, réponse au geste, décalages, information conservée. |
 | `npm run ci` | Tout ce qui précède (hors bac à sable), pour chaque interface de `tests/`. |
+| `npm test` | Tests unitaires des outils eux-mêmes (arguments, empreintes, règles des seuils), sans navigateur. |
 
 **Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit (un nouveau commit annule les contrôles en cours du précédent ; Chromium et les dépendances des interfaces sont mis en cache) et publie captures, rapports et pages de comparaison en artefact du commit. Dependabot (`.github/dependabot.yml`) propose chaque semaine une PR groupée pour les outils et une pour les actions : elle passe par les mêmes contrôles.
 
@@ -46,22 +54,12 @@ Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 
 | Dossier | Contenu |
 | --- | --- |
-| `entrees/` | Interfaces déposées (jamais modifiées) ; un projet avec build ajoute un `atelier.json` (modèle dans `modeles/`) |
+| `entrees/` | Interfaces déposées (jamais modifiées) ; un projet avec build ajoute un `atelier.json` (modèle dans `modeles/`). Sur la branche principale : `demo` seulement |
 | `approbations/` | Validations liées à une variante précise |
 | `bac-a-sable/` | Variantes proposées pendant l'audit |
 | `sorties/` | Versions refaites, avec `LIVRAISON.md` et `DESIGN.md` |
 | `references/` | Captures, rapports Lighthouse, pages d'aperçu et de comparaison |
 | `tests/` | Scénarios de non-régression de la logique métier |
-| `outils/` | Scripts des contrôles |
+| `outils/` | Scripts des contrôles, et leurs tests unitaires dans `outils/tests/` |
 | `modeles/` | Modèles de brief et de livraison |
 | `.claude/` | Agent `expert-frontend`, skill `/refonte`, skills de design ([licences](LICENCES.md)) |
-
-## Interfaces traitées
-
-| Interface | État |
-| --- | --- |
-| `demo` (TaskFlow, HTML statique) | Livrée, cycle complet en CI : approbation liée à la variante A, 5 régressions volontaires bloquées, accessibilité mobile 83 → 100, débordement mobile 98 px → 0, WCAG 2.2 (axe) 2 violations graves → 0, relecture « ship » |
-| `assistant-projet-demo` (Assistant Projet, HTML statique) | Livrée (variante A, relecture « ship ») : WCAG 2.2 (axe) 2 violations graves → 0, LCP mobile 2,0 s → 1,6 s |
-| `dept-achat` (Express + SQLite + React, connexion) | Livrée (variante D « Le studio indigo », relecture « ship ») ; WCAG 2.2 (axe) 3 règles graves → 1 : reste `scrollable-region-focusable` sur une `.carte` défilante en mobile, à corriger par `/refonte dept-achat` |
-| `react-app` (Frais+, React + Vite, 5 routes) | Déposée : build automatique (`atelier.json`), 19 attentes ; audit à faire |
-| `cfo-landing` (Z12 AI CFO Suite) | Audit et variantes faits, en attente de validation |

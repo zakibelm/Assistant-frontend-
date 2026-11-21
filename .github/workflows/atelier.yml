@@ -1,10 +1,15 @@
 name: Contrôles de l'atelier
 
-# Rejoue, à chaque commit, le test de logique de chaque interface et, pour celles qui ont une
-# sortie, les captures, Lighthouse avant/après et les seuils de qualité. Les captures, rapports
-# et pages de comparaison sont publiés en artefact du commit.
+# Rejoue, à chaque commit, les tests unitaires des outils, puis tous les contrôles de chaque
+# interface présente sur la branche :
+#   - branche principale : l'interface d'exemple `demo` (elle prouve que la chaîne complète marche) ;
+#   - branche travaux/<nom> : `demo` et le travail <nom>.
+# Les captures, rapports et pages de comparaison sont publiés en artefact du commit.
+# Les branches archives/** (travaux figés) ne sont pas rejouées.
 on:
   push:
+    branches-ignore:
+      - 'archives/**'
   pull_request:
   workflow_dispatch:
 
@@ -53,6 +58,9 @@ jobs:
         with:
           path: .cache/
           key: interfaces-${{ runner.os }}-${{ hashFiles('entrees/*/package-lock.json', 'sorties/*/package-lock.json') }}
+
+      - name: Tests unitaires des outils
+        run: npm test
 
       - name: Rejouer les contrôles
         run: node outils/ci.cjs
