@@ -124,10 +124,15 @@ function servir() {
   }, 0.4);
   await sequence('c13-resultats', async () => {
     await page.waitForFunction(() => /URGENT/.test(document.body.innerText), null, { timeout: 40000 }).catch(() => {});
-    await pause(1500);
-    for (let i = 0; i < 4; i++) { await defiler(-450, 1300); await pause(700); }
-    for (let i = 0; i < 5; i++) { await defiler(420, 1300); await pause(900); }
-    for (const t of ['Sources', 'Coût', 'Workflow']) { await bouton(new RegExp('^' + t)).click().catch(() => {}); await pause(1500); }
+    await pause(1800);
+    // Les réponses de chaque spécialiste, dépliées une à une sous la synthèse.
+    const reponses = page.locator('details > summary');
+    const n = await reponses.count();
+    for (let i = 0; i < n; i++) {
+      await reponses.nth(i).scrollIntoViewIfNeeded().catch(() => {}); await pause(500);
+      await reponses.nth(i).click().catch(() => {}); await pause(1200); await defiler(260, 900); await pause(1500);
+    }
+    for (const t of ['Sources', 'Coût', 'Workflow']) { await bouton(new RegExp('^' + t)).click().catch(() => {}); await pause(1400); }
   });
 
   await nav.close(); srv.close(); fs.rmSync(tmp, { recursive: true, force: true });

@@ -30,11 +30,15 @@ li span{font-family:M,monospace;color:#3fd49a;font-size:22px;padding-top:6px}
 .btn{display:inline-block;margin-top:44px;padding:26px 40px;background:#3fd49a;color:#04170f;font-weight:700;font-size:34px;border-radius:10px}
 .fin{width:1920px;align-items:flex-start;padding:0 200px;border:0}
 .fin h1{font-size:112px}
+.tag{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;background:rgba(12,15,14,.92);border:1px solid rgba(63,212,154,.5);border-radius:10px}
+.tag b{font-family:M,monospace;font-weight:400;color:#3fd49a;font-size:20px}.tag span{font-family:N,serif;font-size:30px;color:#fff}
+body.t{background:transparent}
 .fin .pied{position:absolute;left:200px;bottom:80px;font-family:M,monospace;font-size:20px;color:#7e8a84}
 `;
 const logo = `<img class="logo" src="${f('logo-z12')}">`;
 const PANNEAUX = {
-  intro: [840, `${logo}<div class="e">Fondateur · Z12</div><h1>Zak</h1><p>Votre bureau CPA,<br>au travail — même la nuit.</p>`],
+  intro: [840, `${logo}<div class="e">Fondateur · Z12</div><h1>Zakaria<br>Belmeddah</h1><p>Z12 AI CFO Suite :<br>votre bureau CPA, au travail.</p>`],
+  demande: [840, `${logo}<div class="e">Démonstration</div><h1>Une vraie <em>demande</em></h1><p>La question d'un dirigeant de PME,<br>traitée par le cabinet.</p>`],
   voici: [840, `${logo}<div class="e">La solution</div><h1>Z12 AI<br><em>CFO Suite</em></h1><p>Neuf spécialistes IA,<br>un orchestrateur.</p>`],
   gains: [840, `<div class="e">Pour votre cabinet</div><h1>Ce que vous <em>y gagnez</em></h1><ul>
     <li><span>01</span><div>Plusieurs expertises sur une seule demande</div></li>
@@ -44,6 +48,7 @@ const PANNEAUX = {
   fin: [1920, `<div class="p fin">${logo}<div class="e">Z12 AI CFO Suite</div><h1>Anticipez. Analysez.<br><em>Décidez.</em></h1><div class="btn">Réservez votre démo</div><div class="pied">Démonstration — les données affichées dans l'application sont simulées</div></div>`],
 };
 
+const CHAPITRES = ['Studio', 'Tableau de bord', 'Documents', 'Pipeline RAG', 'Gouvernance', 'Équipe', 'Paramètres', 'Sandbox IA', 'Rapprochement bancaire', 'Demande en direct', 'Réponses et synthèse'];
 (async () => {
   fs.mkdirSync(SORTIE, { recursive: true });
   const nav = await chromium.launch();
@@ -56,6 +61,15 @@ const PANNEAUX = {
     await page.goto('file://' + fichier);
     await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(SORTIE, `${nom}.png`) });
+    await page.close(); fs.rmSync(fichier);
+  }
+  // Étiquettes de chapitre (PNG transparent), posées sur l'interface au montage.
+  for (const [i, nom] of CHAPITRES.entries()) {
+    const page = await nav.newPage({ viewport: { width: 700, height: 90 } });
+    const fichier = path.join(SORTIE, `_tag${i}.html`);
+    fs.writeFileSync(fichier, `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="t"><div class="tag"><b>${String(i + 1).padStart(2, '0')}</b><span>${nom}</span></div></body></html>`);
+    await page.goto('file://' + fichier); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200);
+    await page.locator('.tag').screenshot({ path: path.join(SORTIE, `tag-${String(i + 1).padStart(2, '0')}.png`), omitBackground: true });
     await page.close(); fs.rmSync(fichier);
   }
   await nav.close();
