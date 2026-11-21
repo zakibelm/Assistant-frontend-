@@ -4,7 +4,7 @@ name: Contrôles de l'atelier
 # interface présente sur la branche :
 #   - branche principale : l'interface d'exemple `demo` (elle prouve que la chaîne complète marche) ;
 #   - branche travaux/<nom> : `demo` et le travail <nom>.
-# Les captures, rapports et pages de comparaison sont publiés en artefact du commit.
+# Les captures et rapports sont publiés en artefact du commit quand un contrôle échoue (7 jours).
 # Les branches archives/** (travaux figés) ne sont pas rejouées.
 on:
   push:
@@ -65,12 +65,16 @@ jobs:
       - name: Rejouer les contrôles
         run: node outils/ci.cjs
 
-      - name: Publier les captures et rapports
-        if: always()
+      # Captures et rapports publiés seulement quand un contrôle échoue : ils servent à comprendre
+      # l'échec. Quand tout passe, le résumé du run (tableau des contrôles) suffit, et les références
+      # d'une livraison sont déjà versionnées dans references/<nom>/. Conservation : 7 jours.
+      # (Publier à chaque run remplissait le quota de stockage d'artefacts du compte.)
+      - name: Publier les captures et rapports (en cas d'échec)
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: controles-${{ github.sha }}
           path: |
             references/
             tests/*/resultat-*.json
-          retention-days: 30
+          retention-days: 7

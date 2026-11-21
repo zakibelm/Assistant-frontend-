@@ -48,7 +48,7 @@ Chaque refonte réalisée avec l'atelier est **un travail**, sur sa propre branc
 | `npm run ci` | Tout ce qui précède (hors bac à sable), pour chaque interface de `tests/` ou de `sorties/`. Refuse une sortie sans scénario, une livraison sans `regressions.cjs` ou sans livrable, et une page de comparaison qui n'a pas pu être produite. |
 | `npm test` | Tests unitaires des outils eux-mêmes (arguments, empreintes, règles des seuils), sans navigateur. |
 
-**Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit (un nouveau commit annule les contrôles en cours du précédent ; Chromium et les dépendances des interfaces sont mis en cache) et publie captures, rapports et pages de comparaison en artefact du commit. Dependabot (`.github/dependabot.yml`) propose chaque semaine une PR groupée pour les outils et une pour les actions : elle passe par les mêmes contrôles.
+**Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit (un nouveau commit annule les contrôles en cours du précédent ; Chromium et les dépendances des interfaces sont mis en cache) et, si un contrôle échoue, publie captures, rapports et pages de comparaison en artefact du commit (conservés 7 jours). Dependabot (`.github/dependabot.yml`) propose chaque semaine une PR groupée pour les outils et une pour les actions : elle passe par les mêmes contrôles.
 
 ## Ce que contient le dépôt
 
