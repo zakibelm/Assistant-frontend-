@@ -84,6 +84,7 @@
     --ink:#17150f; --ink-2:#57524a; --ink-3:#6b655b; --ink-4:#a39b8b; --accent:#0f6e4c; --on-accent:#ffffff;
     --accent-soft:rgba(15,110,76,.09); --accent-line:rgba(15,110,76,.38); --gold:#8a6514; --gold-soft:rgba(138,101,20,.1);
     --panel:#17150f; --panel-2:#221f17; --panel-line:#2e2a20; --on-panel:#f4f1ea; --on-panel-2:#b9b3a6; --accent-on-panel:#5fd3a2; --on-warn:#ffffff;
+    --warn:#a4461b; --warn-soft:rgba(164,70,27,.09);
     --ombre:0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px rgba(40,32,16,.12);
     --ombre-douce:0 1px 2px rgba(40,32,16,.06), 0 6px 16px rgba(40,32,16,.06);
     --papier:#fffdf8; --titre-graisse:500; --portrait-filtre:saturate(.8) contrast(1.02);

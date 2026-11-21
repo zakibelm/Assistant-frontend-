@@ -26,8 +26,8 @@ export function DashboardView({lang, t}) {
         actions={<><button className="btn">{fr?"Exporter":"Export"}</button><button className="btn btn-primary">+ {fr?"Nouvelle analyse":"New analysis"}</button></>}/>
       <div className="page-body">
         <div className="dash-grid">
-          <div className="tile"><div className="tile-label">{fr?"Conversations":"Conversations"}</div><div className="tile-val">147</div><div className="tile-foot"><span className="tile-delta">↑ 23%</span><span>📅 {fr?"30 derniers jours":"last 30 days"}</span></div><Spark/></div>
-          <div className="tile"><div className="tile-label">{fr?"Documents indexés":"Indexed documents"}</div><div className="tile-val">412</div><div className="tile-foot"><span className="tile-delta">↑ 8</span><span>📅 {fr?"cette semaine":"this week"}</span></div><Spark color="var(--gold)"/></div>
+          <div className="tile"><div className="tile-label">{fr?"Conversations":"Conversations"}</div><div className="tile-val">147</div><div className="tile-foot"><span className="tile-delta">↑ 23%</span><span className="tile-periode"><svg viewBox="0 0 16 16" className="i tile-ic" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>{fr?"30 derniers jours":"last 30 days"}</span></div><Spark/></div>
+          <div className="tile"><div className="tile-label">{fr?"Documents indexés":"Indexed documents"}</div><div className="tile-val">412</div><div className="tile-foot"><span className="tile-delta">↑ 8</span><span className="tile-periode"><svg viewBox="0 0 16 16" className="i tile-ic" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>{fr?"cette semaine":"this week"}</span></div><Spark color="var(--gold)"/></div>
           <div className="tile"><div className="tile-label">{fr?"Workflows · mai":"Workflows · May"}</div><div className="tile-val">52</div><div className="tile-foot"><span style={{color:"var(--ink-3)"}}>{fr?"38 hybrid · 14 single":"38 hybrid · 14 single"}</span></div><Spark/></div>
           <div className="tile"><div className="tile-label">{fr?"Coût · mai":"Cost · May"}</div><div className="tile-val">38,40 $</div><div className="tile-foot"><span className="tile-delta neg">↓ 12%</span><span>↓ vs avril</span></div><Spark color="var(--warn)"/></div>
         </div>
@@ -63,7 +63,7 @@ export function DashboardView({lang, t}) {
                 return (
                   <div className="act-row" key={id}>
                     <span className="act-name">{a.name.split(" ")[0]}</span>
-                    <div className="act-bar"><div className="act-fill" style={{width:n+"%",background:a.color}}/></div>
+                    <div className="act-bar"><div className="act-fill" style={{width:n+"%",background:"var(--accent)"}}/></div>
                     <span className="act-num">{n}</span>
                   </div>
                 );

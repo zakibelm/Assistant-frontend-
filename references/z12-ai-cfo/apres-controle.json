@@ -1,8 +1,8 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "apres",
-  "date": "2026-11-21T13:11:47.058Z",
-  "url": "http://127.0.0.1:36929/login",
+  "date": "2026-11-21T13:37:52.668Z",
+  "url": "http://127.0.0.1:44661/login",
   "pages": {
     "/landing.html (sans connexion)": {
       "mobile": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 1399,
+          "ms": 1534,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -23,7 +23,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 1680,
+          "ms": 1686,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +35,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 1221,
+          "ms": 1379,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -61,7 +61,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 157,
+          "ms": 154,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -73,7 +73,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 156,
+          "ms": 155,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -100,7 +100,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 157,
+        "ms": 154,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -112,7 +112,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 156,
+        "ms": 155,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
