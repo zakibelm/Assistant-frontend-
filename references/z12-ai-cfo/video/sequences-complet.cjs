@@ -105,13 +105,13 @@ function servir() {
     for (const t of ['Budgets', 'Modèles des agents']) { await bouton(t).click().catch(() => {}); await pause(3200); }
   });
   await menu('Sandbox IA');
-  await sequence('c09-sandbox', async () => { await pause(1200); await page.getByText('Ratios financiers PME').first().click(); await pause(5500); });
+  await sequence('c09-sandbox', async () => { await pause(600); await page.getByText('Ratios financiers PME').first().click(); await pause(5500); });
   await menu('Rapprochement');
   await sequence('c10-rapprochement', async () => {
     await pause(1200); const f = page.locator('input[type=file]');
-    await f.nth(0).setInputFiles(path.join(tmp, 'releve-desjardins-mai.csv')); await pause(1000);
-    await f.nth(1).setInputFiles(path.join(tmp, 'grand-livre-mai.csv')); await pause(1000);
-    await page.getByRole('button', { name: /Lancer le Rapprochement/ }).click(); await pause(4200);
+    await f.nth(0).setInputFiles(path.join(tmp, 'releve-desjardins-mai.csv')); await pause(500);
+    await f.nth(1).setInputFiles(path.join(tmp, 'grand-livre-mai.csv')); await pause(500);
+    await page.getByRole('button', { name: /Lancer le Rapprochement/ }).click(); await pause(3600);
     await defiler(400, 2000); await pause(1000);
   });
 

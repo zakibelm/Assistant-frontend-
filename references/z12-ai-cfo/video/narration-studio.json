@@ -1,0 +1,20 @@
+{
+  "voix": "Zak (voix clonée), moteur ElevenLabs via Higgsfield text2speech_v2",
+  "repliques": [
+    {"id": "s00-intro", "plan": "plein", "texte": "Bonjour ! Moi, c'est Zakaria Belmeddah, fondateur de Z12. Aujourd'hui, je vous montre comment neuf spécialistes en intelligence artificielle vont transformer votre cabinet. On y va !"},
+    {"id": "s01-accueil", "plan": "medaillon", "texte": "Ça, c'est la vitrine. Mais le vrai travail se passe ici."},
+    {"id": "s02-studio", "plan": "medaillon", "texte": "Le Studio, c'est votre poste de commande. En haut, vos neuf spécialistes. Au centre, l'orchestrateur reçoit la demande. Et à droite : le plan, les sources, le coût. Tout est visible."},
+    {"id": "s03-tableau", "plan": "medaillon", "texte": "Le tableau de bord, c'est votre cabinet en un coup d'œil : l'activité, le coût du mois, et surtout le calendrier fiscal. Acomptes, TPS, TVQ, T2, RS&DE… plus rien ne vous échappe."},
+    {"id": "s04-documents", "plan": "medaillon", "texte": "Vos documents ? Indexés, classés par client, et cités comme sources dans chaque réponse."},
+    {"id": "s05-pipeline", "plan": "medaillon", "texte": "Et le pipeline les suit, de l'ingestion jusqu'à la réponse, en temps réel."},
+    {"id": "s06-gouvernance", "plan": "medaillon", "texte": "La conformité, elle, est sous contrôle : Loi 25, LPRPDE, loi anti-pourriel. Ce qui reste à faire est signalé, et chaque accès est journalisé."},
+    {"id": "s07-equipe", "plan": "medaillon", "texte": "Voici votre équipe : fiscalité, audit, trésorerie, conformité, analyse, investissement, subventions… Neuf experts. Et c'est vous qui ajustez leurs instructions."},
+    {"id": "s08-parametres", "plan": "medaillon", "texte": "Vous invitez vos clients, vous fixez un budget par compte, vous choisissez les modèles. Vous gardez le contrôle."},
+    {"id": "s09-sandbox", "plan": "medaillon", "texte": "Besoin d'un visuel ? La Sandbox transforme une analyse en graphique, prêt à exporter en Excel ou en PDF."},
+    {"id": "s10-rapprochement", "plan": "medaillon", "texte": "Et le rapprochement bancaire : le relevé, le grand livre… et en quelques secondes, ce qui ne concorde pas saute aux yeux."},
+    {"id": "s11-transition", "plan": "plein", "texte": "Bon. Maintenant, on passe au concret : une vraie demande, en direct !"},
+    {"id": "s12-demande", "plan": "medaillon", "texte": "Un dirigeant de PME veut automatiser sa production. Quelles subventions ? Quels crédits d'impôt ? Quel impact sur sa trésorerie ? L'orchestrateur choisit trois experts : Patrick, Sophie et Natalie. Et ils travaillent en parallèle."},
+    {"id": "s13-resultats", "plan": "medaillon", "texte": "Et voilà ! Chaque expert livre sa réponse, et l'orchestrateur rédige la synthèse : une recommandation claire, des actions classées par priorité, chacune signée. Vous êtes prêt à décider."},
+    {"id": "s14-conclusion", "plan": "plein", "texte": "Plusieurs expertises, une seule demande, une réponse prête à décider. Vous voulez le voir avec vos propres dossiers ? Réservez votre démo personnalisée. On s'en parle !"}
+  ]
+}
