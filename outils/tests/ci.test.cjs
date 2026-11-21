@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 const { projets, manquants, verdict } = require('../verdict.cjs');
 
 const OUTILS = path.join(__dirname, '..');
-const ETAPES = ['logique', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
+const ETAPES = ['diagnostic', 'logique', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
 
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-ci-'));
@@ -255,5 +255,16 @@ test('ci : un serveur d\'interface qui ne démarre pas est un échec d\'environn
     assert.equal(ci.echecs[0].categorie, 'environnement');
     assert.match(ci.echecs[0].message, /initdb introuvable/);
     assert.equal(r.lireCi('voisin').passe, true, 'les autres interfaces sont quand même contrôlées');
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un environnement non prêt arrête la CI avant toute interface, classé « environnement »', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    const r = lancerCi(racine, [], 'diagnostic');
+    assert.equal(r.code, 1);
+    assert.match(r.sortie, /environnement\*\* non prêt/);
+    assert.ok(!fs.existsSync(path.join(racine, 'references', 'complet', 'ci.json')), 'aucune interface contrôlée');
   } finally { nettoyer(racine); }
 });

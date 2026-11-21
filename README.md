@@ -45,6 +45,7 @@ Chaque refonte réalisée avec l'atelier est **un travail**, sur sa propre branc
 | `npm run decision verifier <nom>` | Une décision « ship » existe et porte sur ce livrable exact et cette approbation. |
 | `npm run silhouettes <nom>` | Compare les premiers écrans des variantes en niveaux de gris sur 4 axes (composition, hiérarchie, preuve, premier geste) : au moins 3 distincts, dont la composition. |
 | `npm run mouvement <nom> <id>` | Rejoue l'animation signature d'une variante (mobile tactile, bureau, mouvement réduit) : images avant/pendant/après, réponse au geste, décalages, information conservée. |
+| `npm run diagnostic` | Vérifie l'environnement avant tout contrôle : Node, dépendances aux versions figées, Chromium, port local, écriture. Lancé en tête de `npm run ci`. |
 | `npm run ci` | Tout ce qui précède (hors bac à sable), pour chaque interface de `tests/` ou de `sorties/`. Refuse une sortie sans scénario, une livraison sans `regressions.cjs` ou sans livrable, et une page de comparaison qui n'a pas pu être produite. Chaque échec est classé (livraison, fonctionnel, qualité, environnement) avec l'action à faire ; une étape a 15 min au plus (`ATELIER_DELAI_ETAPE`). Un contrôle de qualité ne s'écarte que par `tests/<nom>/exemptions.json` (`{ "lighthouse": "raison" }`) ; logique, approbation, régressions, décision et comparaison ne s'exemptent jamais. |
 | `npm test` | Tests unitaires des outils eux-mêmes (arguments, empreintes, règles des seuils), sans navigateur. |
 

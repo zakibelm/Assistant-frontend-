@@ -12,6 +12,7 @@
     "comparaison": "node outils/comparaison.cjs",
     "seuils": "node outils/seuils.cjs",
     "ci": "node outils/ci.cjs",
+    "diagnostic": "node outils/diagnostic.cjs",
     "approbation": "node outils/approbation.cjs",
     "decision": "node outils/decision.cjs",
     "interactions": "node outils/interactions.cjs",

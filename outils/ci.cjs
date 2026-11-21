@@ -74,6 +74,13 @@ const detailsEchecs = [];
 const ok = (b) => (b === undefined ? '—' : b === 'exempte' ? 'exempté' : b ? '✓' : '✗');
 
 (async () => {
+// Environnement d'abord : sans Node, dépendances, Chromium ou port local, aucun contrôle n'a de sens.
+if (!(await etape('Diagnostic de l\'environnement', 'diagnostic.cjs', []))) {
+  const resume = `## Contrôles de l'atelier${commit ? ` · ${commit}` : ''}\n\nRefusé : **environnement** non prêt (voir l'étape « Diagnostic de l'environnement »). Aucune interface n'a été contrôlée ; ce n'est pas un défaut des refontes.\n`;
+  console.log(`\n${resume}`);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resume);
+  process.exit(1);
+}
 for (const nom of noms) {
   console.log(`\n══════ ${nom} ══════`);
   const sortie = path.join(RACINE, 'sorties', nom);
