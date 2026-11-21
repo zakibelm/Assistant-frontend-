@@ -17,7 +17,7 @@
 - **Logo ou éléments à garder** :
 - **Ton souhaité** (3 adjectifs) :
 - **Sites qui vous plaisent** (liens, ou captures déposées dans `references/<nom>/inspirations/`) :
-- **DESIGN.md de référence** (facultatif : un fichier, ou une entrée de https://github.com/VoltAgent/awesome-design-md) — l'agent en reprend les principes pertinents (densité, échelle typographique, rythme…) et note lesquels ont guidé chaque variante :
+- **DESIGN.md de référence** (facultatif : un fichier, ou le nom d'une entrée de https://github.com/VoltAgent/awesome-design-md, ex. `linear.app`, `stripe`, `notion`) — l'agent en reprend les principes transposables (densité, échelle typographique, rythme…), jamais la marque, et note lesquels ont guidé chaque direction et chaque variante :
 - **Ce que vous ne voulez surtout pas** :
 
 ## Les contraintes
