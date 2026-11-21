@@ -2443,8 +2443,11 @@ export default function App() {
 
   if (loading || mustShowLanding) {
     return (
-      <div className="chargement-app" aria-busy="true">
-        Chargement…
+      // Même marque, même titre et même géométrie que la coquille statique d'index.html : aucun saut au montage.
+      <div className="coquille" aria-busy="true">
+        <img className="coquille-logo" src={LOGO_Z12} alt="Z12 AI CFO Suite" width={112} height={77} />
+        <p className="coquille-titre">Votre bureau CPA, <em>au travail.</em></p>
+        <p className="visuellement-cache">Chargement…</p>
       </div>
     );
   }

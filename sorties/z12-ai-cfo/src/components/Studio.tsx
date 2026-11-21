@@ -65,7 +65,21 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
     if (msgs.length===0 || (msgs.length===1 && msgs[0]?.isWelcome && msgs[0].content!==orchWelcome[0].content)) setMsgs(orchWelcome);
     else if (msgs.some(isOldWelcome)) setMsgs(withShortWelcome(msgs));
   }, [orchWelcome, msgs]);
-  _e(() => { threadRef.current?.scrollTo({top:99999,behavior:"smooth"}); }, [msgs, loading]);
+  // Défilement du fil : pendant le dispatch (routage, spécialistes au travail), la question reste entière
+  // en haut du fil, avec la scène sous elle ; sinon, on suit la fin du fil comme avant.
+  _e(() => {
+    const fil = threadRef.current; if (!fil) return;
+    if (loading || routing) {
+      const questions = fil.querySelectorAll<HTMLElement>(".msg-user");
+      const q = questions[questions.length - 1];
+      if (q) {
+        const marge = parseFloat(getComputedStyle(q).scrollMarginTop) || 16;
+        fil.scrollTo?.({ top: q.getBoundingClientRect().top - fil.getBoundingClientRect().top + fil.scrollTop - marge, behavior: "smooth" });
+        return;
+      }
+    }
+    fil.scrollTo?.({top:99999,behavior:"smooth"});
+  }, [msgs, loading, routing]);
 
   // Pièces jointes : le serveur en lit le texte (PDF, Word, Excel, images…) sans rien enregistrer.
   const handleFileAttach = async (e: any) => {

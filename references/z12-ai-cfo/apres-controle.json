@@ -1,8 +1,8 @@
 {
   "nom": "z12-ai-cfo",
   "etat": "apres",
-  "date": "2026-11-21T12:05:00.213Z",
-  "url": "http://127.0.0.1:39753/login",
+  "date": "2026-11-21T12:29:17.512Z",
+  "url": "http://127.0.0.1:44103/login",
   "pages": {
     "/landing.html (sans connexion)": {
       "mobile": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 1529,
+          "ms": 1381,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -23,7 +23,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 1533,
+          "ms": 1682,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +35,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 1224,
+          "ms": 1385,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -49,7 +49,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 156,
+          "ms": 154,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -61,7 +61,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 158,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -73,7 +73,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 155,
+          "ms": 154,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -88,7 +88,7 @@
       "largeurContenu": 390,
       "largeurEcran": 390,
       "pret": {
-        "ms": 156,
+        "ms": 154,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -100,7 +100,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 158,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -112,7 +112,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 155,
+        "ms": 154,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

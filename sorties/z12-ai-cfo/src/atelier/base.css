@@ -67,6 +67,21 @@
   --titre-graisse:500;
   --portrait-filtre:saturate(.8) contrast(1.02);
 }
+/* Avant que le script ne pose data-theme (coquille de premier affichage, page d'accueil, ou sans JavaScript) :
+   préférence du système. Le script applique ensuite la même règle que l'application (clé « z12-dark »). */
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme: light;
+    --bg:#f4f1ea; --surface:#ffffff; --surface-2:#faf7f0; --line:#e4ddcf; --line-2:#d3cab6; --line-strong:#8f877a;
+    --ink:#17150f; --ink-2:#57524a; --ink-3:#6b655b; --ink-4:#a39b8b; --accent:#0f6e4c; --on-accent:#ffffff;
+    --accent-soft:rgba(15,110,76,.09); --accent-line:rgba(15,110,76,.38); --gold:#8a6514; --gold-soft:rgba(138,101,20,.1);
+    --panel:#17150f; --panel-2:#221f17; --panel-line:#2e2a20; --on-panel:#f4f1ea; --on-panel-2:#b9b3a6; --accent-on-panel:#5fd3a2;
+    --ombre:0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px rgba(40,32,16,.12);
+    --ombre-douce:0 1px 2px rgba(40,32,16,.06), 0 6px 16px rgba(40,32,16,.06);
+    --papier:#fffdf8; --titre-graisse:500; --portrait-filtre:saturate(.8) contrast(1.02);
+  }
+}
+
 :root{
   --f-titre:"Newsreader",ui-serif,Georgia,serif;
   --f-texte:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
@@ -88,6 +103,15 @@ a{color:inherit}
 ::selection{background:var(--accent);color:var(--on-accent)}
 .chiffres,.mono{font-family:var(--f-chiffres);font-variant-numeric:tabular-nums}
 .visuellement-cache{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Coquille de premier affichage =====
+   Peinte par le HTML (index.html, sans script) puis reprise à l'identique par l'écran de chargement de
+   l'application : la marque et le titre, rien d'autre (ni champ ni bouton). Valable pour les deux issues
+   (connexion ou Studio) ; React la remplace au montage. */
+.coquille{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:28px;padding:32px 24px;background:var(--bg);color:var(--ink);text-align:center}
+.coquille-logo{width:112px;height:auto;display:block}
+.coquille-titre{margin:0;font-family:var(--f-titre);font-weight:var(--titre-graisse);font-size:clamp(36px,7vw,64px);line-height:1.08;letter-spacing:-.015em;max-width:12ch}
+.coquille-titre em{font-style:italic;color:var(--accent)}
 
 /* ===== Portrait : cadre commun, l'anneau porte le statut ===== */
 .portrait{--s:40px;position:relative;width:var(--s);height:var(--s);flex:0 0 var(--s);display:inline-grid;place-items:center;border-radius:50%;isolation:isolate}

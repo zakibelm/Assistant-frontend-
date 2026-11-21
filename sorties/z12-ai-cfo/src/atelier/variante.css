@@ -33,6 +33,7 @@
 .sa-fin-fil{height:40px}
 .msg{margin-bottom:20px}
 .msg-user{display:flex;justify-content:flex-end}
+.sa-fil .msg-user{scroll-margin-top:16px}
 .msg-user-bubble{background:var(--surface-2);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:560px;font-size:15px;line-height:1.55;color:var(--ink)}
 .sa-fichiers{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;font-size:12px;color:var(--ink-2)}
 .sa-fichiers span{color:var(--ink-3)}

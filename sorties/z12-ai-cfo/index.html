@@ -16,7 +16,14 @@
     <meta name="theme-color" content="#0c0f0e" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Coquille statique (aucun script) : marque et titre peints tout de suite, remplacés par React au montage. -->
+      <div class="coquille" aria-busy="true">
+        <img class="coquille-logo" src="./src/atelier/img/logo-z12.webp" alt="Z12 AI CFO Suite" width="112" height="77" />
+        <p class="coquille-titre">Votre bureau CPA, <em>au travail.</em></p>
+        <p class="visuellement-cache">Chargement…</p>
+      </div>
+    </div>
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>
