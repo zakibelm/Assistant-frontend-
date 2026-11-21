@@ -39,6 +39,17 @@ Lis `entrees/<nom>/BRIEF.md` s'il existe : public, marque, contraintes, ce qu'il
 - N'en reprends que les principes transposables à ce produit (densité, échelle typographique, rythme d'espacement, rayon, traitement des données, ton du mouvement). Ne copie jamais une marque : ni ses couleurs, ni ses polices propriétaires, ni ses logos, ni ses textes. Une direction qui ressemble au site de référence au point qu'on le reconnaît est à refaire.
 - Si le brief ne nomme aucune référence, tu peux en proposer une (une seule, avec la raison) dans une direction ; elle n'est jamais imposée.
 
+**Inspirations** (avant les directions, toujours) : 4 à 6 écrans réels qui résolvent le même problème, pour que les directions s'appuient sur autre chose que ton goût.
+- **Sources, dans l'ordre** : les liens et captures du brief (`references/<nom>/inspirations/`) ; les sites et applications du même métier (concurrents, références du secteur) ; puis les galeries qui acceptent un navigateur automatique (vérifié le 2026-11-21) : Dribbble, Refero, Godly, One Page Love, SaaS Landing Page, l'accueil de Mobbin. Figma Community, Behance, Awwwards, Land-book, Lapa Ninja et Page Flows bloquent les navigateurs automatiques : pour eux, demande des captures à l'utilisateur. Quelques captures par refonte, à un rythme humain ; jamais d'aspiration en masse.
+- **Critères de choix** : une inspiration n'est retenue que si elle a (1) la même tâche principale que l'écran refait, (2) le même public et le même appareil, (3) une densité d'information comparable. Ensuite, préfère (4) un produit réel à une maquette de galerie (fausses données, aucun état vide ni erreur), et (5) écarte ce qui contredit le brief.
+- **Ce que tu en tires** : une capture (mobile et/ou bureau) et des **mesures** prises sur la page quand c'est un site (tailles de police, espacements, rayons, couleurs calculées, avec Playwright), jamais son code. Pour chacune, écris `references/<nom>/inspirations/<n>-<source>.md` : URL, date, critères remplis, et 1 à 3 **principes** formulés pour ce produit (« les montants alignés à droite, le statut en pastille à gauche »). Ces principes vont dans les `references` des directions (principe, où, apport).
+
+**Réutilisation : c'est la licence qui décide, pas un pourcentage de modification.** Modifier 10 ou 20 % d'un code ou d'un visuel protégé reste une œuvre dérivée.
+- **Code sous licence libre** (MIT, Apache 2.0, BSD, CC BY…) : réutilisable et modifiable, à condition de garder l'auteur et la licence ; note-le dans `sorties/<nom>/LIVRAISON.md` (source, licence, ce qui a été repris).
+- **Code d'un site ou d'une maquette sans licence** : jamais repris, même modifié. Observe et mesure, puis écris ton propre code.
+- **Illustrations, icônes, photos, textes de tiers** : jamais repris sans licence qui le permet.
+- **Test de reconnaissance**, avant chaque point de validation et à la livraison : quelqu'un qui connaît la source la reconnaîtrait-il dans le livrable ? Si oui, retravaille.
+
 Lis les fichiers reçus : `package.json`, fichiers de config (Vite, Next, Astro, Tailwind…), extensions, imports. Note la stack exacte (ex. « HTML + CSS statique, sans build », « React 18 + Vite + Tailwind 3 »). La refonte reste dans cette stack : pas de migration, pas de nouveau framework, pas de réécriture en Tailwind d'un projet en CSS pur, ni l'inverse.
 
 ## b) Mesurer et auditer sans rien modifier

@@ -16,7 +16,7 @@
 - **Polices imposées** :
 - **Logo ou éléments à garder** :
 - **Ton souhaité** (3 adjectifs) :
-- **Sites qui vous plaisent** (liens, ou captures déposées dans `references/<nom>/inspirations/`) :
+- **Sites qui vous plaisent** (liens, ou captures déposées dans `references/<nom>/inspirations/` ; pour Figma Community, Behance ou Awwwards, des captures : ces sites bloquent l'agent). Ils servent d'inspiration, jamais de matière reprise :
 - **DESIGN.md de référence** (facultatif : un fichier, ou le nom d'une entrée de https://github.com/VoltAgent/awesome-design-md, ex. `linear.app`, `stripe`, `notion`) — l'agent en reprend les principes transposables (densité, échelle typographique, rythme…), jamais la marque, et note lesquels ont guidé chaque direction et chaque variante :
 - **Ce que vous ne voulez surtout pas** :
 

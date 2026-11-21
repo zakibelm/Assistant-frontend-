@@ -52,6 +52,17 @@
 | --- | --- | --- | --- |
 | aucun | | | |
 
+## Code réutilisé et inspirations
+
+Code repris d'un projet sous licence libre (même modifié) : sa source et sa licence. Le code d'un site ou d'une maquette sans licence n'est jamais repris.
+
+| Source (URL, commit) | Licence | Ce qui est repris | Où dans la livraison |
+| --- | --- | --- | --- |
+| aucun | | | |
+
+Inspirations retenues (`references/<nom>/inspirations/`) : source et principe tiré, une ligne chacune.
+Test de reconnaissance : quelqu'un qui connaît une source la reconnaîtrait-il ici ? (non / oui, retravaillé : …)
+
 ## Système de design
 
 Voir `sorties/<nom>/DESIGN.md` (rédigé par `impeccable-documenter`).
