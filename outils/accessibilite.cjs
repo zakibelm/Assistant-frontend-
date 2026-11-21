@@ -11,12 +11,14 @@
 // Écrit references/<nom>/<etiquette>-accessibilite.json :
 //   { pages: { '/': { mobile: { violations: [{ regle, impact, aide, lien, cibles, nombre }] }, bureau: … } },
 //     total: { critique, grave, modere, mineur } }
+// Avant l'audit, la page est parcourue jusqu'en bas (reveler) : les sections animées au défilement
+// sont jugées une fois révélées.
 // Interface protégée : scenario.connexion est joué d'abord (voir commun.cjs).
 // Code de sortie : 2 si « apres » a une violation grave ou critique (le seuil complet est dans seuils.cjs).
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, cible, attendrePret, connecter } = require('./commun.cjs');
+const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, cible, attendrePret, reveler, connecter } = require('./commun.cjs');
 
 const SOURCE_AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const VERSION_AXE = require('axe-core/package.json').version;
@@ -28,6 +30,8 @@ async function auditer(navigateur, url, taille) {
   try {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
     await attendrePret(page);
+    // Les sections révélées au défilement sont auditées dans leur état final, pas à mi-animation.
+    await reveler(page);
     await page.addScriptTag({ content: SOURCE_AXE });
     const r = await page.evaluate(async (tags) => {
       const res = await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] });
