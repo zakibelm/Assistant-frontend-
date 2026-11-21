@@ -336,7 +336,7 @@ export function Studio({ t, P, lang, agentSettings, openrouterKey, convs, setCon
 
         {/* Le banc : les neuf spécialistes, chacun à sa place ; ceux qui partent au travail laissent leur place vide */}
         <section className="sa-banc" aria-label={fr?"L'équipe : 9 spécialistes IA":"The team: 9 AI specialists"}>
-          <ul className="sa-banc-liste">
+          <ul className="sa-banc-liste" tabIndex={0} aria-label={fr?"Les 9 spécialistes (faire défiler)":"The 9 specialists (scroll)"}>
             {AGENTS_STUDIO.map((a: any) => (
               <li key={a.id} className={"sa-place" + (["pending","working"].includes(statutDe(a.id)) ? " partie" : "")} data-bench={a.id}>
                 <Portrait agentId={a.id} taille={52} statut={partis.has(a.id) ? statutDe(a.id) : undefined} />
