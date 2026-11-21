@@ -42,7 +42,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
 ├── sorties/<nom>/         versions refaites + LIVRAISON.md + DESIGN.md
 ├── references/<nom>/      captures, *-controle.json, lighthouse-*.json, apercu.html (décision), comparaison.html (livraison)
-├── tests/<nom>/           scenario.cjs (attentes, pages, états) et regressions.cjs (régressions volontaires à bloquer)
+├── tests/<nom>/           scenario.cjs (attentes, pages, états), regressions.cjs (régressions volontaires à bloquer), exemptions.json (facultatif : contrôle de qualité écarté, avec sa raison)
 ├── approbations/<nom>.json  validation liée à une variante précise (empreintes)
 ├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
 ├── outils/                captures, lighthouse, accessibilite, logique, apercu, serveur, comparaison… (.cjs) + commun.cjs

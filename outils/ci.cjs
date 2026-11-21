@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn, execSync } = require('child_process');
 const { RACINE } = require('./commun.cjs');
-const { projets, manquants, verdict, aLivrable } = require('./verdict.cjs');
+const { projets, manquants, verdict, echecs, exemptions, typeProjet, aLivrable } = require('./verdict.cjs');
 
 const noms = process.argv.slice(2).length ? process.argv.slice(2) : projets(RACINE);
 let commit = null;
@@ -31,54 +31,98 @@ try { commit = execSync('git rev-parse --short HEAD', { cwd: RACINE }).toString(
 
 // Asynchrone obligatoirement : un serveur fourni par tests/<nom>/serveur.cjs tourne dans ce même
 // processus (frontal HTTP). Un spawnSync gèlerait sa boucle d'événements et chaque page expirerait.
+//
+// Délai : chaque étape a au plus ATELIER_DELAI_ETAPE secondes (15 min par défaut). Au-delà, elle est
+// arrêtée et son échec est classé « environnement », comme un outil qui ne démarre pas ou un processus
+// tué : ce n'est pas un défaut de la refonte. Les processus en cours sont arrêtés si ci.cjs est
+// interrompu, et les serveurs de l'interface sont fermés même quand leur démarrage échoue.
+const DELAI_ETAPE = Number(process.env.ATELIER_DELAI_ETAPE || 900) * 1000;
+const SCRIPT_ETAPE = { 'logique.cjs': 'logique', 'approbation.cjs': 'approbation', 'preuve-regressions.cjs': 'regressions', 'captures.cjs': 'captures', 'interactions.cjs': 'interactions', 'accessibilite.cjs': 'accessibilite', 'lighthouse.cjs': 'lighthouse', 'seuils.cjs': 'seuils', 'decision.cjs': 'decision', 'comparaison.cjs': 'comparaison' };
+const enCours = new Set();
+let environnement = {};
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    for (const e of enCours) e.kill('SIGKILL');
+    console.error(`\nci.cjs interrompu (${signal}) : ${enCours.size} processus arrêté(s).`);
+    process.exit(130);
+  });
+}
 function etape(titre, script, args) {
   console.log(`\n▶ ${titre}`);
+  const cle = SCRIPT_ETAPE[script] || script;
   return new Promise((ok) => {
     const enfant = spawn(process.execPath, [path.join(RACINE, 'outils', script), ...args], { cwd: RACINE, stdio: 'inherit' });
-    enfant.on('error', () => ok(false));
-    enfant.on('close', (code) => ok(code === 0));
+    enCours.add(enfant);
+    const minuteur = setTimeout(() => {
+      environnement[cle] = `délai dépassé (${DELAI_ETAPE / 1000} s) pour « ${titre} » : étape arrêtée.`;
+      console.log(`\n✗ ${environnement[cle]}`);
+      enfant.kill('SIGKILL');
+    }, DELAI_ETAPE);
+    const fin = (reussi) => { clearTimeout(minuteur); enCours.delete(enfant); ok(reussi); };
+    enfant.on('error', (e) => { environnement[cle] = `« ${titre} » n'a pas pu démarrer : ${e.message}`; fin(false); });
+    enfant.on('close', (code, signal) => {
+      if (signal && !environnement[cle]) environnement[cle] = `« ${titre} » a été interrompu (signal ${signal}).`;
+      fin(code === 0);
+    });
   });
 }
 
 const COLONNES = ['pieces', 'logique', 'approbation', 'regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
 const lignes = [`| Interface | ${COLONNES.join(' | ')} |`, `| --- |${COLONNES.map(() => ' --- |').join('')}`];
 let toutPasse = true;
-const ok = (b) => (b === undefined ? '—' : b ? '✓' : '✗');
+const detailsEchecs = [];
+const ok = (b) => (b === undefined ? '—' : b === 'exempte' ? 'exempté' : b ? '✓' : '✗');
 
 (async () => {
 for (const nom of noms) {
   console.log(`\n══════ ${nom} ══════`);
   const sortie = path.join(RACINE, 'sorties', nom);
   const aSortie = aLivrable(RACINE, nom);
+  environnement = {};
   const manques = manquants(RACINE, nom);
+  const ex = exemptions(RACINE, nom);
+  manques.push(...ex.manques);
+  const exempte = ex.exemptions;
+  for (const [k, raison] of Object.entries(exempte)) console.log(`\n▷ ${k} exempté : ${raison}`);
   for (const m of manques) console.log(`\n✗ Pièce obligatoire manquante (${m.piece}) : ${m.message}\n  → ${m.action}`);
   const sansScenario = manques.some((m) => m.piece === 'scenario');
   // Serveurs fournis par l'interface (facultatif).
   const fichierServeur = path.join(RACINE, 'tests', nom, 'serveur.cjs');
   const serveurs = {};
   const url = { avant: [], apres: [] };
+  const r = {};
+  let pret = false;
+  try {
   if (!sansScenario && fs.existsSync(fichierServeur)) {
-    const { servir } = require(fichierServeur);
     console.log(`\n▶ Serveurs de l'interface (tests/${nom}/serveur.cjs)`);
-    serveurs.avant = await servir(path.join(RACINE, 'entrees', nom));
-    if (aSortie) serveurs.apres = await servir(sortie);
-    for (const etat of Object.keys(serveurs)) { url[etat] = ['--url', serveurs[etat].url]; console.log(`  ${etat} : ${serveurs[etat].url}`); }
+    try {
+      const { servir } = require(fichierServeur);
+      serveurs.avant = await servir(path.join(RACINE, 'entrees', nom));
+      if (aSortie) serveurs.apres = await servir(sortie);
+      for (const etat of Object.keys(serveurs)) { url[etat] = ['--url', serveurs[etat].url]; console.log(`  ${etat} : ${serveurs[etat].url}`); }
+    } catch (e) {
+      r.serveur = false;
+      environnement.serveur = `le serveur de l'interface n'a pas démarré : ${e.message}`;
+      console.log(`\n✗ ${environnement.serveur}`);
+    }
   }
   const urlLogique = [...(serveurs.avant ? ['--url-avant', serveurs.avant.url] : []), ...(serveurs.apres ? ['--url-apres', serveurs.apres.url] : [])];
-  const r = {};
-  try {
+  pret = !sansScenario && r.serveur !== false;
   // Sans scénario, rien ne peut être vérifié : aucune étape n'est lancée et l'interface échoue.
-  if (!sansScenario) r.logique = await etape('Logique métier', 'logique.cjs', [nom, ...urlLogique]);
-  if (!sansScenario && aSortie) {
+  if (pret) r.logique = await etape('Logique métier', 'logique.cjs', [nom, ...urlLogique]);
+  if (pret && aSortie) {
     r.approbation = await etape('Approbation liée à la variante', 'approbation.cjs', ['verifier', nom]);
     // Obligatoire pour une livraison : son absence est un manque (voir verdict.cjs), jamais une étape sautée.
     r.regressions = fs.existsSync(path.join(RACINE, 'tests', nom, 'regressions.cjs')) && await etape('Preuve : les régressions sont bloquées', 'preuve-regressions.cjs', [nom]);
-    r.captures = (await etape('Captures avant', 'captures.cjs', [nom, 'avant', ...url.avant])) & await etape('Captures après', 'captures.cjs', [nom, 'apres', ...url.apres]);
-    r.interactions = (await etape('Interactions avant', 'interactions.cjs', [nom, 'avant', ...url.avant])) & await etape('Interactions après', 'interactions.cjs', [nom, 'apres', ...url.apres]);
-    r.accessibilite = (await etape('Accessibilité WCAG 2.2 avant (axe-core)', 'accessibilite.cjs', [nom, 'avant', ...url.avant])) & await etape('Accessibilité WCAG 2.2 après (axe-core)', 'accessibilite.cjs', [nom, 'apres', ...url.apres]);
-    r.lighthouse = (await etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant', ...url.avant])) & await etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres', ...url.apres]);
-    for (const k of ['captures', 'interactions', 'accessibilite', 'lighthouse']) r[k] = !!r[k];
-    r.seuils = r.lighthouse && await etape('Seuils de qualité', 'seuils.cjs', [nom]);
+    // Contrôles de qualité : avant ET après, sauf exemption écrite (tests/<nom>/exemptions.json).
+    const paire = async (k, titre, script) => (exempte[k] ? 'exempte'
+      : !!((await etape(`${titre} avant`, script, [nom, 'avant', ...url.avant])) & await etape(`${titre} après`, script, [nom, 'apres', ...url.apres])));
+    r.captures = await paire('captures', 'Captures', 'captures.cjs');
+    r.interactions = await paire('interactions', 'Interactions', 'interactions.cjs');
+    r.accessibilite = await paire('accessibilite', 'Accessibilité WCAG 2.2 (axe-core)', 'accessibilite.cjs');
+    r.lighthouse = await paire('lighthouse', 'Lighthouse', 'lighthouse.cjs');
+    // Les seuils lisent les rapports Lighthouse : sans Lighthouse (exempté), ils ne peuvent pas s'appliquer.
+    r.seuils = exempte.seuils || r.lighthouse === 'exempte' ? 'exempte' : r.lighthouse && await etape('Seuils de qualité', 'seuils.cjs', [nom]);
     r.decision = await etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
   }
   } finally {
@@ -87,23 +131,32 @@ for (const nom of noms) {
   fs.mkdirSync(path.join(RACINE, 'references', nom), { recursive: true });
   const ecrireCi = () => {
     const passe = verdict(r, manques);
-    fs.writeFileSync(path.join(RACINE, 'references', nom, 'ci.json'), JSON.stringify({ nom, commit, date: new Date().toISOString(), passe, manques, etapes: r }, null, 2));
+    fs.writeFileSync(path.join(RACINE, 'references', nom, 'ci.json'), JSON.stringify({
+      nom, commit, date: new Date().toISOString(), type: typeProjet(RACINE, nom), passe,
+      manques, exemptions: exempte, etapes: r, echecs: echecs(r, manques, environnement),
+    }, null, 2));
     return passe;
   };
   ecrireCi();
   // La page de comparaison lit ci.json : elle est produite après son écriture, sinon elle montre la
   // série précédente. Elle fait partie du livrable : son échec fait échouer la livraison, et ci.json
   // est réécrit avec ce résultat.
-  if (!sansScenario && aSortie) {
+  if (pret && aSortie) {
     r.comparaison = await etape('Page de comparaison', 'comparaison.cjs', [nom]);
     if (!r.comparaison) console.log(`\n✗ La page de comparaison n'a pas pu être produite : la livraison ${nom} est refusée.`);
   }
   const passe = ecrireCi();
-  if (!passe) toutPasse = false;
+  if (!passe) {
+    toutPasse = false;
+    console.log(`\n✗ ${nom} refusé :`);
+    const liste = echecs(r, manques, environnement).map((e) => ({ ...e, action: e.action.replace(/<nom>/g, nom) }));
+    for (const e of liste) console.log(`  [${e.categorie}] ${e.etape} — ${e.message}\n    → ${e.action}`);
+    detailsEchecs.push(...liste.map((e) => `- **${nom}** · ${e.categorie} · ${e.etape} : ${e.message} → ${e.action}`));
+  }
   lignes.push(`| ${nom} | ${COLONNES.map((c) => (c === 'pieces' ? ok(manques.length === 0) : ok(r[c]))).join(' | ')} |`);
 }
 
-const resume = `## Contrôles de l'atelier${commit ? ` · ${commit}` : ''}\n\n${lignes.join('\n')}\n\n${toutPasse ? 'Tout passe.' : 'Au moins un contrôle échoue : voir le journal de l\'étape.'}\n`;
+const resume = `## Contrôles de l'atelier${commit ? ` · ${commit}` : ''}\n\n${lignes.join('\n')}\n\n${toutPasse ? 'Tout passe.' : `Refusé :\n\n${detailsEchecs.join('\n')}`}\n`;
 console.log(`\n${resume}`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resume);
 process.exit(toutPasse ? 0 : 1);

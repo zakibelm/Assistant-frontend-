@@ -21,7 +21,8 @@ function atelier() {
   for (const f of ['ci.cjs', 'commun.cjs', 'verdict.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
   for (const e of ETAPES) {
     fs.writeFileSync(path.join(racine, 'outils', `${e}.cjs`),
-      `process.exit((process.env.ECHEC || '').split(',').includes('${e}') ? 1 : 0);\n`);
+      `if ((process.env.BLOQUE || '').split(',').includes('${e}')) setTimeout(() => {}, 60000);\n`
+      + `else process.exit((process.env.ECHEC || '').split(',').includes('${e}') ? 1 : 0);\n`);
   }
   for (const d of ['tests', 'sorties', 'entrees', 'references']) fs.mkdirSync(path.join(racine, d));
   return racine;
@@ -33,9 +34,9 @@ function livraisonComplete(racine, nom) {
   ecrire(racine, `tests/${nom}/regressions.cjs`, 'module.exports = [];');
   ecrire(racine, `sorties/${nom}/index.html`, '<p>après</p>');
 }
-function lancerCi(racine, args = [], echec = '') {
+function lancerCi(racine, args = [], echec = '', env = {}) {
   const r = spawnSync(process.execPath, [path.join(racine, 'outils', 'ci.cjs'), ...args], {
-    cwd: racine, encoding: 'utf8', env: { ...process.env, ECHEC: echec, GITHUB_STEP_SUMMARY: '' },
+    cwd: racine, encoding: 'utf8', env: { ...process.env, ECHEC: echec, BLOQUE: '', GITHUB_STEP_SUMMARY: '', ...env },
   });
   const lireCi = (nom) => JSON.parse(fs.readFileSync(path.join(racine, 'references', nom, 'ci.json'), 'utf8'));
   return { code: r.status, sortie: r.stdout + r.stderr, lireCi };
@@ -155,5 +156,104 @@ test('ci : une interface encore en audit (scénario, pas de sortie) passe avec l
     const r = lancerCi(racine, ['audit']);
     assert.equal(r.code, 0, r.sortie);
     assert.deepEqual(r.lireCi('audit').etapes, { logique: true });
+  } finally { nettoyer(racine); }
+});
+
+// ── Catégories d'échec, exemptions, environnement ───────────────────────────
+
+test('ci : chaque échec porte sa catégorie et son action corrective', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    const r = lancerCi(racine, ['complet'], 'accessibilite,logique');
+    assert.equal(r.code, 1);
+    const ci = r.lireCi('complet');
+    const parEtape = Object.fromEntries(ci.echecs.map((e) => [e.etape, e]));
+    assert.equal(parEtape.logique.categorie, 'fonctionnel');
+    assert.equal(parEtape.accessibilite.categorie, 'qualite');
+    assert.match(parEtape.accessibilite.action, /WCAG/);
+    assert.match(r.sortie, /\[fonctionnel\] logique/);
+    assert.match(r.sortie, /\[qualite\] accessibilite/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un manque est classé « livraison » avec son action', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'p');
+    fs.rmSync(path.join(racine, 'tests', 'p', 'regressions.cjs'));
+    const ci = lancerCi(racine, ['p']).lireCi('p');
+    const m = ci.echecs.find((e) => e.etape === 'regressions' && e.categorie === 'livraison');
+    assert.ok(m, JSON.stringify(ci.echecs));
+    assert.match(m.action, /regressions\.cjs/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une exemption écrite et justifiée est appliquée, visible, et ne compte pas comme réussite', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/exemptions.json', JSON.stringify({ lighthouse: 'Application interne sans réseau public : Lighthouse non représentatif, accepté par Zakaria le 2026-11-21.' }));
+    const r = lancerCi(racine, ['complet'], 'lighthouse');
+    assert.equal(r.code, 0, r.sortie);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.etapes.lighthouse, 'exempte');
+    assert.equal(ci.etapes.seuils, 'exempte', 'les seuils dépendent de Lighthouse');
+    assert.ok(ci.exemptions.lighthouse);
+    assert.match(r.sortie, /lighthouse exempté/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une exemption sans raison est refusée', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/exemptions.json', JSON.stringify({ accessibilite: 'non' }));
+    const r = lancerCi(racine, ['complet']);
+    assert.equal(r.code, 1);
+    assert.match(r.lireCi('complet').manques[0].message, /n'a pas de raison écrite/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une garantie de livraison ne peut pas être exemptée', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/exemptions.json', JSON.stringify({ comparaison: 'La page de comparaison nous gêne pour ce projet précis.', logique: 'Pas le temps de faire le scénario cette fois-ci.' }));
+    const r = lancerCi(racine, ['complet']);
+    assert.equal(r.code, 1);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.manques.filter((m) => /ne peut pas être exempté/.test(m.message)).length, 2);
+    assert.equal(ci.etapes.comparaison, true, 'le contrôle tourne quand même');
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une étape qui dépasse son délai est arrêtée et classée « environnement »', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    const debut = Date.now();
+    const r = lancerCi(racine, ['complet'], '', { BLOQUE: 'captures', ATELIER_DELAI_ETAPE: '1' });
+    assert.ok(Date.now() - debut < 30000, 'la CI ne reste pas bloquée');
+    assert.equal(r.code, 1);
+    const e = r.lireCi('complet').echecs.find((x) => x.etape === 'captures');
+    assert.equal(e.categorie, 'environnement');
+    assert.match(e.message, /délai dépassé/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un serveur d\'interface qui ne démarre pas est un échec d\'environnement, sans plantage', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    livraisonComplete(racine, 'voisin');
+    ecrire(racine, 'tests/complet/serveur.cjs', "exports.servir = async () => { throw new Error('initdb introuvable'); };");
+    const r = lancerCi(racine);
+    assert.equal(r.code, 1);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.type, 'serveur');
+    assert.equal(ci.echecs[0].categorie, 'environnement');
+    assert.match(ci.echecs[0].message, /initdb introuvable/);
+    assert.equal(r.lireCi('voisin').passe, true, 'les autres interfaces sont quand même contrôlées');
   } finally { nettoyer(racine); }
 });

@@ -1,0 +1,185 @@
+// Tests de contournement des barrières de livraison (node --test, sans navigateur).
+//
+// Chaque test fraude volontairement une garantie (source modifiée, approbation périmée, livrable
+// retouché, rapport manquant ou incomplet, relecture non « ship ») et vérifie que les VRAIS
+// outils/approbation.cjs et outils/decision.cjs la refusent, avec le bon message.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const OUTILS = path.join(__dirname, '..');
+const NOM = 'projet';
+
+function atelier() {
+  const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-contournement-'));
+  fs.mkdirSync(path.join(racine, 'outils'));
+  for (const f of ['approbation.cjs', 'decision.cjs', 'commun.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
+  ecrire(racine, `entrees/${NOM}/index.html`, '<p>original</p>');
+  ecrire(racine, `entrees/${NOM}/BRIEF.md`, 'brief');
+  ecrire(racine, `bac-a-sable/${NOM}/a/index.html`, '<p>variante a</p>');
+  ecrire(racine, `bac-a-sable/${NOM}/b/index.html`, '<p>variante b</p>');
+  ecrire(racine, `sorties/${NOM}/index.html`, '<p>refonte</p>');
+  ecrireCi(racine, { passe: true, manques: [], etapes: { logique: true, approbation: true, regressions: true, captures: true, interactions: true, accessibilite: true, lighthouse: true, seuils: true, decision: false, comparaison: true } });
+  return racine;
+}
+function ecrire(racine, f, contenu) { fs.mkdirSync(path.dirname(path.join(racine, f)), { recursive: true }); fs.writeFileSync(path.join(racine, f), contenu); }
+function ecrireCi(racine, ci) { ecrire(racine, `references/${NOM}/ci.json`, JSON.stringify({ nom: NOM, commit: null, date: new Date().toISOString(), ...ci })); }
+function outil(racine, script, ...args) {
+  const r = spawnSync(process.execPath, [path.join(racine, 'outils', script), ...args], { cwd: racine, encoding: 'utf8' });
+  return { code: r.status, sortie: r.stdout + r.stderr };
+}
+const approuver = (racine, variante = 'a') => outil(racine, 'approbation.cjs', 'enregistrer', NOM, '--variante', variante, '--texte', 'valide');
+const decider = (racine, relecture = 'ship') => outil(racine, 'decision.cjs', 'enregistrer', NOM, '--relecture', relecture);
+const nettoyer = (racine) => fs.rmSync(racine, { recursive: true, force: true });
+
+// ── Approbation ─────────────────────────────────────────────────────────────
+
+test('approbation : sans approbation, la livraison est bloquée', () => {
+  const r = atelier();
+  try {
+    const v = outil(r, 'approbation.cjs', 'verifier', NOM);
+    assert.equal(v.code, 2);
+    assert.match(v.sortie, /aucune approbation/);
+  } finally { nettoyer(r); }
+});
+
+test('approbation : une source de l\'entrée modifiée après validation est détectée', () => {
+  const r = atelier();
+  try {
+    assert.equal(approuver(r).code, 0);
+    assert.equal(outil(r, 'approbation.cjs', 'verifier', NOM).code, 0, 'témoin : intacte, elle passe');
+    ecrire(r, `entrees/${NOM}/index.html`, '<p>original retouché</p>');
+    const v = outil(r, 'approbation.cjs', 'verifier', NOM);
+    assert.equal(v.code, 2);
+    assert.match(v.sortie, /les sources de entrees\/projet\/ ont changé/);
+    assert.match(v.sortie, /modifié : index\.html/);
+  } finally { nettoyer(r); }
+});
+
+test('approbation : un fichier ajouté à l\'entrée est détecté ; le BRIEF ne compte pas', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    ecrire(r, `entrees/${NOM}/BRIEF.md`, 'brief complété');
+    assert.equal(outil(r, 'approbation.cjs', 'verifier', NOM).code, 0, 'compléter le brief est permis');
+    ecrire(r, `entrees/${NOM}/ajout.js`, 'x');
+    const v = outil(r, 'approbation.cjs', 'verifier', NOM);
+    assert.equal(v.code, 2);
+    assert.match(v.sortie, /ajouté : ajout\.js/);
+  } finally { nettoyer(r); }
+});
+
+test('approbation périmée : la variante approuvée modifiée après validation est refusée', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    ecrire(r, `bac-a-sable/${NOM}/a/index.html`, '<p>variante a modifiée en douce</p>');
+    const v = outil(r, 'approbation.cjs', 'verifier', NOM);
+    assert.equal(v.code, 2);
+    assert.match(v.sortie, /la variante a a changé après la validation/);
+  } finally { nettoyer(r); }
+});
+
+// ── Décision de livraison ───────────────────────────────────────────────────
+
+test('décision : cas valide (approbation intacte, ci complet, relecture ship)', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    const d = decider(r);
+    assert.equal(d.code, 0, d.sortie);
+    assert.equal(outil(r, 'decision.cjs', 'verifier', NOM).code, 0);
+  } finally { nettoyer(r); }
+});
+
+test('décision : un livrable retouché après la relecture est refusé', () => {
+  const r = atelier();
+  try {
+    approuver(r); decider(r);
+    ecrire(r, `sorties/${NOM}/index.html`, '<p>refonte retouchée après relecture</p>');
+    const v = outil(r, 'decision.cjs', 'verifier', NOM);
+    assert.equal(v.code, 2);
+    assert.match(v.sortie, /a changé après la relecture/);
+  } finally { nettoyer(r); }
+});
+
+test('décision : LIVRAISON.md peut être écrit après la décision sans la casser', () => {
+  const r = atelier();
+  try {
+    approuver(r); decider(r);
+    ecrire(r, `sorties/${NOM}/LIVRAISON.md`, 'rapport');
+    assert.equal(outil(r, 'decision.cjs', 'verifier', NOM).code, 0);
+  } finally { nettoyer(r); }
+});
+
+test('décision : une nouvelle approbation après la décision l\'invalide', () => {
+  const r = atelier();
+  try {
+    approuver(r, 'a'); decider(r);
+    approuver(r, 'b');
+    const v = outil(r, 'decision.cjs', 'verifier', NOM);
+    assert.equal(v.code, 2);
+    assert.match(v.sortie, /l'approbation a changé depuis la décision/);
+  } finally { nettoyer(r); }
+});
+
+test('décision : une relecture autre que « ship » bloque la livraison', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    assert.equal(decider(r, 'fix').code, 0);
+    const v = outil(r, 'decision.cjs', 'verifier', NOM);
+    assert.equal(v.code, 2);
+    assert.match(v.sortie, /seule « ship » permet la livraison/);
+  } finally { nettoyer(r); }
+});
+
+test('décision : sans rapport de CI, aucune décision possible', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    fs.rmSync(path.join(r, 'references', NOM, 'ci.json'));
+    const d = decider(r);
+    assert.equal(d.code, 1);
+    assert.match(d.sortie, /aucun passage de outils\/ci\.cjs/);
+    assert.ok(!fs.existsSync(path.join(r, 'sorties', NOM, 'decision.json')));
+  } finally { nettoyer(r); }
+});
+
+test('décision : un rapport de CI avec une pièce manquante est refusé', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    ecrireCi(r, { passe: false, manques: [{ piece: 'regressions' }], etapes: { logique: true, regressions: false } });
+    const d = decider(r);
+    assert.equal(d.code, 1);
+    assert.match(d.sortie, /pièces manquantes \(regressions\)/);
+  } finally { nettoyer(r); }
+});
+
+test('décision : un rapport de CI sans aucune étape (logique non vérifiée) est refusé', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    ecrireCi(r, { passe: false, manques: [], etapes: {} });
+    const d = decider(r);
+    assert.equal(d.code, 1);
+    assert.match(d.sortie, /n'a pas vérifié la logique/);
+  } finally { nettoyer(r); }
+});
+
+test('décision : un contrôle en échec dans le rapport de CI est refusé ; un contrôle exempté passe', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    ecrireCi(r, { passe: false, manques: [], etapes: { logique: true, approbation: true, regressions: true, accessibilite: false, comparaison: true } });
+    const d = decider(r);
+    assert.equal(d.code, 1);
+    assert.match(d.sortie, /a échoué \(accessibilite\)/);
+    ecrireCi(r, { passe: true, manques: [], etapes: { logique: true, approbation: true, regressions: true, accessibilite: 'exempte', comparaison: true } });
+    assert.equal(decider(r).code, 0);
+  } finally { nettoyer(r); }
+});

@@ -4,7 +4,13 @@
 //   sortie. Une sortie sans scénario n'échappe donc plus au contrôle.
 // - manquants(racine, nom) : les pièces obligatoires absentes, avant tout contrôle. Chaque manque dit
 //   quoi faire.
-// - verdict(etapes, manques) : vrai seulement si rien ne manque et que chaque étape lancée a réussi.
+// - verdict(etapes, manques) : vrai seulement si rien ne manque et que chaque étape lancée a réussi
+//   (ou a été exemptée avec une raison écrite, voir exemptions()).
+// - echecs(etapes, manques, environnement) : chaque échec avec sa catégorie (livraison, fonctionnel,
+//   qualite, environnement) et l'action corrective.
+// - exemptions(racine, nom) : lit tests/<nom>/exemptions.json, { "<étape>": "raison" }. Seuls les
+//   contrôles de qualité s'exemptent ; une exemption sans raison, ou d'un contrôle non exemptable, est
+//   un manque. Une étape exemptée vaut « exempte » dans ci.json : visible, jamais confondue avec une réussite.
 const fs = require('fs');
 const path = require('path');
 
@@ -51,6 +57,53 @@ function manquants(racine, nom) {
   return m;
 }
 
-const verdict = (etapes, manques) => manques.length === 0 && Object.values(etapes).every((v) => v === true);
+const verdict = (etapes, manques) => manques.length === 0 && Object.values(etapes).every((v) => v === true || v === 'exempte');
 
-module.exports = { projets, manquants, verdict, aScenario, aSortie, aLivrable };
+// Contrôles obligatoires d'une livraison, pour tous les types de projet (statique, build, serveur) :
+// un contrôle ne s'écarte que par une exemption écrite.
+const CONTROLES = {
+  logique: { categorie: 'fonctionnel', exemptable: false, action: 'Comparer tests/<nom>/resultat-avant.json et resultat-apres.json ; corriger la refonte, jamais le scénario pour le faire passer.' },
+  approbation: { categorie: 'livraison', exemptable: false, action: 'node outils/approbation.cjs verifier <nom> : si l\'entrée ou la variante a changé, redemander la validation.' },
+  regressions: { categorie: 'fonctionnel', exemptable: false, action: 'Une régression volontaire passe : renforcer les attentes de tests/<nom>/scenario.cjs.' },
+  captures: { categorie: 'qualite', exemptable: true, action: 'references/<nom>/*-controle.json : débordement ou erreurs de console à corriger.' },
+  interactions: { categorie: 'qualite', exemptable: true, action: 'references/<nom>/*-interactions.json : clavier, zoom ou mouvement réduit à corriger.' },
+  accessibilite: { categorie: 'qualite', exemptable: true, action: 'references/<nom>/*-accessibilite.json : violations WCAG 2.2 à corriger.' },
+  lighthouse: { categorie: 'qualite', exemptable: true, action: 'references/<nom>/lighthouse-*.json : relancer ; sans note du tout, vérifier Chromium (environnement).' },
+  seuils: { categorie: 'qualite', exemptable: true, action: 'node outils/seuils.cjs <nom> : note en baisse ou budget dépassé.' },
+  decision: { categorie: 'livraison', exemptable: false, action: 'Nouvelle relecture, puis node outils/decision.cjs enregistrer <nom> --relecture <mot du relecteur>.' },
+  comparaison: { categorie: 'livraison', exemptable: false, action: 'node outils/comparaison.cjs <nom> : lire son erreur et la corriger.' },
+};
+
+function exemptions(racine, nom) {
+  const fichier = path.join(racine, 'tests', nom, 'exemptions.json');
+  if (!fs.existsSync(fichier)) return { exemptions: {}, manques: [] };
+  const manques = [];
+  let brut;
+  try { brut = JSON.parse(fs.readFileSync(fichier, 'utf8')); } catch (e) { brut = null; }
+  if (!brut || typeof brut !== 'object' || Array.isArray(brut)) {
+    return { exemptions: {}, manques: [{ piece: 'exemptions', message: `tests/${nom}/exemptions.json est illisible (objet JSON attendu : { "étape": "raison" }).`, action: 'Corriger le fichier ou le supprimer.' }] };
+  }
+  const valides = {};
+  for (const [etape, raison] of Object.entries(brut)) {
+    if (!CONTROLES[etape]) manques.push({ piece: 'exemptions', message: `exemption d'une étape inconnue : « ${etape} ».`, action: `Étapes exemptables : ${Object.keys(CONTROLES).filter((k) => CONTROLES[k].exemptable).join(', ')}.` });
+    else if (!CONTROLES[etape].exemptable) manques.push({ piece: 'exemptions', message: `« ${etape} » ne peut pas être exempté : c'est une garantie de livraison.`, action: `Retirer « ${etape} » de tests/${nom}/exemptions.json et faire passer le contrôle.` });
+    else if (typeof raison !== 'string' || raison.trim().length < 15) manques.push({ piece: 'exemptions', message: `l'exemption de « ${etape} » n'a pas de raison écrite (15 caractères au moins).`, action: 'Écrire pourquoi ce contrôle ne s\'applique pas à ce projet, et qui l\'a accepté.' });
+    else valides[etape] = raison.trim();
+  }
+  return { exemptions: valides, manques };
+}
+
+function echecs(etapes, manques, environnement = {}) {
+  const liste = manques.map((m) => ({ etape: m.piece, categorie: 'livraison', message: m.message, action: m.action }));
+  for (const [etape, v] of Object.entries(etapes)) {
+    if (v === true || v === 'exempte') continue;
+    if (environnement[etape]) liste.push({ etape, categorie: 'environnement', message: environnement[etape], action: 'Problème de l\'environnement (outil absent, délai dépassé, processus interrompu) : relancer après correction ; ce n\'est pas un défaut de la refonte.' });
+    else liste.push({ etape, categorie: CONTROLES[etape]?.categorie || 'qualite', message: `l'étape « ${etape} » a échoué.`, action: CONTROLES[etape]?.action || 'Lire le journal de l\'étape.' });
+  }
+  return liste;
+}
+
+const typeProjet = (racine, nom) => (fs.existsSync(path.join(racine, 'tests', nom, 'serveur.cjs')) ? 'serveur'
+  : fs.existsSync(path.join(racine, 'sorties', nom, 'atelier.json')) ? 'build' : 'statique');
+
+module.exports = { projets, manquants, verdict, echecs, exemptions, typeProjet, CONTROLES, aScenario, aSortie, aLivrable };
