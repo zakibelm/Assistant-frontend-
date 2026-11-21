@@ -1,0 +1,980 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T13:01:43.102Z",
+  "title": "Design System: Z12 AI CFO Suite",
+  "extensions": {
+    "colorMeta": {
+      "nuit-encre-fond": {
+        "role": "neutral",
+        "displayName": "Encre de nuit",
+        "canonical": "#0c0f0e",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.003 173.6)",
+          "oklch(27% 0.005 173.6)",
+          "oklch(39% 0.005 173.6)",
+          "oklch(51% 0.005 173.6)",
+          "oklch(63% 0.005 173.6)",
+          "oklch(75% 0.005 173.6)",
+          "oklch(85% 0.003 173.6)",
+          "oklch(95% 0.001 173.6)"
+        ]
+      },
+      "nuit-surface": {
+        "role": "neutral",
+        "displayName": "Nuit surface",
+        "canonical": "#151a18",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.005 169.4)",
+          "oklch(27% 0.008 169.4)",
+          "oklch(39% 0.008 169.4)",
+          "oklch(51% 0.008 169.4)",
+          "oklch(63% 0.008 169.4)",
+          "oklch(75% 0.008 169.4)",
+          "oklch(85% 0.005 169.4)",
+          "oklch(95% 0.002 169.4)"
+        ]
+      },
+      "nuit-surface-2": {
+        "role": "neutral",
+        "displayName": "Nuit surface 2",
+        "canonical": "#1c2320",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.007 167.6)",
+          "oklch(27% 0.012 167.6)",
+          "oklch(39% 0.012 167.6)",
+          "oklch(51% 0.012 167.6)",
+          "oklch(63% 0.012 167.6)",
+          "oklch(75% 0.012 167.6)",
+          "oklch(85% 0.007 167.6)",
+          "oklch(95% 0.002 167.6)"
+        ]
+      },
+      "nuit-filet": {
+        "role": "neutral",
+        "displayName": "Nuit filet",
+        "canonical": "#242c28",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.008 163.8)",
+          "oklch(27% 0.013 163.8)",
+          "oklch(39% 0.013 163.8)",
+          "oklch(51% 0.013 163.8)",
+          "oklch(63% 0.013 163.8)",
+          "oklch(75% 0.013 163.8)",
+          "oklch(85% 0.008 163.8)",
+          "oklch(95% 0.003 163.8)"
+        ]
+      },
+      "nuit-filet-2": {
+        "role": "neutral",
+        "displayName": "Nuit filet 2",
+        "canonical": "#313b36",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.010 163.9)",
+          "oklch(27% 0.016 163.9)",
+          "oklch(39% 0.016 163.9)",
+          "oklch(51% 0.016 163.9)",
+          "oklch(63% 0.016 163.9)",
+          "oklch(75% 0.016 163.9)",
+          "oklch(85% 0.010 163.9)",
+          "oklch(95% 0.003 163.9)"
+        ]
+      },
+      "nuit-filet-fort": {
+        "role": "neutral",
+        "displayName": "Nuit filet fort",
+        "canonical": "#6a756f",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.010 162.1)",
+          "oklch(27% 0.016 162.1)",
+          "oklch(39% 0.016 162.1)",
+          "oklch(51% 0.016 162.1)",
+          "oklch(63% 0.016 162.1)",
+          "oklch(75% 0.016 162.1)",
+          "oklch(85% 0.010 162.1)",
+          "oklch(95% 0.003 162.1)"
+        ]
+      },
+      "nuit-texte": {
+        "role": "neutral",
+        "displayName": "Nuit texte",
+        "canonical": "#f1efe8",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.006 93.6)",
+          "oklch(27% 0.010 93.6)",
+          "oklch(39% 0.010 93.6)",
+          "oklch(51% 0.010 93.6)",
+          "oklch(63% 0.010 93.6)",
+          "oklch(75% 0.010 93.6)",
+          "oklch(85% 0.006 93.6)",
+          "oklch(95% 0.002 93.6)"
+        ]
+      },
+      "nuit-texte-2": {
+        "role": "neutral",
+        "displayName": "Nuit texte 2",
+        "canonical": "#a7ada8",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.006 150.6)",
+          "oklch(27% 0.010 150.6)",
+          "oklch(39% 0.010 150.6)",
+          "oklch(51% 0.010 150.6)",
+          "oklch(63% 0.010 150.6)",
+          "oklch(75% 0.010 150.6)",
+          "oklch(85% 0.006 150.6)",
+          "oklch(95% 0.002 150.6)"
+        ]
+      },
+      "nuit-texte-3": {
+        "role": "neutral",
+        "displayName": "Nuit texte 3",
+        "canonical": "#8b928d",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.007 155.0)",
+          "oklch(27% 0.011 155.0)",
+          "oklch(39% 0.011 155.0)",
+          "oklch(51% 0.011 155.0)",
+          "oklch(63% 0.011 155.0)",
+          "oklch(75% 0.011 155.0)",
+          "oklch(85% 0.007 155.0)",
+          "oklch(95% 0.002 155.0)"
+        ]
+      },
+      "nuit-texte-4": {
+        "role": "neutral",
+        "displayName": "Nuit texte 4",
+        "canonical": "#4a5650",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.011 164.0)",
+          "oklch(27% 0.018 164.0)",
+          "oklch(39% 0.018 164.0)",
+          "oklch(51% 0.018 164.0)",
+          "oklch(63% 0.018 164.0)",
+          "oklch(75% 0.018 164.0)",
+          "oklch(85% 0.011 164.0)",
+          "oklch(95% 0.004 164.0)"
+        ]
+      },
+      "emeraude": {
+        "role": "primary",
+        "displayName": "Émeraude de nuit",
+        "canonical": "#3fd49a",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.090 162.6)",
+          "oklch(27% 0.150 162.6)",
+          "oklch(39% 0.150 162.6)",
+          "oklch(51% 0.150 162.6)",
+          "oklch(63% 0.150 162.6)",
+          "oklch(75% 0.150 162.6)",
+          "oklch(85% 0.090 162.6)",
+          "oklch(95% 0.030 162.6)"
+        ]
+      },
+      "sur-emeraude": {
+        "role": "primary",
+        "displayName": "Encre sur émeraude",
+        "canonical": "#04170f",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.019 164.5)",
+          "oklch(27% 0.031 164.5)",
+          "oklch(39% 0.031 164.5)",
+          "oklch(51% 0.031 164.5)",
+          "oklch(63% 0.031 164.5)",
+          "oklch(75% 0.031 164.5)",
+          "oklch(85% 0.019 164.5)",
+          "oklch(95% 0.006 164.5)"
+        ]
+      },
+      "nuit-or": {
+        "role": "secondary",
+        "displayName": "Or de registre (nuit)",
+        "canonical": "#e3c06a",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.068 87.7)",
+          "oklch(27% 0.113 87.7)",
+          "oklch(39% 0.113 87.7)",
+          "oklch(51% 0.113 87.7)",
+          "oklch(63% 0.113 87.7)",
+          "oklch(75% 0.113 87.7)",
+          "oklch(85% 0.068 87.7)",
+          "oklch(95% 0.023 87.7)"
+        ]
+      },
+      "nuit-alerte": {
+        "role": "tertiary",
+        "displayName": "Orange d'alerte (nuit)",
+        "canonical": "#f0a06a",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.071 54.1)",
+          "oklch(27% 0.118 54.1)",
+          "oklch(39% 0.118 54.1)",
+          "oklch(51% 0.118 54.1)",
+          "oklch(63% 0.118 54.1)",
+          "oklch(75% 0.118 54.1)",
+          "oklch(85% 0.071 54.1)",
+          "oklch(95% 0.024 54.1)"
+        ]
+      },
+      "nuit-panneau": {
+        "role": "neutral",
+        "displayName": "Nuit panneau",
+        "canonical": "#111513",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.004 164.1)",
+          "oklch(27% 0.007 164.1)",
+          "oklch(39% 0.007 164.1)",
+          "oklch(51% 0.007 164.1)",
+          "oklch(63% 0.007 164.1)",
+          "oklch(75% 0.007 164.1)",
+          "oklch(85% 0.004 164.1)",
+          "oklch(95% 0.001 164.1)"
+        ]
+      },
+      "nuit-panneau-2": {
+        "role": "neutral",
+        "displayName": "Nuit panneau 2",
+        "canonical": "#1a201d",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.006 163.9)",
+          "oklch(27% 0.010 163.9)",
+          "oklch(39% 0.010 163.9)",
+          "oklch(51% 0.010 163.9)",
+          "oklch(63% 0.010 163.9)",
+          "oklch(75% 0.010 163.9)",
+          "oklch(85% 0.006 163.9)",
+          "oklch(95% 0.002 163.9)"
+        ]
+      },
+      "nuit-panneau-filet": {
+        "role": "neutral",
+        "displayName": "Nuit panneau filet",
+        "canonical": "#232b27",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15% 0.008 163.8)",
+          "oklch(27% 0.013 163.8)",
+          "oklch(39% 0.013 163.8)",
+          "oklch(51% 0.013 163.8)",
+          "oklch(63% 0.013 163.8)",
+          "oklch(75% 0.013 163.8)",
+          "oklch(85% 0.008 163.8)",
+          "oklch(95% 0.003 163.8)"
+        ]
+      },
+      "livre-creme": {
+        "role": "neutral",
+        "displayName": "Crème du grand livre",
+        "canonical": "#f4f1ea",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.006 87.5)",
+          "oklch(27% 0.010 87.5)",
+          "oklch(39% 0.010 87.5)",
+          "oklch(51% 0.010 87.5)",
+          "oklch(63% 0.010 87.5)",
+          "oklch(75% 0.010 87.5)",
+          "oklch(85% 0.006 87.5)",
+          "oklch(95% 0.002 87.5)"
+        ]
+      },
+      "livre-surface": {
+        "role": "neutral",
+        "displayName": "Livre surface",
+        "canonical": "#ffffff",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(27% 0.000 89.9)",
+          "oklch(39% 0.000 89.9)",
+          "oklch(51% 0.000 89.9)",
+          "oklch(63% 0.000 89.9)",
+          "oklch(75% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "livre-surface-2": {
+        "role": "neutral",
+        "displayName": "Livre surface 2",
+        "canonical": "#faf7f0",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.006 87.5)",
+          "oklch(27% 0.010 87.5)",
+          "oklch(39% 0.010 87.5)",
+          "oklch(51% 0.010 87.5)",
+          "oklch(63% 0.010 87.5)",
+          "oklch(75% 0.010 87.5)",
+          "oklch(85% 0.006 87.5)",
+          "oklch(95% 0.002 87.5)"
+        ]
+      },
+      "livre-papier": {
+        "role": "neutral",
+        "displayName": "Papier des réponses",
+        "canonical": "#fffdf8",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.004 88.6)",
+          "oklch(27% 0.007 88.6)",
+          "oklch(39% 0.007 88.6)",
+          "oklch(51% 0.007 88.6)",
+          "oklch(63% 0.007 88.6)",
+          "oklch(75% 0.007 88.6)",
+          "oklch(85% 0.004 88.6)",
+          "oklch(95% 0.001 88.6)"
+        ]
+      },
+      "livre-filet": {
+        "role": "neutral",
+        "displayName": "Livre filet",
+        "canonical": "#e4ddcf",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.012 84.6)",
+          "oklch(27% 0.020 84.6)",
+          "oklch(39% 0.020 84.6)",
+          "oklch(51% 0.020 84.6)",
+          "oklch(63% 0.020 84.6)",
+          "oklch(75% 0.020 84.6)",
+          "oklch(85% 0.012 84.6)",
+          "oklch(95% 0.004 84.6)"
+        ]
+      },
+      "livre-filet-2": {
+        "role": "neutral",
+        "displayName": "Livre filet 2",
+        "canonical": "#d3cab6",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.017 86.7)",
+          "oklch(27% 0.029 86.7)",
+          "oklch(39% 0.029 86.7)",
+          "oklch(51% 0.029 86.7)",
+          "oklch(63% 0.029 86.7)",
+          "oklch(75% 0.029 86.7)",
+          "oklch(85% 0.017 86.7)",
+          "oklch(95% 0.006 86.7)"
+        ]
+      },
+      "livre-filet-fort": {
+        "role": "neutral",
+        "displayName": "Livre filet fort",
+        "canonical": "#8f877a",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.013 80.1)",
+          "oklch(27% 0.021 80.1)",
+          "oklch(39% 0.021 80.1)",
+          "oklch(51% 0.021 80.1)",
+          "oklch(63% 0.021 80.1)",
+          "oklch(75% 0.021 80.1)",
+          "oklch(85% 0.013 80.1)",
+          "oklch(95% 0.004 80.1)"
+        ]
+      },
+      "livre-encre": {
+        "role": "neutral",
+        "displayName": "Livre encre",
+        "canonical": "#17150f",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.007 91.8)",
+          "oklch(27% 0.012 91.8)",
+          "oklch(39% 0.012 91.8)",
+          "oklch(51% 0.012 91.8)",
+          "oklch(63% 0.012 91.8)",
+          "oklch(75% 0.012 91.8)",
+          "oklch(85% 0.007 91.8)",
+          "oklch(95% 0.002 91.8)"
+        ]
+      },
+      "livre-encre-2": {
+        "role": "neutral",
+        "displayName": "Livre encre 2",
+        "canonical": "#57524a",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.009 79.7)",
+          "oklch(27% 0.014 79.7)",
+          "oklch(39% 0.014 79.7)",
+          "oklch(51% 0.014 79.7)",
+          "oklch(63% 0.014 79.7)",
+          "oklch(75% 0.014 79.7)",
+          "oklch(85% 0.009 79.7)",
+          "oklch(95% 0.003 79.7)"
+        ]
+      },
+      "livre-encre-3": {
+        "role": "neutral",
+        "displayName": "Livre encre 3",
+        "canonical": "#6b655b",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.010 80.6)",
+          "oklch(27% 0.017 80.6)",
+          "oklch(39% 0.017 80.6)",
+          "oklch(51% 0.017 80.6)",
+          "oklch(63% 0.017 80.6)",
+          "oklch(75% 0.017 80.6)",
+          "oklch(85% 0.010 80.6)",
+          "oklch(95% 0.003 80.6)"
+        ]
+      },
+      "livre-encre-4": {
+        "role": "neutral",
+        "displayName": "Livre encre 4",
+        "canonical": "#a39b8b",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.015 84.6)",
+          "oklch(27% 0.025 84.6)",
+          "oklch(39% 0.025 84.6)",
+          "oklch(51% 0.025 84.6)",
+          "oklch(63% 0.025 84.6)",
+          "oklch(75% 0.025 84.6)",
+          "oklch(85% 0.015 84.6)",
+          "oklch(95% 0.005 84.6)"
+        ]
+      },
+      "vert-sapin": {
+        "role": "primary",
+        "displayName": "Vert sapin",
+        "canonical": "#0f6e4c",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.060 162.5)",
+          "oklch(27% 0.099 162.5)",
+          "oklch(39% 0.099 162.5)",
+          "oklch(51% 0.099 162.5)",
+          "oklch(63% 0.099 162.5)",
+          "oklch(75% 0.099 162.5)",
+          "oklch(85% 0.060 162.5)",
+          "oklch(95% 0.020 162.5)"
+        ]
+      },
+      "sur-sapin": {
+        "role": "primary",
+        "displayName": "Blanc sur sapin",
+        "canonical": "#ffffff",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(27% 0.000 89.9)",
+          "oklch(39% 0.000 89.9)",
+          "oklch(51% 0.000 89.9)",
+          "oklch(63% 0.000 89.9)",
+          "oklch(75% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "livre-or": {
+        "role": "secondary",
+        "displayName": "Or de registre (livre)",
+        "canonical": "#8a6514",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.062 81.3)",
+          "oklch(27% 0.103 81.3)",
+          "oklch(39% 0.103 81.3)",
+          "oklch(51% 0.103 81.3)",
+          "oklch(63% 0.103 81.3)",
+          "oklch(75% 0.103 81.3)",
+          "oklch(85% 0.062 81.3)",
+          "oklch(95% 0.021 81.3)"
+        ]
+      },
+      "livre-alerte": {
+        "role": "tertiary",
+        "displayName": "Orange d'alerte (livre)",
+        "canonical": "#a4461b",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.081 42.3)",
+          "oklch(27% 0.136 42.3)",
+          "oklch(39% 0.136 42.3)",
+          "oklch(51% 0.136 42.3)",
+          "oklch(63% 0.136 42.3)",
+          "oklch(75% 0.136 42.3)",
+          "oklch(85% 0.081 42.3)",
+          "oklch(95% 0.027 42.3)"
+        ]
+      },
+      "livre-panneau": {
+        "role": "neutral",
+        "displayName": "Livre panneau",
+        "canonical": "#17150f",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.007 91.8)",
+          "oklch(27% 0.012 91.8)",
+          "oklch(39% 0.012 91.8)",
+          "oklch(51% 0.012 91.8)",
+          "oklch(63% 0.012 91.8)",
+          "oklch(75% 0.012 91.8)",
+          "oklch(85% 0.007 91.8)",
+          "oklch(95% 0.002 91.8)"
+        ]
+      },
+      "livre-panneau-2": {
+        "role": "neutral",
+        "displayName": "Livre panneau 2",
+        "canonical": "#221f17",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.009 89.9)",
+          "oklch(27% 0.015 89.9)",
+          "oklch(39% 0.015 89.9)",
+          "oklch(51% 0.015 89.9)",
+          "oklch(63% 0.015 89.9)",
+          "oklch(75% 0.015 89.9)",
+          "oklch(85% 0.009 89.9)",
+          "oklch(95% 0.003 89.9)"
+        ]
+      },
+      "livre-panneau-filet": {
+        "role": "neutral",
+        "displayName": "Livre panneau filet",
+        "canonical": "#2e2a20",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.011 88.8)",
+          "oklch(27% 0.018 88.8)",
+          "oklch(39% 0.018 88.8)",
+          "oklch(51% 0.018 88.8)",
+          "oklch(63% 0.018 88.8)",
+          "oklch(75% 0.018 88.8)",
+          "oklch(85% 0.011 88.8)",
+          "oklch(95% 0.004 88.8)"
+        ]
+      },
+      "livre-sur-panneau": {
+        "role": "neutral",
+        "displayName": "Livre sur panneau",
+        "canonical": "#f4f1ea",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.006 87.5)",
+          "oklch(27% 0.010 87.5)",
+          "oklch(39% 0.010 87.5)",
+          "oklch(51% 0.010 87.5)",
+          "oklch(63% 0.010 87.5)",
+          "oklch(75% 0.010 87.5)",
+          "oklch(85% 0.006 87.5)",
+          "oklch(95% 0.002 87.5)"
+        ]
+      },
+      "livre-sur-panneau-2": {
+        "role": "neutral",
+        "displayName": "Livre sur panneau 2",
+        "canonical": "#b9b3a6",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.012 86.2)",
+          "oklch(27% 0.019 86.2)",
+          "oklch(39% 0.019 86.2)",
+          "oklch(51% 0.019 86.2)",
+          "oklch(63% 0.019 86.2)",
+          "oklch(75% 0.019 86.2)",
+          "oklch(85% 0.012 86.2)",
+          "oklch(95% 0.004 86.2)"
+        ]
+      },
+      "emeraude-sur-panneau": {
+        "role": "primary",
+        "displayName": "Émeraude sur panneau",
+        "canonical": "#5fd3a2",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15% 0.077 163.2)",
+          "oklch(27% 0.128 163.2)",
+          "oklch(39% 0.128 163.2)",
+          "oklch(51% 0.128 163.2)",
+          "oklch(63% 0.128 163.2)",
+          "oklch(75% 0.128 163.2)",
+          "oklch(85% 0.077 163.2)",
+          "oklch(95% 0.026 163.2)"
+        ]
+      }
+    },
+    "themes": {
+      "cle": "z12-dark",
+      "attribut": "data-theme",
+      "valeurs": [
+        "dark",
+        "light"
+      ],
+      "forcer": "?theme=dark|light",
+      "defaut": "prefers-color-scheme",
+      "scriptInitial": "public/theme-initial.js",
+      "source": "src/atelier/base.css",
+      "themeColor": {
+        "dark": "#0c0f0e",
+        "light": "#f4f1ea"
+      },
+      "derives": {
+        "accent-soft": {
+          "dark": "rgba(63,212,154,.12)",
+          "light": "rgba(15,110,76,.09)"
+        },
+        "accent-line": {
+          "dark": "rgba(63,212,154,.42)",
+          "light": "rgba(15,110,76,.38)"
+        },
+        "gold-soft": {
+          "dark": "rgba(227,192,106,.13)",
+          "light": "rgba(138,101,20,.1)"
+        },
+        "warn-soft": {
+          "dark": "rgba(240,160,106,.13)",
+          "light": "rgba(164,70,27,.09)"
+        }
+      },
+      "titreGraisse": {
+        "dark": 400,
+        "light": 500
+      },
+      "portraitFiltre": {
+        "dark": "saturate(.78) brightness(1.1) contrast(1.04)",
+        "light": "saturate(.8) contrast(1.02)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titre de la vidéo d'accueil et appel final (jusqu'à 88 px)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titres de section de l'accueil, dans la colonne du folio."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titre de page de l'application, connexion, Studio ; graisse --titre-graisse (400 sombre, 500 clair)."
+      },
+      "title-sm": {
+        "displayName": "Title small",
+        "purpose": "Noms du registre d'équipe, étapes, titres de réponse, FAQ."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte de l'application."
+      },
+      "body-accueil": {
+        "displayName": "Body accueil",
+        "purpose": "Texte de la page d'accueil."
+      },
+      "body-lecture": {
+        "displayName": "Body lecture",
+        "purpose": "Réponses des spécialistes et saisie, 68 ch au plus."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Libellés de champs et de tuiles, casse normale."
+      },
+      "chiffres": {
+        "displayName": "Chiffres",
+        "purpose": "Valeurs des tuiles, tabular-nums."
+      },
+      "chiffres-registre": {
+        "displayName": "Chiffres de registre",
+        "purpose": "Valeurs alignées à droite dans un registre."
+      },
+      "chiffres-meta": {
+        "displayName": "Chiffres méta",
+        "purpose": "Horodatages, compteurs, métadonnées."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ombre-douce",
+        "value": {
+          "dark": "0 1px 0 rgba(255,255,255,.03) inset, 0 6px 18px rgba(0,0,0,.28)",
+          "light": "0 1px 2px rgba(40,32,16,.06), 0 6px 16px rgba(40,32,16,.06)"
+        },
+        "purpose": "Tuiles, panneaux, saisie, réponses, fiche d'équipe."
+      },
+      {
+        "name": "ombre",
+        "value": {
+          "dark": "0 1px 0 rgba(255,255,255,.03) inset, 0 18px 48px rgba(0,0,0,.42)",
+          "light": "0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px rgba(40,32,16,.12)"
+        },
+        "purpose": "Scène de l'orchestrateur, tiroir du menu, chronologie."
+      },
+      {
+        "name": "nav-flottante",
+        "value": "0 12px 32px rgba(0,0,0,.28)",
+        "purpose": "Navigation de l'accueil (avec backdrop-filter blur(14px) saturate(130%))."
+      },
+      {
+        "name": "focus-champ",
+        "value": "0 0 0 3px var(--accent-soft)",
+        "purpose": "Anneau de focus des champs et de la saisie, bordure à l'accent."
+      }
+    ],
+    "motion": [
+      {
+        "name": "sortie",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Entrées et changements d'état."
+      },
+      {
+        "name": "entree-sortie",
+        "value": "cubic-bezier(.65,0,.35,1)",
+        "purpose": "Boucles (pulsation du point vivant)."
+      },
+      {
+        "name": "d-court",
+        "value": "160ms",
+        "purpose": "Survol, appui (échelle .96–.98)."
+      },
+      {
+        "name": "d-moyen",
+        "value": "240ms",
+        "purpose": "Statut du portrait, rotation d'icône."
+      },
+      {
+        "name": "d-long",
+        "value": "420ms",
+        "purpose": "Tiroir du menu, FAQ, jauges."
+      },
+      {
+        "name": "gsap-defaut",
+        "value": "power3.out, 0.5s",
+        "purpose": "Valeurs par défaut du moteur (GSAP 3.13)."
+      },
+      {
+        "name": "dispatch",
+        "value": "Flip.fit, 0.75s, power3.inOut, stagger 0.09s",
+        "purpose": "Portraits du banc vers la scène de l'orchestrateur."
+      },
+      {
+        "name": "revelation",
+        "value": "y 24–28px, opacity .35 → 1, 0.7–0.8s",
+        "purpose": "Révélation au défilement, depuis un état visible."
+      },
+      {
+        "name": "entree-css",
+        "value": "0.8s, 90ms par élément, < 1.2s",
+        "purpose": "Entrée du premier écran de l'accueil, avant tout script."
+      },
+      {
+        "name": "facade-recul",
+        "value": "ScrollTrigger pin, +=120% (ordinateur) / +=90% (téléphone), scrub 0.8",
+        "purpose": "La vidéo se range dans sa baie (transform seulement)."
+      },
+      {
+        "name": "facade-lumiere",
+        "value": "clip-path inset 100% → 0, 0.9s sortie, --eclat .24–.62",
+        "purpose": "Les fenêtres s'éclairent de l'intérieur."
+      },
+      {
+        "name": "chronologie",
+        "value": "ScrollTrigger pin, +=140%, scrub 0.6",
+        "purpose": "Chronologie épinglée du workflow (ordinateur)."
+      },
+      {
+        "name": "theme",
+        "value": "document.startViewTransition (fondu)",
+        "purpose": "Changement de thème, direct en mouvement réduit."
+      },
+      {
+        "name": "mouvement-reduit",
+        "value": "gsap.matchMedia + durées CSS 0.01ms",
+        "purpose": "État final direct ; vidéo jamais lue ; arc plein."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "telephone-etroit",
+        "value": "560px"
+      },
+      {
+        "name": "section-compacte",
+        "value": "700px"
+      },
+      {
+        "name": "accueil-colonne",
+        "value": "800px"
+      },
+      {
+        "name": "connexion",
+        "value": "860px"
+      },
+      {
+        "name": "principal",
+        "value": "900px"
+      },
+      {
+        "name": "nav-liens",
+        "value": "1080px"
+      },
+      {
+        "name": "contexte-studio",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "bouton-principal",
+      "description": "Action principale de l'application (connexion, validation).",
+      "html": "<button class=\"ds-btn-principal\">Se connecter</button>",
+      "css": ".ds-btn-principal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-s,6px);border:1px solid var(--accent,#3fd49a);background:var(--accent,#3fd49a);color:var(--on-accent,#04170f);font-family:var(--f-texte,'Hanken Grotesk',sans-serif);font-size:15px;font-weight:600;cursor:pointer;transition:background-color 160ms,scale 160ms cubic-bezier(.22,1,.36,1)}.ds-btn-principal:hover{background:color-mix(in srgb,var(--accent,#3fd49a) 88%,var(--ink,#f1efe8))}.ds-btn-principal:active{scale:.97}.ds-btn-principal:focus-visible{outline:2px solid var(--accent,#3fd49a);outline-offset:2px}"
+    },
+    {
+      "name": "Bouton secondaire",
+      "kind": "button",
+      "refersTo": "bouton-secondaire",
+      "description": "Action d'en-tête de page.",
+      "html": "<button class=\"ds-btn\">Exporter</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--r-s,6px);border:1px solid var(--line-2,#313b36);background:var(--surface,#151a18);color:var(--ink,#f1efe8);font-size:13px;font-weight:500;cursor:pointer;transition:border-color 160ms,scale 160ms}.ds-btn:hover{border-color:var(--line-strong,#6a756f)}.ds-btn:active{scale:.97}.ds-btn:focus-visible{outline:2px solid var(--accent,#3fd49a);outline-offset:2px}"
+    },
+    {
+      "name": "Bouton d'accueil",
+      "kind": "button",
+      "refersTo": "bouton-accueil-grand",
+      "description": "Pilule d'appel sur l'accueil, la flèche avance au survol.",
+      "html": "<a class=\"ds-bouton-accent\" href=\"#\">Demander une démo <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-bouton-accent{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--accent,#3fd49a);color:var(--on-accent,#04170f);font-size:16px;font-weight:600;text-decoration:none;transition:background-color 160ms,scale 160ms cubic-bezier(.22,1,.36,1)}.ds-bouton-accent svg{transition:translate 240ms cubic-bezier(.22,1,.36,1)}.ds-bouton-accent:hover{background:color-mix(in srgb,var(--accent,#3fd49a) 86%,var(--ink,#f1efe8))}.ds-bouton-accent:hover svg{translate:3px 0}.ds-bouton-accent:active{scale:.96}.ds-bouton-accent:focus-visible{outline:2px solid var(--accent,#3fd49a);outline-offset:2px}"
+    },
+    {
+      "name": "Champ",
+      "kind": "input",
+      "refersTo": "champ",
+      "description": "Champ de formulaire avec libellé.",
+      "html": "<label class=\"ds-champ\"><span>Courriel</span><input type=\"email\" placeholder=\"nom@cabinet.ca\"></label>",
+      "css": ".ds-champ{display:block}.ds-champ span{display:block;font-size:12px;font-weight:600;color:var(--ink-2,#a7ada8);margin-bottom:6px;letter-spacing:.01em}.ds-champ input{width:100%;min-height:44px;padding:10px 14px;background:var(--surface,#151a18);border:1px solid var(--line-strong,#6a756f);border-radius:var(--r-s,6px);font-size:15px;color:var(--ink,#f1efe8);transition:border-color 160ms,box-shadow 160ms}.ds-champ input:focus{outline:none;border-color:var(--accent,#3fd49a);box-shadow:0 0 0 3px var(--accent-soft,rgba(63,212,154,.12))}"
+    },
+    {
+      "name": "Élément de menu",
+      "kind": "nav",
+      "refersTo": "element-menu-actif",
+      "description": "Menu de l'application, dans le panneau de nuit ; trait d'accent à gauche pour l'élément actif.",
+      "html": "<nav class=\"ds-menu\"><a class=\"ds-menu-item actif\" href=\"#\">Studio</a><a class=\"ds-menu-item\" href=\"#\">Documents</a></nav>",
+      "css": ".ds-menu{background:var(--panel,#111513);padding:8px;display:flex;flex-direction:column;gap:2px;width:216px}.ds-menu-item{position:relative;display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--r-s,6px);color:var(--on-panel-2,#a7ada8);font-size:14px;text-decoration:none;transition:background-color 160ms,color 160ms}.ds-menu-item:hover{background:var(--panel-2,#1a201d);color:var(--on-panel,#f1efe8)}.ds-menu-item.actif{background:var(--panel-2,#1a201d);color:var(--on-panel,#f1efe8);font-weight:600}.ds-menu-item.actif::before{content:'';position:absolute;left:-8px;top:10px;bottom:10px;width:3px;border-radius:0 2px 2px 0;background:var(--accent-on-panel,#3fd49a)}.ds-menu-item:focus-visible{outline:2px solid var(--accent-on-panel,#3fd49a);outline-offset:2px}"
+    },
+    {
+      "name": "Pastille d'outil",
+      "kind": "chip",
+      "refersTo": "pastille-outil",
+      "description": "Outil de la saisie du Studio ; allumée à l'accent.",
+      "html": "<button class=\"ds-chip\">Joindre</button><button class=\"ds-chip on\">Web</button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;margin-right:6px;border-radius:999px;font-size:12px;color:var(--ink-2,#a7ada8);border:1px solid var(--line,#242c28);background:transparent;cursor:pointer;transition:background-color 160ms,color 160ms,scale 160ms}.ds-chip:hover{background:var(--surface-2,#1c2320);color:var(--ink,#f1efe8)}.ds-chip:active{scale:.96}.ds-chip.on{background:var(--accent-soft,rgba(63,212,154,.12));color:var(--accent,#3fd49a);border-color:var(--accent-line,rgba(63,212,154,.42))}.ds-chip:focus-visible{outline:2px solid var(--accent,#3fd49a);outline-offset:2px}"
+    },
+    {
+      "name": "Bascule de thème",
+      "kind": "button",
+      "refersTo": "bascule-theme",
+      "description": "Bascule sombre / clair, clé z12-dark, aria-pressed.",
+      "html": "<button class=\"ds-bascule\" aria-pressed=\"true\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"3\"/><path d=\"M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M3 13l1.1-1.1M11.9 4.1L13 3\"/></svg>Thème sombre</button>",
+      "css": ".ds-bascule{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--panel-line,#232b27);background:var(--panel,#111513);color:var(--on-panel-2,#a7ada8);font-size:12px;cursor:pointer;transition:color 160ms,border-color 160ms,scale 160ms}.ds-bascule svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}.ds-bascule:hover{color:var(--on-panel,#f1efe8);border-color:var(--on-panel-2,#a7ada8)}.ds-bascule:active{scale:.96}.ds-bascule:focus-visible{outline:2px solid var(--accent-on-panel,#3fd49a);outline-offset:2px}"
+    },
+    {
+      "name": "Portrait à anneau",
+      "kind": "custom",
+      "refersTo": "portrait",
+      "description": "Portrait réel ; l'anneau SVG porte le statut (ici : au travail).",
+      "html": "<span class=\"ds-portrait\" role=\"img\" aria-label=\"Spécialiste, au travail\"><span class=\"ds-portrait-mono\">SL</span><svg class=\"ds-anneau\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle class=\"fond\" cx=\"20\" cy=\"20\" r=\"19.25\"/><circle class=\"arc\" cx=\"20\" cy=\"20\" r=\"19.25\" pathLength=\"100\" transform=\"rotate(-90 20 20)\"/></svg></span>",
+      "css": ".ds-portrait{position:relative;width:56px;height:56px;display:inline-grid;place-items:center;border-radius:50%}.ds-portrait-mono{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-titre,Newsreader,serif);font-weight:500;font-size:21px;color:var(--ink-2,#a7ada8);background:linear-gradient(160deg,var(--surface-2,#1c2320),var(--surface,#151a18))}.ds-anneau{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:ds-tourne 1.1s linear infinite}.ds-anneau circle{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}.ds-anneau .fond{stroke:var(--line-2,#313b36)}.ds-anneau .arc{stroke:var(--accent,#3fd49a);stroke-dasharray:30 70}@keyframes ds-tourne{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ds-anneau{animation:none}.ds-anneau .arc{stroke-dasharray:100 0}}"
+    },
+    {
+      "name": "Ligne de registre",
+      "kind": "custom",
+      "refersTo": "registre",
+      "description": "Libellé à gauche, valeur mono tabulaire à droite, double filet de total.",
+      "html": "<dl class=\"ds-registre\"><div><dt>Temps de réponse moyen</dt><dd>8,4<small>s</small></dd></div><div><dt>Spécialistes mobilisés</dt><dd>9</dd></div></dl>",
+      "css": ".ds-registre{margin:0;border-top:1px solid var(--line-strong,#6a756f);border-bottom:4px double var(--line-strong,#6a756f)}.ds-registre div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:32px;padding:16px 0;border-bottom:1px solid var(--line,#242c28)}.ds-registre div:last-child{border-bottom:0}.ds-registre dt{font-family:var(--f-titre,Newsreader,serif);font-size:22px;color:var(--ink,#f1efe8)}.ds-registre dd{margin:0;font-family:var(--f-chiffres,'IBM Plex Mono',monospace);font-variant-numeric:tabular-nums lining-nums;font-size:44px;line-height:1;letter-spacing:-.02em;color:var(--ink,#f1efe8);text-align:right}.ds-registre small{font-size:.4em;margin-left:4px;color:var(--ink-2,#a7ada8)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le cabinet de nuit au cœur du grand livre",
+    "overview": "Z12 est un grand bureau CPA vu de deux façons. Le thème sombre, « Le cabinet de nuit », est la tour éclairée tard : encre presque noire (#0c0f0e), émeraude (#3fd49a) pour ce qui travaille. Le thème clair, « Le grand livre », est la page de registre : crème (#f4f1ea), vert sapin (#0f6e4c), filets, folios et doubles filets de total. Les deux thèmes partagent les mêmes composants, les mêmes grilles et les mêmes mouvements. Seuls les jetons de `src/atelier/base.css` changent. La bascule est visible dans le menu, dans la barre du haut sur téléphone et dans la navigation de l'accueil. Le choix est mémorisé sous la clé `z12-dark` (vrai = sombre), `?theme=dark|light` l'impose sans le mémoriser, et sans choix c'est `prefers-color-scheme` qui décide. `public/theme-initial.js` pose `data-theme` avant toute feuille de style, donc le thème ne clignote pas.\n\nLe « cabinet de nuit » est aussi une matière : les jetons `--panel*` restent sombres dans les deux thèmes. En clair, l'équipe travaille donc dans une pièce de nuit (menu, banc des spécialistes, scène de l'orchestrateur, façade, chronologie, bande des chiffres, appel final, pied de page) posée au milieu des pages crème du grand livre. La densité est celle d'un outil de travail (texte à 14 px dans l'application) et celle d'une brochure de cabinet sur l'accueil (16 px, sections de 112 px).\n\nLes spécialistes sont des personnes : des portraits photographiques réels dans un cadre rond. Un anneau SVG autour du portrait porte le statut (attente en pointillé, au travail en arc qui tourne, terminé en cercle plein avec une coche, erreur en orange). Ce cadre est le même partout : dans le menu, sur le banc, dans le plan, dans la façade, sur la chronologie et sur la fiche d'équipe.",
+    "keyCharacteristics": [
+      "Deux thèmes, un seul jeu de composants. Le panneau de nuit reste sombre dans les deux.",
+      "Trois voix : Newsreader pour les titres, Hanken Grotesk pour le texte, IBM Plex Mono à chiffres tabulaires pour tous les nombres.",
+      "Les procédés du grand livre : filets, folios « f° 01 », doubles filets de total, listes en registre plutôt qu'en cartes.",
+      "Des portraits réels dont l'anneau porte le statut.",
+      "Deux effets forts : le dispatch dans l'application, la façade qui s'éclaire sur l'accueil. Les deux se ramènent à leur état final en mouvement réduit."
+    ],
+    "rules": [
+      {
+        "name": "La règle des jetons seuls",
+        "body": "On change de thème en changeant les valeurs des jetons, jamais les composants. Une règle propre à un thème ne vise que `--titre-graisse`, `--ombre*`, `--portrait-filtre` ou un jeton de couleur.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle du panneau de nuit",
+        "body": "Tout ce qui montre l'équipe au travail se trouve dans le panneau, sombre dans les deux thèmes. Dans le panneau, l'accent est `--accent-on-panel` et le contour de focus aussi, jamais `--accent`.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle de la quatrième encre",
+        "body": "`--ink-4` donne environ 2,5:1 : il trace des pastilles et des connecteurs, il ne porte jamais de texte.",
+        "section": "colors"
+      },
+      {
+        "name": "La règle des trois voix",
+        "body": "Un nombre se compose en Plex Mono à chiffres tabulaires (classe `.chiffres`), un titre en Newsreader, tout le reste en Hanken Grotesk. Il n'y a pas de quatrième famille.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de la graisse compensée",
+        "body": "Les titres se composent à `--titre-graisse` : 400 sur l'encre, 500 sur le crème. Le même serif paraît plus maigre sur fond clair.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle de l'italique accentué",
+        "body": "Un seul mot ou une seule fin de phrase par titre passe en `<em>` italique à la couleur de l'accent. C'est la seule couleur que prend un titre.",
+        "section": "typography"
+      },
+      {
+        "name": "La règle du papier plat",
+        "body": "Une page du grand livre n'a pas d'ombre. Un registre, une FAQ ou une liste d'engagements se séparent par des filets.",
+        "section": "elevation"
+      },
+      {
+        "name": "La règle du vitrage",
+        "body": "Ce qui appartient au bâtiment (fenêtre, baie, tour) n'a jamais de rayon. Ce qui appartient à l'outil en a toujours un.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do passer par les jetons de rôle (`--bg`, `--ink`, `--accent`, `--panel`…) pour qu'un composant serve aux deux thèmes sans règle propre.",
+      "Do placer dans le panneau de nuit toute scène où l'équipe travaille, et y employer `--accent-on-panel`, y compris pour le focus.",
+      "Do composer chaque nombre en IBM Plex Mono à chiffres tabulaires, aligné à droite dans un registre, et fermer un total par `4px double var(--line-strong)`.",
+      "Do ouvrir une section de l'accueil par un filet fort et son folio « f° NN » en marge.",
+      "Do montrer un spécialiste par son portrait réel dans le cadre rond, avec l'anneau qui porte son statut.",
+      "Do faire partir chaque animation d'un état visible (opacité 0,35 au moins) et donner l'état final en mouvement réduit.",
+      "Do garder les polices auto-hébergées dans `src/atelier/polices/`, avec le repli recalé « Newsreader repli »."
+    ],
+    "donts": [
+      "Don't écrire du texte en `--ink-4` (environ 2,5:1 sur les deux fonds).",
+      "Don't poser `--accent` (le vert sapin en clair) sur le panneau de nuit.",
+      "Don't arrondir une fenêtre, une baie ou la tour : le bâtiment a des arêtes vives.",
+      "Don't présenter l'équipe en grille de cartes à ombre : c'est un registre à filets.",
+      "Don't animer `width`, `height`, `top` ou `left` avec GSAP, ni faire partir un élément d'une opacité nulle.",
+      "Don't charger GSAP ou Lenis avant le premier affichage, ni une police depuis un CDN (CSP `font-src 'self'`).",
+      "Don't ajouter une quatrième famille de caractères ni une couleur de titre autre que l'italique accentué."
+    ]
+  }
+}
