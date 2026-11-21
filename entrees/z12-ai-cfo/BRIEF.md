@@ -35,3 +35,11 @@
 
 - **Commande de démarrage** : frontend `npm ci && npm run dev` (Vite, port 3000) ; backend FastAPI dans backend/ (PostgreSQL et clé OpenRouter en production, voir docker-compose.yml et .env.example).
 - **Pages ou écrans à refaire** : connexion, tableau de bord, chat orchestrateur, équipe des spécialistes, studio, documents, réglages.
+
+## Ajout du 2026-11-21 : la page d'accueil entre dans le périmètre
+
+Demande de l'utilisateur, mot pour mot : « Manque le landing page avec animation video et un effet immersif un effet waow digne d un grand bureau de cpa »
+
+- **Surface ajoutée** : `public/landing.html`, la porte d'entrée publique (`/` y renvoie tant qu'on n'est pas connecté). Elle sera livrée avec l'application, dans le même système de design.
+- **Ce qu'elle doit obtenir** : donner envie d'entrer (connexion, demande de démo ou d'invitation), et la crédibilité d'un grand cabinet CPA.
+- **Effets** : spectaculaire assumé sur cette page : animation autour de la vidéo (`public/hero-video.mp4`, poster `hero-poster.jpg`), immersion, effet « waouh ».
