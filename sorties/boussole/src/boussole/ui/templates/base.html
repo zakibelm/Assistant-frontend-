@@ -1,0 +1,34 @@
+{% from "_icones.html" import icone %}
+{% set chemin = request.url.path %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Boussole{% endblock %}</title>
+  <meta name="description" content="Boussole, le PMO piloté par agents : l'agent propose une approche en citant le PMBOK, l'humain décide et signe.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/polices/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/couleurs.css">
+  <link rel="stylesheet" href="/static/typographie.css">
+  <script src="/static/htmx-2.0.3.min.js"
+          integrity="sha384-0895/pl2MU10Hqc6jd4RvrthNlDiE9U1tWmX7WRESftEDRosgxNsQG/Ze9YMRzHq"></script>
+</head>
+<body>
+  <a class="saut btn" href="#contenu">Aller au contenu</a>
+  <div class="coque">
+    <header class="barre verre">
+      {% include "_logo.html" %}
+      <button class="bouton-menu" type="button" popovertarget="menu" aria-label="Ouvrir le menu">{{ icone("menu") }}<span class="menu-libelle">Menu</span></button>
+      <nav id="menu" class="menu verre" popover aria-label="Navigation principale">
+        <p class="menu-titre">Pilotage</p>
+        <a href="/projects" {% if chemin.startswith('/projects') %}aria-current="page"{% endif %}>{{ icone("projets") }}Projets</a>
+        <a href="/settings" {% if chemin.startswith('/settings') %}aria-current="page"{% endif %}>{{ icone("reglages") }}Paramètres</a>
+        <p class="operateur"><span class="pastille" aria-hidden="true"></span>Opérateur : {{ operator }}</p>
+      </nav>
+    </header>
+    <main id="contenu" tabindex="-1">{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>

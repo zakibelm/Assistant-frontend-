@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "_icones.html" import icone %}
+{% block title %}Projets · Boussole{% endblock %}
+{% block content %}
+{# Tableau de bord du portefeuille : calculé ici, à partir de la seule liste `projects` fournie au gabarit. #}
+{% set total = projects | length %}
+{% set codes = [("hybrid", "hybride"), ("predictive", "prédictive"), ("adaptive", "adaptative"), ("undecided", "à décider")] %}
+{% set a_decider = projects | selectattr("approach", "equalto", "undecided") | list | length %}
+{% set decidees = total - a_decider %}
+{% set dates = projects | map(attribute="created_at") | reject("none") | list %}
+{% set derniere = dates | max if dates else none %}
+
+<header class="entete-page" data-entree>
+  <p class="fil-ariane">Boussole / Projets</p>
+  <h1 class="titre-entree">Portefeuille</h1>
+  <p class="lead">Décris ton projet : le sélecteur propose une approche en citant le PMBOK, et tu décides.</p>
+</header>
+
+<section class="portefeuille panneau" aria-labelledby="titre-portefeuille" data-entree>
+  <h2 id="titre-portefeuille" class="visuellement-cache">Tableau de bord du portefeuille</h2>
+  {# Anneau des approches : un arc par approche, proportionnel au nombre de projets (pathLength 100). #}
+  <figure class="anneau" data-anneau>
+    <svg viewBox="0 0 160 160" role="img" aria-label="Répartition des approches : {% for c, l in codes %}{{ l }} {{ projects | selectattr('approach', 'equalto', c) | list | length }}{{ ', ' if not loop.last }}{% endfor %}">
+      <circle class="anneau-fond" cx="80" cy="80" r="62"/>
+      <g class="anneau-graduations">{% for d in range(0, 360, 15) %}<line x1="80" y1="6" x2="80" y2="{{ 12 if d % 90 == 0 else 10 }}" transform="rotate({{ d }} 80 80)"/>{% endfor %}</g>
+      {% set ns = namespace(cumul=0) %}
+      {% for c, l in codes %}{% set n = projects | selectattr("approach", "equalto", c) | list | length %}
+        {% if n and total %}{% set part = (n / total * 100) %}
+        <circle class="anneau-arc a-trait-{{ c }}" cx="80" cy="80" r="62" pathLength="100"
+                stroke-dasharray="{{ '%.2f' | format([part - 1, 0.5] | max) }} {{ '%.2f' | format(100 - [part - 1, 0.5] | max) }}" stroke-dashoffset="{{ '%.2f' | format(25 - ns.cumul) }}"/>
+        {% set ns.cumul = ns.cumul + part %}{% endif %}
+      {% endfor %}
+      <g class="anneau-balayage" aria-hidden="true"><line x1="80" y1="80" x2="80" y2="14"/></g>
+    </svg>
+    <figcaption class="anneau-centre"><span class="chiffre anneau-total" data-compteur>{{ total }}</span><span>projets</span></figcaption>
+  </figure>
+
+  <div class="tiles tiles-portefeuille">
+    <div class="tile {{ 'attention' if a_decider else '' }}">
+      <span class="tile-titre">approche à décider</span>
+      <span class="big chiffre"><span data-compteur>{{ a_decider }}</span> <span class="sur">/ {{ total }}</span></span>
+      <span class="jauge jauge-attention" style="--p: {{ (a_decider / total) if total else 0 }}" aria-hidden="true"><span></span></span>
+    </div>
+    <div class="tile">
+      <span class="tile-titre">approche décidée</span>
+      <span class="big chiffre"><span data-compteur>{{ decidees }}</span> <span class="sur">/ {{ total }}</span></span>
+      <span class="jauge" style="--p: {{ (decidees / total) if total else 0 }}" aria-hidden="true"><span></span></span>
+    </div>
+    <div class="tile">
+      <span class="tile-titre">dernier projet créé</span>
+      <span class="big chiffre petit">{{ derniere.strftime('%Y-%m-%d') if derniere else '—' }}</span>
+      <span class="muted">{{ derniere.strftime('%H:%M') if derniere else 'aucun projet' }}</span>
+    </div>
+    <ul class="legende tile tile-large">
+      {% for c, l in codes %}<li><i class="a-{{ c }}"></i>{{ l }} <span class="chiffre">{{ projects | selectattr("approach", "equalto", c) | list | length }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<div class="grille-projets">
+  <section class="panneau liste-projets" aria-labelledby="titre-liste" data-revele>
+    <div class="panneau-tete">
+      <h2 id="titre-liste">Mes projets</h2>
+      <span class="etiquette"><span class="chiffre">{{ total }}</span>&nbsp;en cours</span>
+    </div>
+    {% if projects %}
+    <table class="table-projets">
+      <thead><tr><th scope="col">Projet</th><th scope="col">Approche</th><th scope="col">Créé le</th></tr></thead>
+      <tbody>
+      {% for p in projects %}
+        <tr>
+          <td class="nom-projet"><a href="/projects/{{ p.id }}">{{ p.name }}</a>
+            {% if p.description %}<span class="extrait">{{ p.description | truncate(84) }}</span>{% endif %}</td>
+          <td><span class="etiquette {{ 'attente' if p.approach == 'undecided' else 'ok' }}"><span class="point" aria-hidden="true"></span>{{ p.approach_label }}</span></td>
+          <td class="date chiffre">{{ p.created_at.strftime('%Y-%m-%d') if p.created_at else '' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted vide">Aucun projet pour l'instant. Décris le premier à côté : le sélecteur proposera son approche.</p>{% endif %}
+  </section>
+
+  <section class="panneau verre creation" aria-labelledby="titre-creation" data-revele>
+    <h2 id="titre-creation">{{ icone("plus") }} Nouveau projet</h2>
+    <form method="post" action="/projects" onsubmit="this.querySelector('button').disabled=true;this.querySelector('.wait').hidden=false">
+      <p class="champ"><label for="nom-projet">Nom du projet</label>
+        <input id="nom-projet" type="text" name="name" required maxlength="200" placeholder="ex. Migration ERP finance" aria-label="Nom du projet"></p>
+      <p class="champ"><label for="description-projet">Description</label>
+        <textarea id="description-projet" name="description" rows="6" aria-label="Description du projet"
+       placeholder="Livrables, contraintes (dates, normes, contrat), incertitudes, équipe, budget…"></textarea></p>
+      <div class="row">
+        <button class="primary" type="submit">Créer et demander l'approche{{ icone("envoyer") }}</button>
+        <span class="wait muted" role="status" hidden><span class="curseur" aria-hidden="true"></span> Le sélecteur lit le PMBOK… (environ 20 secondes)</span>
+      </div>
+    </form>
+    {% if error %}<p class="error" role="alert">{{ icone("alerte") }}<span>{{ error }}</span></p>{% endif %}
+    <p class="muted">Seuls les extraits utiles du PMBOK et la fiche du projet partent vers un fournisseur sans rétention (ADR 0008).</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Paramètres · Boussole{% endblock %}
+{% block content %}
+<header class="entete-page" data-entree>
+  <p class="fil-ariane muted">Boussole / Paramètres</p>
+  <h1>Paramètres</h1>
+  <p class="lead">Clé OpenRouter, modèle et skill de chaque agent et sous-agent.</p>
+  <nav class="sous-menu" aria-label="Sections des paramètres">
+    <a href="#cle">Clé d'API</a><a href="#budget">Budget</a><a href="#agents">Agents</a>
+  </nav>
+</header>
+
+<div class="reglages">
+<section class="panneau" id="cle" aria-labelledby="titre-cle" data-revele>
+  <h2 id="titre-cle">Clé API OpenRouter</h2>
+  <div id="key-section" aria-live="polite">{% include "_key.html" %}</div>
+</section>
+
+<section class="panneau" id="budget" aria-labelledby="titre-budget" data-revele>
+  <h2 id="titre-budget">Budget d'essai</h2>
+  {% set pct = ((spent / cap) * 100) if cap else 0 %}
+  <p class="budget-chiffre"><span class="chiffre">{{ "%.2f" | format(spent) }}</span> <span class="muted">/ {{ "%.2f" | format(cap) }} $ CA</span></p>
+  <meter min="0" max="100" low="70" high="90" optimum="0" value="{{ [pct, 100] | min }}" aria-label="Budget consommé">{{ [pct, 100] | min | round(0) }} %</meter>
+  <p class="muted">{{ "%.2f" | format(spent) }} $ CA dépensés sur {{ "%.2f" | format(cap) }} $ CA.
+    Au plafond, tout appel payant est refusé.</p>
+</section>
+
+<section class="panneau" id="agents" aria-labelledby="titre-agents" data-revele>
+  <h2 id="titre-agents">Agents et sous-agents</h2>
+  {% if models_error %}<p class="error" role="alert">Liste des modèles indisponible : {{ models_error }}</p>
+  {% elif not models %}<p class="muted">Enregistre la clé pour choisir parmi les modèles d'OpenRouter.
+    En attendant, tu peux saisir un identifiant (ex. anthropic/claude-sonnet-5.5).</p>
+  {% else %}<p class="muted">{{ models | length }} modèles disponibles. Prix en $ CA par million de jetons (entrée / sortie).</p>
+  {% endif %}
+
+  {% if model_groups %}
+  {# Une seule copie de la liste (plusieurs centaines de modèles), recopiée dans chaque menu. #}
+  <template id="model-options">
+    {% for provider, group in model_groups %}
+    <optgroup label="{{ provider }}">
+      {% for m in group %}<option value="{{ m.id }}">{{ m.name }} · {{ m.prompt_cad_per_mtok }} / {{ m.completion_cad_per_mtok }} $ CA</option>{% endfor %}
+    </optgroup>
+    {% endfor %}
+  </template>
+  <script>
+    // Chaque menu reçoit la liste complète, plus un champ de recherche qui la filtre
+    // (nom, identifiant ou fournisseur). Le modèle choisi reste toujours visible.
+    document.addEventListener("DOMContentLoaded", () => {
+      const options = document.getElementById("model-options").content;
+      const fill = (select, query) => {
+        const current = select.value || select.dataset.current;
+        const list = options.cloneNode(true);
+        const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+        for (const option of list.querySelectorAll("option")) {
+          const text = (option.value + " " + option.textContent + " "
+            + option.parentElement.label).toLowerCase();
+          if (option.value !== current && !words.every((w) => text.includes(w))) option.remove();
+        }
+        list.querySelectorAll("optgroup:empty").forEach((group) => group.remove());
+        select.replaceChildren(list);
+        if (![...select.options].some((o) => o.value === current)) {
+          select.prepend(new Option(current + " (absent d'OpenRouter)", current));
+        }
+        select.value = current;
+      };
+      for (const select of document.querySelectorAll("select.model-select")) {
+        const search = document.createElement("input");
+        search.type = "search";
+        search.className = "model-search";
+        search.placeholder = "Rechercher un modèle (ex. gratuit, claude, luna)…";
+        search.setAttribute("aria-label", "Rechercher un modèle");
+        search.addEventListener("input", () => fill(select, search.value));
+        select.before(search);
+        fill(select, "");
+      }
+    });
+  </script>
+  {% endif %}
+
+  <p class="muted autonomie-legende">Autonomie (annexe X3) : <strong>Automatisation</strong> agit seule sur le faible risque ·
+    <strong>Assistance</strong> produit un brouillon révisé · <strong>Augmentation</strong> conseille, l'humain décide.
+    Plafond fixé par l'architecture.</p>
+  <details>
+    <summary>Règles communes ajoutées avant chaque skill</summary>
+    <pre class="rules">{{ shared_rules }}</pre>
+  </details>
+
+  {% for group in groups %}
+  <h3 class="groupe">{{ group.name }}</h3>
+  <div class="table-wrap">
+  <table class="agents">
+    <thead><tr><th scope="col">Agent</th><th scope="col">Autonomie</th><th scope="col">Modèle</th><th scope="col"><span class="visuellement-cache">État</span></th><th scope="col">Skill</th></tr></thead>
+    <tbody>
+    {% for agent in group.agents %}
+      {% with a=agent, child=False %}{% include "_agent_row.html" %}{% endwith %}
+      {% for sub in agent.children %}
+        {% with a=sub, child=True %}{% include "_agent_row.html" %}{% endwith %}
+      {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endfor %}
+</section>
+</div>
+{% endblock %}
