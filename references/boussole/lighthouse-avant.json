@@ -1,0 +1,82 @@
+{
+  "nom": "boussole",
+  "etat": "avant",
+  "date": "2026-11-22T02:39:43.373Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 100,
+        "bonnesPratiques": 96,
+        "seo": 90
+      },
+      "mesures": {
+        "lcp": 1224,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 1053,
+        "si": 1053,
+        "poids": 64619
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Document does not have a meta description"
+      ],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 1165,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 1224,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 1230,
+          "cls": 0
+        }
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 100,
+        "bonnesPratiques": 96,
+        "seo": 90
+      },
+      "mesures": {
+        "lcp": 295,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 295,
+        "si": 295,
+        "poids": 64619
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Document does not have a meta description"
+      ],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 296,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 282,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 295,
+          "cls": 0
+        }
+      ]
+    }
+  },
+  "page": "http://127.0.0.1:38769/projects"
+}

@@ -1,0 +1,180 @@
+{
+  "tour": 1,
+  "recommandation": "Direction 1 — Le cap, parce qu'elle donne le « waouh » demandé à l'endroit où il sert (la proposition de l'agent et la décision signée) au lieu de le répandre partout, garde un texte lisible sur des aplats opaques, et corrige les défauts majeurs de l'audit : décision en attente cachée, réglages inutilisables sur mobile, contenu HTMX muet.",
+  "specimen": { "titre": "Approche hybride proposée", "texte": "Loi 25, reprise des données, trois équipes. 0 / 12 livrables · 20,00 $ CA", "bouton": "Valider et signer" },
+  "directions": [
+    {
+      "id": "1",
+      "titre": "Le cap",
+      "recommandee": true,
+      "concept": "Une console de nuit, en verre dépoli sur un relief topographique qui respire lentement : chaque projet a un cap, et l'aiguille de la boussole montre où l'agent propose d'aller avant que l'humain ne tranche.",
+      "palette": { "fond": "#0b111c", "surface": "#151e2e", "texte": "#edf1f7", "texteSecondaire": "#9aa8bd", "accent": "#ff7a45", "surAccent": "#1a0d05" },
+      "typo": {
+        "titres": { "famille": "Instrument Sans", "google": "Instrument+Sans:wght@500;600", "graisse": 600 },
+        "texte": { "famille": "IBM Plex Sans", "google": "IBM+Plex+Sans:wght@400;500;600", "graisse": 400 },
+        "echelle": "13 / 15 / 16 / 20 / 28 / 44 px (données et journal en IBM Plex Mono 13 px, chiffres tabulaires)"
+      },
+      "ton": "Précis, calme, magnétique. Un instrument de navigation haut de gamme : le spectaculaire tient en un geste (l'aiguille), tout le reste inspire confiance.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Projet avec proposition en attente",
+            "blocs": { "entete": "Migration ERP finance · cap : en attente", "cap": "Cadran : prédictive · hybride · adaptative (aiguille)", "proposition": "Proposition de l'agent (verre) + sources", "decision": "Valider et signer / Changer / Refuser + raison", "etat": "État du projet : 5 chiffres", "agent": "Demander à un agent" },
+            "accent": "cap",
+            "bureau": { "colonnes": "5fr 7fr", "zones": ["entete entete", "cap proposition", "decision proposition", "etat agent"] },
+            "mobile": { "zones": ["entete", "cap", "decision", "proposition", "etat", "agent"] }
+          },
+          {
+            "nom": "Liste des projets",
+            "blocs": { "titre": "Projets · 3 en cours", "liste": "Projets en lignes : cap, état de décision, date", "creer": "Nouveau projet (panneau verre)" },
+            "accent": "creer",
+            "bureau": { "colonnes": "7fr 5fr", "zones": ["titre titre", "liste creer"] },
+            "mobile": { "zones": ["titre", "creer", "liste"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "Le cadran de cap : un demi-cercle gradué prédictive → hybride → adaptative ; à l'arrivée, l'aiguille part du nord, oscille et se pose sur l'approche proposée (GSAP, ressort amorti 0,9 s) ; quand l'humain choisit une autre approche dans le menu, l'aiguille le suit et un trait pointillé garde la trace de la proposition d'origine ; à la signature, le cadran se fige et un sceau horodaté glisse dans l'historique (Flip).",
+        "declencheur": "Arrivée sur la page d'un projet en attente ; changement du menu « Approche retenue » ; envoi de la décision.",
+        "role": "Rendre visible l'écart entre ce que l'agent propose et ce que l'humain décide : c'est exactement ce que le journal trace, et ce qui exige une raison.",
+        "etatFinal": "L'aiguille immobile sur l'approche retenue, la proposition d'origine en pointillé si elle diffère, le libellé texte de l'approche toujours lisible à côté (sans mouvement réduit : aiguille posée d'emblée)."
+      },
+      "references": [
+        { "source": "Linear (inspirations/1-linear.md)", "principe": "Fond presque noir et un seul accent réservé à l'action et à l'état ; titres serrés à graisse intermédiaire", "ou": "Fond #0b111c, accent orange « nord magnétique » sur l'aiguille et le bouton de signature seulement ; titres Instrument Sans 600, interlettrage −2 %", "apport": "Le premium sans bruit : l'œil va droit à la décision" },
+        { "source": "Attio (inspirations/3-attio.md)", "principe": "Ce qui vient de l'agent est cadré à part de ce que décide l'humain", "ou": "La proposition dans un panneau de verre signé « Sélecteur d'approche », le formulaire de décision sur un aplat opaque", "apport": "Confiance : on ne confond jamais conseil et décision" },
+        { "source": "Exemples MotionSites (inspirations/5-motionsites.md)", "principe": "Verre seulement s'il y a quelque chose derrière, bordure lumineuse de 1 px", "ou": "Relief topographique SVG en fond ; verre sur l'en-tête, le cadran et la proposition ; jamais sous un texte long (aplat à 92 % d'opacité)", "apport": "Le « morphism » demandé, sans perte de contraste" },
+        { "source": "Jira (inspirations/4-jira.md)", "principe": "Texte courant 16 px, commandes de 44 px", "ou": "Justification de l'agent, formulaires, lignes d'agents", "apport": "La justification se lit vraiment ; cibles tactiles correctes" }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "La carte",
+      "concept": "Nouveau design, faute d'inspiration suffisante : une carte d'état-major sur papier chaud, en relief doux (néomorphisme sobre) ; chaque projet est un itinéraire, chaque décision signée un point d'étape posé sur la route.",
+      "palette": { "fond": "#f2efe8", "surface": "#fbf9f4", "texte": "#1b1e25", "texteSecondaire": "#545a66", "accent": "#2b3bd1", "surAccent": "#ffffff" },
+      "typo": {
+        "titres": { "famille": "Fraunces", "google": "Fraunces:opsz,wght@9..144,600", "graisse": 600 },
+        "texte": { "famille": "Public Sans", "google": "Public+Sans:wght@400;500;600", "graisse": 400 },
+        "echelle": "13 / 15 / 16 / 20 / 30 / 48 px (titres Fraunces optique 48, chiffres tabulaires en Public Sans)"
+      },
+      "ton": "Posé, cartographique, artisanal. Un carnet de route d'expert : la décision a du poids parce qu'elle s'inscrit sur la carte.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Projet avec proposition en attente",
+            "blocs": { "entete": "Migration ERP finance", "route": "Itinéraire : décisions passées → étape proposée", "proposition": "Proposition de l'agent (feuillet en relief)", "decision": "Signer l'étape / Changer / Refuser", "etat": "Relevés : livrables, tâches, risques, budget", "agent": "Demander à un agent" },
+            "accent": "decision",
+            "bureau": { "colonnes": "8fr 4fr", "zones": ["entete etat", "route etat", "proposition decision", "agent decision"] },
+            "mobile": { "zones": ["entete", "route", "proposition", "decision", "etat", "agent"] }
+          },
+          {
+            "nom": "Liste des projets",
+            "blocs": { "titre": "Projets", "liste": "Cartes-itinéraires (une ligne de route par projet)", "creer": "Nouveau projet" },
+            "accent": "creer",
+            "bureau": { "colonnes": "1fr 1fr 1fr", "zones": ["titre titre creer", "liste liste liste"] },
+            "mobile": { "zones": ["titre", "creer", "liste"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "Le tracé de route : un trait se dessine d'étape en étape (décisions de l'historique) jusqu'au point proposé, qui palpite une fois ; à la signature, le point se « tamponne » (pression en relief puis encre) et le trait s'allonge vers la prochaine étape.",
+        "declencheur": "Défilement jusqu'à la section Approche (scrub lié au défilement, CSS animation-timeline avec repli GSAP) ; envoi de la décision.",
+        "role": "Montrer qu'une décision s'ajoute à une suite tracée et irréversible : le journal d'audit devient visible.",
+        "etatFinal": "La route entière dessinée, chaque étape datée et signée par son auteur ; en mouvement réduit, la route est affichée complète d'emblée."
+      },
+      "references": [
+        { "source": "Notion Projects (inspirations/2-notion.md)", "principe": "Bouton secondaire en aplat teinté, rayon constant de 8 px", "ou": "« Refuser » et « Changer d'approche » en aplat bleu très clair à côté de « Signer l'étape »", "apport": "Refuser est une vraie option, sans rivaliser avec la signature" },
+        { "source": "Exemples MotionSites (inspirations/5-motionsites.md)", "principe": "Méthode « nouveau design » : signature inventée pour le produit et spécification chiffrée", "ou": "Le tracé de route et le relief papier, sans gabarit d'origine", "apport": "Une identité propre à Boussole, reconnaissable" },
+        { "source": "Jira (inspirations/4-jira.md)", "principe": "Texte courant 16 px, interligne 1,55", "ou": "Feuillet de la proposition, mesure limitée à 68 caractères", "apport": "Lecture confortable de la justification" }
+      ]
+    },
+    {
+      "id": "3",
+      "titre": "Salle de contrôle",
+      "concept": "Un poste de pilotage dense et sombre façon terminal premium : tout tient sur un écran, les données en mono, et l'IA apparaît comme un flux qu'on approuve ligne à ligne.",
+      "palette": { "fond": "#0a0c0f", "surface": "#12161b", "texte": "#e8ecef", "texteSecondaire": "#8f9aa6", "accent": "#3ddc97", "surAccent": "#04140c" },
+      "typo": {
+        "titres": { "famille": "Manrope", "google": "Manrope:wght@600;700", "graisse": 700 },
+        "texte": { "famille": "JetBrains Mono", "google": "JetBrains+Mono:wght@400;500", "graisse": 400 },
+        "echelle": "12 / 13 / 14 / 18 / 24 / 32 px"
+      },
+      "ton": "Dense, technique, rapide. Pour un PMO qui vit dans l'outil toute la journée.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Projet avec proposition en attente",
+            "blocs": { "nav": "Projets (barre latérale)", "etat": "Bandeau de chiffres", "flux": "Flux de l'agent : proposition, sources", "decision": "Approuver ⏎ / Refuser", "agent": "Invite de commande : demander à un agent" },
+            "accent": "decision",
+            "bureau": { "colonnes": "3fr 9fr", "zones": ["nav etat", "nav flux", "nav decision", "nav agent"] },
+            "mobile": { "zones": ["etat", "flux", "decision", "agent"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "La proposition s'écrit dans le flux comme une sortie de terminal (texte qui apparaît par lignes, curseur), puis la ligne « Approche recommandée » s'allume ; approuver la fait passer au vert avec un horodatage.",
+        "declencheur": "Arrivée sur la page ; envoi de la décision.",
+        "role": "Donner le sentiment d'un agent qui travaille, et d'une approbation explicite ligne par ligne.",
+        "etatFinal": "Le texte complet affiché, la ligne approuvée horodatée."
+      },
+      "references": [
+        { "source": "Linear (inspirations/1-linear.md)", "principe": "Densité et fond presque noir", "ou": "Barre latérale et bandeau de chiffres", "apport": "Tout sur un écran pour l'usage quotidien" },
+        { "source": "Attio (inspirations/3-attio.md)", "principe": "Questions types en pastilles sous l'invite", "ou": "Invite « demander à un agent »", "apport": "Premier geste guidé" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Thème clair et sombre : l'original suit le réglage du système (clair ou sombre).",
+      "options": [
+        { "id": "A", "texte": "Garder les deux thèmes selon le système, la direction choisie dessinée d'abord dans son thème natif puis déclinée (même hiérarchie, mêmes contrastes AA)" },
+        { "id": "B", "texte": "Un seul thème, celui de la direction choisie" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le produit le fait déjà ; retirer un thème serait une régression pour qui travaille en plein jour."
+    },
+    {
+      "question": "Polices et GSAP : le code de Boussole sert ses scripts lui-même, « aucun CDN tiers sur les pages (clé API comprise) » (api/app.py).",
+      "options": [
+        { "id": "A", "texte": "Auto-héberger polices (licence OFL) et GSAP 3.13 dans ui/static, comme HTMX, avec intégrité vérifiée" },
+        { "id": "B", "texte": "Les charger depuis Google Fonts et un CDN" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Respecte la règle de sécurité du produit (page qui saisit une clé d'API) et le principe de non-rétention."
+    },
+    {
+      "question": "Textes : le brief autorise les titres et libellés, jamais les textes réglementaires ni les messages métier.",
+      "options": [
+        { "id": "A", "texte": "Réécrire titres et libellés seulement (ex. « Questions au PMO » → « Demander à un agent », « Tableau de bord » → « État du projet », « Valider » → « Valider et signer »), tutoiement gardé" },
+        { "id": "B", "texte": "Garder tous les textes d'origine" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Les libellés actuels cachent ce qui engage (la signature) ; les messages du serveur et les mentions du journal restent mot pour mot."
+    },
+    {
+      "question": "Émojis d'interface (🧭 du logo, ✨ « Raffiner avec l'IA », ⚠ et ↳).",
+      "options": [
+        { "id": "A", "texte": "Les remplacer par un logo et des icônes SVG dessinés pour Boussole (texte des boutons inchangé hors émoji)" },
+        { "id": "B", "texte": "Les garder" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Rendu identique sur tous les systèmes, lu correctement par les lecteurs d'écran, et fin du signe « interface générée »."
+    },
+    {
+      "question": "Réglages sur mobile : le tableau des agents (5 colonnes) cache le modèle et le skill hors de l'écran.",
+      "options": [
+        { "id": "A", "texte": "Sous 720 px, une carte par agent (nom, autonomie, modèle, skill) avec exactement les mêmes champs et attributs hx-*" },
+        { "id": "B", "texte": "Garder le tableau défilant, avec une ombre qui signale le défilement" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Toutes les actions redeviennent atteignables au pouce, sans changer une seule route."
+    },
+    {
+      "question": "En-tête d'un projet en attente : il dit « Approche : à décider » alors qu'une proposition attend.",
+      "options": [
+        { "id": "A", "texte": "Afficher dans l'en-tête l'état « proposition en attente : <titre de la proposition> » à partir des données déjà fournies au gabarit (pending), sans changer la donnée ni la route" },
+        { "id": "B", "texte": "Garder l'en-tête actuel" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La décision en attente est la raison d'être de la page ; c'est de la présentation, la logique ne change pas."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+Constat rejoué le 2026-11-22 : Boussole (entrees/boussole) lancé SANS PYTHON_KEYRING_BACKEND, base SQLite jetable.
+GET /settings → HTTP 500
+
+  File "/home/user/Assistant-frontend-/.cache/boussole/venv-44f1fb84f42b/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1100, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Assistant-frontend-/.cache/boussole/venv-44f1fb84f42b/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Assistant-frontend-/entrees/boussole/src/boussole/api/settings_routes.py", line 102, in settings_page
+    models, models_error = _models(services)
+                           ^^^^^^^^^^^^^^^^^
+  File "/home/user/Assistant-frontend-/entrees/boussole/src/boussole/api/settings_routes.py", line 56, in _models
+    return services.models(), None
+           ^^^^^^^^^^^^^^^^^
+  File "/home/user/Assistant-frontend-/entrees/boussole/src/boussole/api/services.py", line 130, in models
+    gateway = self.gateway()
+              ^^^^^^^^^^^^^^
+  File "/home/user/Assistant-frontend-/entrees/boussole/src/boussole/api/services.py", line 115, in gateway
+    key = self.secrets.get(OPENROUTER_KEY)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Assistant-frontend-/entrees/boussole/src/boussole/platform/secrets.py", line 24, in get
+    return keyring.get_password(SERVICE, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Assistant-frontend-/.cache/boussole/venv-44f1fb84f42b/lib/python3.12/site-packages/keyring/core.py", line 65, in get_password
+    return get_keyring().get_password(service_name, username)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Assistant-frontend-/.cache/boussole/venv-44f1fb84f42b/lib/python3.12/site-packages/keyring/backends/fail.py", line 28, in get_password
+    raise NoKeyringError(msg)
+keyring.errors.NoKeyringError: No recommended backend was available. Install a recommended 3rd party backend package; or, install the keyrings.alt package if you want to use the non-recommended backends. See https://pypi.org/project/keyring for details.
