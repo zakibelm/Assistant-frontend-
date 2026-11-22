@@ -55,22 +55,30 @@
 <section class="portefeuille panneau" aria-labelledby="titre-portefeuille">
   <h2 id="titre-portefeuille" class="visuellement-cache">Tableau de bord du portefeuille</h2>
   <figure class="rose" data-rose>
-    <svg viewBox="-72 -6 384 140" role="img" aria-labelledby="rose-titre">
+    <svg viewBox="2 0 236 142" role="img" aria-labelledby="rose-titre" style="--pas: 160ms">
       <title id="rose-titre">Rose des caps : hybride 0, prédictive 0, adaptative 0, à décider 3</title>
+      <defs>
+        
+        <path id="rose-arc-predictive" d="M16 120 A104 104 0 0 1 68 29.9"/>
+        <path id="rose-arc-hybrid" d="M68 29.9 A104 104 0 0 1 172 29.9"/>
+        <path id="rose-arc-adaptive" d="M172 29.9 A104 104 0 0 1 224 120"/>
+      </defs>
       <path class="i-arc" d="M20 120 A100 100 0 0 1 220 120"/>
       <path class="i-arc-zone" d="M33.4 70 A100 100 0 0 1 206.6 70"/>
       <g class="i-graduations">
         <line x1="120" y1="24" x2="120" y2="34" transform="rotate(-90 120 120)" class="majeure"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(-80 120 120)"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(-70 120 120)"/><line x1="120" y1="24" x2="120" y2="34" transform="rotate(-60 120 120)" class="majeure"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(-50 120 120)"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(-40 120 120)"/><line x1="120" y1="24" x2="120" y2="34" transform="rotate(-30 120 120)" class="majeure"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(-20 120 120)"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(-10 120 120)"/><line x1="120" y1="24" x2="120" y2="34" transform="rotate(0 120 120)" class="majeure"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(10 120 120)"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(20 120 120)"/><line x1="120" y1="24" x2="120" y2="34" transform="rotate(30 120 120)" class="majeure"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(40 120 120)"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(50 120 120)"/><line x1="120" y1="24" x2="120" y2="34" transform="rotate(60 120 120)" class="majeure"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(70 120 120)"/><line x1="120" y1="28" x2="120" y2="34" transform="rotate(80 120 120)"/><line x1="120" y1="24" x2="120" y2="34" transform="rotate(90 120 120)" class="majeure"/>
       </g>
-      <g class="i-reperes">
-        <text x="24" y="60" text-anchor="end">prédictive</text>
-        <text x="120" y="8" text-anchor="middle">hybride</text>
-        <text x="216" y="60" text-anchor="start">adaptative</text>
+      <g class="i-reperes rose-reperes">
+        <text><textPath href="#rose-arc-predictive" startOffset="50%" text-anchor="middle">prédictive</textPath></text>
+        <text><textPath href="#rose-arc-hybrid" startOffset="50%" text-anchor="middle">hybride</textPath></text>
+        <text><textPath href="#rose-arc-adaptive" startOffset="50%" text-anchor="middle">adaptative</textPath></text>
+        <text class="butee" x="14" y="138">à décider · 3</text>
       </g>
       
       
+      
         
-      <g class="rose-pose" style="--cap: -90deg; --rang: 0">
+      <g class="rose-pose" style="--cap: -90.00deg; --rang: 0" data-approche="undecided">
         <g class="rose-aiguille a-trait-undecided garee">
           <title>Refonte du portail client : à décider</title>
           <line x1="120" y1="120" x2="120" y2="62"/>
@@ -79,7 +87,7 @@
       </g>
       
         
-      <g class="rose-pose" style="--cap: -82deg; --rang: 1">
+      <g class="rose-pose" style="--cap: -90.00deg; --rang: 1" data-approche="undecided">
         <g class="rose-aiguille a-trait-undecided garee">
           <title>Migration ERP finance : à décider</title>
           <line x1="120" y1="120" x2="120" y2="62"/>
@@ -88,7 +96,7 @@
       </g>
       
         
-      <g class="rose-pose" style="--cap: -74deg; --rang: 2">
+      <g class="rose-pose" style="--cap: -90.00deg; --rang: 2" data-approche="undecided">
         <g class="rose-aiguille a-trait-undecided garee">
           <title>Application mobile terrain : à décider</title>
           <line x1="120" y1="120" x2="120" y2="62"/>
@@ -100,11 +108,17 @@
     </svg>
   </figure>
   <div class="rose-lecture">
-    <p class="rose-total"><span class="chiffre" data-compteur>3</span> <span>projets en cours</span></p>
-    <ul class="legende">
-      <li><i class="a-hybrid"></i>hybride <span class="chiffre">0</span></li><li><i class="a-predictive"></i>prédictive <span class="chiffre">0</span></li><li><i class="a-adaptive"></i>adaptative <span class="chiffre">0</span></li><li><i class="a-undecided"></i>à décider <span class="chiffre">3</span></li>
+    <p class="rose-total"><span class="chiffre" data-compteur>3</span> <span>projets</span></p>
+    <ul class="rose-approches">
+      
+      <li><i class="a-hybrid" aria-hidden="true"></i><span class="chiffre">0</span> hybride</li>
+      
+      <li><i class="a-predictive" aria-hidden="true"></i><span class="chiffre">0</span> prédictive</li>
+      
+      <li><i class="a-adaptive" aria-hidden="true"></i><span class="chiffre">0</span> adaptative</li>
+      
     </ul>
-    <p class="muted rose-derniere">Dernier projet créé : <span class="chiffre">2026-11-22 05:25</span></p>
+    <p class="muted rose-derniere">Dernier projet créé : <span class="chiffre">2026-11-22 05:36</span></p>
   </div>
 </section>
 
@@ -112,7 +126,6 @@
   <section class="panneau liste-projets" aria-labelledby="titre-liste">
     <div class="panneau-tete">
       <h2 id="titre-liste">Mes projets</h2>
-      <span class="etiquette"><span class="chiffre">3</span>&nbsp;en cours</span>
     </div>
     
     <table class="table-projets">

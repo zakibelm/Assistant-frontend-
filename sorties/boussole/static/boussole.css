@@ -228,16 +228,22 @@ input.model-search { display: block; width: 100%; margin-bottom: 6px; }
 .cle-ligne.pointilles { border-top: 1.5px dashed var(--texte-2); }
 
 /* ---------- Rose des caps (portefeuille) : l'instrument, une aiguille par projet */
-.rose { margin: 0 auto; width: min(100%, 360px); flex: none; } /* cadran ≈ 190 px sur téléphone, repères compris */
+.rose { margin: 0 auto; width: 100%; max-width: 380px; flex: none; } /* cadran ≈ 85 % de la largeur : repères le long de l'arc */
 .rose svg { width: 100%; height: auto; overflow: visible; }
-@media (min-width: 900px) { .rose { width: 460px; margin: 0 0 0 -24px; } } /* cadran ≈ 240 px */
 .rose-pose, .rose-aiguille { transform-box: view-box; transform-origin: 120px 120px; }
 .rose-aiguille { transform: rotate(var(--cap)); }
 .rose-aiguille line { stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
 .rose-aiguille circle { fill: currentColor; }
 .rose-aiguille.garee line { stroke-width: 2; }
 .a-trait-undecided { color: var(--attention); } .a-trait-predictive { color: var(--predictive); } .a-trait-adaptive { color: var(--adaptive); } .a-trait-hybrid { color: var(--accent); }
-.rose-lecture { display: grid; gap: 12px; align-content: center; min-width: 0; }
+.rose-reperes text { font: 500 10px var(--mono); fill: var(--texte-2); }
+.rose-reperes .butee { fill: var(--attention); }
+.rose-lecture { display: grid; gap: 16px; align-content: center; min-width: 0; }
+.rose-approches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ligne); border-radius: var(--rayon-grand); }
+.rose-approches li { display: grid; gap: 2px; padding: 12px 16px; font-size: var(--t-13); color: var(--texte-2); }
+.rose-approches li + li { border-left: 1px solid var(--ligne); }
+.rose-approches .chiffre { font: 700 var(--t-24)/1.1 var(--titres); color: var(--texte); }
+.rose-approches i { width: 8px; height: 8px; border-radius: 2px; }
 .rose-total { margin: 0; display: flex; align-items: baseline; gap: 10px; color: var(--texte-2); }
 .rose-total .chiffre { font: 800 var(--t-48)/1 var(--titres); letter-spacing: -0.04em; color: var(--texte); }
 .rose-lecture .legende { margin: 0; font-size: var(--t-13); }
@@ -297,7 +303,7 @@ main { padding: 20px 16px 120px; max-width: 1440px; margin: 0 auto; outline: non
 .tile-titre { color: var(--texte-2); margin-bottom: 6px; }
 .tile.attention .big { color: var(--attention); }
 .big.petit { font-size: var(--t-18); }
-@media (min-width: 900px) { .portefeuille { gap: 40px; padding: 24px 32px; } }
+@media (min-width: 900px) { .portefeuille { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; align-items: center; gap: 40px; padding: 24px 32px; } .rose { margin: 0; } }
 
 .grille-projets { display: grid; gap: 16px; }
 @media (min-width: 1100px) { .grille-projets { grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr); align-items: start; } .creation { position: sticky; top: 28px; } }
@@ -520,7 +526,7 @@ body { background: transparent; } /* la couleur reste sur html ; le fond vivant 
   .titre-entree { animation: entree-titre 700ms var(--sortie) backwards; }
   .jauge > span { animation: dessine 900ms var(--expo) backwards; animation-delay: 380ms; }
   /* Rose des caps : les aiguilles se posent une à une, depuis la butée, sur le cap de leur projet. */
-  .rose-pose { animation: pose-rose 900ms var(--ressort) backwards; animation-delay: calc(250ms + var(--rang, 0) * 160ms); }
+  .rose-pose { animation: pose-rose 900ms var(--ressort) backwards; animation-delay: calc(250ms + var(--rang, 0) * var(--pas, 160ms)); } /* cascade plafonnée à 1,2 s */
   [data-anim-propose] { animation: pose-propose 1s var(--sortie) 300ms backwards; }
   [data-anim-retenu] { animation: pose-retenu 1.3s var(--ressort) 450ms backwards; }
 }

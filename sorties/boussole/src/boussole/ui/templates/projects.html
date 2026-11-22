@@ -22,22 +22,33 @@
 <section class="portefeuille panneau" aria-labelledby="titre-portefeuille">
   <h2 id="titre-portefeuille" class="visuellement-cache">Tableau de bord du portefeuille</h2>
   <figure class="rose" data-rose>
-    <svg viewBox="-72 -6 384 140" role="img" aria-labelledby="rose-titre">
+    <svg viewBox="2 0 236 142" role="img" aria-labelledby="rose-titre" style="--pas: {{ '%.0f' | format([160, 1200 / ([total, 1] | max)] | min) }}ms">
       <title id="rose-titre">Rose des caps : {% for c, l in codes %}{{ l }} {{ par[c] }}{{ ', ' if not loop.last }}{% endfor %}</title>
+      <defs>
+        {# Arcs de 60° (rayon 104) qui portent les repères, centrés sur le cap de chaque approche. #}
+        <path id="rose-arc-predictive" d="M16 120 A104 104 0 0 1 68 29.9"/>
+        <path id="rose-arc-hybrid" d="M68 29.9 A104 104 0 0 1 172 29.9"/>
+        <path id="rose-arc-adaptive" d="M172 29.9 A104 104 0 0 1 224 120"/>
+      </defs>
       <path class="i-arc" d="M20 120 A100 100 0 0 1 220 120"/>
       <path class="i-arc-zone" d="M33.4 70 A100 100 0 0 1 206.6 70"/>
       <g class="i-graduations">
         {% for d in range(-90, 91, 10) %}<line x1="120" y1="{{ 24 if d % 30 == 0 else 28 }}" x2="120" y2="34" transform="rotate({{ d }} 120 120)"{% if d % 30 == 0 %} class="majeure"{% endif %}/>{% endfor %}
       </g>
-      <g class="i-reperes">
-        <text x="24" y="60" text-anchor="end">prédictive</text>
-        <text x="120" y="8" text-anchor="middle">hybride</text>
-        <text x="216" y="60" text-anchor="start">adaptative</text>
+      <g class="i-reperes rose-reperes">
+        <text><textPath href="#rose-arc-predictive" startOffset="50%" text-anchor="middle">prédictive</textPath></text>
+        <text><textPath href="#rose-arc-hybrid" startOffset="50%" text-anchor="middle">hybride</textPath></text>
+        <text><textPath href="#rose-arc-adaptive" startOffset="50%" text-anchor="middle">adaptative</textPath></text>
+        <text class="butee" x="14" y="138">à décider · {{ par["undecided"] }}</text>
       </g>
+      {# Projets décidés : écart plafonné, un secteur ne dépasse jamais ±10° autour de son cap.
+         Projets « à décider » : tous garés à la butée gauche (−90°), hors de l'arc gradué. #}
       {% set vus = {} %}
       {% for p in projects %}{% set c = p.approach.value %}{% set k = vus.get(c, 0) %}{% set _ = vus.update({c: k + 1}) %}
-        {% if c == "undecided" %}{% set cap = -90 + k * 8 %}{% else %}{% set cap = angles[c] + (k - (par[c] - 1) / 2) * 7 %}{% endif %}
-      <g class="rose-pose" style="--cap: {{ cap }}deg; --rang: {{ loop.index0 }}">
+        {% if c == "undecided" %}{% set cap = -90 %}{% else %}
+          {% set pas = [7, 20 / ([par[c] - 1, 1] | max)] | min %}
+          {% set cap = angles[c] + (k - (par[c] - 1) / 2) * pas %}{% endif %}
+      <g class="rose-pose" style="--cap: {{ '%.2f' | format(cap) }}deg; --rang: {{ loop.index0 }}" data-approche="{{ c }}">
         <g class="rose-aiguille a-trait-{{ c }}{{ ' garee' if c == 'undecided' else '' }}">
           <title>{{ p.name }} : {{ p.approach_label }}</title>
           <line x1="120" y1="120" x2="120" y2="{{ 62 if c == 'undecided' else 34 }}"/>
@@ -49,9 +60,11 @@
     </svg>
   </figure>
   <div class="rose-lecture">
-    <p class="rose-total"><span class="chiffre" data-compteur>{{ total }}</span> <span>projets en cours</span></p>
-    <ul class="legende">
-      {% for c, l in codes %}<li><i class="a-{{ c }}"></i>{{ l }} <span class="chiffre">{{ par[c] }}</span></li>{% endfor %}
+    <p class="rose-total"><span class="chiffre" data-compteur>{{ total }}</span> <span>projets</span></p>
+    <ul class="rose-approches">
+      {% for c, l in codes if c != "undecided" %}
+      <li><i class="a-{{ c }}" aria-hidden="true"></i><span class="chiffre">{{ par[c] }}</span> {{ l }}</li>
+      {% endfor %}
     </ul>
     <p class="muted rose-derniere">Dernier projet créé : <span class="chiffre">{{ derniere.strftime('%Y-%m-%d %H:%M') if derniere else '—' }}</span></p>
   </div>
@@ -61,7 +74,6 @@
   <section class="panneau liste-projets" aria-labelledby="titre-liste">
     <div class="panneau-tete">
       <h2 id="titre-liste">Mes projets</h2>
-      <span class="etiquette"><span class="chiffre">{{ total }}</span>&nbsp;en cours</span>
     </div>
     {% if projects %}
     <table class="table-projets">
