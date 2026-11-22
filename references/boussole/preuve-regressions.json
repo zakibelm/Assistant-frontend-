@@ -1,6 +1,6 @@
 {
   "nom": "boussole",
-  "date": "2026-11-22T05:08:18.134Z",
+  "date": "2026-11-22T05:27:23.074Z",
   "regressions": [
     {
       "description": "le champ « reason » du formulaire de décision est renommé (la raison n'est plus envoyée)",
@@ -24,7 +24,7 @@
       "description": "les liens de la liste ne mènent plus à la page du projet",
       "cote": "apres",
       "bloquee": true,
-      "raison": "liste : attendu [\"Application mobile terrain → /projects/b0550000-0000-4000-8000-000000000003\",\"Migration ERP finance → /projects/b0550000-0000-4000-8000-00000"
+      "raison": "erreurs : Transition was aborted because of invalid state. ViewTransition opt-in disabled"
     },
     {
       "description": "le choix du modèle d'un agent n'affiche plus son statut (hx-target changé)",
