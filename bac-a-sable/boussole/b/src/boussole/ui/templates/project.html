@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% from "_icones.html" import icone %}
+{% block title %}{{ project.name }} · Boussole{% endblock %}
+{% block content %}
+{% set statuts = {"proposed": "en attente", "approved": "validée", "modified": "modifiée", "rejected": "refusée"} %}
+<header class="entete-page entete-projet" data-entree>
+  <p class="fil-ariane"><a class="retour" href="/projects">{{ icone("retour") }}Projets</a></p>
+  <h1 class="titre-entree">{{ project.name }}</h1>
+  <p class="lead etats-projet">
+    <span>Approche : <span class="badge">{{ project.approach_label }}</span></span>
+    {% if pending %}<a class="etiquette attente" href="#proposition"><span class="point" aria-hidden="true"></span>Proposition en attente : {{ pending.title }}</a>{% endif %}
+  </p>
+</header>
+
+<section class="releve verre" aria-labelledby="titre-releve" data-entree>
+  <h2 id="titre-releve" class="visuellement-cache">État du projet</h2>
+  <dl class="chiffres releve-chiffres">
+    <div><dt>livrables terminés</dt><dd class="chiffre">{{ board.deliverables_done }} / {{ board.deliverables_total }}</dd></div>
+    <div><dt>tâches terminées</dt><dd class="chiffre">{{ board.tasks_by_status.get('done', 0) }} / {{ board.tasks_total }}</dd></div>
+    <div class="{{ 'alerte' if board.tasks_overdue else '' }}"><dt>tâches en retard</dt><dd class="chiffre">{{ board.tasks_overdue }}</dd></div>
+    <div><dt>risques ouverts</dt><dd class="chiffre">{{ board.risks_open }}</dd></div>
+    <div><dt>budget consommé ({{ "{:,.0f}".format(board.budget_actual_cad).replace(',', ' ') }} sur {{ "{:,.0f}".format(board.budget_planned_cad).replace(',', ' ') }} $ CA)</dt>
+      <dd class="chiffre">{{ board.budget_consumed_pct if board.budget_consumed_pct is not none else '—' }}{{ ' %' if board.budget_consumed_pct is not none else '' }}</dd></div>
+  </dl>
+  <p class="muted releve-note">Chiffres calculés à partir des données du projet, jamais par un modèle.</p>
+  {% if board.top_risks %}
+  <p class="releve-risques"><strong>Risques critiques (probabilité × impact ≥ 15) :</strong>
+    {% for r in board.top_risks %}{{ r.title }} <span class="badge">{{ r.score }}</span>{{ ' · ' if not loop.last }}{% endfor %}</p>
+  {% endif %}
+</section>
+
+{% if notice %}<p class="notice" role="status">{{ icone("ok") }}<span>{{ notice }}</span></p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ icone("alerte") }}<span>{{ error }}</span></p>{% endif %}
+
+<section class="panneau invite-question" aria-labelledby="titre-question" data-entree>
+  <h2 id="titre-question" class="invite-titre">› demander à un agent</h2>
+  <p class="muted">Chat limité à ce projet : l'agent reçoit la fiche du projet et répond en citant le PMBOK.</p>
+  <form hx-post="/projects/{{ project.id }}/ask" hx-target="#answers" hx-swap="afterbegin"
+        hx-indicator="#asking" hx-on::after-request="if(event.detail.successful) this.reset()">
+    <div class="question-ligne">
+      <select name="agent" aria-label="Agent">
+        {% for a in agents %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}
+      </select>
+      <input type="text" name="question" required placeholder="Ta question sur ce projet" aria-label="Question" autocomplete="off">
+      <button class="primary" type="submit">Demander{{ icone("envoyer") }}</button>
+    </div>
+    <div class="suggestions" aria-label="Questions types">
+      <button type="button" class="pastille-question" data-suggestion="Quels risques prioriser pour ce projet ?">Risques à prioriser</button>
+      <button type="button" class="pastille-question" data-suggestion="Quelles parties prenantes impliquer en premier ?">Parties prenantes</button>
+      <button type="button" class="pastille-question" data-suggestion="Quel premier jalon fixer ?">Premier jalon</button>
+    </div>
+    <span id="asking" class="htmx-indicator muted" role="status"><span class="curseur" aria-hidden="true"></span> Réponse en cours…</span>
+  </form>
+  <div id="answers" aria-live="polite"></div>
+</section>
+
+<section class="fil-section" aria-labelledby="titre-fil">
+  <h2 id="titre-fil">{{ icone("journal") }} Fil du projet</h2>
+  <div class="fil-cadre" data-fil data-preuve>
+  <span class="fil-trait" aria-hidden="true"></span>
+  <ol class="fil">
+    <li class="fil-etape">
+      <span class="fil-point" aria-hidden="true"></span>
+      <p class="fil-meta muted chiffre">{{ project.created_at.strftime('%Y-%m-%d %H:%M') if project.created_at else '' }} · fiche du projet</p>
+      <div class="fil-carte">
+        <h3>Fiche du projet</h3>
+        <div class="answer-md">{{ (project.description or 'Aucune description.') | md }}</div>
+      </div>
+    </li>
+    {% for d in history | reverse %}{% if not (pending and d.id == pending.id) %}
+    <li class="fil-etape" data-statut="{{ d.status.value }}" {% if loop.last and notice and d.status.value != 'proposed' %}data-sceau-recent{% endif %}>
+      <span class="fil-point" aria-hidden="true"></span>
+      <p class="fil-meta muted chiffre">{{ d.created_at.strftime('%Y-%m-%d %H:%M') if d.created_at else '' }} · décision {{ statuts.get(d.status.value, d.status.value) }}</p>
+      <div class="fil-carte">
+        <h3>{{ d.title }}</h3>
+        <p class="muted">{{ statuts.get(d.status.value, d.status.value) }}{% if d.decided_by %} par {{ d.decided_by }}{% endif %}{% if d.reason %} — {{ d.reason }}{% endif %}</p>
+      </div>
+    </li>
+    {% endif %}{% endfor %}
+
+    {% if pending %}
+    <li class="fil-etape fil-attente" id="proposition" data-statut="proposed" data-journal-attente>
+      <span class="fil-point" aria-hidden="true"></span>
+      <p class="fil-meta muted chiffre">{{ pending.created_at.strftime('%Y-%m-%d %H:%M') if pending.created_at else '' }} · proposition en attente de ta décision</p>
+      <div class="fil-carte terminal-carte">
+        <h3>{{ icone("agent") }} Proposition du sélecteur : {{ pending.title }}</h3>
+        <div class="terminal">
+          <div class="answer-md" data-sortie>{{ pending.rationale | md }}</div>
+        </div>
+        <form method="post" action="/projects/{{ project.id }}/decisions/{{ pending.id }}" class="decision" data-decision>
+          <div class="decision-champs">
+            <p class="champ"><label for="approche-retenue">Approche retenue</label>
+              <select name="approach" id="approche-retenue">
+                {% for a in approaches %}<option value="{{ a.value }}" {{ 'selected' if labels[a] in pending.title else '' }}>{{ labels[a] }}</option>{% endfor %}
+              </select></p>
+            <p class="champ"><label for="raison">Raison <span class="muted">(obligatoire si tu changes ou refuses)</span></label>
+              <input type="text" name="reason" id="raison" placeholder="Pourquoi ce choix ?" autocomplete="off"></p>
+          </div>
+          <div class="row actions-decision">
+            <button class="primary" type="submit" name="verdict" value="approve">{{ icone("signer") }}Valider et signer</button>
+            <button class="danger" type="submit" name="verdict" value="reject">Refuser</button>
+          </div>
+          <p class="muted">Tu valides en tant que {{ operator }} : ta décision est signée dans le journal d'audit.</p>
+        </form>
+      </div>
+    </li>
+    {% else %}
+    <li class="fil-etape fil-attente">
+      <span class="fil-point" aria-hidden="true"></span>
+      <p class="fil-meta muted">prochaine étape</p>
+      <div class="fil-carte">
+        <h3>Aucune proposition en attente</h3>
+        <form method="post" action="/projects/{{ project.id }}/approach" onsubmit="this.querySelector('button').disabled=true;this.querySelector('.wait').hidden=false">
+          <div class="row">
+            <button class="primary" type="submit">Demander une proposition au sélecteur</button>
+            <span class="wait muted" role="status" hidden><span class="curseur" aria-hidden="true"></span> Le sélecteur lit le PMBOK…</span>
+          </div>
+        </form>
+      </div>
+    </li>
+    {% endif %}
+  </ol>
+  </div>
+</section>
+{% endblock %}

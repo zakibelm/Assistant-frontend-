@@ -1,0 +1,132 @@
+
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projets · Boussole</title>
+  <meta name="description" content="Boussole, le PMO piloté par agents : l'agent propose une approche en citant le PMBOK, l'humain décide et signe.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="static/polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/polices/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/boussole.css">
+  <link rel="stylesheet" href="static/variante.css">
+  <script defer src="static/gsap/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc"></script>
+  <script defer src="static/gsap/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh"></script>
+  <script defer src="static/gsap/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q"></script>
+  <script defer src="static/gsap/Flip.min.js" integrity="sha384-lg3+EgIwmxYq9YD4ix279pdUEasqmOS17fF+2mI/NEg6JHkawYaWYpJ6nKZenPOy"></script>
+  <script defer src="static/demo.js"></script>
+  <script defer src="static/signature.js"></script>
+  <script defer src="static/boussole.js"></script>
+</head>
+<body>
+  <a class="saut btn" href="#contenu">Aller au contenu</a>
+  <div class="coque">
+    <header class="barre verre">
+      <a class="logo" href="index.html" aria-label="Boussole, accueil des projets">
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/>
+    <path d="M16 3.5v2.5M16 26v2.5M3.5 16H6M26 16h2.5" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="aiguille"><path d="M16 7.5 19.2 16h-6.4z" fill="var(--accent)"/><path d="M16 24.5 12.8 16h6.4z" fill="currentColor" fill-opacity=".55"/></g>
+  </svg>
+  <span>Boussole</span>
+</a>
+      <button class="bouton-menu" type="button" popovertarget="menu" aria-label="Ouvrir le menu"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span class="menu-libelle">Menu</span></button>
+      <nav id="menu" class="menu verre" popover aria-label="Navigation principale">
+        <p class="menu-titre muted">Pilotage</p>
+        <a href="index.html" aria-current="page"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7.5"/></svg>Projets</a>
+        <a href="reglages.html" ><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h6M12 4h1M3 8h1M7 8h6M3 12h7"/><circle cx="10.5" cy="4" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="11.5" cy="12" r="1.5"/></svg>Paramètres</a>
+        <p class="operateur"><span class="pastille" aria-hidden="true"></span>Opérateur : root</p>
+      </nav>
+    </header>
+    <main id="contenu" tabindex="-1">
+
+
+
+
+
+
+
+<header class="entete-page" data-entree>
+  <p class="fil-ariane muted">Boussole / Projets</p>
+  <h1 class="titre-entree">Portefeuille</h1>
+  <p class="lead">Décris ton projet : le sélecteur propose une approche en citant le PMBOK, et tu décides.</p>
+</header>
+
+<section class="portefeuille" aria-label="Tableau de bord du portefeuille" data-entree>
+  <div class="tiles tiles-portefeuille">
+    <div class="tile"><span class="big chiffre" data-compteur>3</span>projets</div>
+    <div class="tile attention"><span class="big chiffre" data-compteur>3</span>approche à décider</div>
+    <div class="tile tile-large">
+      <span class="tile-titre">Répartition des approches</span>
+      <div class="repartition" role="img" aria-label="hybride : 0, prédictive : 0, adaptative : 0, à décider : 3">
+        <span class="a-undecided" style="flex: 3"></span>
+      </div>
+      <ul class="legende"><li><i class="a-hybrid"></i>hybride 0</li><li><i class="a-predictive"></i>prédictive 0</li><li><i class="a-adaptive"></i>adaptative 0</li><li><i class="a-undecided"></i>à décider 3</li></ul>
+    </div>
+    <div class="tile"><span class="big chiffre petit">2026-11-22</span>dernier projet créé · 03:21</div>
+  </div>
+</section>
+
+<div class="grille-projets">
+  <section class="panneau liste-projets" aria-labelledby="titre-liste" data-revele>
+    <div class="panneau-tete">
+      <h2 id="titre-liste">Mes projets</h2>
+      <span class="etiquette"><span class="chiffre">3</span>&nbsp;en cours</span>
+    </div>
+    
+    <table class="table-projets">
+      <thead><tr><th scope="col">Projet</th><th scope="col">Approche</th><th scope="col">Créé le</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="nom-projet"><a href="projet-portail.html">Refonte du portail client</a>
+            <span class="extrait muted">Portail en ligne des clients : comptes, factures et demandes de soutien....</span></td>
+          <td><span class="etiquette attente"><span class="point" aria-hidden="true"></span>à décider</span></td>
+          <td class="muted chiffre">2026-11-22</td>
+        </tr>
+      
+        <tr>
+          <td class="nom-projet"><a href="projet-erp.html">Migration ERP finance</a>
+            <span class="extrait muted">Remplacer l&#39;ERP comptable de 2012 ; données sensibles, Loi 25, trois équipes concernées.</span></td>
+          <td><span class="etiquette attente"><span class="point" aria-hidden="true"></span>à décider</span></td>
+          <td class="muted chiffre">2026-11-22</td>
+        </tr>
+      
+        <tr>
+          <td class="nom-projet"><a href="projet-mobile.html">Application mobile terrain</a>
+            <span class="extrait muted">Application pour les techniciens sur la route : bons de travail, photos,...</span></td>
+          <td><span class="etiquette attente"><span class="point" aria-hidden="true"></span>à décider</span></td>
+          <td class="muted chiffre">2026-11-22</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="panneau verre creation" aria-labelledby="titre-creation" data-revele>
+    <h2 id="titre-creation"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg> Nouveau projet</h2>
+    <form method="post" action="/projects" onsubmit="this.querySelector('button').disabled=true;this.querySelector('.wait').hidden=false">
+      <p class="champ"><label for="nom-projet">Nom du projet</label>
+        <input id="nom-projet" type="text" name="name" required maxlength="200" placeholder="ex. Migration ERP finance" aria-label="Nom du projet"></p>
+      <p class="champ"><label for="description-projet">Description</label>
+        <textarea id="description-projet" name="description" rows="6" aria-label="Description du projet"
+       placeholder="Livrables, contraintes (dates, normes, contrat), incertitudes, équipe, budget…"></textarea></p>
+      <div class="row">
+        <button class="primary" type="submit">Créer et demander l'approche<svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg></button>
+        <span class="wait muted" role="status" hidden><span class="curseur" aria-hidden="true"></span> Le sélecteur lit le PMBOK… (environ 20 secondes)</span>
+      </div>
+    </form>
+    
+    <p class="muted">Seuls les extraits utiles du PMBOK et la fiche du projet partent vers un fournisseur sans rétention (ADR 0008).</p>
+  </section>
+</div>
+</main>
+  </div>
+</body>
+</html>

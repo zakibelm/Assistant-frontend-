@@ -1,0 +1,142 @@
+
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Application mobile terrain · Boussole</title>
+  <meta name="description" content="Boussole, le PMO piloté par agents : l'agent propose une approche en citant le PMBOK, l'humain décide et signe.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="static/polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/polices/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/boussole.css">
+  <link rel="stylesheet" href="static/variante.css">
+  <script defer src="static/gsap/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc"></script>
+  <script defer src="static/gsap/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh"></script>
+  <script defer src="static/gsap/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q"></script>
+  <script defer src="static/gsap/Flip.min.js" integrity="sha384-lg3+EgIwmxYq9YD4ix279pdUEasqmOS17fF+2mI/NEg6JHkawYaWYpJ6nKZenPOy"></script>
+  <script defer src="static/demo.js"></script>
+  <script defer src="static/signature.js"></script>
+  <script defer src="static/boussole.js"></script>
+</head>
+<body>
+  <a class="saut btn" href="#contenu">Aller au contenu</a>
+  <div class="coque">
+    <header class="barre verre">
+      <a class="logo" href="index.html" aria-label="Boussole, accueil des projets">
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/>
+    <path d="M16 3.5v2.5M16 26v2.5M3.5 16H6M26 16h2.5" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="aiguille"><path d="M16 7.5 19.2 16h-6.4z" fill="var(--accent)"/><path d="M16 24.5 12.8 16h6.4z" fill="currentColor" fill-opacity=".55"/></g>
+  </svg>
+  <span>Boussole</span>
+</a>
+      <button class="bouton-menu" type="button" popovertarget="menu" aria-label="Ouvrir le menu"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span class="menu-libelle">Menu</span></button>
+      <nav id="menu" class="menu verre" popover aria-label="Navigation principale">
+        <p class="menu-titre muted">Pilotage</p>
+        <a href="index.html" aria-current="page"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7.5"/></svg>Projets</a>
+        <a href="reglages.html" ><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h6M12 4h1M3 8h1M7 8h6M3 12h7"/><circle cx="10.5" cy="4" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="11.5" cy="12" r="1.5"/></svg>Paramètres</a>
+        <p class="operateur"><span class="pastille" aria-hidden="true"></span>Opérateur : root</p>
+      </nav>
+    </header>
+    <main id="contenu" tabindex="-1">
+
+<header class="entete-page entete-projet" data-entree>
+  <p class="fil-ariane"><a class="retour" href="index.html"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a></p>
+  <h1 class="titre-entree">Application mobile terrain</h1>
+  <p class="lead etats-projet">
+    <span>Approche : <span class="badge">à décider</span></span>
+    
+  </p>
+</header>
+
+
+
+<div class="cockpit">
+  <aside class="rail" aria-labelledby="titre-etat">
+    <section class="panneau etat" data-entree>
+      <h2 id="titre-etat">État du projet</h2>
+      <p class="muted">Chiffres calculés à partir des données du projet, jamais par un modèle.</p>
+      <div class="tiles tiles-rail">
+        <div class="tile"><span class="big chiffre">0 / 0</span>livrables terminés</div>
+        <div class="tile"><span class="big chiffre">0 / 0</span>tâches terminées</div>
+        <div class="tile "><span class="big chiffre">0</span>tâches en retard</div>
+        <div class="tile"><span class="big chiffre">0</span>risques ouverts</div>
+        <div class="tile tile-large">
+          <span class="big chiffre">—</span>
+          budget consommé (0 sur 0 $ CA)
+        </div>
+      </div>
+      
+    </section>
+
+    <section class="panneau journal" aria-labelledby="titre-journal" data-entree>
+      <h2 id="titre-journal"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2.5h8v11H4z"/><path d="M6.5 5.5h3M6.5 8h3M6.5 10.5h2"/></svg> Journal des décisions</h2>
+      <p class="muted">Aucune décision pour l'instant.</p>
+    </section>
+  </aside>
+
+  <section class="panneau flux" aria-labelledby="titre-flux" data-preuve data-entree>
+    <div class="flux-tete">
+      <h2 id="titre-flux"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="10" height="8" rx="2"/><path d="M8 2v2.5M6 8.5h0M10 8.5h0"/></svg> Approche du projet</h2>
+      <span class="muted chiffre"></span>
+    </div>
+    <div class="terminal" data-terminal>
+      
+      <p class="ligne-invite">› aucune proposition en attente</p>
+      <p class="muted">Le sélecteur lit le PMBOK et la fiche du projet, puis propose une approche que tu valides ou refuses.</p>
+      
+    </div>
+  </section>
+
+  <aside class="dock verre" id="decision" aria-labelledby="titre-decision" data-entree>
+    
+    <h2 id="titre-decision"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="10" height="8" rx="2"/><path d="M8 2v2.5M6 8.5h0M10 8.5h0"/></svg> Proposition</h2>
+    <form method="post" action="/projects/b0550000-0000-4000-8000-000000000003/approach" onsubmit="this.querySelector('button').disabled=true;this.querySelector('.wait').hidden=false">
+      <div class="row">
+        <button class="primary" type="submit">Demander une proposition au sélecteur</button>
+        <span class="wait muted" role="status" hidden><span class="curseur" aria-hidden="true"></span> Le sélecteur lit le PMBOK…</span>
+      </div>
+    </form>
+    
+  </aside>
+</div>
+
+<div class="bas-projet">
+  <section class="panneau question" aria-labelledby="titre-question" data-revele>
+    <h2 id="titre-question"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="10" height="8" rx="2"/><path d="M8 2v2.5M6 8.5h0M10 8.5h0"/></svg> Demander à un agent</h2>
+    <p class="muted">Chat limité à ce projet : l'agent reçoit la fiche du projet et répond en citant le PMBOK.</p>
+    <form hx-post="/projects/b0550000-0000-4000-8000-000000000003/ask" hx-target="#answers" hx-swap="afterbegin"
+          hx-indicator="#asking" hx-on::after-request="if(event.detail.successful) this.reset()">
+      <div class="question-ligne">
+        <select name="agent" aria-label="Agent">
+          <option value="selector">Sélecteur d&#39;approche</option><option value="pm_predictive">Chef de projet prédictif</option><option value="pm_predictive.planner">Planificateur, chemin critique</option><option value="pm_predictive.milestones">Jalons</option><option value="pm_adaptive">Chef de projet adaptatif</option><option value="pm_adaptive.scrum_master">Scrum Master</option><option value="pm_adaptive.product_owner">Product Owner, architecte</option><option value="pm_hybrid">Chef de projet hybride</option><option value="pm_hybrid.coordinator">Coordinateur, conformité</option><option value="pm_hybrid.kpi_tracking">Suivi KPI</option><option value="domain.scope">Portée</option><option value="domain.schedule">Échéancier</option><option value="domain.finance">Finance</option><option value="domain.stakeholders">Parties prenantes</option><option value="domain.resources">Ressources</option><option value="domain.risk">Risque</option><option value="principle.value">Valeur</option><option value="principle.quality">Qualité</option><option value="principle.sustainability">Durabilité</option><option value="principle.ethics">Éthique</option><option value="closing">Suivi et clôture</option>
+        </select>
+        <input type="text" name="question" required placeholder="Ta question sur ce projet" aria-label="Question" autocomplete="off">
+        <button class="primary" type="submit">Demander<svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg></button>
+      </div>
+      <div class="suggestions" aria-label="Questions types">
+        <button type="button" class="pastille-question" data-suggestion="Quels risques prioriser pour ce projet ?">Risques à prioriser</button>
+        <button type="button" class="pastille-question" data-suggestion="Quelles parties prenantes impliquer en premier ?">Parties prenantes</button>
+        <button type="button" class="pastille-question" data-suggestion="Quel premier jalon fixer ?">Premier jalon</button>
+      </div>
+      <span id="asking" class="htmx-indicator muted" role="status"><span class="curseur" aria-hidden="true"></span> Réponse en cours…</span>
+    </form>
+    <div id="answers" aria-live="polite"></div>
+  </section>
+
+  <section class="panneau fiche" aria-labelledby="titre-fiche" data-revele>
+    <h2 id="titre-fiche">Fiche du projet</h2>
+    <div class="answer-md"><p>Application pour les techniciens sur la route : bons de travail, photos, signature du client.</p></div>
+  </section>
+</div>
+
+
+</main>
+  </div>
+</body>
+</html>

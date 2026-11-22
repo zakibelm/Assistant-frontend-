@@ -1,0 +1,115 @@
+{
+  "nom": "boussole",
+  "etat": "apres",
+  "date": "2026-11-22T03:15:36.100Z",
+  "clavier": {
+    "arrets": 10,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "a « Boussole, accueil des projets »",
+      "a « Projets »",
+      "a « Paramètres »",
+      "input « Nom du projet »",
+      "textarea « Description du projet »",
+      "button « Créer et demander l'approche »",
+      "a « Refonte du portail client »",
+      "a « Migration ERP finance »",
+      "a « Application mobile terrain »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/projects": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/projects/b0550000-0000-4000-8000-000000000002": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/projects/b0550000-0000-4000-8000-000000000001": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/settings": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/projects/b0550000-0000-4000-8000-000000000009": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "creation-refusee",
+      "taille": "mobile",
+      "capture": "references/boussole/interactions/b-creation-refusee-mobile.png"
+    },
+    {
+      "etat": "creation-refusee",
+      "taille": "bureau",
+      "capture": "references/boussole/interactions/b-creation-refusee-bureau.png"
+    },
+    {
+      "etat": "decision-en-attente",
+      "taille": "mobile",
+      "capture": "references/boussole/interactions/b-decision-en-attente-mobile.png"
+    },
+    {
+      "etat": "decision-en-attente",
+      "taille": "bureau",
+      "capture": "references/boussole/interactions/b-decision-en-attente-bureau.png"
+    },
+    {
+      "etat": "decision-refusee-sans-raison",
+      "taille": "mobile",
+      "capture": "references/boussole/interactions/b-decision-refusee-sans-raison-mobile.png"
+    },
+    {
+      "etat": "decision-refusee-sans-raison",
+      "taille": "bureau",
+      "capture": "references/boussole/interactions/b-decision-refusee-sans-raison-bureau.png"
+    },
+    {
+      "etat": "question-sans-cle",
+      "taille": "mobile",
+      "capture": "references/boussole/interactions/b-question-sans-cle-mobile.png"
+    },
+    {
+      "etat": "question-sans-cle",
+      "taille": "bureau",
+      "capture": "references/boussole/interactions/b-question-sans-cle-bureau.png"
+    },
+    {
+      "etat": "skill-ouvert",
+      "taille": "mobile",
+      "capture": "references/boussole/interactions/b-skill-ouvert-mobile.png"
+    },
+    {
+      "etat": "skill-ouvert",
+      "taille": "bureau",
+      "capture": "references/boussole/interactions/b-skill-ouvert-bureau.png"
+    }
+  ]
+}

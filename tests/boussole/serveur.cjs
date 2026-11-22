@@ -132,9 +132,11 @@ repo.add_decision(cible.id, p["titre"], p["justification"], "selector")
 
 module.exports = { servir, PROJETS, PROPOSITION, IDS };
 
-// Lancement direct pour regarder l'interface : node tests/boussole/serveur.cjs [entrees|sorties]
+// Lancement direct pour regarder l'interface : node tests/boussole/serveur.cjs [entrees|sorties|<dossier>]
+//   <dossier> : chemin d'une copie de l'interface, ex. bac-a-sable/boussole/a (variante du bac à sable).
 if (require.main === module) {
-  servir(path.join(RACINE, process.argv[2] || 'entrees', 'boussole')).then((s) => {
+  const choix = process.argv[2] || 'entrees';
+  servir(choix.includes('/') ? path.resolve(RACINE, choix) : path.join(RACINE, choix, 'boussole')).then((s) => {
     console.log(`Boussole : ${s.url} (journal : ${s.journal}). Ctrl+C pour arrêter.`);
     const arret = async () => { await s.fermer(); process.exit(0); };
     process.on('SIGINT', arret); process.on('SIGTERM', arret);

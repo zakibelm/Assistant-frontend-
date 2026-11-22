@@ -1,0 +1,181 @@
+{
+  "tour": 1,
+  "direction": "3 — Salle de contrôle (validée le 2026-11-22, options 1A à 6A)",
+  "recommandation": "Variante A — Poste de pilotage, parce que la décision signée est la raison d'être de Boussole : A la met sur le premier écran, à côté de sa preuve (la sortie de l'agent) et de l'état du projet, et sa signature rend visible l'écart entre proposition et décision humaine, exactement ce que le journal trace et ce qui exige une raison.",
+  "variantes": [
+    {
+      "id": "a",
+      "titre": "Poste de pilotage",
+      "recommandee": true,
+      "resume": "Coque d'application à barre latérale en verre ; chaque projet est un cockpit en trois zones : état et journal, sortie de l'agent en terminal, dock de décision flottant.",
+      "concept": "Un cockpit : sur un seul écran, ce que dit l'agent, ce que décide l'humain et ce que montre le journal, côte à côte.",
+      "premierEcran": {
+        "comprendre": "une proposition attend ta décision (en-tête), et pourquoi (sortie de l'agent)",
+        "voir": "la sortie de l'agent en terminal, la ligne recommandée surlignée, l'état chiffré du projet",
+        "faire": "décider : choisir l'approche et « Valider et signer » dans le dock (barre « Décider » toujours à portée du pouce sur téléphone)"
+      },
+      "axes": {
+        "composition": "application à barre latérale ; projet en trois colonnes (état et journal | terminal | dock collant) ; portefeuille : tableau de bord en tête puis liste et création côte à côte",
+        "hierarchie": "le titre du projet puis la proposition en attente ; la sortie de l'agent occupe le centre, la décision est le seul aplat d'accent",
+        "preuve": "au centre et immédiate : la sortie de l'agent s'écrit en terminal à l'ouverture, avec sources et coût",
+        "premiereInteraction": "décider (menu « Approche retenue », « Valider et signer »)"
+      },
+      "signature": "La ligne humaine : la sortie de l'agent s'écrit ligne à ligne ; au choix d'une approche, la ligne « décision humaine » s'écrit dessous et dit si elle suit ou s'écarte (raison obligatoire) ; à la validation, la recommandation passe au vert, horodatée, et la pastille « signature envoyée » vole jusqu'au journal (Flip).",
+      "geste": "Sur la page « Migration ERP finance », change « Approche retenue », puis touche « Valider et signer ».",
+      "references": [
+        {
+          "source": "Linear (references/boussole/inspirations/1-linear.md)",
+          "principe": "fond presque noir, un seul accent réservé à l'action et à l'état, titres serrés",
+          "ou": "accent vert seulement sur « Valider et signer », la ligne recommandée et le sceau ; titres Manrope à −3 %",
+          "apport": "l'œil va droit à la décision"
+        },
+        {
+          "source": "Attio (references/boussole/inspirations/3-attio.md)",
+          "principe": "ce qui vient de l'agent est cadré à part de ce que décide l'humain ; questions types en pastilles",
+          "ou": "terminal (agent) au centre, dock de décision (humain) à droite ; pastilles sous « Demander à un agent »",
+          "apport": "on ne confond jamais conseil et décision ; premier geste guidé pour la question"
+        },
+        {
+          "source": "Exemples MotionSites, verre (references/boussole/inspirations/5-motionsites.md)",
+          "principe": "verre seulement sur ce qui flotte, bordure de 1 px",
+          "ou": "barre latérale, menu replié, dock de décision, barre « Décider » ; jamais derrière la sortie de l'agent",
+          "apport": "le « morphism » demandé sans perte de lisibilité"
+        },
+        {
+          "source": "Jira (references/boussole/inspirations/4-jira.md)",
+          "principe": "commandes de 44 px, texte lisible",
+          "ou": "boutons, champs, lignes d'agents",
+          "apport": "cibles tactiles correctes"
+        }
+      ],
+      "notes": {
+        "premierCoupDoeil": 8,
+        "signature": 9,
+        "typographie": 8,
+        "composition": 8,
+        "couleur": 8,
+        "medias": 7,
+        "mouvement": 8,
+        "mobile": 8,
+        "textes": 8,
+        "finition": 8,
+        "moyenne": 8.0,
+        "minimum": 7,
+        "barre": "atteinte (moyenne ≥ 8, aucune note sous 7)",
+        "commentaire": "Après 2 tours de corrections (menu latéral invisible, débordements à 320 px, case vide du tableau de bord, jambages coupés par SplitText, focus des liens). Point faible : médias (7) — aucune image, la preuve visuelle est la sortie de l'agent elle-même."
+      }
+    },
+    {
+      "id": "b",
+      "titre": "Le fil",
+      "resume": "Une colonne de lecture sous une barre en verre ; l'invite d'abord (créer un projet, demander à un agent), puis le fil daté du projet qui se trace au défilement jusqu'à la décision en attente.",
+      "concept": "Un journal qu'on lit de haut en bas : chaque projet est une suite d'étapes datées, et la décision en attente est la prochaine ligne du fil.",
+      "premierEcran": {
+        "comprendre": "où en est le projet (relevé chiffré en verre) et qu'on peut interroger un agent",
+        "voir": "le relevé d'état collant, l'invite « demander à un agent » avec ses questions types, le début du fil",
+        "faire": "poser une question à un agent ; sur la liste, créer un projet (invite en tête)"
+      },
+      "axes": {
+        "composition": "une seule colonne centrée de 880 px sous une barre horizontale ; portefeuille : invite de création en tête, bandeau de chiffres, registre daté en fil",
+        "hierarchie": "le titre, puis l'invite ; la décision arrive en fin de fil, après les étapes qui l'expliquent",
+        "preuve": "révélée au fil de la lecture : la proposition s'écrit quand le trait du fil l'atteint",
+        "premiereInteraction": "demander à un agent (ou créer un projet sur la liste)"
+      },
+      "signature": "Le fil se trace : au défilement, un trait relie les étapes (fiche, décisions) jusqu'à la proposition, chaque étape s'allume quand il l'atteint, la proposition s'écrit en terminal ; à la validation, la recommandation passe au vert, horodatée, et le sceau se pose sur l'étape (Flip).",
+      "geste": "Sur la page « Migration ERP finance », fais défiler jusqu'à la proposition, puis touche « Valider et signer ».",
+      "references": [
+        {
+          "source": "Attio (references/boussole/inspirations/3-attio.md)",
+          "principe": "l'invite en tête, questions types en pastilles",
+          "ou": "« › nouveau projet » et « › demander à un agent » en haut de page",
+          "apport": "le premier geste est évident"
+        },
+        {
+          "source": "Notion Projects (references/boussole/inspirations/2-notion.md)",
+          "principe": "rayon constant de 8 px, bouton secondaire sans rivaliser",
+          "ou": "cartes du fil, « Refuser » en contour rouge à côté de « Valider et signer »",
+          "apport": "refuser reste une vraie option"
+        },
+        {
+          "source": "Exemples MotionSites, verre (references/boussole/inspirations/5-motionsites.md)",
+          "principe": "verre seulement sur ce qui flotte",
+          "ou": "barre, menu, relevé d'état collant",
+          "apport": "profondeur sans toucher au texte long"
+        },
+        {
+          "source": "Linear (references/boussole/inspirations/1-linear.md)",
+          "principe": "un seul accent, titres serrés",
+          "ou": "trait et points du fil, titres Manrope à −3,5 %",
+          "apport": "le fil devient le fil conducteur visuel"
+        }
+      ],
+      "notes": {
+        "premierCoupDoeil": 8,
+        "signature": 8,
+        "typographie": 9,
+        "composition": 8,
+        "couleur": 8,
+        "medias": 7,
+        "mouvement": 8,
+        "mobile": 8,
+        "textes": 8,
+        "finition": 8,
+        "moyenne": 8.0,
+        "minimum": 7,
+        "barre": "atteinte (moyenne ≥ 8, aucune note sous 7)",
+        "commentaire": "Après 2 tours de corrections (champ du nom, chiffres sur mobile, jambages coupés, focus des liens). Point faible : médias (7), même raison ; le fil et le titre de 48 px portent l'identité."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": "Tableau de bord du portefeuille : la page des projets ne reçoit que la liste des projets (nom, description, approche, date). Les décisions en attente par projet n'y sont pas fournies.",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Montrer ce qui existe (projets, approches à décider, répartition, dernier projet créé) et noter le manque pour plus tard : afficher les décisions en attente demanderait d'ajouter cette donnée côté Python, hors refonte"
+        },
+        {
+          "id": "B",
+          "texte": "Ajouter dès maintenant le nombre de décisions en attente au contexte de la page (changement de logique Python)"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La refonte ne touche pas la logique ; « approche à décider » est un indicateur honnête en attendant, et le manque est écrit noir sur blanc."
+    },
+    {
+      "question": "Libellé du titre de la liste : « Projets » devient « Portefeuille » (A) ou « Que pilotes-tu aujourd'hui ? » (B).",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Garder le libellé de la variante choisie"
+        },
+        {
+          "id": "B",
+          "texte": "Revenir à « Projets »"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Titres et libellés sont réécrivables (option 3A) ; « Portefeuille » annonce le tableau de bord qui suit."
+    },
+    {
+      "question": "Couleurs : l'application suit le réglage clair ou sombre du système (option 1A). Les captures des outils sont prises en clair ; la direction est dessinée d'abord en sombre.",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Garder les deux thèmes, le sombre comme thème de référence (captures sombres jointes au rapport)"
+        },
+        {
+          "id": "B",
+          "texte": "Forcer le sombre partout"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "C'est l'option 1A validée ; les deux thèmes passent AA (contrastes calculés)."
+    }
+  ],
+  "demo": {
+    "a": "bac-a-sable/boussole/demo-a (node outils/publier.cjs boussole demo-a)",
+    "b": "bac-a-sable/boussole/demo-b (node outils/publier.cjs boussole demo-b)"
+  }
+}

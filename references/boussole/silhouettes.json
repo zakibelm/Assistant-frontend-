@@ -1,0 +1,201 @@
+{
+  "nom": "boussole",
+  "date": "2026-11-22T03:18:02.050Z",
+  "seuil": 0.85,
+  "variantes": {
+    "original": {
+      "mobile": {
+        "titre": {
+          "texte": "Projets",
+          "zone": {
+            "x": 4,
+            "y": 22,
+            "l": 92,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "Nom du projet",
+          "element": "input",
+          "zone": {
+            "x": 9,
+            "y": 42,
+            "l": 81,
+            "h": 5
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 6,
+        "capture": "references/boussole/silhouettes/original-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Projets",
+          "zone": {
+            "x": 13,
+            "y": 15,
+            "l": 74,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "Nom du projet",
+          "element": "input",
+          "zone": {
+            "x": 14,
+            "y": 31,
+            "l": 71,
+            "h": 4
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 8,
+        "capture": "references/boussole/silhouettes/original-bureau.png"
+      }
+    },
+    "a": {
+      "mobile": {
+        "titre": {
+          "texte": "Portefeuille",
+          "zone": {
+            "x": 4,
+            "y": 19,
+            "l": 92,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "Refonte du portail client",
+          "element": "a",
+          "zone": {
+            "x": 11,
+            "y": 81,
+            "l": 42,
+            "h": 2
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 6,
+        "capture": "references/boussole/silhouettes/a-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Portefeuille",
+          "zone": {
+            "x": 18,
+            "y": 10,
+            "l": 79,
+            "h": 5
+          }
+        },
+        "premiereAction": {
+          "texte": "Refonte du portail client",
+          "element": "a",
+          "zone": {
+            "x": 20,
+            "y": 49,
+            "l": 11,
+            "h": 2
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 9,
+        "capture": "references/boussole/silhouettes/a-bureau.png"
+      }
+    },
+    "b": {
+      "mobile": {
+        "titre": {
+          "texte": "Que pilotes-tu aujourd'hui ?",
+          "zone": {
+            "x": 4,
+            "y": 18,
+            "l": 92,
+            "h": 7
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : Nom du projet",
+          "element": "input",
+          "zone": {
+            "x": 9,
+            "y": 44,
+            "l": 81,
+            "h": 7
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 4,
+            "y": 38,
+            "l": 92,
+            "h": 43
+          },
+          "partEcran": 40
+        },
+        "actionsVisibles": 7,
+        "capture": "references/boussole/silhouettes/b-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Que pilotes-tu aujourd'hui ?",
+          "zone": {
+            "x": 21,
+            "y": 14,
+            "l": 59,
+            "h": 6
+          }
+        },
+        "premiereAction": {
+          "texte": "démonstration : Nom du projet",
+          "element": "input",
+          "zone": {
+            "x": 22,
+            "y": 35,
+            "l": 56,
+            "h": 6
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 21,
+            "y": 30,
+            "l": 59,
+            "h": 33
+          },
+          "partEcran": 19
+        },
+        "actionsVisibles": 7,
+        "capture": "references/boussole/silhouettes/b-bureau.png"
+      }
+    }
+  },
+  "paires": [
+    {
+      "a": "a",
+      "b": "b",
+      "mobile": 0.62,
+      "bureau": 0.53,
+      "axes": {
+        "mobile": {
+          "composition": true,
+          "hierarchie": false,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 3
+        },
+        "bureau": {
+          "composition": true,
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 4
+        }
+      },
+      "tropProches": false
+    }
+  ],
+  "chemin": "/"
+}

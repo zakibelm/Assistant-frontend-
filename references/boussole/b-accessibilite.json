@@ -1,0 +1,62 @@
+{
+  "nom": "boussole",
+  "etat": "apres",
+  "etiquette": "b",
+  "date": "2026-11-22T03:12:22.484Z",
+  "axe": "4.14.0",
+  "regles": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/projects": {
+      "mobile": {
+        "violations": []
+      },
+      "bureau": {
+        "violations": []
+      }
+    },
+    "/projects/b0550000-0000-4000-8000-000000000002": {
+      "mobile": {
+        "violations": []
+      },
+      "bureau": {
+        "violations": []
+      }
+    },
+    "/projects/b0550000-0000-4000-8000-000000000001": {
+      "mobile": {
+        "violations": []
+      },
+      "bureau": {
+        "violations": []
+      }
+    },
+    "/settings": {
+      "mobile": {
+        "violations": []
+      },
+      "bureau": {
+        "violations": []
+      }
+    },
+    "/projects/b0550000-0000-4000-8000-000000000009": {
+      "mobile": {
+        "violations": []
+      },
+      "bureau": {
+        "violations": []
+      }
+    }
+  },
+  "total": {
+    "critique": 0,
+    "grave": 0,
+    "modere": 0,
+    "mineur": 0
+  }
+}

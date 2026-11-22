@@ -1,0 +1,210 @@
+{
+  "nom": "boussole",
+  "date": "2026-11-22T03:18:10.743Z",
+  "seuil": 0.85,
+  "variantes": {
+    "original": {
+      "mobile": {
+        "titre": {
+          "texte": "Migration ERP finance",
+          "zone": {
+            "x": 4,
+            "y": 27,
+            "l": 92,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "← Projets",
+          "element": "a",
+          "zone": {
+            "x": 4,
+            "y": 23,
+            "l": 15,
+            "h": 2
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 3,
+        "capture": "references/boussole/silhouettes-projet-erp-html/original-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Migration ERP finance",
+          "zone": {
+            "x": 13,
+            "y": 20,
+            "l": 74,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "← Projets",
+          "element": "a",
+          "zone": {
+            "x": 13,
+            "y": 16,
+            "l": 4,
+            "h": 2
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 5,
+        "capture": "references/boussole/silhouettes-projet-erp-html/original-bureau.png"
+      }
+    },
+    "a": {
+      "mobile": {
+        "titre": {
+          "texte": "Migration ERP finance",
+          "zone": {
+            "x": 4,
+            "y": 21,
+            "l": 92,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "Décider · Approche hybride",
+          "element": "a",
+          "zone": {
+            "x": 3,
+            "y": 92,
+            "l": 94,
+            "h": 6
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 4,
+            "y": 35,
+            "l": 92,
+            "h": 91
+          },
+          "partEcran": 84
+        },
+        "actionsVisibles": 6,
+        "capture": "references/boussole/silhouettes-projet-erp-html/a-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Migration ERP finance",
+          "zone": {
+            "x": 18,
+            "y": 11,
+            "l": 79,
+            "h": 5
+          }
+        },
+        "premiereAction": {
+          "texte": "prédictiveadaptativehybride",
+          "element": "select",
+          "zone": {
+            "x": 77,
+            "y": 32,
+            "l": 19,
+            "h": 5
+          }
+        },
+        "preuve": {
+          "element": "section",
+          "zone": {
+            "x": 40,
+            "y": 23,
+            "l": 34,
+            "h": 64
+          },
+          "partEcran": 22
+        },
+        "actionsVisibles": 8,
+        "capture": "references/boussole/silhouettes-projet-erp-html/a-bureau.png"
+      }
+    },
+    "b": {
+      "mobile": {
+        "titre": {
+          "texte": "Migration ERP finance",
+          "zone": {
+            "x": 4,
+            "y": 23,
+            "l": 92,
+            "h": 4
+          }
+        },
+        "premiereAction": {
+          "texte": "Agent",
+          "element": "select",
+          "zone": {
+            "x": 9,
+            "y": 82,
+            "l": 81,
+            "h": 5
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 9,
+        "capture": "references/boussole/silhouettes-projet-erp-html/b-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Migration ERP finance",
+          "zone": {
+            "x": 21,
+            "y": 19,
+            "l": 59,
+            "h": 6
+          }
+        },
+        "premiereAction": {
+          "texte": "Agent",
+          "element": "select",
+          "zone": {
+            "x": 22,
+            "y": 55,
+            "l": 15,
+            "h": 5
+          }
+        },
+        "preuve": {
+          "element": "div",
+          "zone": {
+            "x": 21,
+            "y": 78,
+            "l": 59,
+            "h": 89
+          },
+          "partEcran": 53
+        },
+        "actionsVisibles": 11,
+        "capture": "references/boussole/silhouettes-projet-erp-html/b-bureau.png"
+      }
+    }
+  },
+  "paires": [
+    {
+      "a": "a",
+      "b": "b",
+      "mobile": 0.54,
+      "bureau": 0.61,
+      "axes": {
+        "mobile": {
+          "composition": true,
+          "hierarchie": false,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 3
+        },
+        "bureau": {
+          "composition": true,
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 4
+        }
+      },
+      "tropProches": false
+    }
+  ],
+  "chemin": "projet-erp.html"
+}

@@ -1,0 +1,57 @@
+{
+  "nom": "boussole",
+  "id": "b",
+  "date": "2026-11-22T03:18:43.907Z",
+  "signature": {
+    "nom": "Le fil se trace",
+    "declencheur": "faire défiler la page du projet jusqu'à la proposition, puis toucher « Valider et signer »",
+    "role": "montrer qu'une décision s'ajoute à une suite d'étapes tracées (fiche, décisions) : le journal devient visible",
+    "etatFinal": "le trait relie toutes les étapes, chaque point est allumé, la proposition est écrite et porte la pastille « signature envoyée »"
+  },
+  "mobile": {
+    "reponseMs": 11,
+    "cls": 0,
+    "images": 137,
+    "p95Ms": 33,
+    "partSaccadee": 3,
+    "etat": {
+      "etapesAllumees": "2 / 2",
+      "recommandationSignee": true,
+      "sceau": "signature envoyée · hh:mm:ss"
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 10,
+    "cls": 0.004,
+    "images": 131,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "etapesAllumees": "2 / 2",
+      "recommandationSignee": true,
+      "sceau": "signature envoyée · hh:mm:ss"
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 132,
+    "p95Ms": 17,
+    "partSaccadee": 2,
+    "etat": {
+      "etapesAllumees": "2 / 2",
+      "recommandationSignee": true,
+      "sceau": "signature envoyée · hh:mm:ss"
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

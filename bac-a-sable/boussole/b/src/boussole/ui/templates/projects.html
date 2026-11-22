@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_icones.html" import icone %}
+{% block title %}Projets · Boussole{% endblock %}
+{% block content %}
+{# Tableau de bord du portefeuille : calculé ici, à partir de la seule liste `projects` fournie au gabarit. #}
+{% set total = projects | length %}
+{% set codes = [("hybrid", "hybride"), ("predictive", "prédictive"), ("adaptive", "adaptative"), ("undecided", "à décider")] %}
+{% set a_decider = projects | selectattr("approach", "equalto", "undecided") | list | length %}
+{% set dates = projects | map(attribute="created_at") | reject("none") | list %}
+{% set derniere = dates | max if dates else none %}
+
+<header class="entete-page" data-entree>
+  <h1 class="titre-entree">Que pilotes-tu aujourd'hui ?</h1>
+  <p class="lead">Décris ton projet : le sélecteur propose une approche en citant le PMBOK, et tu décides.</p>
+</header>
+
+<section class="panneau invite-creation" aria-labelledby="titre-creation" data-demo data-entree>
+  <h2 id="titre-creation" class="invite-titre">› nouveau projet</h2>
+  <form method="post" action="/projects" onsubmit="this.querySelector('button').disabled=true;this.querySelector('.wait').hidden=false">
+    <label class="visuellement-cache" for="nom-projet">Nom du projet</label>
+    <input id="nom-projet" class="champ-nom" type="text" name="name" required maxlength="200" placeholder="Nom du projet" aria-label="Nom du projet">
+    <label class="visuellement-cache" for="description-projet">Description</label>
+    <textarea id="description-projet" name="description" rows="4" aria-label="Description du projet"
+       placeholder="Livrables, contraintes (dates, normes, contrat), incertitudes, équipe, budget…"></textarea>
+    <div class="row invite-pied">
+      <button class="primary" type="submit">Créer et demander l'approche{{ icone("envoyer") }}</button>
+      <span class="wait muted" role="status" hidden><span class="curseur" aria-hidden="true"></span> Le sélecteur lit le PMBOK… (environ 20 secondes)</span>
+      <p class="muted note-retention">Seuls les extraits utiles du PMBOK et la fiche du projet partent vers un fournisseur sans rétention (ADR 0008).</p>
+    </div>
+  </form>
+  {% if error %}<p class="error" role="alert">{{ icone("alerte") }}<span>{{ error }}</span></p>{% endif %}
+</section>
+
+<section class="bandeau-chiffres" aria-label="Tableau de bord du portefeuille" data-entree>
+  <dl class="chiffres">
+    <div><dt>projets</dt><dd class="chiffre" data-compteur>{{ total }}</dd></div>
+    <div class="{{ 'attention' if a_decider else '' }}"><dt>approche à décider</dt><dd class="chiffre" data-compteur>{{ a_decider }}</dd></div>
+    <div><dt>dernier projet créé</dt><dd class="chiffre petit">{{ derniere.strftime('%Y-%m-%d %H:%M') if derniere else '—' }}</dd></div>
+  </dl>
+  <div class="repartition" role="img" aria-label="Répartition des approches : {% for c, l in codes %}{{ l }} {{ projects | selectattr('approach', 'equalto', c) | list | length }}{{ ', ' if not loop.last }}{% endfor %}">
+    {% for c, l in codes %}{% set n = projects | selectattr("approach", "equalto", c) | list | length %}{% if n %}<span class="a-{{ c }}" style="flex: {{ n }}"></span>{% endif %}{% endfor %}
+  </div>
+  <ul class="legende">{% for c, l in codes %}<li><i class="a-{{ c }}"></i>{{ l }} {{ projects | selectattr("approach", "equalto", c) | list | length }}</li>{% endfor %}</ul>
+</section>
+
+<section class="registre-section" aria-labelledby="titre-registre">
+  <h2 id="titre-registre">{{ icone("journal") }} Registre des projets</h2>
+  {% if projects %}
+  <ol class="registre">
+  {% for p in projects %}
+    <li class="registre-ligne" data-revele>
+      <span class="registre-date muted chiffre">{{ p.created_at.strftime('%Y-%m-%d') if p.created_at else '' }}</span>
+      <span class="registre-point" aria-hidden="true"></span>
+      <div class="registre-corps">
+        <a class="registre-nom" href="/projects/{{ p.id }}">{{ p.name }}</a>
+        <span class="etiquette {{ 'attente' if p.approach == 'undecided' else 'ok' }}"><span class="point" aria-hidden="true"></span>{{ p.approach_label }}</span>
+        {% if p.description %}<p class="muted extrait">{{ p.description | truncate(120) }}</p>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+  {% else %}<p class="muted">Aucun projet pour l'instant.</p>{% endif %}
+</section>
+{% endblock %}

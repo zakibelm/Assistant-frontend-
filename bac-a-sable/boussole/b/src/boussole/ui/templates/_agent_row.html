@@ -1,0 +1,27 @@
+{% set slug = a.id | replace(".", "-") %}
+<tr class="{{ 'child' if child else '' }}">
+  <td class="agent"><strong>{{ a.name }}</strong><br><span class="muted">{{ a.id }}</span></td>
+  <td class="autonomie" data-label="Autonomie"><span class="badge badge-{{ a.autonomy.value }}">{{ autonomy_labels[a.autonomy] }}</span></td>
+  <td class="model" data-label="Modèle">
+    {% set current = effective(a.id) %}
+    {% if model_groups %}
+    <select name="model" class="model-select" data-current="{{ current }}" aria-label="Modèle de {{ a.name }}"
+            hx-post="/settings/agents/{{ a.id }}/model" hx-trigger="change"
+            hx-target="#status-{{ slug }}" hx-swap="innerHTML">
+      <option value="{{ current }}" selected>{{ current }}</option>
+    </select>
+    {% else %}
+    <input type="text" name="model" value="{{ current }}" aria-label="Modèle de {{ a.name }}"
+           hx-post="/settings/agents/{{ a.id }}/model" hx-trigger="change"
+           hx-target="#status-{{ slug }}" hx-swap="innerHTML">
+    {% endif %}
+  </td>
+  <td class="etat"><span class="status" id="status-{{ slug }}" role="status"></span></td>
+  <td class="skill" data-label="Skill">
+    <button class="link" hx-get="/settings/agents/{{ a.id }}/skill"
+            hx-target="#skill-{{ slug }}" hx-swap="innerHTML">
+      {% set v = skill_version(a.id) %}{{ "Défaut" if v == 0 else "v" ~ v }} · modifier<span class="visuellement-cache"> le skill de {{ a.name }}</span>
+    </button>
+  </td>
+</tr>
+<tr class="skill-panel"><td colspan="5" id="skill-{{ slug }}"></td></tr>

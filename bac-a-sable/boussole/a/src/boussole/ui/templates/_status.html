@@ -1,0 +1,2 @@
+{% from "_icones.html" import icone %}
+<span class="{{ 'notice' if ok else 'error' }}">{% if ok %}{{ icone("ok") }}{% endif %}{{ message }}</span>

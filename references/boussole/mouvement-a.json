@@ -1,0 +1,57 @@
+{
+  "nom": "boussole",
+  "id": "a",
+  "date": "2026-11-22T03:18:30.327Z",
+  "signature": {
+    "nom": "La ligne humaine",
+    "declencheur": "choisir une autre approche dans « Approche retenue », puis toucher « Valider et signer »",
+    "role": "montrer l'écart entre ce que l'agent propose et ce que l'humain décide (raison exigée), puis la signature qui se pose dans le journal",
+    "etatFinal": "la ligne « décision humaine » écrite sous la sortie de l'agent, la recommandation en vert horodatée, la pastille « signature envoyée » posée dans le journal"
+  },
+  "mobile": {
+    "reponseMs": 15,
+    "cls": 0.005,
+    "images": 99,
+    "p95Ms": 17,
+    "partSaccadee": 3,
+    "etat": {
+      "ligneHumaine": "› décision humaine : hybride · envoyée pour signature à hh:mm:ss",
+      "recommandationSignee": true,
+      "sceauDansLeJournal": "signature envoyée · hh:mm:ss"
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 10,
+    "cls": 0.006,
+    "images": 99,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "ligneHumaine": "› décision humaine : hybride · envoyée pour signature à hh:mm:ss",
+      "recommandationSignee": true,
+      "sceauDansLeJournal": "signature envoyée · hh:mm:ss"
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 4,
+    "cls": 0.008,
+    "images": 99,
+    "p95Ms": 17,
+    "partSaccadee": 2,
+    "etat": {
+      "ligneHumaine": "› décision humaine : hybride · envoyée pour signature à hh:mm:ss",
+      "recommandationSignee": true,
+      "sceauDansLeJournal": "signature envoyée · hh:mm:ss"
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

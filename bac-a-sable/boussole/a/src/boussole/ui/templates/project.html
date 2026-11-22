@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% from "_icones.html" import icone %}
+{% block title %}{{ project.name }} · Boussole{% endblock %}
+{% block content %}
+{% set statuts = {"proposed": "en attente", "approved": "validée", "modified": "modifiée", "rejected": "refusée"} %}
+<header class="entete-page entete-projet" data-entree>
+  <p class="fil-ariane"><a class="retour" href="/projects">{{ icone("retour") }}Projets</a></p>
+  <h1 class="titre-entree">{{ project.name }}</h1>
+  <p class="lead etats-projet">
+    <span>Approche : <span class="badge">{{ project.approach_label }}</span></span>
+    {% if pending %}<span class="etiquette attente"><span class="point" aria-hidden="true"></span>Proposition en attente : {{ pending.title }}</span>{% endif %}
+  </p>
+</header>
+{% if notice %}<p class="notice" role="status">{{ icone("ok") }}<span>{{ notice }}</span></p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ icone("alerte") }}<span>{{ error }}</span></p>{% endif %}
+
+<div class="cockpit">
+  <aside class="rail" aria-labelledby="titre-etat">
+    <section class="panneau etat" data-entree>
+      <h2 id="titre-etat">État du projet</h2>
+      <p class="muted">Chiffres calculés à partir des données du projet, jamais par un modèle.</p>
+      <div class="tiles tiles-rail">
+        <div class="tile"><span class="big chiffre">{{ board.deliverables_done }} / {{ board.deliverables_total }}</span>livrables terminés</div>
+        <div class="tile"><span class="big chiffre">{{ board.tasks_by_status.get('done', 0) }} / {{ board.tasks_total }}</span>tâches terminées</div>
+        <div class="tile {{ 'alert' if board.tasks_overdue else '' }}"><span class="big chiffre">{{ board.tasks_overdue }}</span>tâches en retard</div>
+        <div class="tile"><span class="big chiffre">{{ board.risks_open }}</span>risques ouverts</div>
+        <div class="tile tile-large">
+          <span class="big chiffre">{{ board.budget_consumed_pct if board.budget_consumed_pct is not none else '—' }}{{ ' %' if board.budget_consumed_pct is not none else '' }}</span>
+          budget consommé ({{ "{:,.0f}".format(board.budget_actual_cad).replace(',', ' ') }} sur {{ "{:,.0f}".format(board.budget_planned_cad).replace(',', ' ') }} $ CA)
+        </div>
+      </div>
+      {% if board.top_risks %}
+      <h3>Risques critiques (probabilité × impact ≥ 15)</h3>
+      <ul class="risques">{% for r in board.top_risks %}<li>{{ r.title }} <span class="badge">{{ r.score }}</span></li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+
+    <section class="panneau journal" aria-labelledby="titre-journal" data-entree>
+      <h2 id="titre-journal">{{ icone("journal") }} Journal des décisions</h2>
+      {% if history %}
+      <ol class="history" data-journal>
+      {% for d in history %}
+        <li data-statut="{{ d.status.value }}" {% if loop.first and notice and d.status.value != 'proposed' %}data-sceau-recent{% endif %}>
+          <span class="h-tete"><span class="sceau" aria-hidden="true"></span><strong>{{ d.title }}</strong> · {{ statuts.get(d.status.value, d.status.value) }}</span>
+          <span class="muted chiffre">{{ d.created_at.strftime('%Y-%m-%d %H:%M') if d.created_at else '' }}{% if d.decided_by %} · par {{ d.decided_by }}{% endif %}</span>
+          {% if d.reason %}<span class="muted">— {{ d.reason }}</span>{% endif %}
+        </li>
+      {% endfor %}
+      </ol>
+      {% else %}<p class="muted">Aucune décision pour l'instant.</p>{% endif %}
+    </section>
+  </aside>
+
+  <section class="panneau flux" aria-labelledby="titre-flux" data-preuve data-entree>
+    <div class="flux-tete">
+      <h2 id="titre-flux">{{ icone("agent") }} Approche du projet</h2>
+      <span class="muted chiffre">{% if pending and pending.created_at %}{{ pending.created_at.strftime('%Y-%m-%d %H:%M') }}{% endif %}</span>
+    </div>
+    <div class="terminal" data-terminal>
+      {% if pending %}
+      <p class="ligne-invite">› sélecteur d'approche · proposition : <strong>{{ pending.title }}</strong></p>
+      <div class="answer-md" data-sortie>{{ pending.rationale | md }}</div>
+      <p class="ligne-humaine" data-ligne-humaine><span class="visuellement-cache" data-annonce aria-live="polite"></span><span data-visible aria-hidden="true">› décision humaine : en attente de ta décision</span><span class="curseur" aria-hidden="true"></span></p>
+      {% else %}
+      <p class="ligne-invite">› aucune proposition en attente</p>
+      <p class="muted">Le sélecteur lit le PMBOK et la fiche du projet, puis propose une approche que tu valides ou refuses.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <aside class="dock verre" id="decision" aria-labelledby="titre-decision" data-entree>
+    {% if pending %}
+    <h2 id="titre-decision">{{ icone("signer") }} Ta décision</h2>
+    <form method="post" action="/projects/{{ project.id }}/decisions/{{ pending.id }}" class="decision" data-decision>
+      <p class="champ"><label for="approche-retenue">Approche retenue</label>
+        <select name="approach" id="approche-retenue">
+          {% for a in approaches %}<option value="{{ a.value }}" {{ 'selected' if labels[a] in pending.title else '' }}>{{ labels[a] }}</option>{% endfor %}
+        </select></p>
+      <p class="champ"><label for="raison">Raison <span class="muted">(obligatoire si tu changes ou refuses)</span></label>
+        <input type="text" name="reason" id="raison" placeholder="Pourquoi ce choix ?" autocomplete="off"></p>
+      <div class="row actions-decision">
+        <button class="primary" type="submit" name="verdict" value="approve">{{ icone("signer") }}Valider et signer</button>
+        <button class="danger" type="submit" name="verdict" value="reject">Refuser</button>
+      </div>
+      <p class="muted signature-note">Tu valides en tant que {{ operator }} : ta décision est signée dans le journal d'audit.</p>
+    </form>
+    {% else %}
+    <h2 id="titre-decision">{{ icone("agent") }} Proposition</h2>
+    <form method="post" action="/projects/{{ project.id }}/approach" onsubmit="this.querySelector('button').disabled=true;this.querySelector('.wait').hidden=false">
+      <div class="row">
+        <button class="primary" type="submit">Demander une proposition au sélecteur</button>
+        <span class="wait muted" role="status" hidden><span class="curseur" aria-hidden="true"></span> Le sélecteur lit le PMBOK…</span>
+      </div>
+    </form>
+    {% endif %}
+  </aside>
+</div>
+
+<div class="bas-projet">
+  <section class="panneau question" aria-labelledby="titre-question" data-revele>
+    <h2 id="titre-question">{{ icone("agent") }} Demander à un agent</h2>
+    <p class="muted">Chat limité à ce projet : l'agent reçoit la fiche du projet et répond en citant le PMBOK.</p>
+    <form hx-post="/projects/{{ project.id }}/ask" hx-target="#answers" hx-swap="afterbegin"
+          hx-indicator="#asking" hx-on::after-request="if(event.detail.successful) this.reset()">
+      <div class="question-ligne">
+        <select name="agent" aria-label="Agent">
+          {% for a in agents %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}
+        </select>
+        <input type="text" name="question" required placeholder="Ta question sur ce projet" aria-label="Question" autocomplete="off">
+        <button class="primary" type="submit">Demander{{ icone("envoyer") }}</button>
+      </div>
+      <div class="suggestions" aria-label="Questions types">
+        <button type="button" class="pastille-question" data-suggestion="Quels risques prioriser pour ce projet ?">Risques à prioriser</button>
+        <button type="button" class="pastille-question" data-suggestion="Quelles parties prenantes impliquer en premier ?">Parties prenantes</button>
+        <button type="button" class="pastille-question" data-suggestion="Quel premier jalon fixer ?">Premier jalon</button>
+      </div>
+      <span id="asking" class="htmx-indicator muted" role="status"><span class="curseur" aria-hidden="true"></span> Réponse en cours…</span>
+    </form>
+    <div id="answers" aria-live="polite"></div>
+  </section>
+
+  <section class="panneau fiche" aria-labelledby="titre-fiche" data-revele>
+    <h2 id="titre-fiche">Fiche du projet</h2>
+    <div class="answer-md">{{ (project.description or 'Aucune description.') | md }}</div>
+  </section>
+</div>
+
+{% if pending %}<a class="aller-decision verre" href="#decision">{{ icone("signer") }}Décider · {{ pending.title }}</a>{% endif %}
+{% endblock %}

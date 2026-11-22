@@ -1,0 +1,42 @@
+{% from "_icones.html" import icone %}
+{% set chemin = request.url.path %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Boussole{% endblock %}</title>
+  <meta name="description" content="Boussole, le PMO piloté par agents : l'agent propose une approche en citant le PMBOK, l'humain décide et signe.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/polices/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/boussole.css">
+  <link rel="stylesheet" href="/static/variante.css">
+  <script src="/static/htmx-2.0.3.min.js"
+          integrity="sha384-0895/pl2MU10Hqc6jd4RvrthNlDiE9U1tWmX7WRESftEDRosgxNsQG/Ze9YMRzHq"></script>
+  <script defer src="/static/gsap/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc"></script>
+  <script defer src="/static/gsap/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh"></script>
+  <script defer src="/static/gsap/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q"></script>
+  <script defer src="/static/gsap/Flip.min.js" integrity="sha384-lg3+EgIwmxYq9YD4ix279pdUEasqmOS17fF+2mI/NEg6JHkawYaWYpJ6nKZenPOy"></script>
+  <script defer src="/static/signature.js"></script>
+  <script defer src="/static/boussole.js"></script>
+</head>
+<body class="journal-app">
+  <a class="saut btn" href="#contenu">Aller au contenu</a>
+  <header class="barre verre">
+    <div class="barre-dedans">
+      {% include "_logo.html" %}
+      <button class="bouton-menu" type="button" popovertarget="menu" aria-label="Ouvrir le menu">{{ icone("menu") }}<span class="menu-libelle">Menu</span></button>
+      <nav id="menu" class="menu verre" popover aria-label="Navigation principale">
+        <a href="/projects" {% if chemin.startswith('/projects') %}aria-current="page"{% endif %}>{{ icone("projets") }}Projets</a>
+        <a href="/settings" {% if chemin.startswith('/settings') %}aria-current="page"{% endif %}>{{ icone("reglages") }}Paramètres</a>
+        <p class="operateur"><span class="pastille" aria-hidden="true"></span>Opérateur : {{ operator }}</p>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">{% block content %}{% endblock %}</main>
+</body>
+</html>

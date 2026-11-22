@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_icones.html" import icone %}
+{% block title %}{{ title }} · Boussole{% endblock %}
+{% block content %}
+<section class="erreur-page" data-entree>
+  <p class="code-erreur" aria-hidden="true">{{ status }}</p>
+  <h1>{{ title }}</h1>
+  <p class="error" role="alert">{{ icone("alerte") }}<span>{{ message }}</span></p>
+  <p class="muted">Code {{ status }}. <a href="/projects">Retour aux projets</a></p>
+</section>
+{% endblock %}
