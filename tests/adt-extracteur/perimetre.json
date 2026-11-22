@@ -1,0 +1,4 @@
+{
+  "proteges": ["services/**", "types.ts", "constants.tsx", "**/*.sql"],
+  "raison": "Logique métier d'ADT (brief) : services Supabase, Gemini et OpenRouter, types, constantes et schéma de la base ne changent jamais dans une refonte."
+}
