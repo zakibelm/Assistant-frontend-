@@ -1,0 +1,76 @@
+{
+  "nom": "boussole",
+  "etat": "apres",
+  "date": "2026-11-22T05:13:14.661Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 98,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 100
+      },
+      "mesures": {
+        "lcp": 2260,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 1360,
+        "si": 1360,
+        "poids": 286255
+      },
+      "echecs": [],
+      "passages": [
+        {
+          "performance": 98,
+          "lcp": 2256,
+          "cls": 0
+        },
+        {
+          "performance": 98,
+          "lcp": 2260,
+          "cls": 0
+        },
+        {
+          "performance": 96,
+          "lcp": 2647,
+          "cls": 0
+        }
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 100,
+        "accessibilite": 100,
+        "bonnesPratiques": 100,
+        "seo": 100
+      },
+      "mesures": {
+        "lcp": 445,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 365,
+        "si": 365,
+        "poids": 286255
+      },
+      "echecs": [],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 445,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 444,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 445,
+          "cls": 0
+        }
+      ]
+    }
+  },
+  "page": "http://127.0.0.1:35581/projects"
+}

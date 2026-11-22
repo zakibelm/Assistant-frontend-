@@ -1,0 +1,242 @@
+{
+  "nom": "boussole",
+  "etat": "apres",
+  "date": "2026-11-22T05:12:31.251Z",
+  "url": "http://127.0.0.1:35581/projects",
+  "pages": {
+    "/projects": {
+      "mobile": {
+        "capture": "references/boussole/apres-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/boussole/apres-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/boussole/apres-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/projects/b0550000-0000-4000-8000-000000000002": {
+      "mobile": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000002-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 308,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000002-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000002-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/projects/b0550000-0000-4000-8000-000000000001": {
+      "mobile": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000001-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000001-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 161,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000001-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 159,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/settings": {
+      "mobile": {
+        "capture": "references/boussole/apres-settings-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 154,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/boussole/apres-settings-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 614,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/boussole/apres-settings-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/projects/b0550000-0000-4000-8000-000000000009": {
+      "mobile": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000009-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 917,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "error : Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ]
+      },
+      "tablette": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000009-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "error : Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ]
+      },
+      "bureau": {
+        "capture": "references/boussole/apres-projects-b0550000-0000-4000-8000-000000000009-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 919,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": [
+          "error : Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ]
+      }
+    }
+  },
+  "tailles": {
+    "mobile": {
+      "capture": "references/boussole/apres-mobile.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 390,
+      "largeurEcran": 390,
+      "pret": {
+        "ms": 156,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "tablette": {
+      "capture": "references/boussole/apres-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "pret": {
+        "ms": 156,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "bureau": {
+      "capture": "references/boussole/apres-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "pret": {
+        "ms": 155,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    }
+  }
+}
