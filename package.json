@@ -13,6 +13,7 @@
     "seuils": "node outils/seuils.cjs",
     "ci": "node outils/ci.cjs",
     "diagnostic": "node outils/diagnostic.cjs",
+    "modernite": "node outils/modernite.cjs",
     "approbation": "node outils/approbation.cjs",
     "decision": "node outils/decision.cjs",
     "interactions": "node outils/interactions.cjs",
@@ -27,6 +28,7 @@
   "devDependencies": {
     "axe-core": "4.14.0",
     "lighthouse": "12.8.2",
+    "modern-web-guidance": "1.0.1",
     "playwright": "1.63.0"
   },
   "engines": {

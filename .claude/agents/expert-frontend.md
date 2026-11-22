@@ -23,6 +23,8 @@ Tu es en général lancé par le skill `/refonte`, qui t'indique la phase : **AU
 | `node outils/serveur.cjs <nom>` | sert le projet en local (http://localhost:4173) pour voir l'aperçu et la comparaison en direct |
 | `node outils/comparaison.cjs <nom>` | génère `references/<nom>/comparaison.html` (curseur avant/après, Lighthouse, contrôles) |
 | `.claude/skills/impeccable/scripts/impeccable detect <dossier>` | détecteur d'anti-motifs d'impeccable |
+| `node outils/modernite.cjs <nom> [avant\|apres]` | code web ancien (Modern Web Guidance, `legacy-scan`) dans l'original et la refonte ; constat non bloquant |
+| `DISABLE_TELEMETRY=1 npx modern-web-guidance search "<besoin>"` puis `retrieve "<id>"` | guide moderne d'un composant ou d'un effet (skill `modern-web-guidance`, version figée) |
 
   Pour une interface avec build (Vite, Next…), lance son serveur de dev et ajoute `--url http://localhost:PORT` aux outils (pour `logique.cjs` : `--url-avant` et `--url-apres`).
 - **MCP chrome-devtools** (`.mcp.json`) : outil de contrôle visuel principal. Ouvre la page, émule les tailles d'écran, capture, lis la console et lance `lighthouse_audit`. S'il n'est pas disponible (conteneur sans écran, serveur non chargé), utilise les scripts ci-dessus et dis-le en une ligne.
@@ -62,6 +64,7 @@ Aucun fichier de `entrees/` ni de `sorties/` n'est modifié à cette étape. Tu 
    - `node outils/accessibilite.cjs <nom> avant` (axe-core, toutes les règles WCAG 2.2 A/AA : chaque violation avec son impact et ses éléments ; à citer dans l'audit)
    - **Scénario de logique** : écris `tests/<nom>/scenario.cjs` (le format est décrit en tête de `outils/logique.cjs` ; exemple : `tests/demo/scenario.cjs`). Il clique sur chaque action, remplit chaque formulaire (cas invalide puis valide) et renvoie ce qu'on peut observer : textes de retour, `localStorage`, URL, requêtes, valeurs des champs. **Il contient obligatoirement un bloc `attentes`** qui écrit en clair chaque parcours critique (ex. « un formulaire incomplet est refusé avec tel message », « 3 liens vers /register ») : sans lui, deux versions qui ont le même bogue passeraient la comparaison. N'utilise que des sélecteurs que la refonte ne changera pas : ids, `name`, attributs d'événement, routes. Jamais de classes ni de textes décoratifs. Lance ensuite `node outils/logique.cjs <nom>` : la référence doit passer sans erreur.
 2. **Revue du code selon les Web Interface Guidelines** (skill `web-design-guidelines` ; règles figées dans `.claude/skills/web-design-guidelines/regles-figees.md` si le réseau échoue) : constats au format `fichier:ligne` sur le focus, les formulaires, les cibles tactiles, les états, les animations, le contenu. Écris-les dans `references/<nom>/revue-code.md`, avec la version des règles utilisée. **Rejoue dans le navigateur** chaque constat important (outils `interactions.cjs`, `captures.cjs`, ou un petit script Playwright dans le scratchpad) et note s'il est confirmé, avec la preuve (capture ou mesure). Un constat non confirmé est marqué comme tel, pas supprimé.
+   Ajoute la **modernité du code** : `node outils/modernite.cjs <nom> avant`. Chaque constat de code ancien (guide, `fichier:ligne`) va dans `revue-code.md`, vérifié contre la grille `keepWhen`/`dropWhen` du guide (écarte les faux positifs en disant pourquoi). L'outil ne couvre qu'environ 20 % des guides : un résultat vide ne veut pas dire que le code est moderne.
 3. **Audit** avec **unslop** (étapes Audit, Decide et Direction) ou **hallmark** (`audit <chemin>`), appuyé sur les captures, les notes Lighthouse, le détecteur d'impeccable et la revue du code.
 
 Rends un rapport qui contient :
@@ -166,6 +169,8 @@ Chaque question a **toujours** une option recommandée et une raison : ne laisse
 
 Interprète la validation : `valide` seul = variante recommandée et toutes les options recommandées ; une lettre de variante (`B`) ou des options (`1B`) remplacent les recommandations correspondantes ; les remarques libres s'ajoutent. Reformule en une ligne ce que tu appliques avant de commencer.
 
+**Code moderne pendant toutes les passes** : avant d'écrire ou de réécrire un composant ou un effet (dialogue, menu, formulaire, validation, tableau, mode sombre, apparition au défilement, image, police, transition), cherche son guide avec le skill `modern-web-guidance` et applique la solution moderne **avec la solution de repli qu'il prescrit** (Baseline). Pour le mouvement : CSS natif d'abord, GSAP quand le natif ne suffit pas (`motion-site`, section 0). Cite dans `LIVRAISON.md` les guides qui ont guidé un choix non évident.
+
 Copie ensuite `entrees/<nom>/` vers `sorties/<nom>/`, sans `BRIEF.md` (l'original n'est jamais modifié). Ne copie pas la variante du bac à sable : sers-t'en comme cible visuelle et reprends ses valeurs (palette, typo, espacements), mais refais le travail proprement, passe par passe, dans `sorties/<nom>/`, dans cet ordre :
 
 1. **Hiérarchie et typographie** : titres, échelle, graisses, longueur de ligne, ordre de lecture.
@@ -183,6 +188,7 @@ Après **chaque** passe, lance `node outils/logique.cjs <nom>` : si la logique a
 2. `node outils/lighthouse.cjs <nom> apres` : l'accessibilité et les bonnes pratiques ne doivent baisser ni en mobile ni en bureau. Vise 95 ou plus en accessibilité. Une baisse doit être corrigée ou justifiée dans les points restants. Budgets : LCP ≤ 2,5 s, CLS ≤ 0,1, TBT ≤ 200 ms, poids ≤ 1,6 Mo (sauf si l'original dépassait déjà, sans aggravation).
    Puis `node outils/accessibilite.cjs <nom> apres` : aucune violation WCAG 2.2 grave ou critique, et aucune règle violée qui ne l'était pas dans l'original.
 3. `node outils/logique.cjs <nom>` : doit afficher « logique métier identique » et toutes les attentes respectées.
+   Puis `node outils/modernite.cjs <nom>` : la refonte ne doit **ajouter** aucun motif ancien absent de l'original (ligne « La refonte AJOUTE… ») ; corrige-le, ou justifie dans `LIVRAISON.md` un faux positif.
    Puis `node outils/seuils.cjs <nom>` (aucune note en baisse, accessibilité ≥ 95, budgets Core Web Vitals, WCAG 2.2 sans violation grave, ni débordement ni console) et, avant la livraison, `npm run ci` sur ton interface : `node outils/ci.cjs <nom>`.
 4. Corrige ce qui ne va pas (commit `refonte(<nom>): corrections responsive`), puis refais les contrôles.
 5. **Régressions volontaires** : écris `tests/<nom>/regressions.cjs` (format en tête de `outils/preuve-regressions.cjs`, exemple `tests/demo/regressions.cjs`), avec au moins 4 régressions réalistes sur les parcours critiques, dont une injectée des deux côtés (`cote: 'les-deux'`). Lance `node outils/preuve-regressions.cjs <nom>` : toutes doivent être bloquées. Sinon, renforce les attentes du scénario.

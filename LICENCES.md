@@ -10,12 +10,14 @@ Skills installés dans `.claude/skills/`, récupérés le 2026-11-15.
 | frontend-design | `.claude/skills/frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) (`1780c5e`), `skills/frontend-design` seulement | Apache 2.0 (`LICENSE.txt`) | copie du dossier (le dépôt ne fournit pas d'installateur pour un seul skill) |
 | Web Interface Guidelines | `.claude/skills/web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (`1a2c79d`) ; règles figées de [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) (`434b7f9`) | MIT (les deux dépôts ; `LICENSE-guidelines`) | méthode du README : `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines --agent claude-code` ; copie figée des règles dans `regles-figees.md` |
 | Motion design | `.claude/skills/motion-design` | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) (`f9a8a04`) | MIT | méthode du README : `npx skills add LottieFiles/motion-design-skill --agent claude-code` |
+| Modern Web Guidance | `.claude/skills/modern-web-guidance` (SKILL.md seul ; guides et outil dans `node_modules/modern-web-guidance`) | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance), paquet npm `modern-web-guidance` **1.0.1** (devDependency exacte, `package-lock.json`) | Apache 2.0 (`LICENSE`, `THIRD_PARTY_NOTICES`) | `npm ci` ; SKILL.md copié et **modifié** (commandes sans `@latest`, télémétrie coupée par `DISABLE_TELEMETRY=1`), modification signalée en tête du fichier |
 
 Le fichier de licence de chaque dépôt est copié dans le dossier du skill (`LICENSE` ou `LICENSE.txt`).
 
 ## Obligations à respecter
 
 - **Unslop (CC BY 4.0)** : usage, modification et partage libres, y compris commercial, à condition de créditer Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) avec un lien vers https://github.com/heydamir/unslop.
+- **Modern Web Guidance (Apache 2.0)** : garder `LICENSE` et `THIRD_PARTY_NOTICES`, signaler les modifications (fait en tête de `SKILL.md`). Télémétrie vers Google coupée partout dans l'atelier (`DISABLE_TELEMETRY=1`).
 - **Impeccable et frontend-design (Apache 2.0)** : garder les fichiers de licence et `NOTICE.md`, et signaler les modifications apportées aux fichiers.
 - **Hallmark, Motion design et Web Interface Guidelines (MIT)** : garder la mention de copyright et la licence.
 - **Photos de Hallmark** : `hallmark/scripts/photos.json` pointe vers des photos de Wikimedia Commons, chacune avec sa propre licence (CC0, domaine public, CC BY, CC BY-SA). Toute photo utilisée doit être créditée sur la page.

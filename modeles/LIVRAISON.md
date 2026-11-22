@@ -52,6 +52,11 @@
 | --- | --- | --- | --- |
 | aucun | | | |
 
+## Modernité du code (Modern Web Guidance)
+
+- Constats de code ancien : original … → refonte … (`references/<nom>/modernite-*.json`) ; motifs ajoutés par la refonte : aucun / … (corrigés ou faux positif justifié).
+- Guides qui ont guidé un choix non évident : `<id>` — choix appliqué et piège évité (une ligne chacun).
+
 ## Code réutilisé et inspirations
 
 Code repris d'un projet sous licence libre (même modifié) : sa source et sa licence. Le code d'un site ou d'une maquette sans licence n'est jamais repris.

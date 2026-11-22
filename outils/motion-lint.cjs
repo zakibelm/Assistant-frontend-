@@ -73,19 +73,25 @@ if (/new\s+Lenis\s*\(/.test(texteTotal)) {
   const autour = texteTotal.slice(Math.max(0, texteTotal.search(/new\s+Lenis\s*\(/) - 1500), texteTotal.search(/new\s+Lenis\s*\(/));
   if (!/reduced-motion|reduit|reduce|matchMedia/.test(autour)) bloquants.push('Lenis est créé sans condition de mouvement réduit');
 }
-const moteur = /gsap\.|from\s+['"]motion|framer-motion|animejs|anime\(/.test(texteTotal);
-const scroll = (texteTotal.match(/scrollTrigger\s*:|ScrollTrigger\.create|ScrollTrigger\.batch/g) || []).length;
+// CSS natif d'abord (motion-site) : animations liées au défilement (animation-timeline, view/scroll
+// timelines) et transitions de vue comptent comme du mouvement au même titre que GSAP.
+// Seules les déclarations comptent (terminées par ; ou }), pas les conditions @supports (…).
+const natif = (texteTotal.match(/(animation-timeline\s*:\s*((view|scroll)\([^)]*\)|--[\w-]+)|(view|scroll)-timeline(-name)?\s*:\s*[^;})]+)\s*(?=[;}])/g) || []).length;
+const transitionsVue = /startViewTransition\s*\(|@view-transition/.test(texteTotal);
+const moteur = /gsap\.|from\s+['"]motion|framer-motion|animejs|anime\(/.test(texteTotal) || natif > 0 || transitionsVue;
+const scroll = (texteTotal.match(/scrollTrigger\s*:|ScrollTrigger\.create|ScrollTrigger\.batch/g) || []).length + natif;
+if (natif > 0 && !/@supports[^{]*animation-timeline/.test(texteTotal)) avertissements.push('animation CSS liée au défilement sans @supports ((animation-timeline: view()) …) : Baseline depuis le 2026-10-27 seulement ; déclarer l\'effet derrière @supports, avec un repli (IntersectionObserver) s\'il porte du sens');
 const epingles = (texteTotal.match(/\bpin\s*:\s*(true|['"#.])/g) || []).length;
 const scrub = (texteTotal.match(/\bscrub\s*:/g) || []).length;
 const split = /SplitText/.test(texteTotal); const lenis = /new\s+Lenis/.test(texteTotal); const flip = /Flip\.(from|fit|getState)/.test(texteTotal);
-const geste = flip || /Draggable\.create/.test(texteTotal);
-const vie = [[moteur, 'aucun moteur d\'animation (GSAP, Motion, anime.js) : page probablement statique'],
-  [scroll > 0, 'aucune animation déclenchée au défilement (ScrollTrigger)'],
-  [epingles + scrub > 0 || geste, 'aucun moment épinglé ou lié au défilement, ni geste animé (Flip, Draggable)']];
+const geste = flip || /Draggable\.create/.test(texteTotal) || transitionsVue;
+const vie = [[moteur, 'aucun mouvement (CSS lié au défilement, transitions de vue, GSAP, Motion, anime.js) : page probablement statique'],
+  [scroll > 0, 'aucune animation déclenchée au défilement (animation-timeline CSS ou ScrollTrigger)'],
+  [epingles + scrub + natif > 0 || geste, 'aucun moment épinglé ou lié au défilement, ni geste animé (animation-timeline, transition de vue, Flip, Draggable)']];
 for (const [ok, msg] of vie) if (!ok) (opts['exiger-vie'] ? bloquants : avertissements).push(msg);
 
 console.log(`Motion : ${path.relative(RACINE, dossier) || '.'} (${fichiers.length} fichier(s))`);
-console.log(`  moteur ${moteur ? '✓' : '✗'} · défilement ${scroll} déclencheur(s) · épinglé ${epingles} · scrub ${scrub} · SplitText ${split ? '✓' : '–'} · Lenis ${lenis ? '✓' : '–'} · Flip ${flip ? '✓' : '–'} · mouvement réduit ${reduit ? '✓' : '✗'}`);
+console.log(`  mouvement ${moteur ? '✓' : '✗'} · CSS natif ${natif} · transitions de vue ${transitionsVue ? '✓' : '–'} · défilement ${scroll} déclencheur(s) · épinglé ${epingles} · scrub ${scrub} · SplitText ${split ? '✓' : '–'} · Lenis ${lenis ? '✓' : '–'} · Flip ${flip ? '✓' : '–'} · mouvement réduit ${reduit ? '✓' : '✗'}`);
 avertissements.forEach((a) => console.log(`  ⚠ ${a}`));
 bloquants.forEach((b) => console.log(`  ✗ ${b}`));
 if (!bloquants.length) console.log('✓ règles respectées : transform/opacity seulement, mouvement réduit pris en charge');

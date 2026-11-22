@@ -98,6 +98,7 @@ for (const nom of noms) {
   const serveurs = {};
   const url = { avant: [], apres: [] };
   const r = {};
+  const constats = {};
   let pret = false;
   try {
   if (!sansScenario && fs.existsSync(fichierServeur)) {
@@ -131,6 +132,13 @@ for (const nom of noms) {
     // Les seuils lisent les rapports Lighthouse : sans Lighthouse (exempté), ils ne peuvent pas s'appliquer.
     r.seuils = exempte.seuils || r.lighthouse === 'exempte' ? 'exempte' : r.lighthouse && await etape('Seuils de qualité', 'seuils.cjs', [nom]);
     r.decision = await etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
+    // Constat, hors verdict : code ancien avant/après (Modern Web Guidance, ~20 % des guides couverts).
+    const fini = await etape('Modernité du code (constat, non bloquant)', 'modernite.cjs', [nom]);
+    const lireM = (etat) => { try { return JSON.parse(fs.readFileSync(path.join(RACINE, 'references', nom, `modernite-${etat}.json`), 'utf8')); } catch { return null; } };
+    const [mAvant, mApres] = [lireM('avant'), lireM('apres')];
+    constats.modernite = fini && mAvant && mApres
+      ? { avant: mAvant.total, apres: mApres.total, ajouts: require('./modernite.cjs').ajouts(mAvant, mApres), version: mApres.version }
+      : { indisponible: true };
   }
   } finally {
     for (const s of Object.values(serveurs)) await s.fermer();
@@ -140,7 +148,7 @@ for (const nom of noms) {
     const passe = verdict(r, manques);
     fs.writeFileSync(path.join(RACINE, 'references', nom, 'ci.json'), JSON.stringify({
       nom, commit, date: new Date().toISOString(), type: typeProjet(RACINE, nom), passe,
-      manques, exemptions: exempte, etapes: r, echecs: echecs(r, manques, environnement),
+      manques, exemptions: exempte, etapes: r, echecs: echecs(r, manques, environnement), constats,
     }, null, 2));
     return passe;
   };

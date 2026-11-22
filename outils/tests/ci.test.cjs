@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 const { projets, manquants, verdict } = require('../verdict.cjs');
 
 const OUTILS = path.join(__dirname, '..');
-const ETAPES = ['diagnostic', 'logique', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
+const ETAPES = ['diagnostic', 'modernite', 'logique', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
 
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-ci-'));
@@ -266,5 +266,18 @@ test('ci : un environnement non prêt arrête la CI avant toute interface, class
     assert.equal(r.code, 1);
     assert.match(r.sortie, /environnement\*\* non prêt/);
     assert.ok(!fs.existsSync(path.join(racine, 'references', 'complet', 'ci.json')), 'aucune interface contrôlée');
+  } finally { nettoyer(racine); }
+});
+
+test('ci : le constat de modernité ne bloque jamais la livraison', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    const r = lancerCi(racine, ['complet'], 'modernite');
+    assert.equal(r.code, 0, r.sortie);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.passe, true);
+    assert.equal(ci.etapes.modernite, undefined, 'hors verdict');
+    assert.deepEqual(ci.constats.modernite, { indisponible: true });
   } finally { nettoyer(racine); }
 });
