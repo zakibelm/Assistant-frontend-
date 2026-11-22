@@ -413,5 +413,11 @@
       "uv.lock": "44f1fb84f42bf67942bf63eb64a56efe480947260678b8fd3227a3a88eaa7c9f"
     }
   },
-  "exceptions": []
+  "exceptions": [
+    {
+      "observation": "console:Failed to load resource: the server responded with a status of 404",
+      "raison": "Page d'erreur servie en 404, comme l'original (même route, même taille). Autorisé explicitement par l'utilisateur le 2026-11-22 : « Oui, j'autorise » à la question « Autorisez-vous l'exception 404 pour la page d'erreur de Boussole ? ».",
+      "date": "2026-11-22T15:56:15.923Z"
+    }
+  ]
 }
