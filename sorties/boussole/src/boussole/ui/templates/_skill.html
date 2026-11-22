@@ -1,7 +1,7 @@
 {% from "_icones.html" import icone %}
 {% set slug = agent_id | replace(".", "-") %}
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de {{ agent_name }}</strong>
     <span class="muted">{{ "Valeur par défaut du catalogue" if skill.version == 0 else "Version " ~ skill.version ~ " · " ~ skill.author }}</span>
   </div>
@@ -15,17 +15,17 @@
 
   <form hx-post="/settings/agents/{{ agent_id }}/skill" hx-target="#skill-{{ slug }}" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-{{ slug }}" aria-label="Texte du skill">{{ draft if draft is defined else skill.text }}</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/{{ agent_id }}/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/{{ agent_id }}/skill/refine"
         hx-target="#skill-{{ slug }}" hx-swap="innerHTML" hx-include="#skill-text-{{ slug }}"
         hx-indicator="#refining-{{ slug }}">
     <input type="text" name="instruction" value="{{ instruction if instruction is defined else '' }}"
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit">{{ icone("raffiner") }}Raffiner avec l'IA</button>
     <span id="refining-{{ slug }}" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -38,7 +38,7 @@
       <textarea name="text" aria-label="Skill proposé">{{ proposal }}</textarea>
       <input type="hidden" name="source" value="ai_refined">
       <input type="hidden" name="reason" value="Raffiné par l'IA{{ ' : ' ~ instruction if instruction else '' }}">
-      <div class="row" style="margin-top: 8px">
+      <div class="row skill-ligne">
         <button class="primary" type="submit">Accepter (modifiable avant)</button>
         <button type="button" hx-get="/settings/agents/{{ agent_id }}/skill" hx-target="#skill-{{ slug }}" hx-swap="innerHTML">Refuser</button>
       </div>
@@ -50,7 +50,7 @@
   {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
   {% if history %}
-  <details style="margin-top: 12px">
+  <details class="skill-historique">
     <summary class="muted">Historique ({{ history | length }} versions)</summary>
     <ul class="history">
       {% for h in history %}
@@ -64,7 +64,7 @@
     </ul>
   </details>
   {% endif %}
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div>

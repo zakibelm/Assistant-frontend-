@@ -140,7 +140,7 @@ label { font-size: var(--t-13); color: var(--texte-2); }
 .saut:focus { top: 8px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--texte); text-decoration: none; font: 800 var(--t-18)/1 var(--titres); letter-spacing: -0.03em; }
 .logo svg { width: 28px; height: 28px; }
-.logo .aiguille { transform-origin: 16px 16px; }
+.logo .aiguille { transform-box: view-box; transform-origin: 16px 16px; }
 .menu a { display: flex; align-items: center; gap: 10px; min-height: var(--cible); padding: 0 12px; border-radius: var(--rayon); color: var(--texte-2); text-decoration: none; font: 500 var(--t-14)/1 var(--mono); transition: background-color 160ms, color 160ms; }
 .menu a:hover { color: var(--texte); background: var(--surface-2); }
 .menu a[aria-current="page"] { color: var(--texte); background: var(--accent-doux); }
@@ -148,7 +148,7 @@ label { font-size: var(--t-13); color: var(--texte-2); }
 .operateur .pastille { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
 .bouton-menu { min-height: var(--cible); min-width: var(--cible); padding: 0 12px; }
 
-/* Menu replié (mobile) : popover natif, verre dépoli. Ses transitions sont dans mouvement.css. */
+/* Menu replié (mobile) : popover natif, verre dépoli. Ses transitions sont dans la section « mouvement ». */
 #menu[popover] {
   margin: 0; inset: 64px 12px auto auto; width: min(320px, calc(100vw - 24px)); padding: 12px; border-radius: var(--rayon-grand);
   color: var(--texte); box-shadow: var(--ombre);
@@ -182,8 +182,21 @@ details summary::-webkit-details-marker { display: none; }
 details summary::before { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: -45deg; transition: rotate 200ms var(--sortie); }
 details[open] summary::before { rotate: 45deg; }
 .history { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; font-size: var(--t-13); }
-.history li { padding: 8px 10px; border: 1px solid var(--ligne); background: var(--fond-2); border-radius: 6px; }
+.history li { padding: 8px 10px; border: 1px solid var(--ligne); background: var(--fond-2); border-radius: var(--rayon); }
 .htmx-indicator { display: none; } .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Panneau du skill (classes à la place des styles en ligne de _skill.html) */
+.skill-tete { justify-content: space-between; }
+.skill-ligne { margin-top: 8px; }
+.skill-pied { justify-content: flex-end; }
+.skill-historique { margin-top: 12px; }
+.champ-souple { flex: 1; min-width: min(220px, 100%); }
+
+/* Cibles de 44 px au moins : les commandes compactes (36 et 32 px) gardent leur rendu, un
+   pseudo-élément étend leur zone cliquable verticalement. */
+button.link, .pastille-question, .sous-menu a, .retour { position: relative; }
+button.link::after, .pastille-question::after, .sous-menu a::after { content: ""; position: absolute; inset: -4px 0; }
+.retour::after { content: ""; position: absolute; inset: -6px 0; }
 
 /* Sceau horodaté (posé dans le journal à la décision) */
 .puce-sceau { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: 4px; padding: 3px 8px; border-radius: 999px; font-size: var(--t-12); color: var(--sur-accent); background: var(--accent); font-weight: 700; }
@@ -238,8 +251,8 @@ input.model-search { display: block; width: 100%; margin-bottom: 6px; }
 .a-trait-undecided { color: var(--attention); } .a-trait-predictive { color: var(--predictive); } .a-trait-adaptive { color: var(--adaptive); } .a-trait-hybrid { color: var(--accent); }
 .rose-reperes text { font: 500 10px var(--mono); fill: var(--texte-2); }
 .rose-reperes .butee { fill: var(--attention); }
-.rose-lecture { display: grid; gap: 16px; align-content: center; min-width: 0; }
-.rose-approches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ligne); border-radius: var(--rayon-grand); }
+.rose-lecture { display: grid; gap: 16px; align-content: center; min-width: 0; width: 100%; }
+.rose-approches { width: 100%; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ligne); border-radius: var(--rayon-grand); }
 .rose-approches li { display: grid; gap: 2px; padding: 12px 16px; font-size: var(--t-13); color: var(--texte-2); }
 .rose-approches li + li { border-left: 1px solid var(--ligne); }
 .rose-approches .chiffre { font: 700 var(--t-24)/1.1 var(--titres); color: var(--texte); }
@@ -255,11 +268,9 @@ input.model-search { display: block; width: 100%; margin-bottom: 6px; }
 .jauge-attention > span { background: var(--attention); }
 .jauge-alerte > span { background: var(--erreur); }
 .sur { font-size: 0.6em; color: var(--texte-2); letter-spacing: 0; }
-.tile-titre { color: var(--texte-2); }
 .extrait { color: var(--texte-2); font-size: var(--t-13); }
 .date { color: var(--texte-2); white-space: nowrap; }
 .fil-ariane { color: var(--texte-2); }
-.menu-titre { color: var(--texte-2); font-size: var(--t-12); }
 
 /* ======================================================================= mise-en-page */
 /* Boussole — mise en page (passe 2 : espacement). Variante A « Poste de pilotage » : coque d'application à barre latérale, cockpit en trois zones
@@ -270,7 +281,6 @@ input.model-search { display: block; width: 100%; margin-bottom: 6px; }
 .barre { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-width: 0 0 1px; }
 .barre .bouton-menu { margin-left: auto; }
 main { padding: 20px 16px 120px; max-width: 1440px; margin: 0 auto; outline: none; }
-.menu-titre { margin: 4px 12px 8px; font-size: var(--t-12); }
 #menu { display: grid; gap: 2px; }
 #menu .operateur { margin: 12px 12px 4px; padding-top: 12px; border-top: 1px solid var(--ligne); }
 
@@ -300,7 +310,6 @@ main { padding: 20px 16px 120px; max-width: 1440px; margin: 0 auto; outline: non
 /* ---------- Portefeuille : rose des caps et sa lecture */
 .portefeuille { margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px; }
 
-.tile-titre { color: var(--texte-2); margin-bottom: 6px; }
 .tile.attention .big { color: var(--attention); }
 .big.petit { font-size: var(--t-18); }
 @media (min-width: 900px) { .portefeuille { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; align-items: center; gap: 40px; padding: 24px 32px; } .rose { margin: 0; } }
@@ -359,7 +368,7 @@ main { padding: 20px 16px 120px; max-width: 1440px; margin: 0 auto; outline: non
 .ligne-invite { color: var(--texte-2); margin-bottom: 14px; }
 .ligne-invite strong { color: var(--texte); }
 .terminal .answer-md p { margin-bottom: 10px; }
-.terminal .ligne-reco { position: relative; padding: 6px 10px; margin-inline: -10px; border-radius: 6px; background: var(--accent-doux); color: var(--texte); border: 1px solid var(--accent-trait); }
+.terminal .ligne-reco { position: relative; padding: 6px 10px; margin-inline: -10px; border-radius: var(--rayon); background: var(--accent-doux); color: var(--texte); border: 1px solid var(--accent-trait); }
 .terminal .ligne-reco.signee { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .horodatage { display: inline-block; margin-left: 8px; color: var(--accent); font-size: var(--t-12); }
 .ligne-humaine { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--ligne-forte); color: var(--texte); }
@@ -477,10 +486,6 @@ body { background: transparent; } /* la couleur reste sur html ; le fond vivant 
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     .fond-grille, .fond-grille-vive { animation: glisse linear both; animation-timeline: scroll(root); }
   }
-  /* Sections qui se dévoilent en arrivant : translation seule (contraste toujours intact). */
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-
-  }
   /* Transitions de page entre écrans (même origine) : le titre et le journal glissent. */
   @view-transition { navigation: auto; }
   .journal { view-transition-name: journal; }
@@ -526,7 +531,7 @@ body { background: transparent; } /* la couleur reste sur html ; le fond vivant 
   .titre-entree { animation: entree-titre 700ms var(--sortie) backwards; }
   .jauge > span { animation: dessine 900ms var(--expo) backwards; animation-delay: 380ms; }
   /* Rose des caps : les aiguilles se posent une à une, depuis la butée, sur le cap de leur projet. */
-  .rose-pose { animation: pose-rose 900ms var(--ressort) backwards; animation-delay: calc(250ms + var(--rang, 0) * var(--pas, 160ms)); } /* cascade plafonnée à 1,2 s */
+  .rose-pose { animation: pose-rose 600ms var(--ressort) backwards; animation-delay: calc(250ms + var(--rang, 0) * var(--pas, 160ms)); } /* cascade plafonnée à 1,2 s */
   [data-anim-propose] { animation: pose-propose 1s var(--sortie) 300ms backwards; }
   [data-anim-retenu] { animation: pose-retenu 1.3s var(--ressort) 450ms backwards; }
 }
@@ -535,7 +540,6 @@ body { background: transparent; } /* la couleur reste sur html ; le fond vivant 
 @keyframes pose-propose { from { transform: rotate(calc(-90deg - var(--cap-propose))); } }
 @keyframes pose-retenu { from { transform: rotate(calc(-90deg - var(--cap-retenu))); } }
 @keyframes pose-rose { from { opacity: 0; transform: rotate(calc(-100deg - var(--cap))); } }
-.logo .aiguille { transform-box: view-box; transform-origin: 16px 16px; }
 
 /* ---------- Écriture de la sortie de l'agent (boussole.js) : un voile par ligne visuelle se retire de
    gauche à droite en steps(n caractères) ; un curseur avance avec lui. Transform seulement. */

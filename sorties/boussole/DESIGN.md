@@ -274,18 +274,18 @@ Tactiles et nets, comme des touches de console.
 - **Secondaire (défaut) :** fond `surface-2`, filet `ligne-forte`, texte `texte`, Mono 500. Survol : le filet passe en `texte-2`.
 - **Principal :** aplat `accent`, texte `sur-accent` en 700. Survol : accent mêlé à 12 % de texte. Un seul principal par zone de décision.
 - **Danger :** transparent, texte et filet rouges (45 %) ; survol sur voile rouge. Sert à « Refuser » et « Supprimer la clé ».
-- **Lien :** transparent, texte vert, 36 px de haut ; survol sur voile vert. Pour « modifier » un skill, « Revenir à cette version », « Fermer ».
+- **Lien :** transparent, texte vert, 36 px de haut à l'œil, zone cliquable étendue à 44 px par un pseudo-élément ; survol sur voile vert. Pour « modifier » un skill, « Revenir à cette version », « Fermer ».
 - **États :** appui `scale: 0.97` (60 ms) ; désactivé à 55 % d'opacité, curseur `progress` (formulaires longs : le bouton se désactive et un statut « Le sélecteur lit le PMBOK… » apparaît avec le curseur clignotant).
 
 ### Chips (étiquettes, badges, questions types)
 - **Étiquette :** pilule Mono 500 12 px, 6 × 10 px, filet `ligne-forte`, texte `texte-2`, point de 6 px en `currentColor`. Variantes par approche (`a-etiq-hybrid` vert, `a-etiq-predictive` bleu, `a-etiq-adaptive` violet, `a-etiq-undecided` ambre) : texte de la teinte, filet à 45 %, fond à 12 %.
 - **Badge :** pilule plus discrète, 5 × 8 px, pour l'approche courante et l'autonomie (Automatisation vert, Assistance ambre, Augmentation texte).
-- **Questions types :** pilules transparentes de 36 px qui remplissent le champ sans rien envoyer.
+- **Questions types :** pilules transparentes de 36 px (zone cliquable de 44 px) qui remplissent le champ sans rien envoyer.
 
 ### Cards / Containers
 - **Panneau :** fond `surface`, filet `ligne`, rayon 12 px, rembourrage 20 px ; survol : filet `ligne-forte`. Toute section de page est un panneau titré (`aria-labelledby`).
 - **Tuiles :** grille capillaire (écart 1 px sur `ligne`), chaque tuile en `surface`, 14 × 16 px, grand chiffre Manrope au-dessus d'un libellé Mono 12 px ; survol `surface-2`. Jauge de 4 px sous le chiffre (verte, ambre ou rouge au-delà de 90 % de budget).
-- **Journal :** liste ordonnée d'entrées `fond-2`, rayon 6 px ; tête = sceau + titre + statut, puis date et signataire en chiffres tabulaires, puis la raison.
+- **Journal :** liste ordonnée d'entrées `fond-2`, rayon 8 px ; tête = sceau + titre + statut, puis date et signataire en chiffres tabulaires, puis la raison.
 
 ### Inputs / Fields
 - **Style :** fond `fond-2`, filet `ligne`, rayon 8 px, 44 px de haut, 10 × 12 px, Mono 14 px ; espace réservé en `texte-2` opaque. Libellé au-dessus, Mono 13 px `texte-2`, écart 6 px.
@@ -315,13 +315,13 @@ L'instrument à l'échelle du portefeuille : une aiguille par projet, à l'angle
 - **Projets décidés :** répartis autour du cap de leur approche avec un pas de `min(7°, 20° / (n − 1))` ; l'écart total est donc **plafonné à ±10°**, un secteur ne déborde jamais sur son voisin. Aiguille de 2,5 px terminée par un point de 3,5 px.
 - **Projets « à décider » :** tous **garés à −90°**, sur la butée, hors de l'arc gradué de zone ; aiguille plus courte et plus fine, en ambre.
 - **Lecture à côté :** total en Display, puis trois cases (hybride, prédictive, adaptative) en chiffres Manrope, puis la date du dernier projet créé. Les chiffres sont calculés dans le gabarit à partir de la seule liste `projects`.
-- **Entrée :** chaque aiguille part de la butée et se pose sur le ressort en 900 ms, en cascade (`250 ms + rang × pas`, pas = `min(160 ms, 1200 ms / total)`, cascade totale plafonnée à 1,2 s).
+- **Entrée :** chaque aiguille part de la butée et se pose sur le ressort en 600 ms, en cascade (`250 ms + rang × pas`, pas = `min(160 ms, 300 ms / total)`) : la dernière aiguille est posée en 1,2 s au plus, quel que soit le nombre de projets.
 - **Accessibilité :** `role="img"` et un `<title>` qui donne le compte par approche ; chaque aiguille a son `<title>` (nom du projet : approche).
 
 ### La signature (« la ligne humaine »)
 Le geste qui distingue Boussole : l'agent écrit, l'humain répond, le journal scelle.
 1. **Sortie de l'agent écrite ligne à ligne.** Le texte est dans le HTML dès le départ (lisible sans script). Pour chaque ligne visuelle, un voile de la couleur du terminal se retire de gauche à droite en `steps(n caractères)` et un curseur vert avance avec lui : environ 25 ms par caractère, 1,2 s au plus pour toute la sortie, départ à 120 ms. Le voile prend la teinte de ce qu'il couvre (la ligne recommandée). Web Animations API, transformations seulement.
-2. **Recommandation allumée.** La ligne « Approche recommandée : … » est repérée et encadrée (voile et trait verts, rayon 6 px, débord de 10 px) ; elle s'allume (opacité 0,5 → 1, 300 ms) quand l'écriture finit.
+2. **Recommandation allumée.** La ligne « Approche recommandée : … » est repérée et encadrée (voile et trait verts, rayon 8 px, débord de 10 px) ; elle s'allume (opacité 0,5 → 1, 300 ms) quand l'écriture finit.
 3. **Ligne humaine.** Sous un filet pointillé, « › décision humaine : … » répond au choix : « conforme à la proposition » en vert, ou « écart avec la proposition (…) : raison obligatoire » en ambre. Avec GSAP, la phrase se retape caractère par caractère (SplitText, 11 ms par caractère). Un curseur bloc vert clignote en fin de ligne (1,1 s, `steps(1)`).
 4. **Validation.** Au clic sur « Valider et signer » : la ligne recommandée passe au vert plein (22 %) et reçoit l'horodatage « validation envoyée · HH:MM:SS » ; une puce de sceau verte (« signature envoyée · HH:MM:SS ») part de cette ligne et **se pose dans l'entrée en attente du journal par Flip** (750 ms, `power3.inOut`), le point du sceau rebondit (2,4 → 1) ; le moyeu de l'instrument bat. Le formulaire part normalement, rien n'est bloqué. Au refus : la ligne humaine passe en ambre, « refus envoyé à HH:MM:SS ».
 5. **Après le serveur.** Quand la page revient avec la notice « Décision enregistrée et journalisée. », l'entrée la plus récente (`data-sceau-recent`) reçoit le sceau posé (fond vert voilé) sans vol.
@@ -352,7 +352,7 @@ Couche fixe, `z-index: -1`, inerte (`pointer-events: none`, `contain: strict`), 
 - **Régions annoncées :** chaque section est titrée (`aria-labelledby`) ; navigation principale et sous-menu étiquetés ; notices en `role="status"`, erreurs en `role="alert"` ; `#answers` et `#key-section` en `aria-live="polite"`. La ligne humaine animée est `aria-hidden` et doublée d'une copie masquée en `aria-live="polite"` : le lecteur d'écran entend la phrase d'un bloc, pas lettre à lettre.
 - **Natif d'abord :** `<meter>` pour le budget (texte de repli « N % »), `popover` pour le menu, `details`/`summary`, `<select>` et `<table>` réels (reconfigurés en cartes par CSS, avec `data-label`).
 - **Focus visible :** contour vert de 2 px décalé de 2 px partout ; halo vert sur les champs ; pour les lignes de projets, le lien couvre toute la ligne (`::after`) et la ligne s'éclaire quand le lien a le focus. `main` reçoit le focus du lien d'évitement.
-- **Cibles :** 44 px (`--cible`) pour les commandes, champs, liens du menu et `summary` ; 36 px tolérés pour les pilules secondaires (sous-menu, questions types, bouton lien) et 32 px pour le retour ; jamais en dessous.
+- **Cibles :** 44 px (`--cible`) pour les commandes, champs, liens du menu et `summary`. Les pilules secondaires (sous-menu, questions types, bouton lien, 36 px à l'œil) et le lien de retour (32 px) gardent leur rendu compact mais leur zone cliquable atteint 44 px (pseudo-élément `::after` qui déborde verticalement) ; jamais en dessous.
 - **Graphiques :** instrument et rose en `role="img"` avec `<title>` à jour ; icônes et éléments décoratifs en `aria-hidden` et `focusable="false"`.
 
 ## Do's and Don'ts

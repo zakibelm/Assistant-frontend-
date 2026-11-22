@@ -1,3 +1,3 @@
-GSAP 3.13.0 (gsap.min.js, ScrollTrigger, SplitText, Flip), paquet npm « gsap@3.13.0 ».
+GSAP 3.13.0 (gsap.min.js, SplitText, Flip ; chargés après l’affichage par boussole.js), paquet npm « gsap@3.13.0 ».
 Licence : Standard « no charge » license de GSAP, https://gsap.com/standard-license
 Usage gratuit, y compris commercial. Fichiers copiés tels quels, sans modification.

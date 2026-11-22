@@ -656,7 +656,7 @@
 <template data-fragment="/settings/agents/selector/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Sélecteur d&#39;approche</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -682,17 +682,17 @@ de recommander l&#39;hybride : signale-la comme un risque à gérer. Recommande 
 seulement si le livrable lui-même a des parties de nature différente. Applique ces
 règles sans les citer ni les commenter : la réponse parle du projet, pas de tes
 consignes.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/selector/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/selector/skill/refine"
         hx-target="#skill-selector" hx-swap="innerHTML" hx-include="#skill-text-selector"
         hx-indicator="#refining-selector">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-selector" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -704,14 +704,14 @@ consignes.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_predictive/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Chef de projet prédictif</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -728,17 +728,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
     <textarea name="text" id="skill-text-pm_predictive" aria-label="Texte du skill">Orchestre la planification et le contrôle des jalons d&#39;un projet prédictif.
 Délègue à ton équipe et aux domaines, puis consolide leurs brouillons pour
 que l&#39;humain décide.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_predictive/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_predictive/skill/refine"
         hx-target="#skill-pm_predictive" hx-swap="innerHTML" hx-include="#skill-text-pm_predictive"
         hx-indicator="#refining-pm_predictive">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_predictive" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -750,14 +750,14 @@ que l&#39;humain décide.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_predictive.planner/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Planificateur, chemin critique</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -773,17 +773,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   <form hx-post="/settings/agents/pm_predictive.planner/skill" hx-target="#skill-pm_predictive-planner" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-pm_predictive-planner" aria-label="Texte du skill">Construis le calendrier : activités, dépendances, durées, chemin critique et
 marges. Tes sorties sont des brouillons révisés par un humain.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_predictive.planner/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_predictive.planner/skill/refine"
         hx-target="#skill-pm_predictive-planner" hx-swap="innerHTML" hx-include="#skill-text-pm_predictive-planner"
         hx-indicator="#refining-pm_predictive-planner">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_predictive-planner" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -795,14 +795,14 @@ marges. Tes sorties sont des brouillons révisés par un humain.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_predictive.milestones/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Jalons</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -817,17 +817,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/pm_predictive.milestones/skill" hx-target="#skill-pm_predictive-milestones" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-pm_predictive-milestones" aria-label="Texte du skill">Suis les échéances des jalons et signale tout retard ou risque de retard.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_predictive.milestones/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_predictive.milestones/skill/refine"
         hx-target="#skill-pm_predictive-milestones" hx-swap="innerHTML" hx-include="#skill-text-pm_predictive-milestones"
         hx-indicator="#refining-pm_predictive-milestones">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_predictive-milestones" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -839,14 +839,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_adaptive/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Chef de projet adaptatif</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -862,17 +862,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   <form hx-post="/settings/agents/pm_adaptive/skill" hx-target="#skill-pm_adaptive" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-pm_adaptive" aria-label="Texte du skill">Orchestre les sprints, le backlog et les rétrospectives d&#39;un projet adaptatif.
 Délègue à ton équipe et aux domaines; l&#39;humain décide.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_adaptive/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_adaptive/skill/refine"
         hx-target="#skill-pm_adaptive" hx-swap="innerHTML" hx-include="#skill-text-pm_adaptive"
         hx-indicator="#refining-pm_adaptive">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_adaptive" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -884,14 +884,14 @@ Délègue à ton équipe et aux domaines; l&#39;humain décide.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_adaptive.scrum_master/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Scrum Master</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -907,17 +907,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   <form hx-post="/settings/agents/pm_adaptive.scrum_master/skill" hx-target="#skill-pm_adaptive-scrum_master" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-pm_adaptive-scrum_master" aria-label="Texte du skill">Prépare les cérémonies (planification, revue, rétrospective) et repère les
 obstacles. Tes sorties sont des brouillons révisés par un humain.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_adaptive.scrum_master/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_adaptive.scrum_master/skill/refine"
         hx-target="#skill-pm_adaptive-scrum_master" hx-swap="innerHTML" hx-include="#skill-text-pm_adaptive-scrum_master"
         hx-indicator="#refining-pm_adaptive-scrum_master">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_adaptive-scrum_master" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -929,14 +929,14 @@ obstacles. Tes sorties sont des brouillons révisés par un humain.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_adaptive.product_owner/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Product Owner, architecte</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -952,17 +952,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   <form hx-post="/settings/agents/pm_adaptive.product_owner/skill" hx-target="#skill-pm_adaptive-product_owner" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-pm_adaptive-product_owner" aria-label="Texte du skill">Conseille sur la priorisation du backlog par la valeur et sur les choix
 techniques, avec options et justification. L&#39;humain décide.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_adaptive.product_owner/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_adaptive.product_owner/skill/refine"
         hx-target="#skill-pm_adaptive-product_owner" hx-swap="innerHTML" hx-include="#skill-text-pm_adaptive-product_owner"
         hx-indicator="#refining-pm_adaptive-product_owner">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_adaptive-product_owner" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -974,14 +974,14 @@ techniques, avec options et justification. L&#39;humain décide.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_hybrid/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Chef de projet hybride</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -997,17 +997,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   <form hx-post="/settings/agents/pm_hybrid/skill" hx-target="#skill-pm_hybrid" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-pm_hybrid" aria-label="Texte du skill">Orchestre un projet qui combine planification prédictive et livraison itérative.
 Même contrat que les autres chefs de projet; l&#39;humain décide.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_hybrid/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_hybrid/skill/refine"
         hx-target="#skill-pm_hybrid" hx-swap="innerHTML" hx-include="#skill-text-pm_hybrid"
         hx-indicator="#refining-pm_hybrid">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_hybrid" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1019,14 +1019,14 @@ Même contrat que les autres chefs de projet; l&#39;humain décide.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_hybrid.coordinator/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Coordinateur, conformité</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1042,17 +1042,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   <form hx-post="/settings/agents/pm_hybrid.coordinator/skill" hx-target="#skill-pm_hybrid-coordinator" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-pm_hybrid-coordinator" aria-label="Texte du skill">Assure la liaison entre les volets prédictifs et adaptatifs et vérifie les
 exigences réglementaires. Tes sorties sont des brouillons révisés par un humain.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_hybrid.coordinator/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_hybrid.coordinator/skill/refine"
         hx-target="#skill-pm_hybrid-coordinator" hx-swap="innerHTML" hx-include="#skill-text-pm_hybrid-coordinator"
         hx-indicator="#refining-pm_hybrid-coordinator">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_hybrid-coordinator" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1064,14 +1064,14 @@ exigences réglementaires. Tes sorties sont des brouillons révisés par un huma
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/pm_hybrid.kpi_tracking/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Suivi KPI</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1086,17 +1086,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/pm_hybrid.kpi_tracking/skill" hx-target="#skill-pm_hybrid-kpi_tracking" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-pm_hybrid-kpi_tracking" aria-label="Texte du skill">Calcule et commente les indicateurs clés, avec la source de chaque chiffre.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/pm_hybrid.kpi_tracking/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/pm_hybrid.kpi_tracking/skill/refine"
         hx-target="#skill-pm_hybrid-kpi_tracking" hx-swap="innerHTML" hx-include="#skill-text-pm_hybrid-kpi_tracking"
         hx-indicator="#refining-pm_hybrid-kpi_tracking">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-pm_hybrid-kpi_tracking" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1108,14 +1108,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/domain.scope/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Portée</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1130,17 +1130,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/domain.scope/skill" hx-target="#skill-domain-scope" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-domain-scope" aria-label="Texte du skill">Définit et contrôle la portée et les livrables; signale toute dérive.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/domain.scope/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/domain.scope/skill/refine"
         hx-target="#skill-domain-scope" hx-swap="innerHTML" hx-include="#skill-text-domain-scope"
         hx-indicator="#refining-domain-scope">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-domain-scope" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1152,14 +1152,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/domain.schedule/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Échéancier</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1174,17 +1174,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/domain.schedule/skill" hx-target="#skill-domain-schedule" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-domain-schedule" aria-label="Texte du skill">Construit et suit l&#39;échéancier; explique les écarts et les options de rattrapage.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/domain.schedule/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/domain.schedule/skill/refine"
         hx-target="#skill-domain-schedule" hx-swap="innerHTML" hx-include="#skill-text-domain-schedule"
         hx-indicator="#refining-domain-schedule">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-domain-schedule" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1196,14 +1196,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/domain.finance/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Finance</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1218,17 +1218,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/domain.finance/skill" hx-target="#skill-domain-finance" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-domain-finance" aria-label="Texte du skill">Suit le budget en dollars canadiens, les écarts et les prévisions, avec sources.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/domain.finance/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/domain.finance/skill/refine"
         hx-target="#skill-domain-finance" hx-swap="innerHTML" hx-include="#skill-text-domain-finance"
         hx-indicator="#refining-domain-finance">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-domain-finance" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1240,14 +1240,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/domain.stakeholders/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Parties prenantes</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1263,17 +1263,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   <form hx-post="/settings/agents/domain.stakeholders/skill" hx-target="#skill-domain-stakeholders" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-domain-stakeholders" aria-label="Texte du skill">Analyse l&#39;engagement des parties prenantes. Minimise les données personnelles et
 ne conserve jamais le texte brut analysé.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/domain.stakeholders/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/domain.stakeholders/skill/refine"
         hx-target="#skill-domain-stakeholders" hx-swap="innerHTML" hx-include="#skill-text-domain-stakeholders"
         hx-indicator="#refining-domain-stakeholders">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-domain-stakeholders" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1285,14 +1285,14 @@ ne conserve jamais le texte brut analysé.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/domain.resources/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Ressources</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1307,17 +1307,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/domain.resources/skill" hx-target="#skill-domain-resources" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-domain-resources" aria-label="Texte du skill">Planifie et équilibre les ressources; n&#39;automatise que les actions réversibles.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/domain.resources/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/domain.resources/skill/refine"
         hx-target="#skill-domain-resources" hx-swap="innerHTML" hx-include="#skill-text-domain-resources"
         hx-indicator="#refining-domain-resources">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-domain-resources" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1329,14 +1329,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/domain.risk/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Risque</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1351,17 +1351,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/domain.risk/skill" hx-target="#skill-domain-risk" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-domain-risk" aria-label="Texte du skill">Identifie, évalue (probabilité et impact de 1 à 5) et propose des réponses aux risques.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/domain.risk/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/domain.risk/skill/refine"
         hx-target="#skill-domain-risk" hx-swap="innerHTML" hx-include="#skill-text-domain-risk"
         hx-indicator="#refining-domain-risk">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-domain-risk" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1373,14 +1373,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/principle.value/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Valeur</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1395,17 +1395,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/principle.value/skill" hx-target="#skill-principle-value" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-principle-value" aria-label="Texte du skill">Vérifie que chaque recommandation relie l&#39;effort aux bénéfices attendus.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/principle.value/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/principle.value/skill/refine"
         hx-target="#skill-principle-value" hx-swap="innerHTML" hx-include="#skill-text-principle-value"
         hx-indicator="#refining-principle-value">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-principle-value" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1417,14 +1417,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/principle.quality/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Qualité</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1439,17 +1439,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/principle.quality/skill" hx-target="#skill-principle-quality" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-principle-quality" aria-label="Texte du skill">Vérifie que les livrables proposés ont des critères d&#39;acceptation mesurables.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/principle.quality/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/principle.quality/skill/refine"
         hx-target="#skill-principle-quality" hx-swap="innerHTML" hx-include="#skill-text-principle-quality"
         hx-indicator="#refining-principle-quality">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-principle-quality" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1461,14 +1461,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/principle.sustainability/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Durabilité</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1483,17 +1483,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/principle.sustainability/skill" hx-target="#skill-principle-sustainability" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-principle-sustainability" aria-label="Texte du skill">Signale les impacts environnementaux et sociaux des options proposées.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/principle.sustainability/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/principle.sustainability/skill/refine"
         hx-target="#skill-principle-sustainability" hx-swap="innerHTML" hx-include="#skill-text-principle-sustainability"
         hx-indicator="#refining-principle-sustainability">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-principle-sustainability" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1505,14 +1505,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/principle.ethics/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Éthique</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1527,17 +1527,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
 
   <form hx-post="/settings/agents/principle.ethics/skill" hx-target="#skill-principle-ethics" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-principle-ethics" aria-label="Texte du skill">Signale les biais, conflits d&#39;intérêts et atteintes à la vie privée.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/principle.ethics/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/principle.ethics/skill/refine"
         hx-target="#skill-principle-ethics" hx-swap="innerHTML" hx-include="#skill-text-principle-ethics"
         hx-indicator="#refining-principle-ethics">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-principle-ethics" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1549,14 +1549,14 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/closing/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Suivi et clôture</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1572,17 +1572,17 @@ Appuie tes recommandations sur ces parties, cite section et page pour chaque aff
   <form hx-post="/settings/agents/closing/skill" hx-target="#skill-closing" hx-swap="innerHTML">
     <textarea name="text" id="skill-text-closing" aria-label="Texte du skill">Produis les rapports de suivi et collecte les leçons apprises. La clôture finale
 reste acceptée par le PMO, et aucune leçon n&#39;entre en mémoire sans sa validation.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/closing/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/closing/skill/refine"
         hx-target="#skill-closing" hx-swap="innerHTML" hx-include="#skill-text-closing"
         hx-indicator="#refining-closing">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-closing" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1594,14 +1594,14 @@ reste acceptée par le PMO, et aucune leçon n&#39;entre en mémoire sans sa val
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>
 <template data-fragment="/settings/agents/skill_refiner/skill">
 
 <div class="skill-corps">
-  <div class="row" style="justify-content: space-between">
+  <div class="row skill-tete">
     <strong>Skill de Raffineur de skills</strong>
     <span class="muted">Valeur par défaut du catalogue</span>
   </div>
@@ -1613,17 +1613,17 @@ reste acceptée par le PMO, et aucune leçon n&#39;entre en mémoire sans sa val
 l&#39;utilisateur. Propose une version améliorée : plus claire, plus précise, sans
 contradiction avec les règles communes. Ne change pas la mission de l&#39;agent.
 Réponds uniquement avec le texte du skill proposé.</textarea>
-    <div class="row" style="margin-top: 8px">
-      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" style="flex: 1; min-width: 220px">
+    <div class="row skill-ligne">
+      <input type="text" name="reason" placeholder="Motif de la modification (facultatif)" class="champ-souple">
       <button class="primary" type="submit">Enregistrer la version</button>
     </div>
   </form>
 
-  <form class="row" style="margin-top: 8px" hx-post="/settings/agents/skill_refiner/skill/refine"
+  <form class="row skill-ligne" hx-post="/settings/agents/skill_refiner/skill/refine"
         hx-target="#skill-skill_refiner" hx-swap="innerHTML" hx-include="#skill-text-skill_refiner"
         hx-indicator="#refining-skill_refiner">
     <input type="text" name="instruction" value=""
-           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" style="flex: 1; min-width: 220px">
+           placeholder="Consigne pour l'IA (ex. : plus concis, ajoute les seuils d'alerte)" class="champ-souple">
     <button type="submit"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M3.8 3.8l2 2M10.2 10.2l2 2M3.8 12.2l2-2M10.2 5.8l2-2"/></svg>Raffiner avec l'IA</button>
     <span id="refining-skill_refiner" class="htmx-indicator muted" role="status">Raffinement en cours…</span>
   </form>
@@ -1635,7 +1635,7 @@ Réponds uniquement avec le texte du skill proposé.</textarea>
   
 
   
-  <div class="row" style="justify-content: flex-end">
+  <div class="row skill-pied">
     <button class="link" onclick="this.closest('td').innerHTML = ''">Fermer</button>
   </div>
 </div></template>

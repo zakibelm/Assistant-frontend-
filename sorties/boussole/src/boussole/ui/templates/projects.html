@@ -22,7 +22,7 @@
 <section class="portefeuille panneau" aria-labelledby="titre-portefeuille">
   <h2 id="titre-portefeuille" class="visuellement-cache">Tableau de bord du portefeuille</h2>
   <figure class="rose" data-rose>
-    <svg viewBox="2 0 236 142" role="img" aria-labelledby="rose-titre" style="--pas: {{ '%.0f' | format([160, 1200 / ([total, 1] | max)] | min) }}ms">
+    <svg viewBox="2 0 236 142" role="img" aria-labelledby="rose-titre" style="--pas: {{ '%.0f' | format([160, 300 / ([total, 1] | max)] | min) }}ms">
       <title id="rose-titre">Rose des caps : {% for c, l in codes %}{{ l }} {{ par[c] }}{{ ', ' if not loop.last }}{% endfor %}</title>
       <defs>
         {# Arcs de 60° (rayon 104) qui portent les repères, centrés sur le cap de chaque approche. #}
