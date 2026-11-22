@@ -28,7 +28,7 @@ Arguments : `$ARGUMENTS`
 
 **Une refonte = une branche `travaux/<nom>`.** La branche principale ne contient que la solution (outils, agents, skills, modèles) et l'interface d'exemple `demo`. Avant toute écriture pour `<nom>` (références, tests, bac à sable, approbation, sortie, commit), place-toi sur `travaux/<nom>` : `git switch travaux/<nom>` si elle existe, sinon `git switch -c travaux/<nom>` depuis la branche principale à jour. Si l'interface a été déposée sur la branche principale, emporte-la (elle n'est pas encore commitée : `git switch -c` la garde) et ne la commite que sur `travaux/<nom>`. Une amélioration de l'outil découverte en chemin (dans `outils/`, `.claude/`, `modeles/`) se fait sur la branche principale, dans un commit séparé, puis se récupère sur la branche du travail avec `git merge`.
 
-Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
+Avant tout : vérifie que `entrees/<nom>/` existe et qu'il contient du **code source** (HTML, CSS, JS, gabarits ou projet avec build). Un site Wix, Shopify, Squarespace ou une simple adresse web n'a pas de code à refaire : dis-le tout de suite, en une phrase, et propose une autre voie (ses captures comme inspiration, ou un nouveau design avec `motionsites-web-builder`). S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
 
 ## Phase 1 : audit et directions (point de validation 1, rien n'est codé)
 
