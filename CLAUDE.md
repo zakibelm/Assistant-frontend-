@@ -75,6 +75,7 @@ Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-gu
         ├── motion-site/         CSS natif d'abord, puis GSAP, ScrollTrigger, SplitText, Lenis, React Bits, 21st.dev + règles vérifiées
         ├── modern-web-guidance/ guides du web moderne de Google Chrome (version figée) : composants, performance, accessibilité
         ├── motionsites-web-builder/  nouveau design de pages cinématiques (MotionSites) : méthode, recettes, grille de revue
+        ├── reanimate/           filmer et comparer le mouvement (Bun, hors CI) : fidélité variante → refonte, mesure d'une inspiration
         ├── web-design-guidelines/  revue du code selon les règles de Vercel
         └── unslop/              retirer l'aspect « généré par IA »
 ```
