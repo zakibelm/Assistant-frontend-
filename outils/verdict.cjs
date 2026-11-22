@@ -11,6 +11,11 @@
 // - exemptions(racine, nom) : lit tests/<nom>/exemptions.json, { "<étape>": "raison" }. Seuls les
 //   contrôles de qualité s'exemptent ; une exemption sans raison, ou d'un contrôle non exemptable, est
 //   un manque. Une étape exemptée vaut « exempte » dans ci.json : visible, jamais confondue avec une réussite.
+// - statuts(etapes, attendues) : chaque contrôle attendu en RÉUSSI, ÉCHEC, SANS OBJET (exempté par écrit)
+//   ou INCONNU (pas lancé, pas de résultat). Règle : INCONNU n'est jamais une réussite ; une décision de
+//   livraison est refusée tant qu'un contrôle attendu est INCONNU (decision.cjs).
+// - Périmètre (tests/<nom>/perimetre.json, outils/perimetre.cjs) : obligatoire pour une livraison
+//   d'interface à serveur ; contrôlé dès qu'il existe pour les autres.
 const fs = require('fs');
 const path = require('path');
 
@@ -54,6 +59,17 @@ function manquants(racine, nom) {
       action: `Écrire tests/${nom}/regressions.cjs (régressions volontaires que le scénario doit refuser), puis relancer la CI.`,
     });
   }
+  if (sortie) {
+    const per = lirePerimetre(racine, nom);
+    if (per.erreur) m.push({ piece: 'perimetre', message: per.erreur, action: `Corriger tests/${nom}/perimetre.json : { "proteges": ["services/**", …], "raison": "…" }.` });
+    else if (per.absent && typeProjet(racine, nom) === 'serveur') {
+      m.push({
+        piece: 'perimetre',
+        message: `tests/${nom}/perimetre.json manque : interface à serveur (base, API) sans liste des fichiers que la refonte ne doit pas toucher.`,
+        action: `Écrire tests/${nom}/perimetre.json avec les fichiers de logique (services, types, configuration), puis relancer la CI.`,
+      });
+    }
+  }
   return m;
 }
 
@@ -70,6 +86,7 @@ const CONTROLES = {
   accessibilite: { categorie: 'qualite', exemptable: true, action: 'references/<nom>/*-accessibilite.json : violations WCAG 2.2 à corriger.' },
   lighthouse: { categorie: 'qualite', exemptable: true, action: 'references/<nom>/lighthouse-*.json : relancer ; sans note du tout, vérifier Chromium (environnement).' },
   seuils: { categorie: 'qualite', exemptable: true, action: 'node outils/seuils.cjs <nom> : note en baisse ou budget dépassé.' },
+  perimetre: { categorie: 'fonctionnel', exemptable: false, action: 'node outils/perimetre.cjs <nom> apres : remettre les fichiers protégés à l\'identique de l\'entrée (un lien vers l\'entrée est accepté).' },
   decision: { categorie: 'livraison', exemptable: false, action: 'Nouvelle relecture, puis node outils/decision.cjs enregistrer <nom> --relecture <mot du relecteur>.' },
   comparaison: { categorie: 'livraison', exemptable: false, action: 'node outils/comparaison.cjs <nom> : lire son erreur et la corriger.' },
 };
@@ -103,7 +120,34 @@ function echecs(etapes, manques, environnement = {}) {
   return liste;
 }
 
-const typeProjet = (racine, nom) => (fs.existsSync(path.join(racine, 'tests', nom, 'serveur.cjs')) ? 'serveur'
-  : fs.existsSync(path.join(racine, 'sorties', nom, 'atelier.json')) ? 'build' : 'statique');
+// tests/<nom>/perimetre.json lu et validé (le contrôle lui-même est dans outils/perimetre.cjs).
+function lirePerimetre(racine, nom) {
+  const fichier = path.join(racine, 'tests', nom, 'perimetre.json');
+  if (!fs.existsSync(fichier)) return { absent: true };
+  let brut;
+  try { brut = JSON.parse(fs.readFileSync(fichier, 'utf8')); } catch { return { erreur: `tests/${nom}/perimetre.json est illisible (JSON attendu).` }; }
+  if (!brut || !Array.isArray(brut.proteges) || !brut.proteges.length || !brut.proteges.every((p) => typeof p === 'string' && p.trim())) {
+    return { erreur: `tests/${nom}/perimetre.json : « proteges » doit être une liste non vide de motifs.` };
+  }
+  if (typeof brut.raison !== 'string' || brut.raison.trim().length < 15) return { erreur: `tests/${nom}/perimetre.json : « raison » manque (15 caractères au moins).` };
+  return { proteges: brut.proteges, raison: brut.raison.trim() };
+}
 
-module.exports = { projets, manquants, verdict, echecs, exemptions, typeProjet, CONTROLES, aScenario, aSortie, aLivrable };
+// Statut honnête de chaque contrôle attendu. `attendues` : liste des étapes qui devaient tourner.
+const STATUTS = { reussi: 'RÉUSSI', echec: 'ÉCHEC', sansObjet: 'SANS OBJET', inconnu: 'INCONNU' };
+function statuts(etapes, attendues) {
+  const s = {};
+  for (const k of attendues) {
+    const v = etapes[k];
+    s[k] = v === true ? STATUTS.reussi : v === 'exempte' ? STATUTS.sansObjet : v === false || v === 0 ? STATUTS.echec : STATUTS.inconnu;
+  }
+  return s;
+}
+// Contrôles attendus d'une livraison complète (le périmètre seulement s'il s'applique).
+const attenduesLivraison = (racine, nom) => Object.keys(CONTROLES).filter((k) => k !== 'perimetre'
+  || fs.existsSync(path.join(racine, 'tests', nom, 'perimetre.json')) || typeProjet(racine, nom) === 'serveur');
+
+function typeProjet(racine, nom) { return fs.existsSync(path.join(racine, 'tests', nom, 'serveur.cjs')) ? 'serveur'
+  : fs.existsSync(path.join(racine, 'sorties', nom, 'atelier.json')) ? 'build' : 'statique'; }
+
+module.exports = { lirePerimetre, statuts, STATUTS, attenduesLivraison, projets, manquants, verdict, echecs, exemptions, typeProjet, CONTROLES, aScenario, aSortie, aLivrable };

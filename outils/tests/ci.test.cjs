@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 const { projets, manquants, verdict } = require('../verdict.cjs');
 
 const OUTILS = path.join(__dirname, '..');
-const ETAPES = ['diagnostic', 'modernite', 'logique', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
+const ETAPES = ['diagnostic', 'modernite', 'logique', 'perimetre', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
 
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-ci-'));
@@ -248,6 +248,7 @@ test('ci : un serveur d\'interface qui ne démarre pas est un échec d\'environn
     livraisonComplete(racine, 'complet');
     livraisonComplete(racine, 'voisin');
     ecrire(racine, 'tests/complet/serveur.cjs', "exports.servir = async () => { throw new Error('initdb introuvable'); };");
+    ecrire(racine, 'tests/complet/perimetre.json', JSON.stringify({ proteges: ['services/**'], raison: 'logique métier, jamais modifiée' }));
     const r = lancerCi(racine);
     assert.equal(r.code, 1);
     const ci = r.lireCi('complet');
@@ -279,5 +280,32 @@ test('ci : le constat de modernité ne bloque jamais la livraison', () => {
     assert.equal(ci.passe, true);
     assert.equal(ci.etapes.modernite, undefined, 'hors verdict');
     assert.deepEqual(ci.constats.modernite, { indisponible: true });
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une interface à serveur sans perimetre.json est refusée (pièce « perimetre »)', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/serveur.cjs', "exports.servir = async () => ({ url: 'http://127.0.0.1:1/', fermer: async () => {} });");
+    const r = lancerCi(racine);
+    assert.equal(r.code, 1);
+    assert.ok(r.lireCi('complet').manques.some((m) => m.piece === 'perimetre'));
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un périmètre écrit est contrôlé ; s\'il est touché, la livraison est refusée et le statut vaut ÉCHEC', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/perimetre.json', JSON.stringify({ proteges: ['services/**'], raison: 'logique métier, jamais modifiée' }));
+    const ok = lancerCi(racine);
+    assert.equal(ok.code, 0, ok.sortie);
+    assert.equal(ok.lireCi('complet').statuts.perimetre, 'RÉUSSI');
+    const r = lancerCi(racine, [], 'perimetre');
+    assert.equal(r.code, 1);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.statuts.perimetre, 'ÉCHEC');
+    assert.equal(ci.echecs.find((e) => e.etape === 'perimetre').categorie, 'fonctionnel');
   } finally { nettoyer(racine); }
 });

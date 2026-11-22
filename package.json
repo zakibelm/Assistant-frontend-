@@ -23,6 +23,7 @@
     "silhouettes": "node outils/silhouettes.cjs",
     "mouvement": "node outils/mouvement.cjs",
     "publier": "node outils/publier.cjs",
+    "perimetre": "node outils/perimetre.cjs",
     "motion": "node outils/motion-lint.cjs",
     "directions": "node outils/directions.cjs",
     "test": "node --test outils/tests/*.test.cjs"

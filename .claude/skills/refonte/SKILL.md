@@ -46,6 +46,7 @@ Avant tout : vérifie que `entrees/<nom>/` existe et qu'il contient du **code so
    - `node outils/silhouettes.cjs <nom>` : aucune paire « trop proche » ;
    - `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` pour chaque variante : une page statique est refusée ;
    - `node outils/mouvement.cjs <nom> <id>` pour chaque variante : réponse, stabilité, mouvement réduit et absence d'erreur au vert ;
+   - si `tests/<nom>/perimetre.json` existe (obligatoire pour une interface à serveur) : `node outils/perimetre.cjs <nom>` passe pour chaque variante (fichiers protégés identiques à l'entrée) ;
    - `references/<nom>/apercu.html` existe, et chaque variante de `propositions.json` a `concept`, `premierEcran`, `axes`, `references`, `signature` et `geste` ;
    - chaque question du rapport a une option recommandée.
    Si un point échoue, renvoie-le à l'agent (SendMessage) et revérifie.
@@ -68,7 +69,7 @@ Avant tout : vérifie que `entrees/<nom>/` existe et qu'il contient du **code so
 3. **Corrections** : si la disposition est `fix`, `rebuild` ou `recapture`, renvoie la liste `material_fixes` à `expert-frontend` (SendMessage vers son identifiant). Il corrige, recontrôle, recapture avec `--revue` et fait un commit `refonte(<nom>): corrections de relecture`. Puis relance le relecteur en **passe de verdict** (mêmes chemins de captures). Au plus **2 tours** : au-delà, garde les points ouverts pour « Points restants ». Rapporte le mot de disposition tel quel, sans l'adoucir.
 4. **Documentation** : lance **`impeccable-documenter`** avec la racine `sorties/<nom>/` comme frontière d'écriture, la direction validée, le brief à la place de PRODUCT.md et le chemin `.claude/skills/impeccable/reference/document.md`. Il écrit `sorties/<nom>/DESIGN.md`.
 5. **Contrôles et décision** :
-   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, accessibilité WCAG 2.2 (axe-core), Lighthouse avec budgets Core Web Vitals, seuils, et la page de comparaison. Il refuse une livraison sans scénario, sans `regressions.cjs` ou sans livrable ;
+   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, accessibilité WCAG 2.2 (axe-core), Lighthouse avec budgets Core Web Vitals, seuils, et la page de comparaison. Il contrôle aussi le **périmètre** (`tests/<nom>/perimetre.json` : fichiers de logique identiques à l'entrée, octet pour octet). Il refuse une livraison sans scénario, sans `regressions.cjs`, sans livrable, ou, pour une interface à serveur, sans `perimetre.json`. Chaque contrôle attendu reçoit un statut dans `references/<nom>/ci.json` : RÉUSSI, ÉCHEC, SANS OBJET (exempté par écrit) ou INCONNU (pas lancé) ; **inconnu = pas de livraison** (`decision.cjs` refuse) ;
    - s'il échoue, renvoie le problème à `expert-frontend` ;
    - s'il passe, enregistre la décision avec le mot exact du relecteur :
      `node outils/decision.cjs enregistrer <nom> --relecture <ship|fix|…> --tours <n>`.
@@ -81,4 +82,6 @@ Avant tout : vérifie que `entrees/<nom>/` existe et qu'il contient du **code so
 - Ne passe jamais à l'étape suivante si `npm run logique <nom>` signale un changement de logique : renvoie d'abord le problème à `expert-frontend`.
 - Pas de livraison sans approbation valide (`node outils/approbation.cjs verifier <nom>`) ni décision « ship » (`node outils/decision.cjs verifier <nom>`).
 - Les fichiers de `entrees/` ne sont jamais modifiés.
+- Les fichiers protégés de `tests/<nom>/perimetre.json` ne sont jamais modifiés dans une variante ni dans la sortie : un lien symbolique vers l'entrée est la façon la plus sûre de les garder.
+- Dans un rapport, un contrôle qui n'a pas tourné s'écrit INCONNU, jamais « réussi » ni passé sous silence.
 - Tout se dit en français, les messages de commit aussi.
