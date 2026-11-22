@@ -48,3 +48,8 @@ tests/*/resultat-*.json
 
 # Copies préparées pour la publication (outils/publier.cjs)
 /.publication/
+
+# Exemples et médias MotionSites (© MotionSites, non redistribuables) : installés par npm run motionsites
+.claude/skills/motionsites-web-builder/examples/
+.claude/skills/motionsites-web-builder/media/
+.claude/skills/motionsites-web-builder/.motionsites-version

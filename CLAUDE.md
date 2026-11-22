@@ -28,6 +28,17 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
    5. `LIVRAISON.md` et la page de comparaison.
 6. **Ouvrir `references/<nom>/comparaison.html`** dans le navigateur : curseur avant/après pour chaque taille, notes Lighthouse avant → après, contrôles.
 
+## Nouveau design (une page qui n'existe pas encore)
+
+Pour une page à créer de zéro (landing page, section d'accueil, site vitrine), le skill **`motionsites-web-builder`** remplace `/refonte` : brief, 2 ou 3 exemples proches, médias, spécification chiffrée, construction, captures et corrections jusqu'à la barre de `references/review.md` (moyenne ≥ 8, aucune note sous 7), livraison.
+
+1. Créer la branche `travaux/<nom>` ; le travail vit dans `creations/<nom>/`.
+2. Si besoin, `npm run motionsites` installe les exemples et les médias (© MotionSites, version figée, jamais versionnés).
+3. Demander le design (« crée une landing page pour … »). L'agent écrit `creations/<nom>/SPEC.md` et s'arrête pour validation de la spécification avant de construire (l'identité visuelle ne se décide jamais seule).
+4. Boucle « regarder et corriger » : `node outils/creation.cjs creations/<nom>` (captures et défauts éliminatoires), `node outils/motion-lint.cjs creations/<nom>`, puis notation des 10 critères.
+
+Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-guidance`, réutilisation par licence.
+
 ## Arborescence
 
 ```
@@ -40,6 +51,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design)
 ├── entrees/<nom>/         interfaces déposées + BRIEF.md (jamais modifiées par l'agent) ; sur la branche principale : demo seulement
 ├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
+├── creations/<nom>/       nouveaux designs (skill motionsites-web-builder) : SPEC.md, index.html, shots/, SOURCES.md ; sur une branche travaux/<nom>
 ├── sorties/<nom>/         versions refaites + LIVRAISON.md + DESIGN.md
 ├── references/<nom>/      captures, *-controle.json, lighthouse-*.json, apercu.html (décision), comparaison.html (livraison)
 ├── tests/<nom>/           scenario.cjs (attentes, pages, états), regressions.cjs (régressions volontaires à bloquer), exemptions.json (facultatif : contrôle de qualité écarté, avec sa raison)
@@ -62,6 +74,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
         ├── motion-design/       principes de mouvement (LottieFiles)
         ├── motion-site/         CSS natif d'abord, puis GSAP, ScrollTrigger, SplitText, Lenis, React Bits, 21st.dev + règles vérifiées
         ├── modern-web-guidance/ guides du web moderne de Google Chrome (version figée) : composants, performance, accessibilité
+        ├── motionsites-web-builder/  nouveau design de pages cinématiques (MotionSites) : méthode, recettes, grille de revue
         ├── web-design-guidelines/  revue du code selon les règles de Vercel
         └── unslop/              retirer l'aspect « généré par IA »
 ```
