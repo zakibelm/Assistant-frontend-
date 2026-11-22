@@ -1,4 +1,4 @@
-// Boussole — signature « La ligne humaine » (variante A approuvée, enrichie de l'instrument de cap) : la proposition de l'agent s'écrit comme une sortie de
+// Boussole — signature « La ligne humaine » (variante A approuvée, enrichie de l’instrument de cap) : la proposition de l’agent s’écrit comme une sortie de
 // terminal, puis la décision humaine s'écrit dessous et dit, au choix de l'approche, si elle suit la
 // proposition ou s'en écarte (raison obligatoire). À la validation : la recommandation passe au vert,
 // horodatée, et le sceau se pose dans le journal. Le formulaire est envoyé normalement (aucun blocage).
@@ -26,11 +26,8 @@
     if (lib) lib.textContent = libelle(select);
     const titre = fig.querySelector("title");
     if (titre) titre.textContent = titre.textContent.replace(/cap retenu .*$/, `cap retenu ${libelle(select)}`);
-    const g = window.gsap;
-    if (animer && g && !B.reduit()) {
-      g.fromTo(fig.querySelector("[data-anim-retenu]"), { rotation: avant - apres, svgOrigin: "120 120" },
-        { rotation: 0, svgOrigin: "120 120", duration: 0.9, ease: "elastic.out(1, 0.55)", overwrite: true });
-    }
+    // L'aiguille tourne par transition CSS (ressort en linear()), coupée en mouvement réduit.
+    fig.dataset.ecart = select.value !== fig.dataset.propose ? "oui" : "non";
   }
 
   const libelle = (select) => select.options[select.selectedIndex]?.textContent.trim() || "";
@@ -54,28 +51,17 @@
     if (raison && ecart) g.fromTo(raison, { x: -4 }, { x: 0, duration: 0.4, ease: "elastic.out(1, 0.3)" });
   }
 
-  B.signature = ({ reduit, tl } = {}) => {
+  B.signature = () => {
     const form = document.querySelector("[data-decision]");
-    const sortie = document.querySelector("[data-sortie]");
+    // 1. La sortie de l'agent s'écrit bloc par bloc (CSS natif, voir « Entrée ») ; la recommandation s'allume.
     const reco = B.ligneReco();
-    if (!form) return;
-    const premiere = !form.dataset.pret;
+    if (!form || form.dataset.pret) return; // écouteurs posés une seule fois
     form.dataset.pret = "1";
     const select = form.querySelector('select[name="approach"]');
     const raison = form.querySelector('[name="reason"]');
     const ligne = document.querySelector("[data-ligne-humaine]");
-    if (premiere) select.dataset.propose = select.value;
+    select.dataset.propose = select.value;
 
-    // 1. La sortie de l'agent s'écrit, ligne par ligne, puis la recommandation s'allume.
-    const g = window.gsap;
-    if (!reduit && g && window.SplitText && sortie) {
-      const blocs = [...sortie.querySelectorAll(":scope > *")];
-      const lignes = window.SplitText.create(blocs, { type: "lines", mask: "lines", aria: "none" });
-      (tl || g).from(lignes.lines, { yPercent: 100, duration: 0.42, stagger: 0.05, ease: "power2.out" }, tl ? 0.3 : 0);
-      if (reco) (tl || g).from(reco, { x: -10, opacity: 0.4, duration: 0.4, ease: "power3.out" }, ">-0.1");
-    }
-
-    if (!premiere) return; // matchMedia peut rappeler la signature : écouteurs posés une seule fois.
     // 2. La ligne humaine répond au choix de l'approche.
     select.addEventListener("change", () => majLigne(select, ligne, raison, true));
 
@@ -93,12 +79,12 @@
           s.className = "horodatage chiffre";
           s.textContent = `validation envoyée · ${h}`;
           reco.append(s);
-          if (g && !B.reduit()) g.fromTo(reco, { scale: 0.98 }, { scale: 1, duration: 0.35, ease: "back.out(3)" });
+          if (window.gsap && !B.reduit()) window.gsap.fromTo(reco, { scale: 0.98 }, { scale: 1, duration: 0.35, ease: "back.out(3)" });
         }
         ecrire(ligne, `› décision humaine : ${libelle(select)} · envoyée pour signature à ${h}`);
         B.poserSceau(entree, `signature envoyée · ${h}`, reco);
         const moyeu = document.querySelector("[data-instrument] .i-moyeu");
-        if (moyeu && g && !B.reduit()) g.fromTo(moyeu, { scale: 1.8, svgOrigin: "120 120" }, { scale: 1, svgOrigin: "120 120", duration: 0.6, ease: "back.out(3)" });
+        if (moyeu && window.gsap && !B.reduit()) window.gsap.fromTo(moyeu, { scale: 1.8, svgOrigin: "120 120" }, { scale: 1, svgOrigin: "120 120", duration: 0.6, ease: "back.out(3)" });
       } else {
         ligne.dataset.ecart = "oui";
         ecrire(ligne, `› décision humaine : refus envoyé à ${h}`);

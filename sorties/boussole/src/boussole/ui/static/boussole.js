@@ -85,62 +85,57 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden && boucle) { cancelAnimationFrame(boucle); boucle = 0; } });
   };
 
-  const demarrer = () => {
-    B.fond();
-    // Sceau après une décision enregistrée (le serveur a renvoyé sa notice).
-    const recent = $("[data-sceau-recent]");
-    if (recent) B.poserSceau(recent);
-
-    const g = window.gsap;
-    if (!g) { B.signature?.({ reduit: true }); return; }
-    g.registerPlugin(...[window.ScrollTrigger, window.SplitText, window.Flip].filter(Boolean));
-    g.config({ nullTargetWarn: false }); // une cible peut manquer selon l'écran (ex. pas de répartition sur un projet)
-
-    const mm = g.matchMedia();
-    mm.add({ normal: "(prefers-reduced-motion: no-preference)", reduit: "(prefers-reduced-motion: reduce)", ordi: "(min-width: 1024px)" }, (ctx) => {
-      const { reduit, ordi } = ctx.conditions;
-      if (reduit) { B.signature?.({ reduit: true }); return; }
-
-      // 1. Entrée chorégraphiée (moins de 1,2 s) : aiguille du logo, titre, blocs, chiffres.
-      const tl = g.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".logo .aiguille", { rotation: -70, duration: 1.1, ease: "elastic.out(1, 0.42)", transformOrigin: "16px 16px" }, 0);
-      const titre = $(".titre-entree");
-      if (titre && window.SplitText) {
-        const split = window.SplitText.create(titre, { type: "words", mask: "words" });
-        // Le masque ne doit pas couper les jambages (g, p, q) : on lui donne de l'air sous la ligne.
-        (split.masks || []).forEach((m) => { m.style.paddingBottom = "0.14em"; m.style.marginBottom = "-0.14em"; });
-        tl.from(split.words, { yPercent: 100, duration: 0.6, stagger: 0.045, ease: "power4.out" }, 0.05);
-      }
-      tl.from($$("[data-entree]").filter((el) => !el.contains(titre)), { y: ordi ? 16 : 10, opacity: 0.35, duration: 0.55, stagger: 0.07 }, 0.15);
-      tl.from(".tiles .tile", { y: 8, opacity: 0.35, duration: 0.45, stagger: 0.035 }, 0.25);
-      // Tableau de bord : les jauges se dessinent, l'anneau s'assemble puis un balayage le parcourt.
-      tl.from(".jauge > span", { scaleX: 0, duration: 0.9, stagger: 0.08, ease: "expo.out" }, 0.35);
-      tl.from(".anneau-arc", { opacity: 0, rotation: -90, svgOrigin: "80 80", duration: 0.9, stagger: 0.12, ease: "power3.out" }, 0.2);
-      tl.fromTo(".anneau-balayage", { rotation: 0, svgOrigin: "80 80" }, { rotation: 360, svgOrigin: "80 80", duration: 1.4, ease: "power2.inOut" }, 0.3);
-      tl.fromTo(".anneau-balayage line", { opacity: 0 }, { opacity: 0.9, duration: 0.2, yoyo: true, repeat: 1, repeatDelay: 1 }, 0.3);
-      // Instrument de cap : les aiguilles partent de la butée gauche et se posent sur leur cap.
-      document.querySelectorAll("[data-instrument]").forEach((fig) => {
-        const angle = (nom) => parseFloat(getComputedStyle(fig).getPropertyValue(nom)) || 0;
-        tl.from(fig.querySelector("[data-anim-propose]"), { rotation: -90 - angle("--cap-propose"), svgOrigin: "120 120", duration: 1, ease: "power3.out" }, 0.3);
-        tl.from(fig.querySelector("[data-anim-retenu]"), { rotation: -90 - angle("--cap-retenu"), svgOrigin: "120 120", duration: 1.3, ease: "elastic.out(1, 0.5)" }, 0.45);
-      });
-
-      // 2. Compteurs : la valeur finale est dans le HTML, le script la fait rouler.
-      $$("[data-compteur]").forEach((el) => {
-        const fin = parseFloat(el.textContent);
-        if (!Number.isFinite(fin) || fin === 0) return;
-        const o = { v: 0 };
-        tl.to(o, { v: fin, duration: 0.7, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v); } }, 0.25);
-      });
-
-      // 3. Signature propre à la variante.
-      B.signature?.({ reduit: false, ordi, tl });
-      return () => B.nettoyer?.();
+  // Compteurs du tableau de bord : la valeur finale est dans le HTML, le script la fait rouler (sans GSAP).
+  const compteurs = () => {
+    if (B.reduit()) return;
+    $$("[data-compteur]").forEach((el) => {
+      const fin = parseInt(el.textContent, 10);
+      if (!Number.isFinite(fin) || fin === 0) return;
+      const debut = performance.now() + 250, duree = 700;
+      const pas = (t) => {
+        const k = Math.min(1, Math.max(0, (t - debut) / duree));
+        el.textContent = Math.round(fin * (1 - (1 - k) ** 3));
+        if (k < 1) requestAnimationFrame(pas);
+      };
+      el.textContent = "0";
+      requestAnimationFrame(pas);
     });
   };
 
-  // Polices chargées d'abord : SplitText découpe sur les vraies métriques (pas de saut de ligne après coup).
-  const lancer = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(demarrer);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lancer);
-  else lancer();
+  // GSAP hors du chemin critique : l'entrée, les jauges, l'anneau et l'instrument sont en CSS natif ;
+  // GSAP (SplitText pour la ligne humaine, Flip pour le sceau) est chargé après l'événement « load ».
+  // Avant son arrivée, ou sans lui, chaque geste donne la même information, sans animation.
+  const ICI = document.currentScript ? document.currentScript.src : location.href;
+  const INTEGRITE = {
+    "gsap.min.js": "sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc",
+    "SplitText.min.js": "sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q",
+    "Flip.min.js": "sha384-lg3+EgIwmxYq9YD4ix279pdUEasqmOS17fF+2mI/NEg6JHkawYaWYpJ6nKZenPOy",
+  };
+  let chargement = null;
+  B.chargerGsap = () => (chargement ||= Object.keys(INTEGRITE).reduce((suite, f) => suite.then(() => new Promise((ok, ko) => {
+    const s = document.createElement("script");
+    s.src = new URL(`gsap/${f}`, ICI).href;
+    s.integrity = INTEGRITE[f];
+    s.onload = ok; s.onerror = ko;
+    document.head.append(s);
+  })), Promise.resolve()).then(() => {
+    window.gsap.registerPlugin(window.SplitText, window.Flip);
+    window.gsap.config({ nullTargetWarn: false });
+  }).catch(() => { /* sans GSAP : états finaux directs */ }));
+
+  const demarrer = () => {
+    B.fond();
+    compteurs();
+    B.signature?.({ reduit: B.reduit() });
+    // Sceau après une décision enregistrée (le serveur a renvoyé sa notice).
+    const recent = $("[data-sceau-recent]");
+    if (recent) B.poserSceau(recent);
+    if (!B.reduit()) {
+      const charger = () => ("requestIdleCallback" in window ? requestIdleCallback(B.chargerGsap, { timeout: 1500 }) : setTimeout(B.chargerGsap, 300));
+      if (document.readyState === "complete") charger(); else addEventListener("load", charger, { once: true });
+    }
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);
+  else demarrer();
 })();
