@@ -40,3 +40,14 @@ test('empreintes : stable, sensible au contenu, ignore node_modules et les fichi
     fs.rmSync(d, { recursive: true, force: true });
   }
 });
+
+test('nomDuTravail retrouve le travail d\'un dossier servi (pour déléguer à tests/<nom>/serveur.cjs)', () => {
+  const { nomDuTravail } = require('../commun.cjs');
+  const racine = path.resolve(__dirname, '..', '..');
+  assert.equal(nomDuTravail(path.join(racine, 'entrees', 'adt')), 'adt');
+  assert.equal(nomDuTravail(path.join(racine, 'sorties', 'adt')), 'adt');
+  assert.equal(nomDuTravail(path.join(racine, 'bac-a-sable', 'adt', 'a')), 'adt');
+  assert.equal(nomDuTravail(path.join(racine, 'creations', 'adt')), null);
+  assert.equal(nomDuTravail(path.join(os.tmpdir(), 'entrees', 'adt')), null);
+  assert.equal(nomDuTravail(path.join(racine, 'entrees')), null);
+});
