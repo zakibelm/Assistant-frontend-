@@ -1,9 +1,9 @@
 {
   "nom": "boussole",
   "etat": "avant",
-  "date": "2026-11-22T02:40:59.599Z",
+  "date": "2026-11-22T16:13:46.720Z",
   "clavier": {
-    "arrets": 8,
+    "arrets": 9,
     "sansFocusVisible": [],
     "piege": false,
     "ordre": [
@@ -12,6 +12,7 @@
       "input « Nom du projet »",
       "textarea « Description du projet »",
       "button « Créer et demander l'approche »",
+      "a « Essai atelier »",
       "a « Refonte du portail client »",
       "a « Migration ERP finance »",
       "a « Application mobile terrain »"

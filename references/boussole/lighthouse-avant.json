@@ -1,7 +1,7 @@
 {
   "nom": "boussole",
   "etat": "avant",
-  "date": "2026-11-22T02:39:43.373Z",
+  "date": "2026-11-22T16:15:32.749Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -11,12 +11,12 @@
         "seo": 90
       },
       "mesures": {
-        "lcp": 1224,
+        "lcp": 1226,
         "cls": 0,
         "tbt": 0,
-        "fcp": 1053,
-        "si": 1053,
-        "poids": 64619
+        "fcp": 1052,
+        "si": 1052,
+        "poids": 64825
       },
       "echecs": [
         "Browser errors were logged to the console",
@@ -25,17 +25,17 @@
       "passages": [
         {
           "performance": 100,
-          "lcp": 1165,
+          "lcp": 1082,
           "cls": 0
         },
         {
           "performance": 100,
-          "lcp": 1224,
+          "lcp": 1232,
           "cls": 0
         },
         {
           "performance": 100,
-          "lcp": 1230,
+          "lcp": 1226,
           "cls": 0
         }
       ]
@@ -48,12 +48,12 @@
         "seo": 90
       },
       "mesures": {
-        "lcp": 295,
+        "lcp": 294,
         "cls": 0,
         "tbt": 0,
-        "fcp": 295,
-        "si": 295,
-        "poids": 64619
+        "fcp": 294,
+        "si": 294,
+        "poids": 64825
       },
       "echecs": [
         "Browser errors were logged to the console",
@@ -62,21 +62,21 @@
       "passages": [
         {
           "performance": 100,
-          "lcp": 296,
+          "lcp": 284,
           "cls": 0
         },
         {
           "performance": 100,
-          "lcp": 282,
+          "lcp": 294,
           "cls": 0
         },
         {
           "performance": 100,
-          "lcp": 295,
+          "lcp": 348,
           "cls": 0
         }
       ]
     }
   },
-  "page": "http://127.0.0.1:38769/projects"
+  "page": "http://127.0.0.1:40503/projects"
 }

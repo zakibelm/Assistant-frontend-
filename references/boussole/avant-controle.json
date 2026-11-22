@@ -1,8 +1,8 @@
 {
   "nom": "boussole",
   "etat": "avant",
-  "date": "2026-11-22T02:39:00.037Z",
-  "url": "http://127.0.0.1:38769/projects",
+  "date": "2026-11-22T16:12:50.790Z",
+  "url": "http://127.0.0.1:40503/projects",
   "pages": {
     "/projects": {
       "mobile": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 156,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -23,7 +23,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +35,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 157,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -49,7 +49,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 164,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -73,7 +73,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -87,7 +87,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 156,
+          "ms": 154,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -111,7 +111,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -125,7 +125,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 159,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -149,7 +149,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -163,7 +163,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 156,
+          "ms": 155,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -177,7 +177,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 157,
+          "ms": 155,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -208,7 +208,7 @@
       "largeurContenu": 390,
       "largeurEcran": 390,
       "pret": {
-        "ms": 156,
+        "ms": 157,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -220,7 +220,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 155,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -232,7 +232,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 157,
+        "ms": 156,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

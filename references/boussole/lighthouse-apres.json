@@ -1,7 +1,7 @@
 {
   "nom": "boussole",
   "etat": "apres",
-  "date": "2026-11-22T12:34:26.376Z",
+  "date": "2026-11-22T16:16:38.752Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -11,28 +11,28 @@
         "seo": 100
       },
       "mesures": {
-        "lcp": 2408,
+        "lcp": 2255,
         "cls": 0,
-        "tbt": 11,
-        "fcp": 1358,
-        "si": 1358,
-        "poids": 290911
+        "tbt": 36,
+        "fcp": 1355,
+        "si": 1355,
+        "poids": 292575
       },
       "echecs": [],
       "passages": [
         {
-          "performance": 96,
-          "lcp": 2715,
+          "performance": 98,
+          "lcp": 2255,
           "cls": 0
         },
         {
-          "performance": 98,
-          "lcp": 2408,
+          "performance": 97,
+          "lcp": 2457,
           "cls": 0
         },
         {
-          "performance": 98,
-          "lcp": 2407,
+          "performance": 99,
+          "lcp": 1957,
           "cls": 0
         }
       ]
@@ -45,32 +45,32 @@
         "seo": 100
       },
       "mesures": {
-        "lcp": 614,
+        "lcp": 638,
         "cls": 0,
         "tbt": 0,
-        "fcp": 369,
-        "si": 369,
-        "poids": 290911
+        "fcp": 409,
+        "si": 409,
+        "poids": 292575
       },
       "echecs": [],
       "passages": [
         {
           "performance": 100,
-          "lcp": 614,
+          "lcp": 642,
           "cls": 0
         },
         {
           "performance": 100,
-          "lcp": 610,
+          "lcp": 638,
           "cls": 0
         },
         {
           "performance": 100,
-          "lcp": 618,
+          "lcp": 621,
           "cls": 0
         }
       ]
     }
   },
-  "page": "http://127.0.0.1:43317/projects"
+  "page": "http://127.0.0.1:44001/projects"
 }

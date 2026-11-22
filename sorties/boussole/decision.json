@@ -1,0 +1,49 @@
+{
+  "nom": "boussole",
+  "date": "2026-11-22T16:18:00.546Z",
+  "commit": "c940d9d",
+  "livrable": true,
+  "relecture": {
+    "disposition": "ship",
+    "tours": 2
+  },
+  "approbation": {
+    "date": "2026-11-22T04:42:57.777Z",
+    "texte": "Donne moi l interface refonte améliorée — Variante : A Poste de pilotage (Recommandé) ; Effet waouh : Thème sombre forcé (Recommandé), Fond animé vivant, Tableau de bord animé, Ameliore Et donne un design digne de grand studio",
+    "variante": "a",
+    "empreinteVariante": "07e095b55af5e510d1f54287151cfed234f9d048ca09cd3ac46e790806084da8",
+    "empreinteEntree": "a915a1d97c65bc1fc9c5a4b06218fc8f150d65c301e54cabc69cca3dc91da770",
+    "options": [
+      "1A",
+      "2A",
+      "3B",
+      "4A"
+    ],
+    "remarques": "Thème sombre forcé partout ; fond animé vivant (réagit doucement au pointeur et au défilement, sans gêner la lecture) ; tableau de bord animé (chiffres qui roulent, jauges et répartition des approches qui se dessinent à l'arrivée) ; « Améliore et donne un design digne de grand studio ».",
+    "exceptions": [
+      {
+        "observation": "console:Failed to load resource: the server responded with a status of 404",
+        "raison": "Page d'erreur servie en 404, comme l'original (même route, même taille). Autorisé explicitement par l'utilisateur le 2026-11-22 : « Oui, j'autorise » à la question « Autorisez-vous l'exception 404 pour la page d'erreur de Boussole ? ».",
+        "date": "2026-11-22T15:56:15.923Z"
+      }
+    ]
+  },
+  "livrable_empreinte": "a2c77099bd16e4f3925c24b34c4e588fabcba32157b16e9abb6c26b5d23f88a1",
+  "controles": {
+    "commit": "c940d9d",
+    "date": "2026-11-22T16:17:50.615Z",
+    "etapes": {
+      "logique": true,
+      "approbation": true,
+      "regressions": true,
+      "captures": true,
+      "interactions": true,
+      "accessibilite": true,
+      "lighthouse": true,
+      "seuils": true,
+      "comparaison": true
+    },
+    "exemptions": {}
+  },
+  "note": "Relecture indépendante : fix 6,8 → fix 7,7 → ship 8,1 ; ship reconfirmé après la finition finale (40d5ddf) et le correctif des transitions (c940d9d)."
+}

@@ -1,9 +1,9 @@
 {
   "nom": "boussole",
   "etat": "apres",
-  "date": "2026-11-22T12:32:07.409Z",
+  "date": "2026-11-22T16:14:06.470Z",
   "clavier": {
-    "arrets": 10,
+    "arrets": 11,
     "sansFocusVisible": [],
     "piege": false,
     "ordre": [
@@ -11,6 +11,7 @@
       "a « Boussole, accueil des projets »",
       "a « Projets »",
       "a « Paramètres »",
+      "a « Essai atelier »",
       "a « Refonte du portail client »",
       "a « Migration ERP finance »",
       "a « Application mobile terrain »",

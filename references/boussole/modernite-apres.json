@@ -3,7 +3,7 @@
   "etat": "apres",
   "outil": "modern-web-guidance",
   "version": "1.0.1",
-  "date": "2026-11-22T12:34:02.946Z",
+  "date": "2026-11-22T16:17:50.152Z",
   "total": 0,
   "guides": [],
   "couverture": "No legacy patterns found across 38 guides (52 rules; ~20% of the guidance corpus). Use 'search <topic>' for feature-specific guidance."
