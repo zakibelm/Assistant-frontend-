@@ -122,7 +122,7 @@ label { font-size: var(--t-13); color: var(--texte-2); }
 .repartition span { display: block; height: 100%; transform-origin: left center; }
 .legende { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--t-12); color: var(--texte-2); margin: 8px 0 0; padding: 0; list-style: none; }
 .legende i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
-.a-undecided { background: var(--texte-2); } .a-predictive { background: #5aa9ff; } .a-adaptive { background: var(--attention); } .a-hybrid { background: var(--accent); }
+.a-undecided { background: var(--texte-2); } .a-predictive { background: var(--predictive); } .a-adaptive { background: var(--attention); } .a-hybrid { background: var(--accent); }
 
 /* ---------- Contenu rendu (markdown des agents) */
 .answer-md { max-width: 72ch; }
@@ -190,7 +190,7 @@ input.model-search { display: block; width: 100%; margin-bottom: 6px; }
 .anneau svg { width: 100%; height: 100%; overflow: visible; }
 .anneau-fond { fill: none; stroke: var(--ligne); stroke-width: 10; }
 .anneau-arc { fill: none; stroke-width: 10; }
-.a-trait-undecided { stroke: var(--texte-2); } .a-trait-predictive { stroke: #5aa9ff; } .a-trait-adaptive { stroke: var(--attention); } .a-trait-hybrid { stroke: var(--accent); }
+.a-trait-undecided { stroke: var(--texte-2); } .a-trait-predictive { stroke: var(--predictive); } .a-trait-adaptive { stroke: var(--attention); } .a-trait-hybrid { stroke: var(--accent); }
 .anneau-graduations line { stroke: var(--ligne-forte); stroke-width: 1; }
 .anneau-balayage line { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
 .anneau-balayage { transform-box: view-box; transform-origin: 80px 80px; }
