@@ -1,0 +1,131 @@
+{
+  "nom": "adt-extracteur",
+  "tour": 1,
+  "date": "2026-11-22T16:52:46.197Z",
+  "commit": "6ac4e4c",
+  "texte": "Direction 3",
+  "choix": "3",
+  "recommandee": false,
+  "options": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A",
+    "7A"
+  ],
+  "ajustements": "Aucun ajustement : options recommandées par défaut.",
+  "empreinteDirections": "0c1707e0629833346f54acb89bae19b5f52867e29d3dd3dc57e171577d2dd391",
+  "direction": {
+    "id": "3",
+    "titre": "Le bordereau",
+    "recommandee": false,
+    "concept": "Le papier administratif qu'ADT remplace, rendu net : fond papier, titres éditoriaux, un rouge de tampon pour les actions, et chaque sauvegarde laisse un reçu.",
+    "palette": {
+      "fond": "#f1ece1",
+      "surface": "#fbf8f1",
+      "texte": "#22201c",
+      "texteSecondaire": "#5b554b",
+      "accent": "#a8321f",
+      "surAccent": "#ffffff"
+    },
+    "typo": {
+      "titres": {
+        "famille": "Newsreader",
+        "google": "Newsreader:opsz,wght@6..72,500;6..72,600",
+        "graisse": 600
+      },
+      "texte": {
+        "famille": "Public Sans",
+        "google": "Public+Sans:wght@400;500;600",
+        "graisse": 400
+      },
+      "echelle": "14 / 16 / 20 / 30 / 44 px (mobile) · 14 / 16 / 22 / 36 / 56 px (bureau) ; cellules Public Sans 14 px, chiffres tabulaires"
+    },
+    "ton": "Posé, familier, soigné. On reconnaît le bordereau de tous les jours, en plus clair ; les titres parlent comme un document, les boutons comme un tampon.",
+    "composition": {
+      "ecrans": [
+        {
+          "nom": "Vue d'ensemble",
+          "blocs": {
+            "entete": "Titre éditorial : la date et le poste",
+            "tct": "Bordereau TCT",
+            "olymel": "Bordereau OLYMEL",
+            "etapes": "Dernière action de la session"
+          },
+          "accent": "tct",
+          "bureau": {
+            "colonnes": "1fr 1fr",
+            "zones": [
+              "entete entete",
+              "tct olymel",
+              "tct olymel",
+              "etapes etapes"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "entete",
+              "tct",
+              "olymel",
+              "etapes"
+            ]
+          }
+        },
+        {
+          "nom": "Vérification",
+          "blocs": {
+            "entete": "Bordereau TCT · 4 lignes",
+            "tableau": "Tableau sur feuille, filets fins",
+            "tampon": "Exporter CSV · Sauvegarder (reçu)"
+          },
+          "accent": "tampon",
+          "bureau": {
+            "colonnes": "1fr",
+            "zones": [
+              "entete",
+              "tableau",
+              "tableau",
+              "tampon"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "entete",
+              "tableau",
+              "tableau",
+              "tampon"
+            ]
+          }
+        }
+      ]
+    },
+    "signature": {
+      "idee": "« Le tampon » : à la confirmation réelle de la sauvegarde, un tampon « Enregistré · 4 lignes · 14 h 32 » se pose sur le bordereau (échelle 1,12 → 1, opacité 0 → 1, 260 ms) et reste comme reçu.",
+      "declencheur": "La réponse réelle de la sauvegarde (succès).",
+      "role": "Rendre la sauvegarde indiscutable : ce qui est enregistré, combien, quand.",
+      "etatFinal": "Le tampon reste lisible à côté du tableau jusqu'à la session suivante ; sous mouvement réduit, il apparaît sans animation."
+    },
+    "references": [
+      {
+        "source": "GOV.UK Design System (inspirations/4-govuk.md)",
+        "principe": "tableau sobre à filets fins, en-têtes en gras",
+        "ou": "tableau de vérification",
+        "apport": "lisibilité d'un document administratif"
+      },
+      {
+        "source": "Primer DataTable (inspirations/3-primer.md)",
+        "principe": "actions de ligne en bouton icône nommé",
+        "ou": "colonne Modifier",
+        "apport": "garde le contrat du scénario (« Modifier la ligne N »)"
+      },
+      {
+        "source": "Parseur (inspirations/5-parseur.md)",
+        "principe": "un état visible qui ne bouge plus une fois atteint",
+        "ou": "reçu de sauvegarde",
+        "apport": "une preuve qui reste, plutôt qu'un message qui disparaît"
+      }
+    ]
+  }
+}
