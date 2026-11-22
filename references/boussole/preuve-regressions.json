@@ -1,6 +1,6 @@
 {
   "nom": "boussole",
-  "date": "2026-11-22T05:37:17.432Z",
+  "date": "2026-11-22T12:31:02.811Z",
   "regressions": [
     {
       "description": "le champ « reason » du formulaire de décision est renommé (la raison n'est plus envoyée)",
@@ -30,7 +30,7 @@
       "description": "le choix du modèle d'un agent n'affiche plus son statut (hx-target changé)",
       "cote": "apres",
       "bloquee": true,
-      "raison": "reglages : clé, budget, modèles et skills attendus avec leurs routes HTMX (obtenu {\"cle\":{\"formulaire\":1,\"champs\":[\"api_key\"],\"cible\":\"#key-section\"},\"budget\":"
+      "raison": "erreurs : Transition was aborted because of invalid state. ViewTransition opt-in disabled"
     },
     {
       "description": "un refus sans raison est accepté, dans l'original ET la refonte (contrôle Python retiré)",
