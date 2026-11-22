@@ -1,0 +1,98 @@
+{
+  "nom": "boussole",
+  "tour": 1,
+  "date": "2026-11-22T02:50:59.161Z",
+  "commit": "d5c72f6",
+  "texte": "Applique direction 3",
+  "choix": "3",
+  "recommandee": false,
+  "options": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A"
+  ],
+  "ajustements": "Aucun ajustement : options recommandées par défaut.",
+  "empreinteDirections": "d5e822cc0c72d54e2d332938b1c8badc259ecba6bc25145340fc711fc2e347a1",
+  "direction": {
+    "id": "3",
+    "titre": "Salle de contrôle",
+    "concept": "Un poste de pilotage dense et sombre façon terminal premium : tout tient sur un écran, les données en mono, et l'IA apparaît comme un flux qu'on approuve ligne à ligne.",
+    "palette": {
+      "fond": "#0a0c0f",
+      "surface": "#12161b",
+      "texte": "#e8ecef",
+      "texteSecondaire": "#8f9aa6",
+      "accent": "#3ddc97",
+      "surAccent": "#04140c"
+    },
+    "typo": {
+      "titres": {
+        "famille": "Manrope",
+        "google": "Manrope:wght@600;700",
+        "graisse": 700
+      },
+      "texte": {
+        "famille": "JetBrains Mono",
+        "google": "JetBrains+Mono:wght@400;500",
+        "graisse": 400
+      },
+      "echelle": "12 / 13 / 14 / 18 / 24 / 32 px"
+    },
+    "ton": "Dense, technique, rapide. Pour un PMO qui vit dans l'outil toute la journée.",
+    "composition": {
+      "ecrans": [
+        {
+          "nom": "Projet avec proposition en attente",
+          "blocs": {
+            "nav": "Projets (barre latérale)",
+            "etat": "Bandeau de chiffres",
+            "flux": "Flux de l'agent : proposition, sources",
+            "decision": "Approuver ⏎ / Refuser",
+            "agent": "Invite de commande : demander à un agent"
+          },
+          "accent": "decision",
+          "bureau": {
+            "colonnes": "3fr 9fr",
+            "zones": [
+              "nav etat",
+              "nav flux",
+              "nav decision",
+              "nav agent"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "etat",
+              "flux",
+              "decision",
+              "agent"
+            ]
+          }
+        }
+      ]
+    },
+    "signature": {
+      "idee": "La proposition s'écrit dans le flux comme une sortie de terminal (texte qui apparaît par lignes, curseur), puis la ligne « Approche recommandée » s'allume ; approuver la fait passer au vert avec un horodatage.",
+      "declencheur": "Arrivée sur la page ; envoi de la décision.",
+      "role": "Donner le sentiment d'un agent qui travaille, et d'une approbation explicite ligne par ligne.",
+      "etatFinal": "Le texte complet affiché, la ligne approuvée horodatée."
+    },
+    "references": [
+      {
+        "source": "Linear (inspirations/1-linear.md)",
+        "principe": "Densité et fond presque noir",
+        "ou": "Barre latérale et bandeau de chiffres",
+        "apport": "Tout sur un écran pour l'usage quotidien"
+      },
+      {
+        "source": "Attio (inspirations/3-attio.md)",
+        "principe": "Questions types en pastilles sous l'invite",
+        "ou": "Invite « demander à un agent »",
+        "apport": "Premier geste guidé"
+      }
+    ]
+  }
+}
