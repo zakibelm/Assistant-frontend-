@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn, execSync } = require('child_process');
 const { RACINE } = require('./commun.cjs');
-const { projets, manquants, verdict, echecs, exemptions, typeProjet, aLivrable } = require('./verdict.cjs');
+const { projets, manquants, verdict, echecs, exemptions, typeProjet, aLivrable, statuts, attenduesLivraison } = require('./verdict.cjs');
 
 const noms = process.argv.slice(2).length ? process.argv.slice(2) : projets(RACINE);
 let commit = null;
@@ -67,7 +67,7 @@ function etape(titre, script, args) {
   });
 }
 
-const COLONNES = ['pieces', 'logique', 'approbation', 'regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
+const COLONNES = ['pieces', 'logique', 'perimetre', 'approbation', 'regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
 const lignes = [`| Interface | ${COLONNES.join(' | ')} |`, `| --- |${COLONNES.map(() => ' --- |').join('')}`];
 let toutPasse = true;
 const detailsEchecs = [];
@@ -119,6 +119,8 @@ for (const nom of noms) {
   // Sans scénario, rien ne peut être vérifié : aucune étape n'est lancée et l'interface échoue.
   if (pret) r.logique = await etape('Logique métier', 'logique.cjs', [nom, ...urlLogique]);
   if (pret && aSortie) {
+    // Fichiers protégés (logique, services, types) identiques à l'entrée, si le périmètre est écrit.
+    if (fs.existsSync(path.join(RACINE, 'tests', nom, 'perimetre.json'))) r.perimetre = await etape('Périmètre : fichiers protégés intacts', 'perimetre.cjs', [nom, 'apres']);
     r.approbation = await etape('Approbation liée à la variante', 'approbation.cjs', ['verifier', nom]);
     // Obligatoire pour une livraison : son absence est un manque (voir verdict.cjs), jamais une étape sautée.
     r.regressions = fs.existsSync(path.join(RACINE, 'tests', nom, 'regressions.cjs')) && await etape('Preuve : les régressions sont bloquées', 'preuve-regressions.cjs', [nom]);
@@ -148,7 +150,8 @@ for (const nom of noms) {
     const passe = verdict(r, manques);
     fs.writeFileSync(path.join(RACINE, 'references', nom, 'ci.json'), JSON.stringify({
       nom, commit, date: new Date().toISOString(), type: typeProjet(RACINE, nom), passe,
-      manques, exemptions: exempte, etapes: r, echecs: echecs(r, manques, environnement), constats,
+      manques, exemptions: exempte, etapes: r,
+      statuts: aSortie ? statuts(r, attenduesLivraison(RACINE, nom)) : statuts(r, ['logique']), echecs: echecs(r, manques, environnement), constats,
     }, null, 2));
     return passe;
   };
@@ -161,6 +164,8 @@ for (const nom of noms) {
     if (!r.comparaison) console.log(`\n✗ La page de comparaison n'a pas pu être produite : la livraison ${nom} est refusée.`);
   }
   const passe = ecrireCi();
+  const st = aSortie ? statuts(r, attenduesLivraison(RACINE, nom)) : statuts(r, ['logique']);
+  console.log(`\nStatuts de ${nom} : ${Object.entries(st).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
   if (!passe) {
     toutPasse = false;
     console.log(`\n✗ ${nom} refusé :`);

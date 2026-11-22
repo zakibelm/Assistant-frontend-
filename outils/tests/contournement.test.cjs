@@ -26,7 +26,12 @@ function atelier() {
   return racine;
 }
 function ecrire(racine, f, contenu) { fs.mkdirSync(path.dirname(path.join(racine, f)), { recursive: true }); fs.writeFileSync(path.join(racine, f), contenu); }
-function ecrireCi(racine, ci) { ecrire(racine, `references/${NOM}/ci.json`, JSON.stringify({ nom: NOM, commit: null, date: new Date().toISOString(), ...ci })); }
+// Statuts déduits des étapes quand le test ne les donne pas (comme ci.cjs les écrit).
+const statutDe = (v) => (v === true ? 'RÉUSSI' : v === 'exempte' ? 'SANS OBJET' : 'ÉCHEC');
+function ecrireCi(racine, ci) {
+  const statuts = ci.statuts ?? Object.fromEntries(Object.entries(ci.etapes || {}).map(([k, v]) => [k, statutDe(v)]));
+  ecrire(racine, `references/${NOM}/ci.json`, JSON.stringify({ nom: NOM, commit: null, date: new Date().toISOString(), statuts, ...ci }));
+}
 function outil(racine, script, ...args) {
   const r = spawnSync(process.execPath, [path.join(racine, 'outils', script), ...args], { cwd: racine, encoding: 'utf8' });
   return { code: r.status, sortie: r.stdout + r.stderr };
@@ -185,5 +190,19 @@ test('décision : un contrôle en échec dans le rapport de CI est refusé ; un 
     const enregistree = JSON.parse(fs.readFileSync(path.join(r, 'sorties', NOM, 'decision.json'), 'utf8'));
     assert.equal(enregistree.controles.etapes.accessibilite, 'exempte');
     assert.equal(enregistree.controles.exemptions.accessibilite, raison, 'la raison de l\'exemption est gardée dans la décision');
+  } finally { nettoyer(r); }
+});
+
+test('décision : un contrôle attendu sans résultat (INCONNU) bloque la livraison, comme un rapport sans statuts', () => {
+  const r = atelier();
+  try {
+    approuver(r);
+    const etapes = { logique: true, approbation: true, regressions: true, captures: true, accessibilite: true, comparaison: true };
+    ecrireCi(r, { passe: true, manques: [], etapes, statuts: { ...Object.fromEntries(Object.keys(etapes).map((k) => [k, 'RÉUSSI'])), interactions: 'INCONNU' } });
+    const d = decider(r);
+    assert.equal(d.code, 1);
+    assert.match(d.sortie, /INCONNU : interactions/);
+    ecrireCi(r, { passe: true, manques: [], etapes, statuts: null });
+    assert.match(decider(r).sortie, /antérieur aux statuts/);
   } finally { nettoyer(r); }
 });

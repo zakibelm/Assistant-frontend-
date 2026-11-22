@@ -30,6 +30,19 @@
 | TBT | ≤ 200 ms | | |
 | Poids transféré | ≤ 1,6 Mo | | |
 
+## Statut des contrôles
+
+Copié de `references/<nom>/ci.json` (champ `statuts`). Quatre valeurs seulement : **RÉUSSI**, **ÉCHEC**, **SANS OBJET** (exempté, avec la raison écrite dans `tests/<nom>/exemptions.json`), **INCONNU** (pas lancé ou sans résultat). Un INCONNU n'est jamais une réussite : la livraison est refusée tant qu'il en reste un.
+
+| Contrôle | Statut | Preuve |
+| --- | --- | --- |
+| Logique métier | | `tests/<nom>/resultat-*.json` |
+| Périmètre (fichiers protégés) | | `node outils/perimetre.cjs <nom> apres` |
+| Approbation | | `approbations/<nom>.json` |
+| Régressions bloquées | | `tests/<nom>/regressions.cjs` |
+| Captures / Interactions / Accessibilité / Lighthouse / Seuils | | `references/<nom>/` |
+| Relecture | | disposition du relecteur |
+
 ## Contrôles
 
 - **Console** : (aucune erreur aux trois tailles / détails)

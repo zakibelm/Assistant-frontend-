@@ -45,16 +45,17 @@ Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-gu
 .
 ├── CLAUDE.md              ce fichier
 ├── VEILLE.md              dépôts GitHub repérés, mis de côté pour plus tard
+├── FEUILLE-DE-ROUTE.md    décisions sur l'évolution de l'atelier (dont le futur service en ligne)
 ├── LICENCES.md            licence et provenance de chaque skill
 ├── .mcp.json              serveur MCP chrome-devtools (contrôle visuel)
-├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | apercu | serveur | comparaison)
+├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | perimetre | apercu | serveur | comparaison)
 ├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design)
 ├── entrees/<nom>/         interfaces déposées + BRIEF.md (jamais modifiées par l'agent) ; sur la branche principale : demo seulement
 ├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
 ├── creations/<nom>/       nouveaux designs (skill motionsites-web-builder) : SPEC.md, index.html, shots/, SOURCES.md ; sur une branche travaux/<nom>
 ├── sorties/<nom>/         versions refaites + LIVRAISON.md + DESIGN.md
 ├── references/<nom>/      captures, *-controle.json, lighthouse-*.json, apercu.html (décision), comparaison.html (livraison)
-├── tests/<nom>/           scenario.cjs (attentes, pages, états), regressions.cjs (régressions volontaires à bloquer), exemptions.json (facultatif : contrôle de qualité écarté, avec sa raison)
+├── tests/<nom>/           scenario.cjs (attentes, pages, états), regressions.cjs (régressions volontaires à bloquer), perimetre.json (fichiers protégés, obligatoire avec serveur.cjs), serveur.cjs (facultatif : faux services, servi à TOUS les outils), exemptions.json (facultatif : contrôle de qualité écarté, avec sa raison)
 ├── approbations/<nom>.json  validation liée à une variante précise (empreintes)
 ├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
 ├── outils/                captures, lighthouse, accessibilite, logique, apercu, serveur, comparaison… (.cjs) + commun.cjs
@@ -86,6 +87,8 @@ Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-gu
 - **L'orchestration se fait dans la conversation principale** : un sous-agent ne peut pas en lancer un autre. C'est `/refonte` qui enchaîne `expert-frontend` → `impeccable-finish-reviewer` → `expert-frontend` (corrections) → `impeccable-documenter` → `expert-frontend` (livraison).
 - **Deux points de validation, toujours** : la direction (point 1, avant tout code de variante) puis la variante (point 2, avant la refonte). L'agent ne décide jamais seul de l'identité visuelle ; toute demande de validation donne sa recommandation pour chaque décision. `outils/apercu.cjs` refuse de présenter des variantes sans direction validée.
 - **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte. Chaque scénario de `tests/<nom>/` contient un bloc `attentes` qui écrit en clair les parcours critiques (formulaire incomplet refusé, liens d'inscription…) : ils sont vérifiés sur l'original ET sur la refonte.
+- **Le périmètre est vérifié, pas seulement écrit** : `tests/<nom>/perimetre.json` liste les fichiers protégés (services, types, accès aux données) ; `npm run perimetre <nom>` et la CI refusent toute variante ou sortie où l'un d'eux diffère de l'entrée. Obligatoire pour une interface à serveur.
+- **Statuts honnêtes** : chaque contrôle vaut RÉUSSI, ÉCHEC, SANS OBJET (exempté par écrit) ou INCONNU (pas lancé). Inconnu = pas de livraison ; un rapport n'omet jamais un contrôle qui n'a pas tourné.
 - **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
 - **Contrôles reproductibles** : `npm test` vérifie les outils eux-mêmes ; `npm run ci` rejoue tout (logique, captures, interactions, accessibilité WCAG 2.2 par axe-core, Lighthouse avant/après avec budgets Core Web Vitals, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
 

@@ -43,6 +43,10 @@ if (action === 'enregistrer') {
   const { decision: _ignore, ...etapesHorsDecision } = ci.etapes;
   const echecs = Object.entries(etapesHorsDecision).filter(([, v]) => v !== true && v !== 'exempte').map(([k]) => k);
   if (echecs.length) arreter(`le dernier passage de ci.cjs a échoué (${echecs.join(', ')}) : pas de décision de livraison possible.`);
+  // Inconnu = pas de livraison : un contrôle attendu qui n'a pas tourné n'est jamais compté comme réussi.
+  const inconnus = Object.entries(ci.statuts || {}).filter(([k, v]) => v === 'INCONNU' && !['decision', 'comparaison'].includes(k)).map(([k]) => k);
+  if (!ci.statuts) arreter(`le dernier passage de ci.cjs est antérieur aux statuts : relancez \`node outils/ci.cjs ${nom}\`.`);
+  if (inconnus.length) arreter(`contrôle(s) attendu(s) sans résultat (INCONNU : ${inconnus.join(', ')}) : inconnu = pas de livraison.`);
   let commit = null;
   try { commit = execSync('git rev-parse --short HEAD', { cwd: RACINE }).toString().trim(); } catch { /* hors git */ }
   const decision = {
