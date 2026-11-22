@@ -1,0 +1,85 @@
+{
+  "nom": "adt-extracteur",
+  "etat": "avant",
+  "date": "2026-11-22T16:01:10.988Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 70,
+        "accessibilite": 95,
+        "bonnesPratiques": 93,
+        "seo": 100
+      },
+      "mesures": {
+        "lcp": 4811,
+        "cls": 0,
+        "tbt": 7,
+        "fcp": 4811,
+        "si": 4811,
+        "poids": 802269
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Missing source maps for large first-party JavaScript",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Document doesn't use legible font sizes"
+      ],
+      "passages": [
+        {
+          "performance": 70,
+          "lcp": 4808,
+          "cls": 0
+        },
+        {
+          "performance": 70,
+          "lcp": 4811,
+          "cls": 0
+        },
+        {
+          "performance": 70,
+          "lcp": 4815,
+          "cls": 0
+        }
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 98,
+        "accessibilite": 95,
+        "bonnesPratiques": 96,
+        "seo": 100
+      },
+      "mesures": {
+        "lcp": 884,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 884,
+        "si": 884,
+        "poids": 802269
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Missing source maps for large first-party JavaScript",
+        "Background and foreground colors do not have a sufficient contrast ratio."
+      ],
+      "passages": [
+        {
+          "performance": 98,
+          "lcp": 884,
+          "cls": 0
+        },
+        {
+          "performance": 98,
+          "lcp": 882,
+          "cls": 0
+        },
+        {
+          "performance": 98,
+          "lcp": 887,
+          "cls": 0
+        }
+      ]
+    }
+  },
+  "page": "http://127.0.0.1:45151/"
+}

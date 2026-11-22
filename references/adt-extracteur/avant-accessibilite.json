@@ -1,0 +1,60 @@
+{
+  "nom": "adt-extracteur",
+  "etat": "avant",
+  "etiquette": "avant",
+  "date": "2026-11-22T16:00:25.358Z",
+  "axe": "4.14.0",
+  "regles": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 13,
+            "cibles": [
+              ".topbar > span:nth-child(2)",
+              "header > div > .eyebrow",
+              ".light",
+              ".hero-copy > p",
+              ".format-card:nth-child(1) > span:nth-child(2) > span"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 15,
+            "cibles": [
+              ".topbar > span:nth-child(2)",
+              ".topbar-end",
+              "header > div > .eyebrow",
+              ".light",
+              ".hero-copy > p"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "total": {
+    "critique": 0,
+    "grave": 1,
+    "modere": 0,
+    "mineur": 0
+  }
+}

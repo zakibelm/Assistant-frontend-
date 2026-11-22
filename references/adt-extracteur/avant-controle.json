@@ -1,0 +1,125 @@
+{
+  "nom": "adt-extracteur",
+  "etat": "avant",
+  "date": "2026-11-22T16:00:16.426Z",
+  "url": "http://127.0.0.1:35141/",
+  "pages": {
+    "/ (sans connexion)": {
+      "mobile": {
+        "capture": "references/adt-extracteur/avant-sans-connexion-accueil-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/adt-extracteur/avant-sans-connexion-accueil-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/adt-extracteur/avant-sans-connexion-accueil-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/": {
+      "mobile": {
+        "capture": "references/adt-extracteur/avant-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/adt-extracteur/avant-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/adt-extracteur/avant-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    }
+  },
+  "tailles": {
+    "mobile": {
+      "capture": "references/adt-extracteur/avant-mobile.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 390,
+      "largeurEcran": 390,
+      "pret": {
+        "ms": 156,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "tablette": {
+      "capture": "references/adt-extracteur/avant-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "pret": {
+        "ms": 156,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "bureau": {
+      "capture": "references/adt-extracteur/avant-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "pret": {
+        "ms": 155,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    }
+  },
+  "pagesSansConnexion": [
+    "/"
+  ]
+}

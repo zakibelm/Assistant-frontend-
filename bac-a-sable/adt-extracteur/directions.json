@@ -1,0 +1,229 @@
+{
+  "tour": 1,
+  "recommandation": "Direction 1, « Le registre de répartition », parce qu'ADT est ouvert toute la journée pour relire des tableaux de 17 colonnes : le défaut le plus grave de l'audit est la lecture du tableau (61 px par ligne, en-têtes à 10 px, 10 colonnes sur 20 visibles, aucun indice de défilement) et le bruit qui retarde le travail (bandeau promotionnel, surtitres, slogans). Cette direction règle ces deux points d'abord, garde un mouvement soigné et une signature liée à un événement réel (le résultat qui arrive), et reste la plus légère à charger (LCP mobile actuel 4,8 s). La direction 2 est la bonne alternative si vous voulez l'effet « grand studio » : elle est plus spectaculaire mais plus sombre et plus chère à rendre lisible toute une journée.",
+  "specimen": {
+    "titre": "Relevé TCT · semaine 47",
+    "texte": "T-114 · Olymel St-Esprit · 05:40 → 09:15 · véhicule 312 · Lavoie, Patrick",
+    "bouton": "Extraire (3)"
+  },
+  "directions": [
+    {
+      "id": "1",
+      "titre": "Le registre de répartition",
+      "recommandee": true,
+      "concept": "Un registre de travail, pas une vitrine : l'écran s'ouvre sur le choix du relevé et le dépôt des images, et le tableau de vérification devient la pièce maîtresse, dense, net et chiffré.",
+      "palette": {
+        "fond": "#f4f2ed",
+        "surface": "#ffffff",
+        "texte": "#1a1d21",
+        "texteSecondaire": "#50565d",
+        "accent": "#1f56a8",
+        "surAccent": "#ffffff",
+        "panneau": "#1d232a",
+        "surPanneau": "#e9edf1",
+        "accentSurPanneau": "#ffd84d"
+      },
+      "typo": {
+        "titres": { "famille": "Atkinson Hyperlegible Next", "google": "Atkinson+Hyperlegible+Next:wght@400;600;700", "graisse": 700 },
+        "texte": { "famille": "Atkinson Hyperlegible Next", "google": "Atkinson+Hyperlegible+Next:wght@400;600;700", "graisse": 400 },
+        "echelle": "13 / 14 / 16 / 20 / 28 px (mobile) · 13 / 14 / 16 / 22 / 32 px (bureau) ; cellules 14 px ; heures, numéros de tournée, d'employé et de véhicule en Atkinson Hyperlegible Mono 14 px (même famille, chiffres alignés)"
+      },
+      "ton": "Précis, calme, fiable. On voit d'un coup d'œil ce qui est à faire et ce qui est fait ; chaque libellé décrit une action ou une donnée, aucun slogan.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Vue d'ensemble",
+            "blocs": { "nav": "Navigation (panneau sombre)", "choix": "Choix du relevé : TCT · OLYMEL", "depot": "Déposer les images", "session": "Session : type, fichiers, Extraire" },
+            "accent": "depot",
+            "bureau": { "colonnes": "200px 7fr 4fr", "zones": ["nav choix choix", "nav depot session", "nav depot session"] },
+            "mobile": { "zones": ["nav", "choix", "depot", "depot", "session"] }
+          },
+          {
+            "nom": "Vérification",
+            "blocs": { "nav": "Navigation", "barre": "Résumé · Exporter CSV · Sauvegarder (collant)", "tableau": "Tableau 40 px/ligne, Nº et Tournée figés, indice de défilement", "pied": "Lignes · champs vides à vérifier" },
+            "accent": "tableau",
+            "bureau": { "colonnes": "200px 1fr", "zones": ["nav barre", "nav tableau", "nav tableau", "nav pied"] },
+            "mobile": { "zones": ["nav", "barre", "tableau", "tableau", "pied"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "« Le relevé se range » : quand le résultat de l'extraction arrive, les lignes entrent dans le tableau une à une, dans l'ordre de lecture (décalage de 40 ms, 220 ms chacune, translateY 8 px → 0 et opacité 0,6 → 1), puis le compteur « 4 lignes · 17 champs · 2 champs vides » s'affiche et les cellules vides reçoivent leur marqueur jaune.",
+        "declencheur": "L'arrivée réelle du résultat (aucun mouvement pendant l'attente, hors indicateur indéterminé « Extraction en cours… »).",
+        "role": "Faire sentir que les données viennent du document, dans l'ordre, et diriger le regard vers ce qui reste à vérifier (champs vides, cellules modifiées).",
+        "etatFinal": "Le tableau complet, immobile, avec les champs vides marqués ; sous mouvement réduit, il apparaît directement dans cet état."
+      },
+      "references": [
+        { "source": "AG Grid, démonstration (inspirations/1-aggrid.md)", "principe": "ligne de 40–44 px, cellule 14 px, colonnes d'identité figées", "ou": "tableau de vérification", "apport": "deux fois plus de lignes visibles, Tournée toujours lisible pendant le défilement" },
+        { "source": "Primer DataTable (inspirations/3-primer.md)", "principe": "densité réglable, en-tête sur fond discret sans petites capitales", "ou": "en-tête du tableau, réglage confortable / compact", "apport": "en-têtes lisibles et contrastés (aujourd'hui 10 px en échec de contraste)" },
+        { "source": "GOV.UK Design System (inspirations/4-govuk.md)", "principe": "chiffres tabulaires alignés, message d'erreur = cause + action", "ou": "colonnes d'heures et de numéros ; bandeaux d'erreur", "apport": "comparaison verticale immédiate, erreurs qui disent quoi faire" },
+        { "source": "Parseur (inspirations/5-parseur.md)", "principe": "le lien source → donnée se dit par la couleur, pas par une boucle", "ou": "marqueur jaune des cellules vides ou modifiées, fichier source sur chaque ligne", "apport": "vérification guidée, aucun mouvement sans fin sur un poste ouvert toute la journée" }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "La table lumineuse",
+      "recommandee": false,
+      "concept": "Un poste de nuit de la répartition : le document est posé sur une table lumineuse sombre, à côté des lignes qu'on en tire ; c'est un nouveau design, faute d'inspiration suffisante pour un outil de travail cinématique.",
+      "palette": {
+        "fond": "#0d1014",
+        "surface": "#161b22",
+        "texte": "#edf0f3",
+        "texteSecondaire": "#9aa4b1",
+        "accent": "#f4c430",
+        "surAccent": "#14110a"
+      },
+      "typo": {
+        "titres": { "famille": "Schibsted Grotesk", "google": "Schibsted+Grotesk:wght@600;700", "graisse": 700 },
+        "texte": { "famille": "Geist", "google": "Geist:wght@400;500", "graisse": 400 },
+        "echelle": "14 / 16 / 20 / 32 / 56 px (mobile) · 14 / 16 / 22 / 40 / 80 px (bureau) ; cellules en Geist Mono 14 px"
+      },
+      "ton": "Concentré, nocturne, assuré. L'interface s'efface derrière le document et les données ; un seul jaune, celui du lumineux de taxi, pour ce qui demande une action.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Vue d'ensemble",
+            "blocs": { "nav": "Barre fine : ADT · TCT · OLYMEL", "scene": "Scène sombre : « Déposez un relevé » (grand dépôt)", "choix": "Relevé TCT · Assignations OLYMEL" },
+            "accent": "scene",
+            "bureau": { "colonnes": "1fr 1fr", "zones": ["nav nav", "scene scene", "scene scene", "choix choix"] },
+            "mobile": { "zones": ["nav", "scene", "scene", "choix"] }
+          },
+          {
+            "nom": "Vérification",
+            "blocs": { "barre": "Résumé · Exporter CSV · Sauvegarder", "document": "Image source sur la table lumineuse (zoom)", "tableau": "Lignes extraites" },
+            "accent": "tableau",
+            "bureau": { "colonnes": "5fr 7fr", "zones": ["barre barre", "document tableau", "document tableau"] },
+            "mobile": { "zones": ["barre", "document", "tableau", "tableau"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "« La lecture » : pendant le traitement réel, une bande de lumière balaie l'image (indéterminée, sans pourcentage) ; à l'arrivée du résultat, elle s'arrête et les lignes montent de l'image vers le tableau (FLIP, 420 ms, décalage 60 ms).",
+        "declencheur": "Le clic sur « Extraire » (balayage) puis l'arrivée réelle du résultat (montée des lignes).",
+        "role": "Montrer que la donnée sort du document et garder le document à côté pendant la vérification.",
+        "etatFinal": "Image source à gauche, tableau complet à droite, balayage arrêté ; sous mouvement réduit, une simple mention « Extraction en cours… » puis le tableau."
+      },
+      "references": [
+        { "source": "Rossum (inspirations/2-rossum.md)", "principe": "la valeur extraite reste à côté de son document ; un état par pastille", "ou": "écran Vérification, document à gauche", "apport": "vérifier sans quitter l'image des yeux" },
+        { "source": "MotionSites intelligence-layer (inspirations/6-motionsites.md)", "principe": "scène noire profonde, texte quasi blanc, une pilule pleine à fort contraste", "ou": "connexion et vue d'ensemble", "apport": "l'ambiance « grand studio » sans vidéo ni police propriétaire" },
+        { "source": "MotionSites securify-hero (inspirations/6-motionsites.md)", "principe": "un seul élément graphique fort, titre en entrée décalée", "ou": "écran de connexion uniquement", "apport": "un moment marquant à l'ouverture, aucun sur les écrans de travail" },
+        { "source": "AG Grid (inspirations/1-aggrid.md)", "principe": "ligne de 40–44 px, colonnes figées", "ou": "tableau", "apport": "la densité reste celle d'un outil malgré le thème sombre" }
+      ]
+    },
+    {
+      "id": "3",
+      "titre": "Le bordereau",
+      "recommandee": false,
+      "concept": "Le papier administratif qu'ADT remplace, rendu net : fond papier, titres éditoriaux, un rouge de tampon pour les actions, et chaque sauvegarde laisse un reçu.",
+      "palette": {
+        "fond": "#f1ece1",
+        "surface": "#fbf8f1",
+        "texte": "#22201c",
+        "texteSecondaire": "#5b554b",
+        "accent": "#a8321f",
+        "surAccent": "#ffffff"
+      },
+      "typo": {
+        "titres": { "famille": "Newsreader", "google": "Newsreader:opsz,wght@6..72,500;6..72,600", "graisse": 600 },
+        "texte": { "famille": "Public Sans", "google": "Public+Sans:wght@400;500;600", "graisse": 400 },
+        "echelle": "14 / 16 / 20 / 30 / 44 px (mobile) · 14 / 16 / 22 / 36 / 56 px (bureau) ; cellules Public Sans 14 px, chiffres tabulaires"
+      },
+      "ton": "Posé, familier, soigné. On reconnaît le bordereau de tous les jours, en plus clair ; les titres parlent comme un document, les boutons comme un tampon.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Vue d'ensemble",
+            "blocs": { "entete": "Titre éditorial : la date et le poste", "tct": "Bordereau TCT", "olymel": "Bordereau OLYMEL", "etapes": "Dernière action de la session" },
+            "accent": "tct",
+            "bureau": { "colonnes": "1fr 1fr", "zones": ["entete entete", "tct olymel", "tct olymel", "etapes etapes"] },
+            "mobile": { "zones": ["entete", "tct", "olymel", "etapes"] }
+          },
+          {
+            "nom": "Vérification",
+            "blocs": { "entete": "Bordereau TCT · 4 lignes", "tableau": "Tableau sur feuille, filets fins", "tampon": "Exporter CSV · Sauvegarder (reçu)" },
+            "accent": "tampon",
+            "bureau": { "colonnes": "1fr", "zones": ["entete", "tableau", "tableau", "tampon"] },
+            "mobile": { "zones": ["entete", "tableau", "tableau", "tampon"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "« Le tampon » : à la confirmation réelle de la sauvegarde, un tampon « Enregistré · 4 lignes · 14 h 32 » se pose sur le bordereau (échelle 1,12 → 1, opacité 0 → 1, 260 ms) et reste comme reçu.",
+        "declencheur": "La réponse réelle de la sauvegarde (succès).",
+        "role": "Rendre la sauvegarde indiscutable : ce qui est enregistré, combien, quand.",
+        "etatFinal": "Le tampon reste lisible à côté du tableau jusqu'à la session suivante ; sous mouvement réduit, il apparaît sans animation."
+      },
+      "references": [
+        { "source": "GOV.UK Design System (inspirations/4-govuk.md)", "principe": "tableau sobre à filets fins, en-têtes en gras", "ou": "tableau de vérification", "apport": "lisibilité d'un document administratif" },
+        { "source": "Primer DataTable (inspirations/3-primer.md)", "principe": "actions de ligne en bouton icône nommé", "ou": "colonne Modifier", "apport": "garde le contrat du scénario (« Modifier la ligne N »)" },
+        { "source": "Parseur (inspirations/5-parseur.md)", "principe": "un état visible qui ne bouge plus une fois atteint", "ou": "reçu de sauvegarde", "apport": "une preuve qui reste, plutôt qu'un message qui disparaît" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Textes d'interface : je remplace les slogans et surtitres (« Moins de saisie. Plus de temps sur le terrain. », « VOTRE ESPACE DE TRAVAIL », « ADT WORKSPACE », « Importez. Vérifiez. Avancez. », la carte « Du document à l'action ») par des libellés qui décrivent l'action ou l'état ?",
+      "options": [
+        { "id": "A", "texte": "Oui, titres et libellés sobres et descriptifs ; intitulés de colonnes et messages du script inchangés, noms accessibles du contrat gardés mot pour mot" },
+        { "id": "B", "texte": "Non, garder les textes actuels et ne changer que la présentation" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Ces textes repoussent les deux vraies actions (TCT, OLYMEL) sous la ligne de flottaison en mobile, et plusieurs échouent au contraste ; le brief autorise les titres et libellés."
+    },
+    {
+      "question": "Le message « L'IA n'a trouvé aucune donnée valide. Vérifiez la qualité de l'image. » s'affiche aussi quand l'extraction n'a pas pu partir (aucune clé d'IA configurée). Il est produit par App.tsx (logique). Que fait-on ?",
+      "options": [
+        { "id": "A", "texte": "Le garder mot pour mot, et ajouter sous le bandeau une aide de présentation : « Si toutes les images échouent, la configuration de l'extraction est peut-être incomplète : voir Paramètres »" },
+        { "id": "B", "texte": "Le garder tel quel, sans aide" },
+        { "id": "C", "texte": "Le corriger dans la logique (demande séparée, hors de cette refonte)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La règle interdit de toucher au texte produit par le script, mais rien n'interdit d'aider la personne à trouver la vraie cause ; la correction de fond (C) reste à décider à part."
+    },
+    {
+      "question": "Bogues de logique trouvés : export CSV tronqué par un « # » et sans échappement ni BOM, alerte du navigateur en double en cas d'échec de sauvegarde, minuteur jamais arrêté après un échec, champ téléphone jamais saisi, PDF refusé par le sélecteur alors que le brief les cite. Que fait-on ?",
+      "options": [
+        { "id": "A", "texte": "Les signaler dans LIVRAISON.md sans y toucher pendant la refonte (règle de l'atelier) ; correctifs proposés ensuite, chacun sur votre accord" },
+        { "id": "B", "texte": "Corriger tout de suite l'export CSV et l'alerte en double dans la refonte (changement de logique assumé, scénario mis à jour)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La refonte doit prouver « logique métier identique » ; mélanger correctifs et présentation rendrait cette preuve impossible. Le CSV tronqué est toutefois le plus grave : je le propose en premier correctif séparé."
+    },
+    {
+      "question": "Polices : le brief interdit les CDN distants. Comment charger les polices de la direction ?",
+      "options": [
+        { "id": "A", "texte": "Auto-hébergées par npm (@fontsource, licence OFL), deux graisses par famille, sous-ensemble latin" },
+        { "id": "B", "texte": "Polices système uniquement (aucun poids ajouté, rendu différent selon le poste)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Aujourd'hui « Inter » est déclarée mais jamais chargée : le rendu varie selon l'ordinateur. Quatre fichiers WOFF2 latins pèsent moins de 120 Ko, à comparer aux 780 Ko de JavaScript que je propose de découper."
+    },
+    {
+      "question": "Tableau sur téléphone (usage secondaire selon le brief) : quelle forme ?",
+      "options": [
+        { "id": "A", "texte": "Le même tableau, qui défile à l'horizontale, avec Nº et Tournée figés à gauche, Modifier figé à droite et un indice de défilement" },
+        { "id": "B", "texte": "Une fiche dépliable par ligne sous 600 px (mêmes champs, même édition)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Un seul tableau à maintenir et à tester, les mêmes noms accessibles partout ; le téléphone sert surtout à consulter, et l'indice de défilement règle le vrai défaut mesuré (16 colonnes invisibles sans le savoir)."
+    },
+    {
+      "question": "Le pictogramme « a↗ » de la première refonte : on le garde ?",
+      "options": [
+        { "id": "A", "texte": "Non : un mot-symbole typographique « ADT » seul, sans logo inventé" },
+        { "id": "B", "texte": "Oui, le garder" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief ne demande que le nom « ADT » ; une flèche générique n'identifie ni ADT ni Taxi Coop Terrebonne, et un logo ne s'invente pas sans la marque."
+    },
+    {
+      "question": "Performance : le JavaScript tient en un seul fichier de 780 Ko (SDK Gemini compris), LCP mobile 4,8 s. Je découpe le chargement ?",
+      "options": [
+        { "id": "A", "texte": "Oui : chargement différé de l'écran d'extraction et du SDK d'IA (import dynamique dans App.tsx, au premier usage), sans changer les services" },
+        { "id": "B", "texte": "Non, ne toucher qu'au visuel" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "C'est un changement de chargement, pas de logique : les mêmes fonctions sont appelées avec les mêmes arguments, et le scénario le vérifie. L'écran de connexion n'a pas besoin du SDK d'IA."
+    }
+  ]
+}

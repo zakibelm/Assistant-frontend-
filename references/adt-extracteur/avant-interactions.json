@@ -1,0 +1,116 @@
+{
+  "nom": "adt-extracteur",
+  "etat": "avant",
+  "date": "2026-11-22T16:00:30.374Z",
+  "clavier": {
+    "arrets": 11,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "a « a↗ADT.EXTRACTION DE DONNÉES »",
+      "button « Vue d’ensemble »",
+      "button « Documents TCT »",
+      "button « Assignations Olymel »",
+      "button « Paramètres »",
+      "button « Déconnexion »",
+      "button « Réduire la navigation »",
+      "button « Nouvelle extraction TCT »",
+      "button « Documents TCTTournées, véhicules et affectations »",
+      "button « Assignations OlymelHoraires et assignations de tra »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "import-tct",
+      "taille": "mobile",
+      "capture": "references/adt-extracteur/interactions/avant-import-tct-mobile.png"
+    },
+    {
+      "etat": "import-tct",
+      "taille": "bureau",
+      "capture": "references/adt-extracteur/interactions/avant-import-tct-bureau.png"
+    },
+    {
+      "etat": "erreur-sans-cle",
+      "taille": "mobile",
+      "capture": "references/adt-extracteur/interactions/avant-erreur-sans-cle-mobile.png"
+    },
+    {
+      "etat": "erreur-sans-cle",
+      "taille": "bureau",
+      "capture": "references/adt-extracteur/interactions/avant-erreur-sans-cle-bureau.png"
+    },
+    {
+      "etat": "extraction-en-cours",
+      "taille": "mobile",
+      "capture": "references/adt-extracteur/interactions/avant-extraction-en-cours-mobile.png"
+    },
+    {
+      "etat": "extraction-en-cours",
+      "taille": "bureau",
+      "capture": "references/adt-extracteur/interactions/avant-extraction-en-cours-bureau.png"
+    },
+    {
+      "etat": "resultats-tct",
+      "taille": "mobile",
+      "capture": "references/adt-extracteur/interactions/avant-resultats-tct-mobile.png"
+    },
+    {
+      "etat": "resultats-tct",
+      "taille": "bureau",
+      "capture": "references/adt-extracteur/interactions/avant-resultats-tct-bureau.png"
+    },
+    {
+      "etat": "edition-ligne",
+      "taille": "mobile",
+      "capture": "references/adt-extracteur/interactions/avant-edition-ligne-mobile.png"
+    },
+    {
+      "etat": "edition-ligne",
+      "taille": "bureau",
+      "capture": "references/adt-extracteur/interactions/avant-edition-ligne-bureau.png"
+    },
+    {
+      "etat": "resultats-olymel",
+      "taille": "mobile",
+      "capture": "references/adt-extracteur/interactions/avant-resultats-olymel-mobile.png"
+    },
+    {
+      "etat": "resultats-olymel",
+      "taille": "bureau",
+      "capture": "references/adt-extracteur/interactions/avant-resultats-olymel-bureau.png"
+    },
+    {
+      "etat": "parametres",
+      "taille": "mobile",
+      "capture": "references/adt-extracteur/interactions/avant-parametres-mobile.png"
+    },
+    {
+      "etat": "parametres",
+      "taille": "bureau",
+      "capture": "references/adt-extracteur/interactions/avant-parametres-bureau.png"
+    }
+  ]
+}
