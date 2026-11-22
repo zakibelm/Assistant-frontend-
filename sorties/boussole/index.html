@@ -10,6 +10,20 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a0c0f">
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <script>
+    // Transitions de page (CSS @view-transition) : quand une navigation en interrompt une, le navigateur
+    // rejette ses promesses ; on les rattrape (sinon erreur non gérée). Après un envoi de formulaire
+    // (POST, redirection), la transition n'a pas de sens : elle est abandonnée. Script en tête, avant le
+    // premier rendu, pour être là quand « pagereveal » arrive.
+    (() => {
+      const calmer = (vt) => { if (vt) ["ready", "finished", "updateCallbackDone"].forEach((k) => vt[k] && vt[k].catch(() => {})); };
+      let envoi = false;
+      addEventListener("submit", () => { envoi = true; }, true);
+      addEventListener("pageshow", () => { envoi = false; });
+      addEventListener("pageswap", (e) => { calmer(e.viewTransition); if (envoi && e.viewTransition) e.viewTransition.skipTransition(); });
+      addEventListener("pagereveal", (e) => calmer(e.viewTransition));
+    })();
+  </script>
   <link rel="stylesheet" href="static/boussole.css">
   <script defer src="static/demo.js"></script>
   <script defer src="static/signature.js"></script>
@@ -118,7 +132,7 @@
       <li><i class="a-adaptive" aria-hidden="true"></i><span class="chiffre">0</span> adaptative</li>
       
     </ul>
-    <p class="muted rose-derniere">Dernier projet créé : <span class="chiffre">2026-11-22 12:29</span></p>
+    <p class="muted rose-derniere">Dernier projet créé : <span class="chiffre">2026-11-22 16:07</span></p>
   </div>
 </section>
 
