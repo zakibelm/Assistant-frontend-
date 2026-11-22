@@ -1,7 +1,7 @@
 {
   "nom": "adt-extracteur",
   "id": "b",
-  "date": "2026-11-22T17:19:38.001Z",
+  "date": "2026-11-22T17:23:43.234Z",
   "signature": {
     "nom": "Le sommaire se déplie",
     "declencheur": "toucher « 01 Bordereau TCT » dans le sommaire",
@@ -23,7 +23,7 @@
   "bureau": {
     "reponseMs": 3,
     "cls": 0,
-    "images": 83,
+    "images": 84,
     "p95Ms": 17,
     "partSaccadee": 0,
     "etat": {
@@ -33,7 +33,7 @@
     "erreurs": []
   },
   "reduit": {
-    "reponseMs": 4,
+    "reponseMs": 6,
     "cls": 0,
     "images": 87,
     "p95Ms": 17,

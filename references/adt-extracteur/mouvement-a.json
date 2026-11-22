@@ -1,7 +1,7 @@
 {
   "nom": "adt-extracteur",
   "id": "a",
-  "date": "2026-11-22T17:16:43.823Z",
+  "date": "2026-11-22T17:22:42.145Z",
   "signature": {
     "nom": "Le tampon",
     "declencheur": "toucher « Sauvegarder » sous le tableau vérifié",
@@ -9,7 +9,7 @@
     "etatFinal": "le tampon « Enregistré · 4 lignes · TCT · heure » reste sur la vue d'ensemble, dans « Dernière action de la session »"
   },
   "mobile": {
-    "reponseMs": 8,
+    "reponseMs": 6,
     "cls": 0,
     "images": 165,
     "p95Ms": 17,
@@ -21,9 +21,9 @@
     "erreurs": []
   },
   "bureau": {
-    "reponseMs": 6,
+    "reponseMs": 8,
     "cls": 0,
-    "images": 162,
+    "images": 164,
     "p95Ms": 17,
     "partSaccadee": 0,
     "etat": {
@@ -33,9 +33,9 @@
     "erreurs": []
   },
   "reduit": {
-    "reponseMs": 7,
+    "reponseMs": 6,
     "cls": 0,
-    "images": 165,
+    "images": 164,
     "p95Ms": 17,
     "partSaccadee": 0,
     "etat": {
