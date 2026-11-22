@@ -167,7 +167,7 @@ input.model-search { display: block; width: 100%; margin-bottom: 6px; }
 
 /* ---------- Instrument de cap (projet) */
 .instrument { margin: 0; display: grid; gap: 8px; justify-items: center; padding: 16px 20px 4px; }
-.instrument svg { width: min(100%, 300px); height: auto; overflow: visible; }
+.instrument svg { width: min(100%, 360px); height: auto; overflow: visible; }
 .i-arc { fill: none; stroke: var(--ligne-forte); stroke-width: 1.5; }
 .i-arc-zone { fill: none; stroke: var(--accent-trait); stroke-width: 3; stroke-linecap: round; }
 .i-graduations line { stroke: var(--texte-2); stroke-width: 1; opacity: .55; }
