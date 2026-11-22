@@ -1,0 +1,1 @@
+../../../entrees/adt-extracteur/types.ts

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu · adt-extracteur</title>
+<style>
+:root{--fond:#f6f5f2;--surface:#fff;--texte:#1c1b19;--second:#5b5852;--filet:rgba(28,27,25,.12);--accent:#1c1b19;--reco:#1f6f43}
+@media (prefers-color-scheme:dark){:root{--fond:#161615;--surface:#1f1f1d;--texte:#ecebe7;--second:#a9a69f;--filet:rgba(236,235,231,.14);--accent:#ecebe7;--reco:#6cc497}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1600px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:600;margin:40px 0 12px}
+h3{font-size:16px;font-weight:600;margin:0}
+.sous{color:var(--second);margin:0 0 24px;max-width:70ch}
+.reco{background:var(--surface);border:1px solid var(--filet);border-left:3px solid var(--reco);padding:16px 20px;max-width:80ch;margin:0 0 32px}
+.reco p{margin:0}
+.reco .titre{font-weight:600;margin-bottom:4px}
+[role=tablist]{display:flex;gap:4px;border-bottom:1px solid var(--filet);margin-bottom:16px;flex-wrap:wrap}
+[role=tab]{font:inherit;background:none;border:0;border-bottom:2px solid transparent;color:var(--second);padding:8px 12px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--texte);border-bottom-color:var(--accent)}
+[role=tab]:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dims{font-size:13px;color:var(--second)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.colonne header{min-height:120px}
+.badge{display:inline-block;margin:4px 0 0;font-size:13px;color:var(--reco);border:1px solid currentColor;padding:0 8px}
+.resume{color:var(--second);font-size:14px;margin:4px 0 12px}
+.colonne.recommandee .ecran{outline:2px solid var(--reco);outline-offset:4px}
+.ecran{position:relative;background:var(--surface);border:1px solid var(--filet);overflow:hidden}
+.ecran iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.ecran img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.liens{font-size:14px;margin:8px 0 0}
+a{color:inherit}
+ol.questions{padding-left:0;list-style:none;max-width:80ch;margin:0}
+ol.questions>li{background:var(--surface);border:1px solid var(--filet);padding:16px 20px;margin-bottom:12px}
+.q{font-weight:600;margin:0 0 8px}
+.options{list-style:none;padding:0;margin:0}
+.options li{padding:4px 0}
+.options li.choisie{color:var(--reco)}
+.lettre{display:inline-block;min-width:2.5em;font-variant-numeric:tabular-nums;color:var(--second)}
+.choisie .lettre{color:inherit}
+.pourquoi{color:var(--second);font-size:14px;margin:8px 0 0}
+pre{background:var(--surface);border:1px solid var(--filet);padding:12px 16px;overflow-x:auto;font-size:14px;max-width:80ch}
+.note{color:var(--second);font-size:14px}
+.sig{font-size:14px;margin:2px 0}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;background:var(--surface);border:1px solid var(--filet);min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--filet);font-size:14px}
+h3{margin:16px 0 4px}
+.refs{max-width:90ch;padding-left:20px;font-size:14px}
+.film{margin:0 0 24px;background:var(--surface);border:1px solid var(--filet);padding:12px}
+.film figcaption{font-size:14px;margin-bottom:8px}
+.images{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.images img{width:100%;border:1px solid var(--filet)}
+@media (max-width:640px){.images{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<h1>adt-extracteur : propositions à valider</h1>
+<p class="sous">Bac à sable : les variantes ci-dessous sont des pages réelles et cliquables, construites à partir de l'original. Rien n'est encore modifié dans <code>sorties/</code>. Faites défiler et cliquez dans chaque écran.</p>
+
+<p class="note">Direction validée : 3 « Le bordereau » le 2026-11-22 ; ajustements : Aucun ajustement : options recommandées par défaut..</p>
+<div class="reco"><p class="titre">Recommandation de l'agent</p><p>Variante A, « Le registre » : le brief met la lecture des tableaux et la fiabilité avant tout ; A donne au tableau de 20 colonnes toute la largeur de l'écran (onglets en haut, aucune colonne latérale), garde Nº et Tournée visibles pendant le défilement, et prouve la sauvegarde par un tampon qui reste comme reçu. B est une bonne alternative si l'on veut une connexion plus parlante et un sommaire plus éditorial, mais son dos de carnet et son relevé latéral prennent environ 490 px au tableau sur ordinateur.</p></div>
+
+<div role="tablist" aria-label="Taille d'écran"><button role="tab" id="o-mobile" data-taille="mobile" aria-selected="true">Mobile <span class="dims">390 px</span></button><button role="tab" id="o-tablette" data-taille="tablette" aria-selected="false">Tablette <span class="dims">820 px</span></button><button role="tab" id="o-bureau" data-taille="bureau" aria-selected="false">Bureau <span class="dims">1440 px</span></button></div>
+<div class="grille">
+    <article class="colonne">
+      <header>
+        <h3>Original</h3>
+        
+        <p class="resume">L'interface telle que déposée.</p>
+        
+        
+      </header>
+      <div class="ecran" data-src="../../entrees/adt-extracteur/index.html" data-image="avant"></div>
+      <p class="liens"><a href="../../entrees/adt-extracteur/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="avant" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article>
+    <article class="colonne recommandee">
+      <header>
+        <h3>Variante A · Le registre</h3>
+        <p class="badge">Recommandée</p>
+        <p class="resume">Un classeur de bordereaux : on choisit le formulaire, on le remplit avec les images, on relit le tableau sur toute la largeur, et chaque sauvegarde est tamponnée.</p>
+        <p class="sig"><strong>Signature</strong> Le tampon : à la confirmation réelle de la sauvegarde, un tampon « Enregistré · 4 lignes · TCT · 17 h 17 » se pose sur la feuille (échelle 1,12 → 1, 300 ms), puis reste comme reçu sur la vue d'ensemble ; sous mouvement réduit, il apparaît sans animation.</p>
+        <p class="sig"><strong>À essayer</strong> Sur téléphone : connectez-vous (dôme 405, ID ADT-2041), touchez l'onglet « Documents TCT », importez n'importe quelle photo, touchez « Extraire (1) », puis « Sauvegarder » en bas du tableau.</p>
+      </header>
+      <div class="ecran" data-src="../../bac-a-sable/adt-extracteur/a/dist/index.html" data-image="apercu-a"></div>
+      <p class="liens"><a href="../../bac-a-sable/adt-extracteur/a/dist/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-a" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article>
+    <article class="colonne">
+      <header>
+        <h3>Variante B · Le carnet</h3>
+        
+        <p class="resume">Un carnet de travail : la connexion montre d'abord ce que l'outil produit, la vue d'ensemble est un sommaire dont chaque ligne s'ouvre en bordereau, et la vérification commence par les chiffres.</p>
+        <p class="sig"><strong>Signature</strong> Le sommaire se déplie : toucher « 01 Bordereau TCT » fait glisser le numéro et le titre de la ligne jusqu'au titre de la page qui s'ouvre (transition de vue native, 420 ms), le reste de la page change en fondu ; sous mouvement réduit, l'ouverture est directe.</p>
+        <p class="sig"><strong>À essayer</strong> Sur téléphone : connectez-vous (dôme 405, ID ADT-2041), puis touchez « 01 Bordereau TCT » dans le sommaire et regardez le titre monter.</p>
+      </header>
+      <div class="ecran" data-src="../../bac-a-sable/adt-extracteur/b/dist/index.html" data-image="apercu-b"></div>
+      <p class="liens"><a href="../../bac-a-sable/adt-extracteur/b/dist/index.html" target="_blank" rel="noopener">Ouvrir en grand</a> · <a class="lien-capture" href="#" data-image="apercu-b" target="_blank" rel="noopener">Capture pleine page</a></p>
+    </article></div>
+<p class="note">Si un écran reste vide (page ouverte depuis le disque dans un navigateur qui bloque les cadres locaux), lancez <code>node outils/serveur.cjs adt-extracteur</code> et ouvrez l'adresse affichée.</p>
+
+<h2>Ce qui les distingue, sans parler de couleur</h2>
+    <div class="defile"><table><thead><tr><th></th><th scope="col">A · Le registre</th><th scope="col">B · Le carnet</th></tr></thead><tbody>
+    <tr><th scope="row">Premier écran</th><td><strong>Comprendre</strong> : Connexion : une fiche d'accès, deux champs (dôme, ID employé), rien d'autre. Une fois connecté : la date du jour et les deux documents qu'on peut traiter.<br><strong>Voir</strong> : Une feuille centrée sur le papier, titre « Connexion », le bouton rouge « Accéder à mon espace ». Après connexion : « Bordereaux du jour », deux formulaires côte à côte (TCT, OLYMEL) avec leurs champs, puis « Dernière action de la session ».<br><strong>Faire</strong> : Saisir le dôme (clavier numérique sur téléphone) ; puis ouvrir un bordereau TCT ou les assignations OLYMEL d'un seul toucher.</td><td><strong>Comprendre</strong> : Avant même de se connecter : ADT transforme la photo d'un bordereau TCT ou OLYMEL en tableau qu'on relit avant de sauvegarder.<br><strong>Voir</strong> : À gauche (en haut sur téléphone) le titre « Extraction des bordereaux TCT et OLYMEL » et un spécimen de bordereau marqué « Spécimen » ; à droite (en dessous) les onglets « Connexion | Première visite » et le formulaire.<br><strong>Faire</strong> : Choisir « Connexion » ou « Première visite », puis saisir dôme et ID ; une fois connecté, toucher une ligne du sommaire.</td></tr>
+    <tr><th scope="row">Composition</th><td>Une colonne centrée (fiche d'accès), puis un en-tête de document avec onglets horizontaux et une grille de deux formulaires ; la vérification occupe toute la largeur, actions collées en bas.</td><td>Deux panneaux (pupitre et accès) en connexion ; dans l'application, un dos de carnet sombre à gauche (barre d'onglets en bas sur téléphone), un sommaire en liste numérotée et une colonne de reçus ; la vérification place le relevé à gauche du tableau.</td></tr><tr><th scope="row">Hiérarchie</th><td>Le titre de page d'abord (« Connexion », puis la date et « Bordereaux du jour »), puis les deux formulaires de même poids, puis la dernière action.</td><td>Le titre descriptif et le spécimen d'abord, le formulaire ensuite ; après connexion, la question « Quel document souhaitez-vous traiter ? » est le titre, les lignes 01 et 02 viennent juste dessous.</td></tr><tr><th scope="row">Place de la preuve</th><td>Le reçu : le tampon « Enregistré · 4 lignes · TCT · heure » sur le tableau, puis sur la vue d'ensemble ; sur le tableau, le compte « 4 lignes · 17 champs · 8 champs vides » et les vides soulignés en rouge.</td><td>Le spécimen du tableau produit, visible dès l'écran de connexion ; puis le relevé chiffré (lignes, champs, champs vides) et la liste des reçus de la session.</td></tr><tr><th scope="row">Premier geste</th><td>Saisir son numéro de dôme (le premier champ du premier écran).</td><td>Le choix « Connexion / Première visite » (onglets), puis le toucher d'une ligne du sommaire.</td></tr>
+    </tbody></table></div>
+    <p class="note">Revue des silhouettes en niveaux de gris : A/B 3/4 axes distincts en mobile, 4/4 en bureau. <a href="silhouettes.html">Voir les silhouettes</a></p>
+<h2>Animations signature, image par image (mobile)</h2><figure class="film"><figcaption><strong>A · Le tampon</strong> — geste : toucher « Sauvegarder » sous le tableau vérifié · rôle : rendre la sauvegarde indiscutable : ce qui est enregistré, combien de lignes, de quel document, à quelle heure · état final : le tampon « Enregistré · 4 lignes · TCT · heure » reste sur la vue d'ensemble, dans « Dernière action de la session »</figcaption>
+      <div class="images"><img src="mouvement/a-mobile-1-avant.png" alt="a, avant" loading="lazy"><img src="mouvement/a-mobile-2-pendant-25.png" alt="a, pendant-25" loading="lazy"><img src="mouvement/a-mobile-3-pendant-50.png" alt="a, pendant-50" loading="lazy"><img src="mouvement/a-mobile-4-pendant-75.png" alt="a, pendant-75" loading="lazy"><img src="mouvement/a-mobile-5-apres.png" alt="a, apres" loading="lazy"></div>
+      <p class="note">✓ réponse au geste 8 ms · ✓ CLS 0 · ✓ p95 17 ms (indicatif) · ✓ mouvement réduit : même information</p></figure><figure class="film"><figcaption><strong>B · Le sommaire se déplie</strong> — geste : toucher « 01 Bordereau TCT » dans le sommaire · rôle : montrer que la page qui s'ouvre est le bordereau qu'on vient de choisir : la ligne du sommaire devient le titre · état final : la page « 01 Bordereau TCT » est ouverte, titre en haut, bandeau de session et zone d'import en dessous</figcaption>
+      <div class="images"><img src="mouvement/b-mobile-1-avant.png" alt="b, avant" loading="lazy"><img src="mouvement/b-mobile-2-pendant-25.png" alt="b, pendant-25" loading="lazy"><img src="mouvement/b-mobile-3-pendant-50.png" alt="b, pendant-50" loading="lazy"><img src="mouvement/b-mobile-4-pendant-75.png" alt="b, pendant-75" loading="lazy"><img src="mouvement/b-mobile-5-apres.png" alt="b, apres" loading="lazy"></div>
+      <p class="note">✓ réponse au geste 3 ms · ✓ CLS 0 · ✓ p95 33 ms (indicatif) · ✓ mouvement réduit : même information</p></figure>
+<h2>Références et choix</h2><h3>A · Le registre</h3><ul class="refs"><li><strong>Direction 3 « Le bordereau » validée (approbations/adt-extracteur-direction.json)</strong> — principe : papier, titres éditoriaux, rouge de tampon réservé aux actions, reçu de sauvegarde · où : toute la variante ; tampon sur la feuille et dans « Dernière action de la session » · apport : l'identité validée telle quelle</li><li><strong>GOV.UK Design System (references/adt-extracteur/inspirations/4-govuk.md)</strong> — principe : tableau sobre à filets fins, en-têtes en gras, chiffres tabulaires · où : tableau de vérification : lignes de 40 px, filets #ddd5c5, en-tête sur fond #efe9dc, Public Sans 14 px tabulaire · apport : lecture d'un document administratif, colonnes d'heures alignées</li><li><strong>AG Grid (inspirations/1-aggrid.md)</strong> — principe : colonnes d'identité figées pendant le défilement horizontal · où : Nº et Tournée (ou Semaine) figés à gauche, Modifier figé à droite, indice « Faites défiler le tableau : 20 colonnes » qui s'efface au défilement · apport : on sait toujours de quelle ligne on parle et qu'il reste des colonnes</li><li><strong>Primer DataTable (inspirations/3-primer.md)</strong> — principe : action de ligne en bouton icône nommé · où : colonne Modifier (« Modifier la ligne N ») · apport : contrat du scénario gardé mot pour mot, cible de 44 px</li><li><strong>Parseur (inspirations/5-parseur.md)</strong> — principe : un état visible qui ne bouge plus une fois atteint · où : le tampon, puis le reçu de la vue d'ensemble · apport : une preuve qui reste plutôt qu'un message qui disparaît</li><li><strong>skill motion-site (CSS natif d'abord)</strong> — principe : entrées en décalé, révélation liée au défilement derrière @supports, animation liée au défilement d'un conteneur · où : formulaires de la vue d'ensemble, « Dernière action », indice de défilement du tableau (scroll-timeline inline) · apport : page vivante sans aucune bibliothèque d'animation</li></ul><h3>B · Le carnet</h3><ul class="refs"><li><strong>Direction 3 « Le bordereau » validée</strong> — principe : papier, titres éditoriaux, rouge de tampon, reçus · où : toute la variante ; reçus de la session · apport : même identité que A, autre expérience</li><li><strong>Rossum (inspirations/2-rossum.md)</strong> — principe : la donnée extraite reste à côté de ce qui l'explique · où : relevé chiffré (lignes, champs, vides, source) à gauche du tableau · apport : on sait quoi vérifier avant de lire les lignes</li><li><strong>GOV.UK Design System (inspirations/4-govuk.md)</strong> — principe : tableau à filets fins, chiffres tabulaires · où : tableau de vérification (mêmes règles que A) · apport : lisibilité identique à A</li><li><strong>skill modern-web-guidance / motion-site (transitions de vue)</strong> — principe : un élément partagé entre deux états (view-transition-name) explique la relation · où : ligne du sommaire → titre du bordereau · apport : l'utilisateur voit que la page ouverte est celle qu'il a choisie</li><li><strong>skill motion-site (CSS natif d'abord)</strong> — principe : entrées en décalé, révélations au défilement derrière @supports · où : titre et lignes du sommaire, reçus, indice de défilement du tableau · apport : page vivante sans bibliothèque</li></ul>
+<h2>Décisions à prendre</h2><ol class="questions">
+    <li>
+      <p class="q">Reçus de sauvegarde : la vue d'ensemble garde-t-elle seulement la dernière sauvegarde (A) ou la liste de toutes les sauvegardes de la session (B) ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">1A</span> La liste des reçus de la session (heure, document, nombre de lignes), dans la variante retenue <strong>← recommandé</strong></li>
+        <li><span class="lettre">1B</span> Seulement la dernière action</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Une journée compte plusieurs bordereaux : la liste dit d'un coup d'œil ce qui est déjà enregistré et évite une double saisie. Elle est purement d'affichage (aucune lecture de la base).</p>
+    </li>
+    <li>
+      <p class="q">Après « Sauvegarder », l'application revient d'elle-même à la vue d'ensemble 1,5 s plus tard (DataView.tsx, logique). On garde ce comportement ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">2A</span> Le garder tel quel : le tampon se pose sur le tableau, puis le reçu reste sur la vue d'ensemble <strong>← recommandé</strong></li>
+        <li><span class="lettre">2B</span> Rester sur le tableau après la sauvegarde (changement de logique, demande séparée hors refonte)</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : La refonte doit prouver « logique métier identique » ; le reçu sur la vue d'ensemble compense le retour automatique. B se discute plus tard avec les correctifs signalés (option 3A).</p>
+    </li>
+    <li>
+      <p class="q">Écran de connexion de la variante A : ajouter le spécimen de bordereau de B à gauche sur ordinateur ?</p>
+      <ul class="options">
+        <li class="choisie"><span class="lettre">3A</span> Non : la fiche d'accès seule, l'écran le plus rapide pour un outil ouvert chaque jour <strong>← recommandé</strong></li>
+        <li><span class="lettre">3B</span> Oui : reprendre le spécimen de B sur ordinateur seulement</li>
+      </ul>
+      <p class="pourquoi">Pourquoi : Le personnel connaît déjà l'outil ; le spécimen sert surtout à une première visite. Il reste possible de l'ajouter plus tard sans toucher au reste.</p>
+    </li></ol>
+
+<h2>Pour valider</h2>
+<pre>/refonte adt-extracteur valide
+    → j'applique la variante recommandée et toutes les recommandations
+
+/refonte adt-extracteur valide B 1B 2B
+    → autre variante et/ou autres options (numéro de question + lettre)
+
+/refonte adt-extracteur valide + vos remarques libres
+    → ex. « valide, mais garde le titre actuel »</pre>
+</main>
+<script>
+var TAILLES = {"mobile":{"width":390,"height":844},"tablette":{"width":820,"height":1180},"bureau":{"width":1440,"height":900}};
+var taille = 'mobile';
+function rendre() {
+  document.querySelectorAll('.ecran').forEach(function (e) {
+    var t = TAILLES[taille], largeur = e.clientWidth || 300;
+    var echelle = Math.min(1, largeur / t.width);
+    e.style.height = Math.round(t.height * echelle) + 'px';
+    var src = e.getAttribute('data-src');
+    if (!src) {
+      e.innerHTML = '<img alt="Capture de l\'original, ' + taille + '" src="' + e.getAttribute('data-image') + '-' + taille + '.png">';
+      return;
+    }
+    var f = e.querySelector('iframe');
+    if (!f) { f = document.createElement('iframe'); f.src = src; f.title = 'Aperçu en direct'; f.loading = 'lazy'; e.appendChild(f); }
+    f.style.width = t.width + 'px'; f.style.height = t.height + 'px';
+    f.style.transform = 'scale(' + echelle + ')';
+  });
+  document.querySelectorAll('.lien-capture').forEach(function (a) { a.href = a.getAttribute('data-image') + '-' + taille + '.png'; });
+}
+var onglets = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+function choisir(o) {
+  onglets.forEach(function (x) { x.setAttribute('aria-selected', x === o); x.tabIndex = x === o ? 0 : -1; });
+  taille = o.getAttribute('data-taille'); rendre();
+}
+onglets.forEach(function (o, i) {
+  o.addEventListener('click', function () { choisir(o); });
+  o.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var n = onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length]; choisir(n); n.focus();
+  });
+});
+window.addEventListener('resize', rendre);
+choisir(onglets[0]);
+</script>
+</body>
+</html>

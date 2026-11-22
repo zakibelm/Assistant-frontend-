@@ -1,0 +1,201 @@
+{
+  "nom": "adt-extracteur",
+  "date": "2026-11-22T17:19:11.547Z",
+  "seuil": 0.85,
+  "variantes": {
+    "original": {
+      "mobile": {
+        "titre": {
+          "texte": "Vos documents.Des données claires.Les opérations avancent.",
+          "zone": {
+            "x": 0,
+            "y": 0,
+            "l": 0,
+            "h": 0
+          }
+        },
+        "premiereAction": {
+          "texte": "a↗ADT.EXTRACTION DE DONNÉES",
+          "element": "a",
+          "zone": {
+            "x": 6,
+            "y": 3,
+            "l": 88,
+            "h": 6
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 5,
+        "capture": "references/adt-extracteur/silhouettes/original-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Vos documents.Des données claires.Les opérations avancent.",
+          "zone": {
+            "x": 3,
+            "y": 37,
+            "l": 43,
+            "h": 21
+          }
+        },
+        "premiereAction": {
+          "texte": "a↗ADT.EXTRACTION DE DONNÉES",
+          "element": "a",
+          "zone": {
+            "x": 3,
+            "y": 5,
+            "l": 43,
+            "h": 6
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 5,
+        "capture": "references/adt-extracteur/silhouettes/original-bureau.png"
+      }
+    },
+    "a": {
+      "mobile": {
+        "titre": {
+          "texte": "Connexion",
+          "zone": {
+            "x": 9,
+            "y": 15,
+            "l": 81,
+            "h": 6
+          }
+        },
+        "premiereAction": {
+          "texte": "INPUT",
+          "element": "input",
+          "zone": {
+            "x": 9,
+            "y": 34,
+            "l": 81,
+            "h": 6
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 4,
+        "capture": "references/adt-extracteur/silhouettes/a-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Connexion",
+          "zone": {
+            "x": 38,
+            "y": 23,
+            "l": 25,
+            "h": 7
+          }
+        },
+        "premiereAction": {
+          "texte": "INPUT",
+          "element": "input",
+          "zone": {
+            "x": 38,
+            "y": 42,
+            "l": 25,
+            "h": 5
+          }
+        },
+        "preuve": null,
+        "actionsVisibles": 4,
+        "capture": "references/adt-extracteur/silhouettes/a-bureau.png"
+      }
+    },
+    "b": {
+      "mobile": {
+        "titre": {
+          "texte": "Extraction des bordereaux TCT et OLYMEL",
+          "zone": {
+            "x": 4,
+            "y": 9,
+            "l": 75,
+            "h": 12
+          }
+        },
+        "premiereAction": {
+          "texte": "Connexion",
+          "element": "button",
+          "zone": {
+            "x": 5,
+            "y": 73,
+            "l": 44,
+            "h": 5
+          }
+        },
+        "preuve": {
+          "element": "figure",
+          "zone": {
+            "x": 4,
+            "y": 34,
+            "l": 92,
+            "h": 31
+          },
+          "partEcran": 29
+        },
+        "actionsVisibles": 3,
+        "capture": "references/adt-extracteur/silhouettes/b-mobile.png"
+      },
+      "bureau": {
+        "titre": {
+          "texte": "Extraction des bordereaux TCT et OLYMEL",
+          "zone": {
+            "x": 4,
+            "y": 19,
+            "l": 38,
+            "h": 21
+          }
+        },
+        "premiereAction": {
+          "texte": "Connexion",
+          "element": "button",
+          "zone": {
+            "x": 63,
+            "y": 26,
+            "l": 14,
+            "h": 5
+          }
+        },
+        "preuve": {
+          "element": "figure",
+          "zone": {
+            "x": 4,
+            "y": 51,
+            "l": 44,
+            "h": 37
+          },
+          "partEcran": 16
+        },
+        "actionsVisibles": 5,
+        "capture": "references/adt-extracteur/silhouettes/b-bureau.png"
+      }
+    }
+  },
+  "paires": [
+    {
+      "a": "a",
+      "b": "b",
+      "mobile": 0.5,
+      "bureau": 0.47,
+      "axes": {
+        "mobile": {
+          "composition": true,
+          "hierarchie": false,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 3
+        },
+        "bureau": {
+          "composition": true,
+          "hierarchie": true,
+          "preuve": true,
+          "premierGeste": true,
+          "distincts": 4
+        }
+      },
+      "tropProches": false
+    }
+  ],
+  "chemin": "/"
+}

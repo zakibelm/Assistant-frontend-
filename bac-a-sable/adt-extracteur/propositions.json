@@ -1,0 +1,102 @@
+{
+  "tour": 1,
+  "direction": "3",
+  "recommandation": "Variante A, « Le registre » : le brief met la lecture des tableaux et la fiabilité avant tout ; A donne au tableau de 20 colonnes toute la largeur de l'écran (onglets en haut, aucune colonne latérale), garde Nº et Tournée visibles pendant le défilement, et prouve la sauvegarde par un tampon qui reste comme reçu. B est une bonne alternative si l'on veut une connexion plus parlante et un sommaire plus éditorial, mais son dos de carnet et son relevé latéral prennent environ 490 px au tableau sur ordinateur.",
+  "variantes": [
+    {
+      "id": "a",
+      "titre": "Le registre",
+      "recommandee": true,
+      "resume": "Papier #f1ece1, titres Newsreader, texte et chiffres Public Sans, rouge de tampon #a8321f ; en-tête de document et onglets de classeur, deux bordereaux côte à côte, tableau pleine largeur et barre d'actions en bas ; signature : le tampon de sauvegarde.",
+      "concept": "Un classeur de bordereaux : on choisit le formulaire, on le remplit avec les images, on relit le tableau sur toute la largeur, et chaque sauvegarde est tamponnée.",
+      "premierEcran": {
+        "comprendre": "Connexion : une fiche d'accès, deux champs (dôme, ID employé), rien d'autre. Une fois connecté : la date du jour et les deux documents qu'on peut traiter.",
+        "voir": "Une feuille centrée sur le papier, titre « Connexion », le bouton rouge « Accéder à mon espace ». Après connexion : « Bordereaux du jour », deux formulaires côte à côte (TCT, OLYMEL) avec leurs champs, puis « Dernière action de la session ».",
+        "faire": "Saisir le dôme (clavier numérique sur téléphone) ; puis ouvrir un bordereau TCT ou les assignations OLYMEL d'un seul toucher."
+      },
+      "axes": {
+        "composition": "Une colonne centrée (fiche d'accès), puis un en-tête de document avec onglets horizontaux et une grille de deux formulaires ; la vérification occupe toute la largeur, actions collées en bas.",
+        "hierarchie": "Le titre de page d'abord (« Connexion », puis la date et « Bordereaux du jour »), puis les deux formulaires de même poids, puis la dernière action.",
+        "preuve": "Le reçu : le tampon « Enregistré · 4 lignes · TCT · heure » sur le tableau, puis sur la vue d'ensemble ; sur le tableau, le compte « 4 lignes · 17 champs · 8 champs vides » et les vides soulignés en rouge.",
+        "premiereInteraction": "Saisir son numéro de dôme (le premier champ du premier écran)."
+      },
+      "signature": "Le tampon : à la confirmation réelle de la sauvegarde, un tampon « Enregistré · 4 lignes · TCT · 17 h 17 » se pose sur la feuille (échelle 1,12 → 1, 300 ms), puis reste comme reçu sur la vue d'ensemble ; sous mouvement réduit, il apparaît sans animation.",
+      "geste": "Sur téléphone : connectez-vous (dôme 405, ID ADT-2041), touchez l'onglet « Documents TCT », importez n'importe quelle photo, touchez « Extraire (1) », puis « Sauvegarder » en bas du tableau.",
+      "references": [
+        { "source": "Direction 3 « Le bordereau » validée (approbations/adt-extracteur-direction.json)", "principe": "papier, titres éditoriaux, rouge de tampon réservé aux actions, reçu de sauvegarde", "ou": "toute la variante ; tampon sur la feuille et dans « Dernière action de la session »", "apport": "l'identité validée telle quelle" },
+        { "source": "GOV.UK Design System (references/adt-extracteur/inspirations/4-govuk.md)", "principe": "tableau sobre à filets fins, en-têtes en gras, chiffres tabulaires", "ou": "tableau de vérification : lignes de 40 px, filets #ddd5c5, en-tête sur fond #efe9dc, Public Sans 14 px tabulaire", "apport": "lecture d'un document administratif, colonnes d'heures alignées" },
+        { "source": "AG Grid (inspirations/1-aggrid.md)", "principe": "colonnes d'identité figées pendant le défilement horizontal", "ou": "Nº et Tournée (ou Semaine) figés à gauche, Modifier figé à droite, indice « Faites défiler le tableau : 20 colonnes » qui s'efface au défilement", "apport": "on sait toujours de quelle ligne on parle et qu'il reste des colonnes" },
+        { "source": "Primer DataTable (inspirations/3-primer.md)", "principe": "action de ligne en bouton icône nommé", "ou": "colonne Modifier (« Modifier la ligne N »)", "apport": "contrat du scénario gardé mot pour mot, cible de 44 px" },
+        { "source": "Parseur (inspirations/5-parseur.md)", "principe": "un état visible qui ne bouge plus une fois atteint", "ou": "le tampon, puis le reçu de la vue d'ensemble", "apport": "une preuve qui reste plutôt qu'un message qui disparaît" },
+        { "source": "skill motion-site (CSS natif d'abord)", "principe": "entrées en décalé, révélation liée au défilement derrière @supports, animation liée au défilement d'un conteneur", "ou": "formulaires de la vue d'ensemble, « Dernière action », indice de défilement du tableau (scroll-timeline inline)", "apport": "page vivante sans aucune bibliothèque d'animation" }
+      ],
+      "notes": {
+        "premierCoupDOeil": 8, "signature": 9, "typographie": 8, "composition": 8, "couleur": 8,
+        "medias": 7, "mouvement": 8, "mobile": 8, "textes": 8, "finition": 8,
+        "moyenne": 8.0,
+        "commentaire": "Médias à 7 : un outil de travail sans image propre, seules les miniatures des pièces jointes ; la connexion sur ordinateur reste volontairement dépouillée."
+      }
+    },
+    {
+      "id": "b",
+      "titre": "Le carnet",
+      "resume": "Même papier, mêmes polices, même rouge ; un dos de carnet sombre à gauche (ordinateur) ou une barre d'onglets en bas (téléphone), une connexion avec un spécimen de bordereau, un sommaire éditorial qui se déplie, un relevé chiffré à gauche du tableau et les reçus de la session.",
+      "concept": "Un carnet de travail : la connexion montre d'abord ce que l'outil produit, la vue d'ensemble est un sommaire dont chaque ligne s'ouvre en bordereau, et la vérification commence par les chiffres.",
+      "premierEcran": {
+        "comprendre": "Avant même de se connecter : ADT transforme la photo d'un bordereau TCT ou OLYMEL en tableau qu'on relit avant de sauvegarder.",
+        "voir": "À gauche (en haut sur téléphone) le titre « Extraction des bordereaux TCT et OLYMEL » et un spécimen de bordereau marqué « Spécimen » ; à droite (en dessous) les onglets « Connexion | Première visite » et le formulaire.",
+        "faire": "Choisir « Connexion » ou « Première visite », puis saisir dôme et ID ; une fois connecté, toucher une ligne du sommaire."
+      },
+      "axes": {
+        "composition": "Deux panneaux (pupitre et accès) en connexion ; dans l'application, un dos de carnet sombre à gauche (barre d'onglets en bas sur téléphone), un sommaire en liste numérotée et une colonne de reçus ; la vérification place le relevé à gauche du tableau.",
+        "hierarchie": "Le titre descriptif et le spécimen d'abord, le formulaire ensuite ; après connexion, la question « Quel document souhaitez-vous traiter ? » est le titre, les lignes 01 et 02 viennent juste dessous.",
+        "preuve": "Le spécimen du tableau produit, visible dès l'écran de connexion ; puis le relevé chiffré (lignes, champs, champs vides) et la liste des reçus de la session.",
+        "premiereInteraction": "Le choix « Connexion / Première visite » (onglets), puis le toucher d'une ligne du sommaire."
+      },
+      "signature": "Le sommaire se déplie : toucher « 01 Bordereau TCT » fait glisser le numéro et le titre de la ligne jusqu'au titre de la page qui s'ouvre (transition de vue native, 420 ms), le reste de la page change en fondu ; sous mouvement réduit, l'ouverture est directe.",
+      "geste": "Sur téléphone : connectez-vous (dôme 405, ID ADT-2041), puis touchez « 01 Bordereau TCT » dans le sommaire et regardez le titre monter.",
+      "references": [
+        { "source": "Direction 3 « Le bordereau » validée", "principe": "papier, titres éditoriaux, rouge de tampon, reçus", "ou": "toute la variante ; reçus de la session", "apport": "même identité que A, autre expérience" },
+        { "source": "Rossum (inspirations/2-rossum.md)", "principe": "la donnée extraite reste à côté de ce qui l'explique", "ou": "relevé chiffré (lignes, champs, vides, source) à gauche du tableau", "apport": "on sait quoi vérifier avant de lire les lignes" },
+        { "source": "GOV.UK Design System (inspirations/4-govuk.md)", "principe": "tableau à filets fins, chiffres tabulaires", "ou": "tableau de vérification (mêmes règles que A)", "apport": "lisibilité identique à A" },
+        { "source": "skill modern-web-guidance / motion-site (transitions de vue)", "principe": "un élément partagé entre deux états (view-transition-name) explique la relation", "ou": "ligne du sommaire → titre du bordereau", "apport": "l'utilisateur voit que la page ouverte est celle qu'il a choisie" },
+        { "source": "skill motion-site (CSS natif d'abord)", "principe": "entrées en décalé, révélations au défilement derrière @supports", "ou": "titre et lignes du sommaire, reçus, indice de défilement du tableau", "apport": "page vivante sans bibliothèque" }
+      ],
+      "notes": {
+        "premierCoupDOeil": 8, "signature": 8, "typographie": 8, "composition": 8, "couleur": 8,
+        "medias": 8, "mouvement": 8, "mobile": 8, "textes": 8, "finition": 8,
+        "moyenne": 8.0,
+        "commentaire": "Le spécimen donne à la connexion un vrai visuel ; sur ordinateur, le dos (248 px) et le relevé (240 px) réduisent la largeur utile du tableau."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": "Reçus de sauvegarde : la vue d'ensemble garde-t-elle seulement la dernière sauvegarde (A) ou la liste de toutes les sauvegardes de la session (B) ?",
+      "options": [
+        { "id": "A", "texte": "La liste des reçus de la session (heure, document, nombre de lignes), dans la variante retenue" },
+        { "id": "B", "texte": "Seulement la dernière action" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Une journée compte plusieurs bordereaux : la liste dit d'un coup d'œil ce qui est déjà enregistré et évite une double saisie. Elle est purement d'affichage (aucune lecture de la base)."
+    },
+    {
+      "question": "Après « Sauvegarder », l'application revient d'elle-même à la vue d'ensemble 1,5 s plus tard (DataView.tsx, logique). On garde ce comportement ?",
+      "options": [
+        { "id": "A", "texte": "Le garder tel quel : le tampon se pose sur le tableau, puis le reçu reste sur la vue d'ensemble" },
+        { "id": "B", "texte": "Rester sur le tableau après la sauvegarde (changement de logique, demande séparée hors refonte)" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La refonte doit prouver « logique métier identique » ; le reçu sur la vue d'ensemble compense le retour automatique. B se discute plus tard avec les correctifs signalés (option 3A)."
+    },
+    {
+      "question": "Écran de connexion de la variante A : ajouter le spécimen de bordereau de B à gauche sur ordinateur ?",
+      "options": [
+        { "id": "A", "texte": "Non : la fiche d'accès seule, l'écran le plus rapide pour un outil ouvert chaque jour" },
+        { "id": "B", "texte": "Oui : reprendre le spécimen de B sur ordinateur seulement" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le personnel connaît déjà l'outil ; le spécimen sert surtout à une première visite. Il reste possible de l'ajouter plus tard sans toucher au reste."
+    }
+  ]
+}

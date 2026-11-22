@@ -1,0 +1,54 @@
+{
+  "nom": "adt-extracteur",
+  "id": "a",
+  "date": "2026-11-22T17:16:43.823Z",
+  "signature": {
+    "nom": "Le tampon",
+    "declencheur": "toucher « Sauvegarder » sous le tableau vérifié",
+    "role": "rendre la sauvegarde indiscutable : ce qui est enregistré, combien de lignes, de quel document, à quelle heure",
+    "etatFinal": "le tampon « Enregistré · 4 lignes · TCT · heure » reste sur la vue d'ensemble, dans « Dernière action de la session »"
+  },
+  "mobile": {
+    "reponseMs": 8,
+    "cls": 0,
+    "images": 165,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "tampon": "ENREGISTRÉ 4 lignes · TCT HH h MM",
+      "recu": "4 lignes TCT enregistrées à HH h MM."
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 6,
+    "cls": 0,
+    "images": 162,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "tampon": "ENREGISTRÉ 4 lignes · TCT HH h MM",
+      "recu": "4 lignes TCT enregistrées à HH h MM."
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 7,
+    "cls": 0,
+    "images": 165,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "tampon": "ENREGISTRÉ 4 lignes · TCT HH h MM",
+      "recu": "4 lignes TCT enregistrées à HH h MM."
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

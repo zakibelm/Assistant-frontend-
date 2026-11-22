@@ -1,0 +1,1 @@
+{ "installation": "npm ci --no-audit --no-fund", "build": "npx vite build --config demo/vite.demo.config.ts", "dist": "dist", "spa": false }

@@ -1,0 +1,54 @@
+{
+  "nom": "adt-extracteur",
+  "id": "b",
+  "date": "2026-11-22T17:19:38.001Z",
+  "signature": {
+    "nom": "Le sommaire se déplie",
+    "declencheur": "toucher « 01 Bordereau TCT » dans le sommaire",
+    "role": "montrer que la page qui s'ouvre est le bordereau qu'on vient de choisir : la ligne du sommaire devient le titre",
+    "etatFinal": "la page « 01 Bordereau TCT » est ouverte, titre en haut, bandeau de session et zone d'import en dessous"
+  },
+  "mobile": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 87,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "titre": "01 Bordereau TCT",
+      "type": "TCT"
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 83,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "titre": "01 Bordereau TCT",
+      "type": "TCT"
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 87,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "titre": "01 Bordereau TCT",
+      "type": "TCT"
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}
