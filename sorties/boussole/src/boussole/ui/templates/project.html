@@ -8,12 +8,12 @@
 {% if pending %}{% for a in approaches %}{% if labels[a] in pending.title %}{% set ns.propose = a.value %}{% endif %}{% endfor %}{% endif %}
 {% set pct_livrables = (board.deliverables_done / board.deliverables_total) if board.deliverables_total else 0 %}
 {% set pct_taches = (board.tasks_by_status.get('done', 0) / board.tasks_total) if board.tasks_total else 0 %}
-<header class="entete-page entete-projet" data-entree>
+<header class="entete-page entete-projet">
   <p class="fil-ariane"><a class="retour" href="/projects">{{ icone("retour") }}Projets</a></p>
   <h1 class="titre-entree">{{ project.name }}</h1>
   <p class="lead etats-projet">
     <span>Approche : <span class="badge">{{ project.approach_label }}</span></span>
-    {% if pending %}<span class="etiquette attente"><span class="point" aria-hidden="true"></span>Proposition en attente : {{ pending.title }}</span>{% endif %}
+    {% if pending %}<span class="etiquette a-etiq-undecided"><span class="point" aria-hidden="true"></span>Proposition en attente : {{ pending.title }}</span>{% endif %}
   </p>
 </header>
 {% if notice %}<p class="notice" role="status">{{ icone("ok") }}<span>{{ notice }}</span></p>{% endif %}
@@ -21,7 +21,7 @@
 
 <div class="cockpit">
   <aside class="rail" aria-labelledby="titre-etat">
-    <section class="panneau etat" data-entree>
+    <section class="panneau etat">
       <h2 id="titre-etat">État du projet</h2>
       <p class="muted">Chiffres calculés à partir des données du projet, jamais par un modèle.</p>
       <div class="tiles tiles-rail">
@@ -43,7 +43,7 @@
       {% endif %}
     </section>
 
-    <section class="panneau journal" aria-labelledby="titre-journal" data-entree>
+    <section class="panneau journal" aria-labelledby="titre-journal">
       <h2 id="titre-journal">{{ icone("journal") }} Journal des décisions</h2>
       {% if history %}
       <ol class="history" data-journal>
@@ -59,7 +59,7 @@
     </section>
   </aside>
 
-  <section class="panneau flux" aria-labelledby="titre-flux" data-preuve data-entree>
+  <section class="panneau flux" aria-labelledby="titre-flux" data-preuve>
     <div class="flux-tete">
       <h2 id="titre-flux">{{ icone("agent") }} Approche du projet</h2>
       <span class="muted chiffre">{% if pending and pending.created_at %}{{ pending.created_at.strftime('%Y-%m-%d %H:%M') }}{% endif %}</span>
@@ -77,7 +77,7 @@
     </div>
   </section>
 
-  <aside class="dock verre" id="decision" aria-labelledby="titre-decision" data-entree>
+  <aside class="dock verre" id="decision" aria-labelledby="titre-decision">
     {% if pending %}
     <h2 id="titre-decision">{{ icone("signer") }} Ta décision</h2>
     <form method="post" action="/projects/{{ project.id }}/decisions/{{ pending.id }}" class="decision" data-decision>
@@ -106,7 +106,7 @@
 </div>
 
 <div class="bas-projet">
-  <section class="panneau question" aria-labelledby="titre-question" data-revele>
+  <section class="panneau question" aria-labelledby="titre-question">
     <h2 id="titre-question">{{ icone("agent") }} Demander à un agent</h2>
     <p class="muted">Chat limité à ce projet : l'agent reçoit la fiche du projet et répond en citant le PMBOK.</p>
     <form hx-post="/projects/{{ project.id }}/ask" hx-target="#answers" hx-swap="afterbegin"
@@ -128,7 +128,7 @@
     <div id="answers" aria-live="polite"></div>
   </section>
 
-  <section class="panneau fiche" aria-labelledby="titre-fiche" data-revele>
+  <section class="panneau fiche" aria-labelledby="titre-fiche">
     <h2 id="titre-fiche">Fiche du projet</h2>
     <div class="answer-md">{{ (project.description or 'Aucune description.') | md }}</div>
   </section>

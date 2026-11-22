@@ -29,7 +29,7 @@ const PAGES = [
 function reecrire(html) {
   for (const [route, fichier] of PAGES) html = html.split(`href="${route}"`).join(`href="${fichier}"`);
   return html
-    .replace(/<script src="\/static\/htmx[^>]*><\/script>\s*/g, '')
+    .replace(/<script[^>]*\ssrc="\/static\/htmx[^>]*><\/script>\s*/g, '') // HTMX synchrone ou différé
     .replace(/(src|href)="\/static\//g, '$1="static/')
     .replace(/(<script defer src="static\/signature\.js"><\/script>|<\/head>)/, '<script defer src="static/demo.js"></script>\n  $1');
 }

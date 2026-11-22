@@ -1,8 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Paramètres · Boussole{% endblock %}
 {% block content %}
-<header class="entete-page" data-entree>
-  <p class="fil-ariane muted">Boussole / Paramètres</p>
+<header class="entete-page">
   <h1>Paramètres</h1>
   <p class="lead">Clé OpenRouter, modèle et skill de chaque agent et sous-agent.</p>
   <nav class="sous-menu" aria-label="Sections des paramètres">
@@ -11,12 +10,12 @@
 </header>
 
 <div class="reglages">
-<section class="panneau" id="cle" aria-labelledby="titre-cle" data-revele>
+<section class="panneau" id="cle" aria-labelledby="titre-cle">
   <h2 id="titre-cle">Clé API OpenRouter</h2>
   <div id="key-section" aria-live="polite">{% include "_key.html" %}</div>
 </section>
 
-<section class="panneau" id="budget" aria-labelledby="titre-budget" data-revele>
+<section class="panneau" id="budget" aria-labelledby="titre-budget">
   <h2 id="titre-budget">Budget d'essai</h2>
   {% set pct = ((spent / cap) * 100) if cap else 0 %}
   <p class="budget-chiffre"><span class="chiffre">{{ "%.2f" | format(spent) }}</span> <span class="muted">/ {{ "%.2f" | format(cap) }} $ CA</span></p>
@@ -25,7 +24,7 @@
     Au plafond, tout appel payant est refusé.</p>
 </section>
 
-<section class="panneau" id="agents" aria-labelledby="titre-agents" data-revele>
+<section class="panneau" id="agents" aria-labelledby="titre-agents">
   <h2 id="titre-agents">Agents et sous-agents</h2>
   {% if models_error %}<p class="error" role="alert">Liste des modèles indisponible : {{ models_error }}</p>
   {% elif not models %}<p class="muted">Enregistre la clé pour choisir parmi les modèles d'OpenRouter.

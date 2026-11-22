@@ -90,7 +90,8 @@
     if (B.reduit()) return;
     $$("[data-compteur]").forEach((el) => {
       const fin = parseInt(el.textContent, 10);
-      if (!Number.isFinite(fin) || fin === 0) return;
+      // Un roulement n'a de sens que pour un nombre assez grand ; en dessous, la valeur reste posée.
+      if (!Number.isFinite(fin) || fin < 10) return;
       const debut = performance.now() + 250, duree = 700;
       const pas = (t) => {
         const k = Math.min(1, Math.max(0, (t - debut) / duree));
@@ -102,7 +103,7 @@
     });
   };
 
-  // GSAP hors du chemin critique : l'entrée, les jauges, l'anneau et l'instrument sont en CSS natif ;
+  // GSAP hors du chemin critique : les jauges, la rose des caps et l'instrument sont en CSS natif ;
   // GSAP (SplitText pour la ligne humaine, Flip pour le sceau) est chargé après l'événement « load ».
   // Avant son arrivée, ou sans lui, chaque geste donne la même information, sans animation.
   const ICI = document.currentScript ? document.currentScript.src : location.href;
@@ -123,14 +124,64 @@
     window.gsap.config({ nullTargetWarn: false });
   }).catch(() => { /* sans GSAP : états finaux directs */ }));
 
-  // Repli de sibling-index() (cascades d'entrée) pour les navigateurs qui ne l'ont pas encore.
-  const rangs = () => {
-    if (CSS.supports("animation-delay: calc(sibling-index() * 0.1s)")) return;
-    document.querySelectorAll(".tiles, [data-sortie], .anneau svg").forEach((parent) => {
-      [...parent.children].forEach((el, i) => el.style.setProperty("--sibling-index", i + 1));
+  // La sortie de l'agent s'écrit vraiment : pour chaque ligne visuelle (rectangles de la plage de texte),
+  // un voile de la couleur du terminal se retire de gauche à droite en steps(n caractères), ~25 ms par
+  // caractère, 1,2 s au plus pour toute la sortie ; un curseur avance avec lui. Le texte est dans le HTML
+  // dès le départ (lisible sans script) ; seules des transformations sont animées (Web Animations API).
+  B.ecrireSortie = async () => {
+    const sortie = $("[data-sortie]");
+    const terminal = sortie?.closest(".terminal");
+    if (!sortie || !terminal || B.reduit() || !Element.prototype.animate) return;
+    try { await document.fonts.load('400 15px "JetBrains Mono"'); } catch { /* police de repli */ }
+    const base = terminal.getBoundingClientRect();
+    const ch = parseFloat(getComputedStyle(terminal).fontSize) * 0.6;
+    const lignes = [];
+    for (const bloc of sortie.querySelectorAll("p, li, h4, td")) {
+      if (bloc.querySelector("p, li")) continue;
+      const plage = document.createRange();
+      plage.selectNodeContents(bloc);
+      const parLigne = new Map();
+      for (const r of plage.getClientRects()) {
+        if (r.width < 1) continue;
+        const cle = Math.round(r.top);
+        const l = parLigne.get(cle) || { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+        l.left = Math.min(l.left, r.left); l.right = Math.max(l.right, r.right);
+        l.top = Math.min(l.top, r.top); l.bottom = Math.max(l.bottom, r.bottom);
+        parLigne.set(cle, l);
+      }
+      // Le voile prend la couleur de ce qu'il couvre (ex. la ligne recommandée, sur fond teinté).
+      const fondBloc = getComputedStyle(bloc).backgroundColor;
+      const teinte = /rgba?\(0, 0, 0, 0\)|transparent/.test(fondBloc) ? "" : `linear-gradient(${fondBloc}, ${fondBloc}), var(--fond-2)`;
+      lignes.push(...[...parLigne.values()].sort((a, b) => a.top - b.top).map((l) => ({ ...l, teinte })));
+    }
+    if (!lignes.length) return;
+    const caracteres = lignes.map((l) => Math.max(1, Math.round((l.right - l.left) / ch)));
+    const total = caracteres.reduce((a, b) => a + b, 0);
+    const parCar = Math.min(25, 1200 / total);
+    let t = 120;
+    const fin = [];
+    lignes.forEach((l, i) => {
+      const n = caracteres[i], duree = n * parCar;
+      const voile = document.createElement("div");
+      voile.className = "voile";
+      voile.setAttribute("aria-hidden", "true");
+      if (l.teinte) voile.style.background = l.teinte;
+      Object.assign(voile.style, { left: `${l.left - base.left - 1}px`, top: `${l.top - base.top}px`, width: `${l.right - l.left + 12}px`, height: `${l.bottom - l.top + 1}px` });
+      const curseur = document.createElement("span");
+      curseur.className = "curseur-ecriture";
+      curseur.setAttribute("aria-hidden", "true");
+      curseur.style.height = `${l.bottom - l.top}px`;
+      terminal.append(voile, curseur);
+      const x0 = l.left - base.left, x1 = l.right - base.left, y = l.top - base.top;
+      const a = voile.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: duree, delay: t, easing: `steps(${n})`, fill: "both" });
+      curseur.animate([{ transform: `translate(${x0}px, ${y}px)`, opacity: 1 }, { transform: `translate(${x1}px, ${y}px)`, opacity: 1 }], { duration: duree, delay: t, easing: `steps(${n})` });
+      fin.push(a.finished.then(() => { voile.remove(); curseur.remove(); }));
+      t += duree;
     });
+    await Promise.all(fin);
+    // La recommandation s'allume une fois la sortie écrite.
+    $(".ligne-reco")?.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
   };
-  rangs(); // tout de suite (script différé : le DOM est lu), avant le premier rendu des animations
 
   // Barre « Décider » (mobile) : elle s'efface quand le dock de décision est à l'écran, pour ne jamais
   // rester inutilement par-dessus le texte.
@@ -145,6 +196,7 @@
     barreDecider();
     compteurs();
     B.signature?.({ reduit: B.reduit() });
+    B.ecrireSortie();
     // Sceau après une décision enregistrée (le serveur a renvoyé sa notice).
     const recent = $("[data-sceau-recent]");
     if (recent) B.poserSceau(recent);

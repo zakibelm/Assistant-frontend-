@@ -5,60 +5,60 @@
 {# Tableau de bord du portefeuille : calculé ici, à partir de la seule liste `projects` fournie au gabarit. #}
 {% set total = projects | length %}
 {% set codes = [("hybrid", "hybride"), ("predictive", "prédictive"), ("adaptive", "adaptative"), ("undecided", "à décider")] %}
-{% set a_decider = projects | selectattr("approach", "equalto", "undecided") | list | length %}
-{% set decidees = total - a_decider %}
 {% set dates = projects | map(attribute="created_at") | reject("none") | list %}
 {% set derniere = dates | max if dates else none %}
 
-<header class="entete-page" data-entree>
-  <p class="fil-ariane">Boussole / Projets</p>
+<header class="entete-page">
   <h1 class="titre-entree">Portefeuille</h1>
   <p class="lead">Décris ton projet : le sélecteur propose une approche en citant le PMBOK, et tu décides.</p>
+  <a class="btn primary vers-creation" href="#titre-creation">{{ icone("plus") }}Nouveau projet</a>
 </header>
 
-<section class="portefeuille panneau" aria-labelledby="titre-portefeuille" data-entree>
+{# Rose des caps : l'instrument de la page projet, une aiguille par projet à l'angle de son approche ;
+   les projets « à décider » sont garés à gauche, en ambre. Calculée ici, à partir de la seule liste `projects`. #}
+{% set angles = {"predictive": -60, "hybrid": 0, "adaptive": 60, "undecided": -90} %}
+{% set par = {} %}
+{% for c, l in codes %}{% set _ = par.update({c: projects | selectattr("approach", "equalto", c) | list | length}) %}{% endfor %}
+<section class="portefeuille panneau" aria-labelledby="titre-portefeuille">
   <h2 id="titre-portefeuille" class="visuellement-cache">Tableau de bord du portefeuille</h2>
-  {# Anneau des approches : un arc par approche, proportionnel au nombre de projets (pathLength 100). #}
-  <figure class="anneau" data-anneau>
-    <svg viewBox="0 0 160 160" role="img" aria-label="Répartition des approches : {% for c, l in codes %}{{ l }} {{ projects | selectattr('approach', 'equalto', c) | list | length }}{{ ', ' if not loop.last }}{% endfor %}">
-      <circle class="anneau-fond" cx="80" cy="80" r="62"/>
-      <g class="anneau-graduations">{% for d in range(0, 360, 15) %}<line x1="80" y1="6" x2="80" y2="{{ 12 if d % 90 == 0 else 10 }}" transform="rotate({{ d }} 80 80)"/>{% endfor %}</g>
-      {% set ns = namespace(cumul=0) %}
-      {% for c, l in codes %}{% set n = projects | selectattr("approach", "equalto", c) | list | length %}
-        {% if n and total %}{% set part = (n / total * 100) %}
-        <circle class="anneau-arc a-trait-{{ c }}" cx="80" cy="80" r="62" pathLength="100"
-                stroke-dasharray="{{ '%.2f' | format([part - 1, 0.5] | max) }} {{ '%.2f' | format(100 - [part - 1, 0.5] | max) }}" stroke-dashoffset="{{ '%.2f' | format(25 - ns.cumul) }}"/>
-        {% set ns.cumul = ns.cumul + part %}{% endif %}
+  <figure class="rose" data-rose>
+    <svg viewBox="-72 -6 384 140" role="img" aria-labelledby="rose-titre">
+      <title id="rose-titre">Rose des caps : {% for c, l in codes %}{{ l }} {{ par[c] }}{{ ', ' if not loop.last }}{% endfor %}</title>
+      <path class="i-arc" d="M20 120 A100 100 0 0 1 220 120"/>
+      <path class="i-arc-zone" d="M33.4 70 A100 100 0 0 1 206.6 70"/>
+      <g class="i-graduations">
+        {% for d in range(-90, 91, 10) %}<line x1="120" y1="{{ 24 if d % 30 == 0 else 28 }}" x2="120" y2="34" transform="rotate({{ d }} 120 120)"{% if d % 30 == 0 %} class="majeure"{% endif %}/>{% endfor %}
+      </g>
+      <g class="i-reperes">
+        <text x="24" y="60" text-anchor="end">prédictive</text>
+        <text x="120" y="8" text-anchor="middle">hybride</text>
+        <text x="216" y="60" text-anchor="start">adaptative</text>
+      </g>
+      {% set vus = {} %}
+      {% for p in projects %}{% set c = p.approach.value %}{% set k = vus.get(c, 0) %}{% set _ = vus.update({c: k + 1}) %}
+        {% if c == "undecided" %}{% set cap = -90 + k * 8 %}{% else %}{% set cap = angles[c] + (k - (par[c] - 1) / 2) * 7 %}{% endif %}
+      <g class="rose-pose" style="--cap: {{ cap }}deg; --rang: {{ loop.index0 }}">
+        <g class="rose-aiguille a-trait-{{ c }}{{ ' garee' if c == 'undecided' else '' }}">
+          <title>{{ p.name }} : {{ p.approach_label }}</title>
+          <line x1="120" y1="120" x2="120" y2="{{ 62 if c == 'undecided' else 34 }}"/>
+          <circle cx="120" cy="{{ 62 if c == 'undecided' else 34 }}" r="3.5"/>
+        </g>
+      </g>
       {% endfor %}
-      <g class="anneau-balayage" aria-hidden="true"><line x1="80" y1="80" x2="80" y2="14"/></g>
+      <circle class="i-moyeu" cx="120" cy="120" r="7"/>
     </svg>
-    <figcaption class="anneau-centre"><span class="chiffre anneau-total" data-compteur>{{ total }}</span><span>projets</span></figcaption>
   </figure>
-
-  <div class="tiles tiles-portefeuille">
-    <div class="tile {{ 'attention' if a_decider else '' }}">
-      <span class="tile-titre">approche à décider</span>
-      <span class="big chiffre"><span data-compteur>{{ a_decider }}</span> <span class="sur">/ {{ total }}</span></span>
-      <span class="jauge jauge-attention" style="--p: {{ (a_decider / total) if total else 0 }}" aria-hidden="true"><span></span></span>
-    </div>
-    <div class="tile">
-      <span class="tile-titre">approche décidée</span>
-      <span class="big chiffre"><span data-compteur>{{ decidees }}</span> <span class="sur">/ {{ total }}</span></span>
-      <span class="jauge" style="--p: {{ (decidees / total) if total else 0 }}" aria-hidden="true"><span></span></span>
-    </div>
-    <div class="tile">
-      <span class="tile-titre">dernier projet créé</span>
-      <span class="big chiffre petit">{{ derniere.strftime('%Y-%m-%d') if derniere else '—' }}</span>
-      <span class="muted">{{ derniere.strftime('%H:%M') if derniere else 'aucun projet' }}</span>
-    </div>
-    <ul class="legende tile tile-large">
-      {% for c, l in codes %}<li><i class="a-{{ c }}"></i>{{ l }} <span class="chiffre">{{ projects | selectattr("approach", "equalto", c) | list | length }}</span></li>{% endfor %}
+  <div class="rose-lecture">
+    <p class="rose-total"><span class="chiffre" data-compteur>{{ total }}</span> <span>projets en cours</span></p>
+    <ul class="legende">
+      {% for c, l in codes %}<li><i class="a-{{ c }}"></i>{{ l }} <span class="chiffre">{{ par[c] }}</span></li>{% endfor %}
     </ul>
+    <p class="muted rose-derniere">Dernier projet créé : <span class="chiffre">{{ derniere.strftime('%Y-%m-%d %H:%M') if derniere else '—' }}</span></p>
   </div>
 </section>
 
 <div class="grille-projets">
-  <section class="panneau liste-projets" aria-labelledby="titre-liste" data-revele>
+  <section class="panneau liste-projets" aria-labelledby="titre-liste">
     <div class="panneau-tete">
       <h2 id="titre-liste">Mes projets</h2>
       <span class="etiquette"><span class="chiffre">{{ total }}</span>&nbsp;en cours</span>
@@ -71,7 +71,7 @@
         <tr>
           <td class="nom-projet"><a href="/projects/{{ p.id }}">{{ p.name }}</a>
             {% if p.description %}<span class="extrait">{{ p.description | truncate(84) }}</span>{% endif %}</td>
-          <td><span class="etiquette {{ 'attente' if p.approach == 'undecided' else 'ok' }}"><span class="point" aria-hidden="true"></span>{{ p.approach_label }}</span></td>
+          <td><span class="etiquette a-etiq-{{ p.approach.value }}"><span class="point" aria-hidden="true"></span>{{ p.approach_label }}</span></td>
           <td class="date chiffre">{{ p.created_at.strftime('%Y-%m-%d') if p.created_at else '' }}</td>
         </tr>
       {% endfor %}
@@ -80,7 +80,7 @@
     {% else %}<p class="muted vide">Aucun projet pour l'instant. Décris le premier à côté : le sélecteur proposera son approche.</p>{% endif %}
   </section>
 
-  <section class="panneau verre creation" aria-labelledby="titre-creation" data-revele>
+  <section class="panneau verre creation" aria-labelledby="titre-creation">
     <h2 id="titre-creation">{{ icone("plus") }} Nouveau projet</h2>
     <form method="post" action="/projects" onsubmit="this.querySelector('button').disabled=true;this.querySelector('.wait').hidden=false">
       <p class="champ"><label for="nom-projet">Nom du projet</label>

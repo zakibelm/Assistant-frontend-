@@ -11,8 +11,6 @@
   <meta name="theme-color" content="#0a0c0f">
   <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="static/boussole.css">
-  <script defer src="static/htmx-2.0.3.min.js"
-          integrity="sha384-0895/pl2MU10Hqc6jd4RvrthNlDiE9U1tWmX7WRESftEDRosgxNsQG/Ze9YMRzHq"></script>
   <script defer src="static/demo.js"></script>
   <script defer src="static/signature.js"></script>
   <script defer src="static/boussole.js"></script>
@@ -32,7 +30,6 @@
 </a>
       <button class="bouton-menu" type="button" popovertarget="menu" aria-label="Ouvrir le menu"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span class="menu-libelle">Menu</span></button>
       <nav id="menu" class="menu verre" popover aria-label="Navigation principale">
-        <p class="menu-titre">Pilotage</p>
         <a href="index.html" aria-current="page"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7.5"/></svg>Projets</a>
         <a href="reglages.html" ><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h6M12 4h1M3 8h1M7 8h6M3 12h7"/><circle cx="10.5" cy="4" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="11.5" cy="12" r="1.5"/></svg>Paramètres</a>
         <p class="operateur"><span class="pastille" aria-hidden="true"></span>Opérateur : root</p>
@@ -44,7 +41,7 @@
 
 
 
-<header class="entete-page entete-projet" data-entree>
+<header class="entete-page entete-projet">
   <p class="fil-ariane"><a class="retour" href="index.html"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Projets</a></p>
   <h1 class="titre-entree">Refonte du portail client</h1>
   <p class="lead etats-projet">
@@ -57,7 +54,7 @@
 
 <div class="cockpit">
   <aside class="rail" aria-labelledby="titre-etat">
-    <section class="panneau etat" data-entree>
+    <section class="panneau etat">
       <h2 id="titre-etat">État du projet</h2>
       <p class="muted">Chiffres calculés à partir des données du projet, jamais par un modèle.</p>
       <div class="tiles tiles-rail">
@@ -76,13 +73,13 @@
       
     </section>
 
-    <section class="panneau journal" aria-labelledby="titre-journal" data-entree>
+    <section class="panneau journal" aria-labelledby="titre-journal">
       <h2 id="titre-journal"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2.5h8v11H4z"/><path d="M6.5 5.5h3M6.5 8h3M6.5 10.5h2"/></svg> Journal des décisions</h2>
       <p class="muted">Aucune décision pour l'instant.</p>
     </section>
   </aside>
 
-  <section class="panneau flux" aria-labelledby="titre-flux" data-preuve data-entree>
+  <section class="panneau flux" aria-labelledby="titre-flux" data-preuve>
     <div class="flux-tete">
       <h2 id="titre-flux"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="10" height="8" rx="2"/><path d="M8 2v2.5M6 8.5h0M10 8.5h0"/></svg> Approche du projet</h2>
       <span class="muted chiffre"></span>
@@ -120,7 +117,7 @@
     </div>
   </section>
 
-  <aside class="dock verre" id="decision" aria-labelledby="titre-decision" data-entree>
+  <aside class="dock verre" id="decision" aria-labelledby="titre-decision">
     
     <h2 id="titre-decision"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="10" height="8" rx="2"/><path d="M8 2v2.5M6 8.5h0M10 8.5h0"/></svg> Proposition</h2>
     <form method="post" action="/projects/b0550000-0000-4000-8000-000000000001/approach" onsubmit="this.querySelector('button').disabled=true;this.querySelector('.wait').hidden=false">
@@ -134,7 +131,7 @@
 </div>
 
 <div class="bas-projet">
-  <section class="panneau question" aria-labelledby="titre-question" data-revele>
+  <section class="panneau question" aria-labelledby="titre-question">
     <h2 id="titre-question"><svg class="icone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="10" height="8" rx="2"/><path d="M8 2v2.5M6 8.5h0M10 8.5h0"/></svg> Demander à un agent</h2>
     <p class="muted">Chat limité à ce projet : l'agent reçoit la fiche du projet et répond en citant le PMBOK.</p>
     <form hx-post="/projects/b0550000-0000-4000-8000-000000000001/ask" hx-target="#answers" hx-swap="afterbegin"
@@ -156,7 +153,7 @@
     <div id="answers" aria-live="polite"></div>
   </section>
 
-  <section class="panneau fiche" aria-labelledby="titre-fiche" data-revele>
+  <section class="panneau fiche" aria-labelledby="titre-fiche">
     <h2 id="titre-fiche">Fiche du projet</h2>
     <div class="answer-md"><p>Portail en ligne des clients : comptes, factures et demandes de soutien. Livraison visée en mars, budget serré.</p></div>
   </section>

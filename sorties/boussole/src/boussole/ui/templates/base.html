@@ -24,7 +24,6 @@
       {% include "_logo.html" %}
       <button class="bouton-menu" type="button" popovertarget="menu" aria-label="Ouvrir le menu">{{ icone("menu") }}<span class="menu-libelle">Menu</span></button>
       <nav id="menu" class="menu verre" popover aria-label="Navigation principale">
-        <p class="menu-titre">Pilotage</p>
         <a href="/projects" {% if chemin.startswith('/projects') %}aria-current="page"{% endif %}>{{ icone("projets") }}Projets</a>
         <a href="/settings" {% if chemin.startswith('/settings') %}aria-current="page"{% endif %}>{{ icone("reglages") }}Paramètres</a>
         <p class="operateur"><span class="pastille" aria-hidden="true"></span>Opérateur : {{ operator }}</p>
