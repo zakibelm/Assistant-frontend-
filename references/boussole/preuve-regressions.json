@@ -1,6 +1,6 @@
 {
   "nom": "boussole",
-  "date": "2026-11-22T16:12:47.657Z",
+  "date": "2026-11-22T16:19:37.264Z",
   "regressions": [
     {
       "description": "le champ « reason » du formulaire de décision est renommé (la raison n'est plus envoyée)",

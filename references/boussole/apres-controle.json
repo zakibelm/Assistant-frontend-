@@ -1,8 +1,8 @@
 {
   "nom": "boussole",
   "etat": "apres",
-  "date": "2026-11-22T16:13:10.631Z",
-  "url": "http://127.0.0.1:44001/projects",
+  "date": "2026-11-22T16:20:00.288Z",
+  "url": "http://127.0.0.1:39047/projects",
   "pages": {
     "/projects": {
       "mobile": {
@@ -11,7 +11,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 765,
+          "ms": 771,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -23,7 +23,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 789,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -35,7 +35,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 156,
+          "ms": 154,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -125,7 +125,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 162,
+          "ms": 155,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -137,7 +137,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -163,7 +163,7 @@
         "largeurContenu": 390,
         "largeurEcran": 390,
         "pret": {
-          "ms": 156,
+          "ms": 158,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -177,7 +177,7 @@
         "largeurContenu": 820,
         "largeurEcran": 820,
         "pret": {
-          "ms": 155,
+          "ms": 156,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -191,7 +191,7 @@
         "largeurContenu": 1440,
         "largeurEcran": 1440,
         "pret": {
-          "ms": 156,
+          "ms": 157,
           "limiteAtteinte": false,
           "animationsEnCours": 0
         },
@@ -208,7 +208,7 @@
       "largeurContenu": 390,
       "largeurEcran": 390,
       "pret": {
-        "ms": 765,
+        "ms": 771,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -220,7 +220,7 @@
       "largeurContenu": 820,
       "largeurEcran": 820,
       "pret": {
-        "ms": 789,
+        "ms": 157,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },
@@ -232,7 +232,7 @@
       "largeurContenu": 1440,
       "largeurEcran": 1440,
       "pret": {
-        "ms": 156,
+        "ms": 154,
         "limiteAtteinte": false,
         "animationsEnCours": 0
       },

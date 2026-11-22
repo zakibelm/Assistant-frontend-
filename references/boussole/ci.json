@@ -1,9 +1,9 @@
 {
   "nom": "boussole",
-  "commit": "c940d9d",
-  "date": "2026-11-22T16:17:50.615Z",
+  "commit": "2c08aaa",
+  "date": "2026-11-22T16:24:39.446Z",
   "type": "serveur",
-  "passe": false,
+  "passe": true,
   "manques": [],
   "exemptions": {},
   "etapes": {
@@ -15,17 +15,10 @@
     "accessibilite": true,
     "lighthouse": true,
     "seuils": true,
-    "decision": false,
+    "decision": true,
     "comparaison": true
   },
-  "echecs": [
-    {
-      "etape": "decision",
-      "categorie": "livraison",
-      "message": "l'étape « decision » a échoué.",
-      "action": "Nouvelle relecture, puis node outils/decision.cjs enregistrer <nom> --relecture <mot du relecteur>."
-    }
-  ],
+  "echecs": [],
   "constats": {
     "modernite": {
       "avant": 0,

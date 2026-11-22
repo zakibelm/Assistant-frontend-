@@ -1,7 +1,7 @@
 {
   "nom": "boussole",
   "etat": "avant",
-  "date": "2026-11-22T16:15:32.749Z",
+  "date": "2026-11-22T16:22:24.094Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -11,9 +11,9 @@
         "seo": 90
       },
       "mesures": {
-        "lcp": 1226,
+        "lcp": 1085,
         "cls": 0,
-        "tbt": 0,
+        "tbt": 16,
         "fcp": 1052,
         "si": 1052,
         "poids": 64825
@@ -25,17 +25,17 @@
       "passages": [
         {
           "performance": 100,
-          "lcp": 1082,
+          "lcp": 1098,
           "cls": 0
         },
         {
           "performance": 100,
-          "lcp": 1232,
+          "lcp": 1052,
           "cls": 0
         },
         {
           "performance": 100,
-          "lcp": 1226,
+          "lcp": 1085,
           "cls": 0
         }
       ]
@@ -62,21 +62,21 @@
       "passages": [
         {
           "performance": 100,
-          "lcp": 284,
+          "lcp": 282,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 345,
           "cls": 0
         },
         {
           "performance": 100,
           "lcp": 294,
           "cls": 0
-        },
-        {
-          "performance": 100,
-          "lcp": 348,
-          "cls": 0
         }
       ]
     }
   },
-  "page": "http://127.0.0.1:40503/projects"
+  "page": "http://127.0.0.1:41077/projects"
 }
