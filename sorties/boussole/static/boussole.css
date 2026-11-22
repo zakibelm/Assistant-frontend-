@@ -361,6 +361,8 @@ main { padding: 20px 16px 120px; max-width: 1440px; margin: 0 auto; outline: non
 /* Barre « Décider » (mobile) : premier geste toujours à portée du pouce. */
 .aller-decision { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 25; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; color: var(--texte); font-weight: 700; text-decoration: none; box-shadow: var(--ombre); }
 .aller-decision:active { scale: 0.98; }
+.aller-decision { background: rgb(14 17 21 / 0.94); transition: opacity 220ms var(--sortie), translate 260ms var(--sortie); }
+.aller-decision[data-cache] { opacity: 0; translate: 0 16px; pointer-events: none; }
 @media (min-width: 760px) { .aller-decision { display: none; } }
 @media (max-width: 759.98px) { body:has(.aller-decision) .toast { bottom: 84px; } }
 
@@ -510,19 +512,21 @@ body { background: transparent; } /* la couleur reste sur html ; le fond vivant 
   .dock { animation-delay: 200ms; }
   .rail .journal { animation-delay: 240ms; }
   .titre-entree { animation: entree-titre 700ms var(--sortie) backwards; }
-  .tiles .tile { animation: entree-tuile 450ms var(--sortie) backwards; animation-delay: calc(200ms + var(--rang, 0) * 40ms); }
-  .tiles .tile:nth-child(2) { --rang: 1; } .tiles .tile:nth-child(3) { --rang: 2; } .tiles .tile:nth-child(4) { --rang: 3; } .tiles .tile:nth-child(5) { --rang: 4; }
+  /* Cascades : sibling-index() (Baseline 2026-08), repli --sibling-index posé par boussole.js (guide
+     « dynamic-sibling-animations »). */
+  .tiles .tile { animation: entree-tuile 450ms var(--sortie) backwards; animation-delay: calc(160ms + var(--sibling-index, 1) * 40ms); }
   .jauge > span { animation: dessine 900ms var(--expo) backwards; animation-delay: 380ms; }
-  .anneau-arc { animation: arc 900ms var(--sortie) backwards; animation-delay: 200ms; }
-  .anneau-arc:nth-of-type(3) { animation-delay: 320ms; } .anneau-arc:nth-of-type(4) { animation-delay: 440ms; } .anneau-arc:nth-of-type(5) { animation-delay: 560ms; }
+  .anneau-arc { animation: arc 900ms var(--sortie) backwards; animation-delay: calc(var(--sibling-index, 3) * 120ms - 160ms); }
   .anneau-balayage { animation: balaye 1.4s cubic-bezier(0.65, 0, 0.35, 1) 300ms both; }
   [data-anim-propose] { animation: pose-propose 1s var(--sortie) 300ms backwards; }
   [data-anim-retenu] { animation: pose-retenu 1.3s var(--ressort) 450ms backwards; }
   /* La sortie de l'agent s'écrit bloc par bloc, comme un terminal. */
-  [data-sortie] > * { animation: ligne 420ms var(--sortie) backwards; animation-delay: calc(320ms + var(--n, 0) * 70ms); }
-  [data-sortie] > :nth-child(2) { --n: 1; } [data-sortie] > :nth-child(3) { --n: 2; } [data-sortie] > :nth-child(4) { --n: 3; }
-  [data-sortie] > :nth-child(5) { --n: 4; } [data-sortie] > :nth-child(6) { --n: 5; } [data-sortie] > :nth-child(7) { --n: 6; }
-  [data-sortie] > :nth-child(n+8) { --n: 7; }
+  [data-sortie] > * { animation: ligne 420ms var(--sortie) backwards; animation-delay: calc(250ms + min(var(--sibling-index, 1), 8) * 70ms); }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .tiles .tile { animation-delay: calc(160ms + sibling-index() * 40ms); }
+    .anneau-arc { animation-delay: calc(sibling-index() * 120ms - 160ms); }
+    [data-sortie] > * { animation-delay: calc(250ms + min(sibling-index(), 8) * 70ms); }
+  }
 }
 @keyframes entree { from { opacity: 0.35; translate: 0 14px; } }
 @keyframes entree-titre { from { opacity: 0.35; translate: 0 18px; } }

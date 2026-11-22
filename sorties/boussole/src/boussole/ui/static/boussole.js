@@ -123,8 +123,26 @@
     window.gsap.config({ nullTargetWarn: false });
   }).catch(() => { /* sans GSAP : états finaux directs */ }));
 
+  // Repli de sibling-index() (cascades d'entrée) pour les navigateurs qui ne l'ont pas encore.
+  const rangs = () => {
+    if (CSS.supports("animation-delay: calc(sibling-index() * 0.1s)")) return;
+    document.querySelectorAll(".tiles, [data-sortie], .anneau svg").forEach((parent) => {
+      [...parent.children].forEach((el, i) => el.style.setProperty("--sibling-index", i + 1));
+    });
+  };
+  rangs(); // tout de suite (script différé : le DOM est lu), avant le premier rendu des animations
+
+  // Barre « Décider » (mobile) : elle s'efface quand le dock de décision est à l'écran, pour ne jamais
+  // rester inutilement par-dessus le texte.
+  const barreDecider = () => {
+    const barre = $(".aller-decision"), dock = $("#decision");
+    if (!barre || !dock || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([e]) => barre.toggleAttribute("data-cache", e.isIntersecting), { threshold: 0.15 }).observe(dock);
+  };
+
   const demarrer = () => {
     B.fond();
+    barreDecider();
     compteurs();
     B.signature?.({ reduit: B.reduit() });
     // Sceau après une décision enregistrée (le serveur a renvoyé sa notice).
