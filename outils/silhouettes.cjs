@@ -97,7 +97,11 @@ async function ressemblance(page, a, b) {
   const navigateur = await chromium.launch();
   const resultat = { nom, date: new Date().toISOString(), seuil: SEUIL, variantes: {}, paires: [] };
   for (const [id, dossier] of sources) {
-    const s = await servir(dossier);
+    // Original sans index.html à la racine (backend, page dans un sous-dossier) : --url-original, sinon ignoré.
+    if (id === 'original' && !fs.existsSync(path.join(dossier, 'index.html')) && !fs.existsSync(path.join(dossier, 'atelier.json'))) {
+      if (!opts['url-original']) { console.log(`Note : entrees/${nom}/index.html absent : original ignoré (passer --url-original URL).`); continue; }
+    }
+    const s = id === 'original' && opts['url-original'] ? { url: opts['url-original'], fermer: async () => {} } : await servir(dossier);
     resultat.variantes[id] = {};
     for (const taille of ['mobile', 'bureau']) {
       const page = await navigateur.newPage({ viewport: TAILLES[taille] });
