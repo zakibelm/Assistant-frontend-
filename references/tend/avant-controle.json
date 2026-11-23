@@ -1,0 +1,312 @@
+{
+  "nom": "tend",
+  "etat": "avant",
+  "date": "2026-11-23T16:50:52.561Z",
+  "url": "entrees/tend/",
+  "pages": {
+    "/#/today": {
+      "mobile": {
+        "capture": "references/tend/avant-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/tend/avant-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 160,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/tend/avant-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/#/inbox": {
+      "mobile": {
+        "capture": "references/tend/avant--inbox-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/tend/avant--inbox-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 169,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/tend/avant--inbox-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/#/patients": {
+      "mobile": {
+        "capture": "references/tend/avant--patients-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 156,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/tend/avant--patients-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 159,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/tend/avant--patients-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/#/schedule": {
+      "mobile": {
+        "capture": "references/tend/avant--schedule-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 154,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/tend/avant--schedule-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 165,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/tend/avant--schedule-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/#/campaigns": {
+      "mobile": {
+        "capture": "references/tend/avant--campaigns-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/tend/avant--campaigns-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/tend/avant--campaigns-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 157,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/#/reports": {
+      "mobile": {
+        "capture": "references/tend/avant--reports-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/tend/avant--reports-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 162,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/tend/avant--reports-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 159,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    },
+    "/#/settings": {
+      "mobile": {
+        "capture": "references/tend/avant--settings-mobile.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 390,
+        "largeurEcran": 390,
+        "pret": {
+          "ms": 158,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "tablette": {
+        "capture": "references/tend/avant--settings-tablette.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 820,
+        "largeurEcran": 820,
+        "pret": {
+          "ms": 161,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      },
+      "bureau": {
+        "capture": "references/tend/avant--settings-bureau.png",
+        "debordementHorizontal": false,
+        "largeurContenu": 1440,
+        "largeurEcran": 1440,
+        "pret": {
+          "ms": 155,
+          "limiteAtteinte": false,
+          "animationsEnCours": 0
+        },
+        "console": []
+      }
+    }
+  },
+  "tailles": {
+    "mobile": {
+      "capture": "references/tend/avant-mobile.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 390,
+      "largeurEcran": 390,
+      "pret": {
+        "ms": 156,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "tablette": {
+      "capture": "references/tend/avant-tablette.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 820,
+      "largeurEcran": 820,
+      "pret": {
+        "ms": 160,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    },
+    "bureau": {
+      "capture": "references/tend/avant-bureau.png",
+      "debordementHorizontal": false,
+      "largeurContenu": 1440,
+      "largeurEcran": 1440,
+      "pret": {
+        "ms": 155,
+        "limiteAtteinte": false,
+        "animationsEnCours": 0
+      },
+      "console": []
+    }
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "tour": 1,
+  "recommandation": "Direction 1, « Le comptoir », parce que Tend est déjà un produit soigné (aucune erreur console, clavier et zoom 400 % sans défaut, mouvement réduit respecté) : ses défauts sont locaux (flux illisible sur téléphone, vert WhatsApp à 3,1:1 sous du texte blanc, textes de 10,5 à 11,5 px, noms tronqués dans le flux, coquille masquée jusqu'au JavaScript). Un polissage qui garde l'identité verte et met le flux du jour au premier plan sert le brief (« traitement rapide du flux du jour ») sans réapprendre l'outil à l'accueil. La direction 3 est la meilleure alternative si Tend doit aussi tourner sur un écran mural à l'accueil.",
+  "specimen": {
+    "titre": "Salle d'attente · 6",
+    "texte": "Noah Bennett, 10:40 AM avec Dr. Okafor, attend depuis 11 min. 0123456789",
+    "bouton": "Call in"
+  },
+  "directions": [
+    {
+      "id": "1",
+      "titre": "Le comptoir",
+      "recommandee": true,
+      "concept": "Le geste de l'accueil d'abord : le flux du jour (salle d'attente et consultations) devient le cœur de l'écran, lisible d'un coup d'œil, et tout le reste se range autour, plus calme.",
+      "palette": {
+        "fond": "#f1f3f2",
+        "surface": "#ffffff",
+        "texte": "#13201d",
+        "texteSecondaire": "#4d5c58",
+        "accent": "#0b5d55",
+        "surAccent": "#ffffff",
+        "panneau": "#10241f",
+        "surPanneau": "#e8f0ed",
+        "accentSurPanneau": "#7fd8c0"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Atkinson Hyperlegible Next",
+          "google": "Atkinson+Hyperlegible+Next:wght@400;600",
+          "graisse": 600
+        },
+        "texte": {
+          "famille": "Atkinson Hyperlegible Next",
+          "google": "Atkinson+Hyperlegible+Mono:wght@400;500",
+          "graisse": 400
+        },
+        "echelle": "13 / 14 / 16 / 20 / 28 px (Atkinson Hyperlegible Next pour l'interface, Mono seulement pour les heures, durées et compteurs ; plus rien sous 12 px)"
+      },
+      "ton": "Calme, exact, prêt. L'écran ressemble au comptoir d'une clinique bien tenue : on voit qui attend, depuis combien de temps, et le bouton pour le faire entrer.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Today",
+            "blocs": {
+              "tete": "Lundi 23 · 4 indicateurs en ligne",
+              "salle": "Salle d'attente (6) — attente en minutes",
+              "consult": "En consultation (4) — salle, durée, Finish",
+              "wa": "WhatsApp : 6 à répondre",
+              "suite": "Attendus · Vus · Agenda des praticiens (repliés)",
+              "actions": "Call in / Finish"
+            },
+            "accent": "salle",
+            "bureau": {
+              "colonnes": "4fr 4fr 3fr",
+              "zones": [
+                "tete tete tete",
+                "salle consult wa",
+                "salle consult wa",
+                "suite suite wa"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "tete",
+                "salle",
+                "salle",
+                "consult",
+                "wa",
+                "suite"
+              ]
+            }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "Quand on touche « Call in » ou « Finish », la carte du patient glisse vraiment de sa colonne vers la suivante (Flip), les compteurs des deux colonnes basculent et le toast « Undo » s'ancre sous la carte déplacée.",
+        "declencheur": "Toucher « Call in » sur une carte de la salle d'attente, ou « Finish » sur une carte en consultation.",
+        "role": "Rendre visible le passage d'un état à l'autre : on sait où est parti le patient et on peut annuler sans le chercher.",
+        "etatFinal": "La carte posée dans sa nouvelle colonne, les deux compteurs à jour, un toast « Samuel seen · Undo » pendant 6 s."
+      },
+      "references": [
+        {
+          "source": "skill unslop (mode polissage)",
+          "principe": "un écran déjà conçu garde sa marque : on corrige ce que l'audit trouve, sans inventer une identité",
+          "ou": "le vert Tend conservé comme accent unique, la barre latérale sombre gardée",
+          "apport": "aucun réapprentissage pour l'accueil, la clinique reconnaît son outil"
+        },
+        {
+          "source": "Tableau blanc des services d'urgence (principe)",
+          "principe": "le flux patient se lit en colonnes d'état avec le temps d'attente en gros",
+          "ou": "salle d'attente et consultation en tête, minutes en Mono",
+          "apport": "la question « qui attend depuis trop longtemps ? » trouve sa réponse en une seconde"
+        },
+        {
+          "source": "skill motion-site (GSAP Flip)",
+          "principe": "animer un changement de liste à partir des positions réelles (Flip), en transform seulement",
+          "ou": "l'animation signature Call in / Finish",
+          "apport": "le mouvement explique le changement d'état au lieu de décorer"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Le registre",
+      "concept": "La journée comme un registre tenu à la main : une seule colonne chronologique, heure par heure, avec une ligne « maintenant » qui descend, et chaque rendez-vous qui change d'état sur place.",
+      "palette": {
+        "fond": "#f4f1ea",
+        "surface": "#fffdf8",
+        "texte": "#1d1a16",
+        "texteSecondaire": "#5b544a",
+        "accent": "#1f4e79",
+        "surAccent": "#ffffff",
+        "panneau": "#1d1a16",
+        "surPanneau": "#efe9dd",
+        "accentSurPanneau": "#9cc3e6"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Newsreader",
+          "google": "Newsreader:opsz,wght@6..72,500;6..72,600",
+          "graisse": 500
+        },
+        "texte": {
+          "famille": "Public Sans",
+          "google": "Public+Sans:wght@400;500;600",
+          "graisse": 400
+        },
+        "echelle": "13 / 15 / 17 / 22 / 34 px (Newsreader pour les titres et les heures pleines, Public Sans pour le reste)"
+      },
+      "ton": "Posé, ordonné, humain. On lit la journée comme on lit un carnet de rendez-vous : dans l'ordre, sans tableau de bord.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Today",
+            "blocs": {
+              "tete": "Lundi 23 novembre — phrase-bilan (81 rendez-vous, 6 en attente)",
+              "registre": "Registre heure par heure + ligne « maintenant »",
+              "marge": "Marge : WhatsApp, rappels de demain",
+              "actions": "Action en ligne sur chaque rendez-vous"
+            },
+            "accent": "registre",
+            "bureau": {
+              "colonnes": "7fr 3fr",
+              "zones": [
+                "tete tete",
+                "registre marge",
+                "registre marge",
+                "registre marge"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "tete",
+                "registre",
+                "registre",
+                "registre",
+                "marge"
+              ]
+            }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "La ligne « maintenant » descend dans le registre au fil de l'heure ; au défilement, les heures passées se replient en une ligne de bilan (« 9 h · 7 vus, 1 absent »).",
+        "declencheur": "Faire défiler le registre, ou toucher une heure repliée pour la rouvrir.",
+        "role": "Montrer où l'on en est dans la journée sans compter : ce qui est fait se tasse, ce qui vient reste ouvert.",
+        "etatFinal": "Les heures passées repliées en bilans d'une ligne, l'heure courante ouverte sous la ligne « maintenant »."
+      },
+      "references": [
+        {
+          "source": "Carnet de rendez-vous papier (principe)",
+          "principe": "une colonne chronologique, une ligne par rendez-vous, des annotations en marge",
+          "ou": "le registre et sa marge WhatsApp / rappels",
+          "apport": "familier pour un accueil qui vient du papier, aucune grille à décoder"
+        },
+        {
+          "source": "skill frontend-design",
+          "principe": "une direction typographique affirmée (sérif éditorial + sans lisible) plutôt qu'une police par défaut",
+          "ou": "les heures pleines et le titre du jour en Newsreader",
+          "apport": "une identité que Geist ne donne pas"
+        },
+        {
+          "source": "skill motion-site (ScrollTrigger)",
+          "principe": "révéler et replier au défilement, en transform et opacity",
+          "ou": "les heures passées qui se replient",
+          "apport": "la longueur de la journée devient gérable"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "titre": "La veille",
+      "concept": "Un tableau d'accueil en mode sombre, pensé aussi pour un écran posé au comptoir : les salles en tuiles, la file d'attente avec ses minutes qui comptent, et une seule couleur vive pour ce qui demande d'agir.",
+      "palette": {
+        "fond": "#0f1413",
+        "surface": "#172020",
+        "texte": "#e6efec",
+        "texteSecondaire": "#9fb2ac",
+        "accent": "#f2b84b",
+        "surAccent": "#1a1408",
+        "panneau": "#0a0f0e",
+        "surPanneau": "#e6efec",
+        "accentSurPanneau": "#f2b84b"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Red Hat Display",
+          "google": "Red+Hat+Display:wght@500;600",
+          "graisse": 600
+        },
+        "texte": {
+          "famille": "Red Hat Text",
+          "google": "Red+Hat+Text:wght@400;500",
+          "graisse": 400
+        },
+        "echelle": "13 / 15 / 18 / 24 / 48 px (gros chiffres pour la file et les salles, Red Hat Mono pour les minutes)"
+      },
+      "ton": "Vigilant, net, sans bruit. Comme un tableau de contrôle de nuit : tout est sombre et tranquille, sauf ce qui attend quelqu'un.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Today",
+            "blocs": {
+              "file": "File d'attente : 6 · minutes qui comptent",
+              "salles": "Salles 1 à 4 en tuiles (occupant, durée)",
+              "kpi": "Indicateurs",
+              "wa": "WhatsApp",
+              "actions": "Call in le suivant"
+            },
+            "accent": "file",
+            "bureau": {
+              "colonnes": "3fr 5fr 3fr",
+              "zones": [
+                "kpi kpi kpi",
+                "file salles wa",
+                "file salles wa",
+                "actions salles wa"
+              ]
+            },
+            "mobile": {
+              "zones": [
+                "file",
+                "actions",
+                "salles",
+                "salles",
+                "kpi",
+                "wa"
+              ]
+            }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "Chaque tuile de salle se remplit comme une jauge pendant la consultation ; à « Finish », la tuile se vide et le premier de la file glisse dedans dès « Call in ».",
+        "declencheur": "Toucher « Finish » dans une tuile, puis « Call in » sur le premier de la file.",
+        "role": "Relier la file et les salles : on voit qu'une salle se libère et qui doit y entrer.",
+        "etatFinal": "La salle occupée par le nouveau patient, la file raccourcie d'un nom, le compteur d'attente à jour."
+      },
+      "references": [
+        {
+          "source": "Écrans d'appel en salle d'attente (principe)",
+          "principe": "gros chiffres, salles nommées, lecture à trois mètres",
+          "ou": "tuiles de salles et file d'attente",
+          "apport": "le même écran sert au comptoir et sur un moniteur mural"
+        },
+        {
+          "source": "skill unslop (thème sombre)",
+          "principe": "profondeur par paliers de surface et filets, pas d'ombres ni de halos ; une seule couleur vive",
+          "ou": "surfaces #0f1413 / #172020, ambre réservé à l'attente",
+          "apport": "un sombre reposant pour des heures d'usage"
+        },
+        {
+          "source": "skill motion-site (GSAP Flip)",
+          "principe": "un élément qui change de conteneur garde sa continuité visuelle",
+          "ou": "le patient qui passe de la file à la tuile de salle",
+          "apport": "la relation file → salle se comprend sans texte"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Comment refaire un produit livré en JavaScript minifié, sans ses sources ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Feuille de style ajoutée par-dessus le build (jetons, typographie, mise en page de Today), HTML et JS minifiés intacts, plus quelques lignes de JS isolées pour le mouvement"
+        },
+        {
+          "id": "B",
+          "texte": "Obtenir d'abord les sources (fournies à l'acheteur de la licence) et refaire dans le projet Vite d'origine"
+        },
+        {
+          "id": "C",
+          "texte": "Modifier directement le JavaScript minifié"
+        }
+      ],
+      "recommandation": "B",
+      "pourquoi": "Si vous avez acheté la licence, les sources sont la seule base saine (et la modification doit être couverte par la licence) ; à défaut, A reste possible et réversible, C est fragile et illisible."
+    },
+    {
+      "question": "Langue de l'interface",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Garder l'anglais (textes, dates et heures au format US, tous produits par le script)"
+        },
+        {
+          "id": "B",
+          "texte": "Traduire en français"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Les textes, toasts et formats sont générés par la logique métier, que la refonte ne touche pas ; traduire est un chantier à part."
+    },
+    {
+      "question": "Le bouton « BUY THIS TEMPLATE » (ajout de la boutique, pas du produit)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Le retirer de la version refaite"
+        },
+        {
+          "id": "B",
+          "texte": "Le garder"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Il recouvre la barre d'onglets et les toasts sur téléphone et n'appartient pas à Tend."
+    },
+    {
+      "question": "Périmètre de la refonte",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Today refait ; la coquille commune (barre latérale, en-tête, jetons de couleur et typographie) mise à jour, donc les autres vues en héritent sans être recomposées"
+        },
+        {
+          "id": "B",
+          "texte": "Today seulement, sans toucher à la coquille"
+        },
+        {
+          "id": "C",
+          "texte": "Toutes les vues recomposées"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le brief vise Today ; changer les jetons sans la coquille créerait deux produits dans le même écran."
+    },
+    {
+      "question": "Les effets actuels (boutons magnétiques, titre découpé lettre par lettre, cartes qui se soulèvent au survol)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Retirer le magnétisme et la découpe lettre par lettre ; garder les entrées, les compteurs animés et faire du passage d'une carte entre colonnes l'effet signature"
+        },
+        {
+          "id": "B",
+          "texte": "Tout garder tel quel"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Ce sont des effets gadgets qui retardent le premier affichage ; le mouvement utile, celui du flux, reste et gagne en sens."
+    }
+  ]
+}

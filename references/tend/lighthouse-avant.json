@@ -1,0 +1,87 @@
+{
+  "nom": "tend",
+  "etat": "avant",
+  "date": "2026-11-23T16:51:57.882Z",
+  "appareils": {
+    "mobile": {
+      "notes": {
+        "performance": 83,
+        "accessibilite": 96,
+        "bonnesPratiques": 96,
+        "seo": 60
+      },
+      "mesures": {
+        "lcp": 3761,
+        "cls": 0.002,
+        "tbt": 265,
+        "fcp": 1430,
+        "si": 2618,
+        "poids": 313587
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Elements with visible text labels do not have matching accessible names.",
+        "Page is blocked from indexing"
+      ],
+      "passages": [
+        {
+          "performance": 80,
+          "lcp": 3825,
+          "cls": 0.002
+        },
+        {
+          "performance": 85,
+          "lcp": 3605,
+          "cls": 0.002
+        },
+        {
+          "performance": 83,
+          "lcp": 3761,
+          "cls": 0.002
+        }
+      ]
+    },
+    "bureau": {
+      "notes": {
+        "performance": 99,
+        "accessibilite": 93,
+        "bonnesPratiques": 96,
+        "seo": 60
+      },
+      "mesures": {
+        "lcp": 789,
+        "cls": 0,
+        "tbt": 32,
+        "fcp": 447,
+        "si": 817,
+        "poids": 313586
+      },
+      "echecs": [
+        "Browser errors were logged to the console",
+        "Background and foreground colors do not have a sufficient contrast ratio.",
+        "Elements with visible text labels do not have matching accessible names.",
+        "Touch targets do not have sufficient size or spacing.",
+        "Page is blocked from indexing"
+      ],
+      "passages": [
+        {
+          "performance": 99,
+          "lcp": 820,
+          "cls": 0
+        },
+        {
+          "performance": 99,
+          "lcp": 752,
+          "cls": 0
+        },
+        {
+          "performance": 99,
+          "lcp": 789,
+          "cls": 0
+        }
+      ]
+    }
+  },
+  "page": "http://127.0.0.1:33249/"
+}

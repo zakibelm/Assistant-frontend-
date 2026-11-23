@@ -1,0 +1,515 @@
+{
+  "nom": "tend",
+  "etat": "avant",
+  "etiquette": "avant",
+  "date": "2026-11-23T16:51:30.047Z",
+  "axe": "4.14.1",
+  "regles": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/#/today": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 16,
+            "cibles": [
+              "span[data-k=\"remindLabel\"]",
+              "div[data-stat=\"waiting\"] > dd > .badge--good.badge",
+              "div[data-stat=\"ns\"] > dd > .badge--good.badge",
+              ".td-noshow",
+              "a[href$=\"#/inbox/c13\"] > .td-chat__body > .td-chat__line:nth-child(1) > time"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              "a[aria-label=\"Inbox, 6 unread\"]",
+              ".cc-preview-pill"
+            ]
+          },
+          {
+            "regle": "target-size",
+            "impact": "grave",
+            "aide": "All touch targets must be 24px large, or leave sufficient space",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nombre": 3,
+            "cibles": [
+              "button[data-open=\"a4851\"]",
+              "button[aria-label=\"4:15 PM, Mia Hill, Blood test\"]",
+              ".td-blk--sand.is-done[data-open=\"a4853\"]"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 18,
+            "cibles": [
+              "span[data-k=\"remindLabel\"]",
+              "div[data-stat=\"waiting\"] > dd > .badge--good.badge",
+              "div[data-stat=\"ns\"] > dd > .badge--good.badge",
+              ".td-noshow",
+              "a[href$=\"#/inbox/c13\"] > .td-chat__body > .td-chat__line:nth-child(1) > time"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 6,
+            "cibles": [
+              ".brand",
+              "a[aria-label=\"Inbox, 6 unread\"]",
+              "#wa-status",
+              "#btn-me",
+              "#btn-find"
+            ]
+          },
+          {
+            "regle": "target-size",
+            "impact": "grave",
+            "aide": "All touch targets must be 24px large, or leave sufficient space",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nombre": 47,
+            "cibles": [
+              "button[data-open=\"a4778\"]",
+              "button[data-open=\"a4779\"]",
+              "button[data-open=\"a4780\"]",
+              "button[data-open=\"a4781\"]",
+              "button[data-open=\"a4782\"]"
+            ]
+          }
+        ]
+      }
+    },
+    "/#/inbox": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 6,
+            "cibles": [
+              "a[data-key=\"c1\"] > .ib-row__top > time",
+              "a[data-key=\"c13\"] > .ib-row__top > time",
+              "a[data-key=\"c3\"] > .ib-row__top > time",
+              "a[data-key=\"c2\"] > .ib-row__top > time",
+              "a[data-key=\"c2\"] > .ib-row__foot > .lbl--results.lbl"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              "a[href$=\"#/inbox\"]",
+              ".cc-preview-pill"
+            ]
+          },
+          {
+            "regle": "target-size",
+            "impact": "grave",
+            "aide": "All touch targets must be 24px large, or leave sufficient space",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nombre": 1,
+            "cibles": [
+              "button[aria-label=\"More pages\"]"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 13,
+            "cibles": [
+              "a[data-key=\"c1\"] > .ib-row__top > time",
+              "a[data-key=\"c13\"] > .ib-row__top > time",
+              "a[data-key=\"c3\"] > .ib-row__top > time",
+              "a[data-key=\"c2\"] > .ib-row__top > time",
+              "a[data-key=\"c2\"] > .ib-row__foot > .lbl--results.lbl"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 6,
+            "cibles": [
+              ".brand",
+              "a[href$=\"#/inbox\"]",
+              "#wa-status",
+              "#btn-me",
+              "#btn-find"
+            ]
+          }
+        ]
+      }
+    },
+    "/#/patients": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 64,
+            "cibles": [
+              "dd > .badge--warn.badge",
+              "tr[data-key=\"amara-adeyemi\"] > .c-age > .pt-faint",
+              "tr[data-key=\"amara-adeyemi\"] > .c-tags > .pt-tags > .tag--pediatric.tag",
+              "tr[data-key=\"amara-adeyemi\"] > .c-wa > .consent--opted-in.consent[title=\"WhatsApp opted in\"] > span",
+              "tr[data-key=\"dorothy-adeyemi\"] > .c-age > .pt-faint"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              "a[href$=\"#/inbox\"]",
+              ".cc-preview-pill"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 64,
+            "cibles": [
+              "dd > .badge--warn.badge",
+              "tr[data-key=\"amara-adeyemi\"] > .c-age > .pt-faint",
+              "tr[data-key=\"amara-adeyemi\"] > .c-tags > .pt-tags > .tag--pediatric.tag",
+              "tr[data-key=\"amara-adeyemi\"] > .c-wa > .consent--opted-in.consent[title=\"WhatsApp opted in\"] > span",
+              "tr[data-key=\"dorothy-adeyemi\"] > .c-age > .pt-faint"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 6,
+            "cibles": [
+              ".brand",
+              "a[href$=\"#/inbox\"]",
+              "#wa-status",
+              "#btn-me",
+              "#btn-find"
+            ]
+          }
+        ]
+      }
+    },
+    "/#/schedule": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 11,
+            "cibles": [
+              ".btn--wa > span:nth-child(2)",
+              ".sc-remind__n",
+              ".badge--warn",
+              ".badge--good",
+              "button[data-appt=\"a4851\"] > .sc-ag__main > .sc-ag__chips > .tchip--apricot.tchip"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 12,
+            "cibles": [
+              "a[href$=\"#/inbox\"]",
+              ".btn--wa",
+              "button[data-appt=\"a4814\"]",
+              "button[data-appt=\"a4851\"]",
+              "button[data-appt=\"a4804\"]"
+            ]
+          },
+          {
+            "regle": "target-size",
+            "impact": "grave",
+            "aide": "All touch targets must be 24px large, or leave sufficient space",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nombre": 1,
+            "cibles": [
+              "button[aria-label=\"More pages\"]"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 11,
+            "cibles": [
+              ".btn--wa > span:nth-child(2)",
+              ".sc-remind__n",
+              ".badge--warn",
+              ".badge--good",
+              "button[data-appt=\"a4792\"] > .sc-blk__type"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 83,
+            "cibles": [
+              ".brand",
+              "a[href$=\"#/inbox\"]",
+              "#wa-status",
+              "#btn-me",
+              "#btn-find"
+            ]
+          }
+        ]
+      }
+    },
+    "/#/campaigns": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 7,
+            "cibles": [
+              "button[data-value=\"templates\"]",
+              ".cp-cast--scheduled > .cp-cast__wall.wa-wall > .bubble.bubble--in.cp-bubble > .bubble__btns > span",
+              "article[data-key=\"b5\"] > .cp-cast__wall.wa-wall > .bubble.bubble--in.cp-bubble > .bubble__btns > span",
+              "article[data-key=\"b5\"] > footer > .btn--wa.btn--sm[data-act=\"send\"]",
+              "article[data-key=\"b4\"] > footer > .btn--wa.btn--sm[data-act=\"send\"]"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              "a[href$=\"#/inbox\"]",
+              ".cc-preview-pill"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 7,
+            "cibles": [
+              "button[data-value=\"templates\"]",
+              ".cp-cast--scheduled > .cp-cast__wall.wa-wall > .bubble.bubble--in.cp-bubble > .bubble__btns > span",
+              "article[data-key=\"b5\"] > .cp-cast__wall.wa-wall > .bubble.bubble--in.cp-bubble > .bubble__btns > span",
+              "article[data-key=\"b5\"] > footer > .btn--wa.btn--sm[data-act=\"send\"]",
+              "article[data-key=\"b4\"] > footer > .btn--wa.btn--sm[data-act=\"send\"]"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 6,
+            "cibles": [
+              ".brand",
+              "a[href$=\"#/inbox\"]",
+              "#wa-status",
+              "#btn-me",
+              "#btn-find"
+            ]
+          }
+        ]
+      }
+    },
+    "/#/reports": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 5,
+            "cibles": [
+              "dd > .badge.badge--good",
+              ".r-ba__drop",
+              ".lbl--results",
+              ".lbl--reschedule",
+              ".lbl--billing"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              "a[href$=\"#/inbox\"]",
+              ".cc-preview-pill"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              "dd > .badge.badge--good",
+              ".r-ba__drop"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 6,
+            "cibles": [
+              ".brand",
+              "a[href$=\"#/inbox\"]",
+              "#wa-status",
+              "#btn-me",
+              "#btn-find"
+            ]
+          }
+        ]
+      }
+    },
+    "/#/settings": {
+      "mobile": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 3,
+            "cibles": [
+              ".field--wide > .field__hint",
+              "label[for=\"s-c-tz\"] > .field__hint",
+              "label[for=\"s-c-slot\"] > .field__hint"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 2,
+            "cibles": [
+              "a[href$=\"#/inbox\"]",
+              ".cc-preview-pill"
+            ]
+          },
+          {
+            "regle": "target-size",
+            "impact": "grave",
+            "aide": "All touch targets must be 24px large, or leave sufficient space",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nombre": 1,
+            "cibles": [
+              "button[aria-label=\"More pages\"]"
+            ]
+          }
+        ]
+      },
+      "bureau": {
+        "violations": [
+          {
+            "regle": "color-contrast",
+            "impact": "grave",
+            "aide": "Elements must meet minimum color contrast ratio thresholds",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "nombre": 3,
+            "cibles": [
+              ".field--wide > .field__hint",
+              "label[for=\"s-c-tz\"] > .field__hint",
+              "label[for=\"s-c-slot\"] > .field__hint"
+            ]
+          },
+          {
+            "regle": "label-content-name-mismatch",
+            "impact": "grave",
+            "aide": "Elements must have their visible text as part of their accessible name",
+            "lien": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nombre": 6,
+            "cibles": [
+              ".brand",
+              "a[href$=\"#/inbox\"]",
+              "#wa-status",
+              "#btn-me",
+              "#btn-find"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "total": {
+    "critique": 0,
+    "grave": 18,
+    "modere": 0,
+    "mineur": 0
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "nom": "tend",
+  "etat": "avant",
+  "date": "2026-11-23T16:53:26.576Z",
+  "clavier": {
+    "arrets": 80,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Skip to content »",
+      "a « Tend — today »",
+      "a « Today »",
+      "a « Inbox, 6 unread »",
+      "a « Patients »",
+      "a « Schedule »",
+      "a « Campaigns »",
+      "a « Reports »",
+      "a « Settings »",
+      "a « WhatsApp connected, +1 (415) 555-0142 »",
+      "button « Account menu »",
+      "button « Search (⌘K) »",
+      "button « Switch to dark theme »",
+      "button « Notifications, 3 unread »",
+      "button « Create new »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/#/today": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/#/inbox": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/#/patients": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/#/schedule": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/#/campaigns": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/#/reports": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      },
+      "/#/settings": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "recherche-ouverte",
+      "taille": "mobile",
+      "capture": "references/tend/interactions/avant-recherche-ouverte-mobile.png"
+    },
+    {
+      "etat": "recherche-ouverte",
+      "taille": "bureau",
+      "capture": "references/tend/interactions/avant-recherche-ouverte-bureau.png"
+    },
+    {
+      "etat": "nouveau-rdv",
+      "taille": "mobile",
+      "capture": "references/tend/interactions/avant-nouveau-rdv-mobile.png"
+    },
+    {
+      "etat": "nouveau-rdv",
+      "taille": "bureau",
+      "capture": "references/tend/interactions/avant-nouveau-rdv-bureau.png"
+    },
+    {
+      "etat": "theme-sombre",
+      "taille": "mobile",
+      "capture": "references/tend/interactions/avant-theme-sombre-mobile.png"
+    },
+    {
+      "etat": "theme-sombre",
+      "taille": "bureau",
+      "capture": "references/tend/interactions/avant-theme-sombre-bureau.png"
+    }
+  ]
+}
