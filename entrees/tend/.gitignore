@@ -1,0 +1,6 @@
+# Copie du produit commercial Tend (© Hasib / OVERSHOOT, « All rights reserved ») :
+# gardée en local pour l'audit, jamais versionnée ni poussée.
+*
+!.gitignore
+!BRIEF.md
+!SOURCE.md
