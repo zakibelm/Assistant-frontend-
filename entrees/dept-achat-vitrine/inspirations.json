@@ -1,0 +1,21 @@
+{
+  "_lisezmoi": "Références de la vitrine Dept achat. On en tire des principes et une spécification chiffrée du mouvement (Reanimate), jamais l'apparence : ni le colibri, ni les textes, ni les couleurs, ni les images de landingpageworks.com.",
+  "inspirations": [
+    {
+      "id": "structure-landingpageworks",
+      "source": "https://landingpageworks.com/",
+      "quoi": "la structure : accroche très courte et deux actions, preuve par démonstrations visibles, sections et services numérotés (01, 001…), FAQ numérotée, formulaire en étapes",
+      "moment": "",
+      "reprendre": "principes",
+      "pourquoi": "lecture de catalogue claire, chaque bloc prouve quelque chose ; transparence des démos étiquetées « données de démonstration »"
+    },
+    {
+      "id": "bandeaux-landingpageworks",
+      "source": "https://landingpageworks.com/",
+      "quoi": "les bandeaux de mots-clés et de logos qui défilent, et l'entrée du premier écran",
+      "moment": "chargement de la page",
+      "reprendre": "mouvement",
+      "pourquoi": "donne du rythme sans gêner la lecture"
+    }
+  ]
+}
