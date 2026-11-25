@@ -1,0 +1,262 @@
+{
+  "tour": 1,
+  "recommandation": "Direction 1, « Le cockpit annoté », parce qu'elle répond aux deux demandes à la fois : le rythme de landingpageworks.com (premier écran sombre et dense, catalogue numéroté sur fond clair, bandeau, entrée par lignes) et la cohérence avec l'application (le bleu nuit de la barre latérale et la lavande de la charte V35, donc reconnaissable le jour de la démonstration). Surtout, sa preuve est la plus honnête possible sans clients : la vraie capture du tableau de bord, annotée point par point (source affichée, économies confirmées distinctes des estimées, « non connecté » au lieu d'un chiffre inventé). La direction 2 est la meilleure alternative si vous voulez une vitrine qui se distingue nettement de l'application et qui raconte un achat de bout en bout.",
+  "directions": [
+    {
+      "id": "1",
+      "titre": "Le cockpit annoté",
+      "recommandee": true,
+      "concept": "La vitrine prolonge l'application : un premier écran bleu nuit où la vraie capture du tableau de bord sert de preuve, puis un catalogue clair et numéroté où chaque garde-fou est montré sur l'écran réel, annotation par annotation.",
+      "palette": {
+        "fond": "#12122B",
+        "surface": "#1D1A3E",
+        "texte": "#F5F3FF",
+        "texteSecondaire": "#B8B3DD",
+        "accent": "#A797FF",
+        "surAccent": "#12122B",
+        "panneau": "#F8F7FC",
+        "surPanneau": "#12122B",
+        "accentSurPanneau": "#5A45D6"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Schibsted Grotesk",
+          "google": "Schibsted+Grotesk:wght@600;800",
+          "graisse": 800
+        },
+        "texte": {
+          "famille": "Public Sans",
+          "google": "Public+Sans:wght@400;600",
+          "graisse": 400
+        },
+        "echelle": "14 / 16 / 20 / 30 / 48 px (mobile) · 14 / 17 / 24 / 44 / 88 px (bureau) ; numéros 001, 01, Q.01 en JetBrains Mono 13 px, comme les statuts de l'application"
+      },
+      "ton": "Direct, concret, rassurant. On parle comme un collègue acheteur : des phrases courtes, des faits qu'on peut vérifier sur l'écran, et les limites dites avant qu'on les demande.",
+      "composition": {
+        "blocs": {
+          "nav": "Dept achat · ancres · Demander une démonstration",
+          "titre": "Surtitre + accroche courte + phrase",
+          "actions": "Demander une démonstration · Voir le produit · 3 puces de confiance",
+          "capture": "Vraie capture du tableau de bord, 4 pastilles numérotées (données de démonstration)",
+          "bandeau": "Bandeau lent : DEMANDES · DEVIS · APPROBATIONS · STOCKS… (pause)"
+        },
+        "accent": "capture",
+        "bureau": {
+          "colonnes": "5fr 7fr",
+          "zones": [
+            "nav nav",
+            "titre capture",
+            "titre capture",
+            "actions capture",
+            "bandeau bandeau"
+          ]
+        },
+        "mobile": {
+          "zones": [
+            "nav",
+            "titre",
+            "titre",
+            "actions",
+            "capture",
+            "capture",
+            "bandeau"
+          ]
+        }
+      },
+      "signature": {
+        "idee": "La lecture annotée du cockpit : dans « Le produit, tel qu'il est », la capture réelle du tableau de bord reste en place pendant que quatre pastilles 01 à 04 s'allument l'une après l'autre sur la zone exacte qu'elles commentent (source « Démonstration · jeu de test isolé », économies confirmées et estimées séparées, panneau « Non connecté », totaux tirés du journal des écritures) ; la zone commentée se détache légèrement, le reste s'estompe.",
+        "declencheur": "Bureau : le défilement (section épinglée sur environ 1,5 écran, avancée liée au défilement). Téléphone : pas d'épinglage ; toucher une pastille ou les boutons « Précédent / Suivant » sous la capture (cibles de 44 px).",
+        "role": "Prouver les garde-fous sur l'écran réel du produit, sans aucun chiffre ni client inventé : on voit que l'application dit d'où vient chaque nombre et avoue ce qu'elle ne sait pas.",
+        "etatFinal": "La capture entière, nette, avec ses quatre pastilles numérotées et leur légende lisible à côté ; l'étiquette « Capture réelle · données de démonstration » reste visible. Sous mouvement réduit : cet état final d'emblée, légendes en liste."
+      },
+      "references": [
+        {
+          "source": "Charte V35 de l'application (entrees/dept-achat-vitrine/charte-originale-v35.md)",
+          "principe": "bleu nuit de la barre latérale (#12122B → #24194C), lavande claire #F8F7FC, accent violet #5A45D6, statuts en chasse fixe, « non connecté » plutôt qu'une donnée artificielle",
+          "ou": "fond du premier écran et du formulaire (bleu nuit), catalogue et questions sur lavande claire, numéros en JetBrains Mono",
+          "apport": "la vitrine est reconnaissable à côté de l'application le jour de la démonstration"
+        },
+        {
+          "source": "Inspiration 1 : landingpageworks.com, structure (references/dept-achat-vitrine/inspirations/1-landingpageworks.md)",
+          "principe": "numérotation qui sert la lecture, fond qui change quand le rôle de la section change, engagements à la place des résultats",
+          "ou": "principes 01–04, modules 001–010, questions Q.01–Q.08 ; alternance nuit / lavande ; section « Devenir pilote »",
+          "apport": "le rythme de catalogue demandé par l'utilisateur, sans rien reprendre de l'apparence"
+        },
+        {
+          "source": "Inspiration 2 : landingpageworks.com, mouvement mesuré avec Reanimate (inspirations/2-landingpageworks-mouvement.md)",
+          "principe": "entrée par lignes masquées (montée ≈ 100 % de la ligne, pas de 55 ms, 1 150 ms, sortie exponentielle cubic-bezier(0.16, 1, 0.3, 1)), paragraphe à +450 ms, actions à +600 ms ; bandeau à 30 px/s accéléré par le défilement, bords en fondu sur 8 %",
+          "ou": "entrée du premier écran et bandeau de mots-clés sous l'accroche",
+          "apport": "la sensation de la référence, réécrite avec nos outils, pausable et arrêtée sous mouvement réduit"
+        },
+        {
+          "source": "Inspiration 3 : Zip (inspirations/3-zip.md)",
+          "principe": "l'écran réel du produit au premier écran, deux actions de poids différent",
+          "ou": "bloc « capture » à droite de l'accroche (bureau), sous les actions (téléphone)",
+          "apport": "l'acheteur reconnaît son travail avant de lire"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Le registre visé",
+      "concept": "Une vitrine éditoriale, distincte de l'application : un registre d'achats sur papier chaud où chaque ligne est numérotée, et dont le premier écran déroule un vrai cas, de la demande au bon de commande, qui s'arrête tant que vous n'avez pas apposé votre visa.",
+      "palette": {
+        "fond": "#F3F0E8",
+        "surface": "#FFFDF8",
+        "texte": "#17171C",
+        "texteSecondaire": "#55525E",
+        "accent": "#4A32C8",
+        "surAccent": "#FFFFFF",
+        "panneau": "#1B1A2E",
+        "surPanneau": "#F3F0E8",
+        "accentSurPanneau": "#B3A6FF"
+      },
+      "typo": {
+        "titres": {
+          "famille": "Fraunces",
+          "google": "Fraunces:opsz,wght@9..144,600",
+          "graisse": 600
+        },
+        "texte": {
+          "famille": "IBM Plex Sans",
+          "google": "IBM+Plex+Sans:wght@400;600",
+          "graisse": 400
+        },
+        "echelle": "14 / 16 / 20 / 32 / 46 px (mobile) · 14 / 17 / 22 / 40 / 80 px (bureau) ; montants et numéros en IBM Plex Mono, chiffres tabulaires ; titres droits, jamais d'italique d'accent"
+      },
+      "ton": "Posé, précis, rassurant. Le ton d'un registre bien tenu : chaque ligne dit ce qui s'est passé, qui l'a fait et ce qui attend encore une signature.",
+      "composition": {
+        "blocs": {
+          "nav": "Dept achat · ancres · Demander une démonstration",
+          "titre": "Accroche en serif + phrase",
+          "actions": "Demander une démonstration · Voir le produit",
+          "confiance": "3 puces de confiance, filet de registre",
+          "registre": "Registre de démonstration : demande → 3 devis → recommandation → visa (données de démonstration)"
+        },
+        "accent": "registre",
+        "bureau": {
+          "colonnes": "5fr 7fr",
+          "zones": [
+            "nav nav",
+            "titre registre",
+            "actions registre",
+            "confiance registre"
+          ]
+        },
+        "mobile": {
+          "zones": [
+            "nav",
+            "titre",
+            "actions",
+            "registre",
+            "registre",
+            "confiance"
+          ]
+        }
+      },
+      "signature": {
+        "idee": "Le visa : dans le registre de démonstration, les lignes s'écrivent l'une après l'autre (demande reçue, trois devis comparés au coût complet, recommandation de l'agent Comparateur), puis le registre s'arrête sur « En attente de votre visa » ; au toucher de « Apposer mon visa », un tampon « Visé » se pose et la dernière ligne s'écrit : « Bon de commande préparé · non envoyé (démonstration) ».",
+        "declencheur": "Lignes : à l'arrivée du registre dans l'écran (entrée par lignes, pas de 55 ms, sortie exponentielle mesurée sur la référence). Visa : un toucher ou un clic sur le bouton, ou Entrée au clavier.",
+        "role": "Faire sentir la validation humaine : rien ne part sans vous, et l'IA prépare un dossier que l'on peut relire ligne par ligne.",
+        "etatFinal": "Le registre complet, cinq lignes datées, le tampon « Visé » et la mention « Données de démonstration » ; un lien « Recommencer ». Sous mouvement réduit : registre complet affiché, le visa change l'état sans déplacement."
+      },
+      "references": [
+        {
+          "source": "Inspiration 5 : Procurify (inspirations/5-procurify.md)",
+          "principe": "raconter le parcours d'un achat de la demande au paiement",
+          "ou": "le registre de démonstration du premier écran",
+          "apport": "l'acheteur suit un cas qu'il connaît plutôt qu'une liste de fonctions"
+        },
+        {
+          "source": "Inspiration 1 : landingpageworks.com, structure (inspirations/1-landingpageworks.md)",
+          "principe": "lecture de catalogue numérotée, formulaire à pastilles, engagements à la place des résultats",
+          "ou": "chaque section est une « ligne » du registre (001, 002…), formulaire en pastilles Démonstration / Pilote",
+          "apport": "le rythme demandé, avec une identité qui ne doit rien à la référence"
+        },
+        {
+          "source": "Inspiration 2 : landingpageworks.com, mouvement mesuré avec Reanimate (inspirations/2-landingpageworks-mouvement.md)",
+          "principe": "écriture par lignes (pas de 55 ms, 1 150 ms, sortie exponentielle), bandeau lent à 30 px/s",
+          "ou": "lignes du registre et bandeau de mots-clés en pied du premier écran",
+          "apport": "la même sensation de rythme, au service d'un récit"
+        },
+        {
+          "source": "Charte V35 (charte-originale-v35.md)",
+          "principe": "le violet comme seul accent, priorités avec libellés en plus de la couleur",
+          "ou": "accent encre violette #4A32C8 (boutons, tampon), états des modules en toutes lettres",
+          "apport": "reconnaissable à côté de l'application malgré une identité de vitrine distincte"
+        }
+      ]
+    }
+  ],
+  "specimen": {
+    "titre": "Le département achats, sans angle mort.",
+    "texte": "Engagé non réalisé · 1 à valider · données de démonstration · 0123456789 $",
+    "bouton": "Demander une démonstration"
+  },
+  "questions": [
+    {
+      "question": "Accroche du premier écran (texte proposé, en français canadien)",
+      "options": [
+        { "id": "A", "texte": "« Le département achats, sans angle mort. »" },
+        { "id": "B", "texte": "« Chaque achat préparé. Chaque chiffre vérifiable. »" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "plus courte, elle dit le bénéfice (tout voir) et laisse la phrase en dessous parler des chiffres ; la B rappelle trop le rythme en phrases parallèles de la référence."
+    },
+    {
+      "question": "Bandeaux qui défilent",
+      "options": [
+        { "id": "A", "texte": "Un seul bandeau de mots-clés métier sous l'accroche, lent (30 px/s), accéléré par le défilement, avec bouton pause, arrêté hors écran et figé sous mouvement réduit" },
+        { "id": "B", "texte": "Deux bandeaux : mots-clés métier, plus les noms des 9 agents plus bas dans la page" },
+        { "id": "C", "texte": "Aucun bandeau" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "vous aimez les bandeaux, mais le brief refuse une animation en boucle sur le contenu : un seul bandeau décoratif garde le rythme sans disputer l'attention ; les agents sont mieux expliqués sur la capture de l'Assistant IA."
+    },
+    {
+      "question": "Formulaire de demande",
+      "options": [
+        { "id": "A", "texte": "Une seule étape : choix Démonstration / Pilote en pastilles, puis 5 champs (message facultatif)" },
+        { "id": "B", "texte": "Deux étapes : besoin et taille du service, puis coordonnées" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "6 éléments tiennent sur un écran ; une étape de plus ajoute un abandon possible sans rien apprendre de plus. Le scénario de test est écrit pour A."
+    },
+    {
+      "question": "Ce que dit la confirmation, tant qu'aucune adresse de réception n'existe",
+      "options": [
+        { "id": "A", "texte": "« Demande préparée. Elle n'est pas encore transmise » + résumé de la demande ; on branchera la réception avant la mise en ligne" },
+        { "id": "B", "texte": "Vous donnez une adresse : le bouton ouvre un courriel prérempli vers elle" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "honnête et testable dès maintenant ; B devient possible dès que vous nous donnez l'adresse, sans changer la page."
+    },
+    {
+      "question": "Mention Loi 25 sous le formulaire",
+      "options": [
+        { "id": "A", "texte": "Une mention courte sous le bouton : finalité, ni vente ni partage, comment consulter ou faire supprimer ses renseignements" },
+        { "id": "B", "texte": "La même mention, plus une case à cocher obligatoire" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "pour répondre à une demande, informer suffit ; une case obligatoire ajoute de la friction sans protéger davantage. À faire valider par votre conseiller si vous ajoutez une infolettre."
+    },
+    {
+      "question": "Nom et logo",
+      "options": [
+        { "id": "A", "texte": "« Dept achat » en texte, précédé de la pastille panier de l'application" },
+        { "id": "B", "texte": "« Dept achat » en texte seul" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "la pastille existe déjà dans votre application : elle relie la vitrine au produit sans dessiner de nouveau logo."
+    },
+    {
+      "question": "Engagements chiffrés dans « Devenir pilote »",
+      "options": [
+        { "id": "A", "texte": "Oui : « 0 chiffre inventé », « 100 % des envois validés par une personne », « réponse sous 2 jours ouvrables » (délai à confirmer)" },
+        { "id": "B", "texte": "Non : seulement la liste des garde-fous" }
+      ],
+      "recommandation": "A",
+      "pourquoi": "sans clients ni résultats, des engagements chiffrés sont la preuve la plus forte qu'on puisse donner honnêtement ; à condition que vous puissiez les tenir, d'où la confirmation du délai."
+    }
+  ]
+}
