@@ -65,6 +65,7 @@ if (action === 'enregistrer') {
   const actuel = manifeste(RACINE, nom);
   const nonEngages = ENGAGES.filter((k) => !EMPREINTE.test(actuel[k] || ''));
   if (nonEngages.length) arreter(`rien à engager pour : ${nonEngages.map((k) => NOMS_ENGAGES[k].replace('<nom>', nom)).join(', ')} (absent) : pas de décision de livraison possible.`);
+  if (typeof ci.date !== 'string' || Number.isNaN(Date.parse(ci.date))) arreter(`le dernier passage de ci.cjs n'a pas de date valide : relancez \`node outils/ci.cjs ${nom}\`.`);
   if (!ci.manifeste || typeof ci.execution !== 'string') arreter(`le dernier passage de ci.cjs n'a ni manifeste ni identifiant d'exécution : relancez \`node outils/ci.cjs ${nom}\`.`);
   const derive = ecartsManifeste(ci.manifeste, actuel);
   if (derive.length) arreter(`la CI ne porte pas sur l'instantané actuel : ${derive.map((k) => NOMS_ENGAGES[k].replace('<nom>', nom)).join(', ')} a/ont changé depuis. Relancez \`node outils/ci.cjs ${nom}\`.`);
@@ -101,7 +102,7 @@ if (action === 'enregistrer') {
   const problemes = [];
   if (!d) problemes.push(`aucune décision (sorties/${nom}/decision.json) : enregistrez-la après la relecture.`);
   // Une décision incomplète ne vaut rien : chaque engagement doit être présent et bien formé.
-  else if (!EMPREINTE.test(d.livrable_empreinte || '') || !d.manifeste || !ENGAGES.every((k) => EMPREINTE.test(d.manifeste[k] || '')) || typeof d.controles?.execution !== 'string' || !d.relecture) {
+  else if (!EMPREINTE.test(d.livrable_empreinte || '') || !d.manifeste || !ENGAGES.every((k) => EMPREINTE.test(d.manifeste[k] || '')) || typeof d.controles?.execution !== 'string' || Number.isNaN(Date.parse(d.controles?.date)) || !d.relecture || !d.approbation?.date) {
     problemes.push('décision incomplète (empreinte du livrable, manifeste ou identifiant de CI absent ou mal formé) : nouvelle CI et nouvelle décision nécessaires.');
   } else {
     const derive = ecartsManifeste(d.manifeste, manifeste(RACINE, nom));
@@ -123,5 +124,5 @@ if (action === 'enregistrer') {
     problemes.forEach((p) => console.log('  ' + p));
     process.exit(2);
   }
-  console.log(`✓ ${nom} : décision valide — variante ${d.approbation.variante} approuvée le ${d.approbation.date.slice(0, 10)}, relecture « ${d.relecture.disposition} » (${d.relecture.tours} tour(s)), contrôles du ${d.controles.date.slice(0, 10)}.`);
+  console.log(`✓ ${nom} : décision valide — variante ${d.approbation.variante} approuvée le ${d.approbation.date.slice(0, 10)}, relecture « ${d.relecture.disposition} » (${d.relecture.tours} tour(s)), contrôles du ${String(d.controles.date || '?').slice(0, 10)}, exécution ${d.controles.execution}.`);
 } else arreter(`action inconnue « ${action} » : enregistrer ou verifier.`);

@@ -243,3 +243,22 @@ test('M0-RT-02 : un dist/ falsifié est remplacé par la reconstruction depuis l
     assert.equal(fs.readFileSync(path.join(preparer(d, { reconstruire: true }).racine, 'index.html'), 'utf8'), '<p>VERSION RELUE</p>');
   } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });
+
+test('décision : une CI sans date valide est refusée, et la vérification rend toujours un verdict (jamais un plantage)', () => {
+  const r = atelier();
+  try {
+    approuver(r); ciComplet(r);
+    const f = path.join(r, 'references', NOM, 'ci.json');
+    const ci = JSON.parse(fs.readFileSync(f, 'utf8')); delete ci.date; fs.writeFileSync(f, JSON.stringify(ci));
+    const d = outil(r, 'decision.cjs', 'enregistrer', NOM, '--relecture', 'ship');
+    assert.equal(d.code, 1); assert.match(d.sortie, /date valide/);
+    ciComplet(r);
+    assert.equal(outil(r, 'decision.cjs', 'enregistrer', NOM, '--relecture', 'ship').code, 0);
+    const v = outil(r, 'decision.cjs', 'verifier', NOM);
+    assert.equal(v.code, 0, v.sortie); assert.match(v.sortie, /décision valide/);
+    const fd = path.join(r, 'sorties', NOM, 'decision.json');
+    const dec = JSON.parse(fs.readFileSync(fd, 'utf8')); delete dec.controles.date; fs.writeFileSync(fd, JSON.stringify(dec));
+    const v2 = outil(r, 'decision.cjs', 'verifier', NOM);
+    assert.equal(v2.code, 2, v2.sortie); assert.match(v2.sortie, /incomplète/);
+  } finally { fs.rmSync(r, { recursive: true, force: true }); }
+});
