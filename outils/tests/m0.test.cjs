@@ -215,3 +215,16 @@ test('confidentialité : l\'URL du dépôt distant est reconnue (ssh, https, pro
   assert.deepEqual(lireDistant('http://127.0.0.1:8080/git/moi/atelier'), { proprietaire: 'moi', depot: 'atelier' });
   assert.equal(lireDistant('https://gitlab.com/moi/atelier.git'), null);
 });
+
+test('M0-06 : les résultats régénérés (resultat-*.json) ne changent pas l\'empreinte des tests (clone neuf = même instantané)', () => {
+  const { manifeste } = require('../preuves.cjs');
+  const r = atelier();
+  try {
+    const avant = manifeste(r, NOM).tests;
+    ecrire(r, `tests/${NOM}/resultat-avant.json`, '{"observations":{}}');
+    ecrire(r, `tests/${NOM}/resultat-apres.json`, '{"observations":{}}');
+    assert.equal(manifeste(r, NOM).tests, avant);
+    ecrire(r, `tests/${NOM}/scenario.cjs`, 'module.exports = { modifie: true };');
+    assert.notEqual(manifeste(r, NOM).tests, avant, 'le scénario, lui, compte');
+  } finally { fs.rmSync(r, { recursive: true, force: true }); }
+});

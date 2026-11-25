@@ -72,10 +72,11 @@ Avant tout : vérifie que `entrees/<nom>/` existe et qu'il contient du **code so
 4. **Documentation** : lance **`impeccable-documenter`** avec la racine `sorties/<nom>/` comme frontière d'écriture, la direction validée, le brief à la place de PRODUCT.md et le chemin `.claude/skills/impeccable/reference/document.md`. Il écrit `sorties/<nom>/DESIGN.md`.
 5. **Contrôles et décision** :
    - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, accessibilité WCAG 2.2 (axe-core), Lighthouse avec budgets Core Web Vitals, seuils, et la page de comparaison. Il contrôle aussi le **périmètre** (`tests/<nom>/perimetre.json` : fichiers de logique identiques à l'entrée, octet pour octet). Il refuse une livraison sans scénario, sans `regressions.cjs`, sans livrable, ou, pour une interface à serveur, sans `perimetre.json`. Chaque contrôle attendu reçoit un statut dans `references/<nom>/ci.json` : RÉUSSI, ÉCHEC, SANS OBJET (exempté par écrit) ou INCONNU (pas lancé) ; **inconnu = pas de livraison** (`decision.cjs` refuse) ;
-   - s'il échoue, renvoie le problème à `expert-frontend` ;
-   - s'il passe, enregistre la décision avec le mot exact du relecteur :
-     `node outils/decision.cjs enregistrer <nom> --relecture <ship|fix|…> --tours <n>`.
-   - La décision fige l'empreinte du livrable. Toute retouche ultérieure de `sorties/<nom>/` demande une nouvelle relecture et une nouvelle décision.
+   - s'il échoue sur autre chose que la décision, renvoie le problème à `expert-frontend` ;
+   - quand seule la décision manque, enregistre-la avec le mot exact du relecteur :
+     `node outils/decision.cjs enregistrer <nom> --relecture <ship|fix|…> --tours <n>`. Elle n'accepte qu'une CI et une preuve de régressions qui portent sur l'instantané actuel (livrable, approbation, tests, entrée) ;
+   - puis relance `node outils/ci.cjs <nom>` : cette CI finale doit tout passer, décision comprise. C'est elle qui autorise la livraison ; elle ne régénère aucune preuve engagée par la décision.
+   - La décision fige le manifeste. Toute retouche ultérieure de `sorties/<nom>/`, de l'approbation (exceptions comprises), des tests ou de l'entrée demande une nouvelle CI, une nouvelle relecture si le livrable a changé, et une nouvelle décision.
 6. **Livraison** : renvoie à `expert-frontend` : « Finalise la livraison : `node outils/comparaison.cjs <nom>`, remplis `sorties/<nom>/LIVRAISON.md` d'après `modeles/LIVRAISON.md` (avec la disposition du relecteur et le lien vers DESIGN.md), puis fais le commit `refonte(<nom>): livraison`. »
 7. **Rapport final à l'utilisateur** : les notes Lighthouse avant → après, la logique métier (identique ou non), la disposition du relecteur, les paquets ajoutés, les points restants, et le chemin de `references/<nom>/comparaison.html` à ouvrir dans le navigateur.
 

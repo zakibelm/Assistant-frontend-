@@ -62,7 +62,8 @@ function manifeste(racine, nom) {
   return {
     livrable: fs.existsSync(sortie) ? empreintes(sortie, ['decision.json', 'LIVRAISON.md']).empreinte : null,
     approbation,
-    tests: dossier(path.join(racine, 'tests', nom)),
+    // Les résultats régénérés par logique.cjs (non versionnés) ne font pas partie de ce qui est testé.
+    tests: fs.existsSync(path.join(racine, 'tests', nom)) ? empreintes(path.join(racine, 'tests', nom), ['resultat-avant.json', 'resultat-apres.json']).empreinte : null,
     entree: dossier(path.join(racine, 'entrees', nom)),
     configuration,
   };
