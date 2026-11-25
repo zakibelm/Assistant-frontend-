@@ -29,7 +29,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawn, execSync } = require('child_process');
-const { RACINE, sansOriginal, modeDe } = require('./commun.cjs');
+const { RACINE, sansOriginal, modeDe, preparer, empreintes } = require('./commun.cjs');
 const { manifeste, ecartsManifeste } = require('./preuves.cjs');
 const EXECUTION = `${process.env.GITHUB_RUN_ID ? `gh-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT || 1}-` : ''}${require('crypto').randomUUID()}`;
 const { projets, manquants, verdict, echecs, exemptions, typeProjet, aLivrable, statuts, attenduesLivraison } = require('./verdict.cjs');
@@ -97,7 +97,20 @@ for (const nom of noms) {
   const aSortie = aLivrable(RACINE, nom);
   environnement = {};
   const manques = manquants(RACINE, nom);
-  const instantane = manifeste(RACINE, nom);
+  // Projet avec build : l'artefact testé et livré est reconstruit depuis les sources engagées, puis son
+  // empreinte est relevée (manifeste.build) et revérifiée à la fin ; un dist/ préexistant n'est jamais repris.
+  const empreinteBuild = () => {
+    const d = path.join(RACINE, 'sorties', nom);
+    if (!fs.existsSync(path.join(d, 'atelier.json')) || fs.existsSync(path.join(RACINE, 'tests', nom, 'serveur.cjs'))) return null;
+    const dist = path.join(d, JSON.parse(fs.readFileSync(path.join(d, 'atelier.json'), 'utf8')).dist || 'dist');
+    return fs.existsSync(dist) ? empreintes(dist, []).empreinte : null;
+  };
+  if (!fs.existsSync(path.join(RACINE, 'tests', nom, 'serveur.cjs'))) {
+    for (const d of [...(sansOriginal(nom) ? [] : [path.join(RACINE, 'entrees', nom)]), path.join(RACINE, 'sorties', nom)]) {
+      if (fs.existsSync(path.join(d, 'atelier.json'))) { console.log(`\n▶ Reconstruction depuis les sources : ${path.relative(RACINE, d)}`); preparer(d, { reconstruire: true }); }
+    }
+  }
+  const instantane = { ...manifeste(RACINE, nom), build: empreinteBuild() };
   const ex = exemptions(RACINE, nom);
   manques.push(...ex.manques);
   const exempte = ex.exemptions;
@@ -161,6 +174,7 @@ for (const nom of noms) {
   // Le livrable, l'approbation, les tests ou l'entrée ont changé pendant les contrôles : rien de ce qui a
   // été mesuré ne porte sur un instantané unique.
   const deriveEnCours = ecartsManifeste(instantane, manifeste(RACINE, nom)).filter((k) => !(k === 'approbation' && !instantane.approbation));
+  if (instantane.build && empreinteBuild() !== instantane.build) deriveEnCours.push('build (dist/)');
   if (deriveEnCours.length) manques.push({ piece: 'instantane', message: `${deriveEnCours.join(', ')} modifié(s) pendant la CI : les preuves ne portent pas sur un instantané unique.`, action: 'Relancer la CI sans modifier le travail pendant son exécution.' });
   const ecrireCi = () => {
     const passe = verdict(r, manques);

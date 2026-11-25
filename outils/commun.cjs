@@ -93,7 +93,10 @@ function envoyerFichier(req, res, fichier, entetes = {}) {
 //   atelier.json : { "installation": "npm ci", "build": "npm run build", "dist": "dist", "spa": true }
 // L'installation n'est lancée que si node_modules manque ; le build, que si dist manque ou est plus
 // ancien qu'un fichier source (hors node_modules et dist). Renvoie { racine, spa }.
-function preparer(dossier) {
+// reconstruire : supprime le dossier produit et relance le build, quel que soit son âge. La CI et la
+// publication l'utilisent : l'artefact livré est toujours reconstruit depuis les sources engagées par
+// l'approbation et la décision, jamais repris tel quel (un dist/ modifié à la main serait sinon servi).
+function preparer(dossier, { reconstruire = false } = {}) {
   const fichierConfig = path.join(dossier, 'atelier.json');
   if (!fs.existsSync(fichierConfig)) return { racine: dossier, spa: false };
   const config = JSON.parse(fs.readFileSync(fichierConfig, 'utf8'));
@@ -114,7 +117,8 @@ function preparer(dossier) {
     return max;
   };
   const distAJour = fs.existsSync(path.join(dist, 'index.html')) && fs.statSync(path.join(dist, 'index.html')).mtimeMs >= plusRecent(dossier);
-  if (config.build && !distAJour) executer(config.build, 'build');
+  if (config.build && reconstruire) fs.rmSync(dist, { recursive: true, force: true });
+  if (config.build && (reconstruire || !distAJour)) executer(config.build, 'build');
   return { racine: dist, spa: !!config.spa };
 }
 

@@ -90,7 +90,7 @@ if (action === 'enregistrer') {
     },
     livrable_empreinte: empreintes(path.join(RACINE, 'sorties', nom), HORS_LIVRABLE).empreinte,
     manifeste: actuel,
-    controles: { commit: ci.commit, execution: ci.execution, date: ci.date, configuration: ci.manifeste.configuration, etapes: etapesHorsDecision, exemptions: ci.exemptions || {} },
+    controles: { commit: ci.commit, execution: ci.execution, date: ci.date, configuration: ci.manifeste.configuration, build: ci.manifeste.build || null, etapes: etapesHorsDecision, exemptions: ci.exemptions || {} },
     ...(opts.note && opts.note !== true ? { note: opts.note } : {}),
   };
   fs.writeFileSync(fichier, JSON.stringify(decision, null, 2) + '\n');

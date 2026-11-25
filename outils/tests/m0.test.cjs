@@ -228,3 +228,18 @@ test('M0-06 : les résultats régénérés (resultat-*.json) ne changent pas l\'
     assert.notEqual(manifeste(r, NOM).tests, avant, 'le scénario, lui, compte');
   } finally { fs.rmSync(r, { recursive: true, force: true }); }
 });
+
+// ── M0-RT-02 : l'artefact livré (dist/) est reconstruit, jamais repris ──
+test('M0-RT-02 : un dist/ falsifié est remplacé par la reconstruction depuis les sources (CI et publication)', () => {
+  const { preparer } = require('../commun.cjs');
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'build-'));
+  try {
+    ecrire(d, 'atelier.json', JSON.stringify({ build: 'node build.cjs', dist: 'dist' }));
+    ecrire(d, 'build.cjs', "const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('src.html','dist/index.html');");
+    ecrire(d, 'src.html', '<p>VERSION RELUE</p>');
+    preparer(d);
+    fs.writeFileSync(path.join(d, 'dist', 'index.html'), '<p>FALSIFIÉ</p>');
+    assert.equal(fs.readFileSync(path.join(preparer(d).racine, 'index.html'), 'utf8'), '<p>FALSIFIÉ</p>', 'sans reconstruction, le dist récent est repris (comportement des outils hors CI)');
+    assert.equal(fs.readFileSync(path.join(preparer(d, { reconstruire: true }).racine, 'index.html'), 'utf8'), '<p>VERSION RELUE</p>');
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+});

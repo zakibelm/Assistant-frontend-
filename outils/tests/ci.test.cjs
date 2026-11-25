@@ -326,3 +326,22 @@ test('ci (M0-06) : un livrable modifié pendant la CI est refusé (instantané u
     assert.ok(derive.lireCi('demo').manques.some((m) => m.piece === 'instantane'), derive.sortie);
   } finally { nettoyer(r); }
 });
+
+test('ci (M0-RT-02) : le build est reconstruit au départ, son empreinte relevée, et un dist/ modifié pendant la CI est refusé', () => {
+  const r = atelier();
+  try {
+    livraisonComplete(r, 'demo');
+    fs.rmSync(path.join(r, 'sorties', 'demo', 'index.html'));
+    ecrire(r, 'sorties/demo/atelier.json', JSON.stringify({ build: 'node build.cjs', dist: 'dist' }));
+    ecrire(r, 'sorties/demo/build.cjs', "const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('src.html','dist/index.html');");
+    ecrire(r, 'sorties/demo/src.html', '<p>relu</p>');
+    ecrire(r, 'sorties/demo/dist/index.html', '<p>falsifié avant la CI</p>');
+    const propre = lancerCi(r, ['demo']);
+    assert.equal(fs.readFileSync(path.join(r, 'sorties', 'demo', 'dist', 'index.html'), 'utf8'), '<p>relu</p>', 'le dist préexistant est remplacé');
+    assert.match(propre.lireCi('demo').manifeste.build, /^[0-9a-f]{64}$/);
+    assert.ok(!propre.lireCi('demo').manques.some((m) => m.piece === 'instantane'), propre.sortie);
+    fs.writeFileSync(path.join(r, 'outils', 'captures.cjs'), `require('fs').writeFileSync(${JSON.stringify(path.join(r, 'sorties', 'demo', 'dist', 'index.html'))}, '<p>falsifié pendant la CI</p>');`);
+    const derive = lancerCi(r, ['demo']);
+    assert.ok(derive.lireCi('demo').manques.some((m) => m.piece === 'instantane' && /build/.test(m.message)), derive.sortie);
+  } finally { nettoyer(r); }
+});

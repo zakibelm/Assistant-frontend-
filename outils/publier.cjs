@@ -54,7 +54,7 @@ if (id === 'directions') {
   source = fs.mkdtempSync(path.join(require('os').tmpdir(), 'directions-'));
   fs.copyFileSync(page, path.join(source, 'index.html'));
 }
-if (fs.existsSync(path.join(source, 'atelier.json'))) source = preparer(source).racine;
+if (fs.existsSync(path.join(source, 'atelier.json'))) source = preparer(source, { reconstruire: true }).racine;
 if (!fs.existsSync(path.join(source, 'index.html'))) arreter(`${path.relative(RACINE, source)}/index.html introuvable (projet avec build : publier son dossier dist).`);
 const dest = path.join(RACINE, '.publication', nom, id);
 fs.rmSync(dest, { recursive: true, force: true });
