@@ -22,7 +22,7 @@ Le fichier de licence de chaque dépôt est copié dans le dossier du skill (`LI
 - **MotionSites** : partie MIT, garder la mention de copyright et `LICENSE`. Partie © MotionSites (exemples et médias) : utilisable pour construire des sites, y compris pour des clients, **ni revente ni redistribution** ; c'est pourquoi elle n'est jamais versionnée ici (`.gitignore`, test `outils/tests/motionsites.test.cjs`).
 - **Modern Web Guidance (Apache 2.0)** : garder `LICENSE` et `THIRD_PARTY_NOTICES`, signaler les modifications (fait en tête de `SKILL.md`). Télémétrie vers Google coupée partout dans l'atelier (`DISABLE_TELEMETRY=1`).
 - **Impeccable et frontend-design (Apache 2.0)** : garder les fichiers de licence et `NOTICE.md`, et signaler les modifications apportées aux fichiers.
-- **Hallmark, Motion design et Web Interface Guidelines (MIT)** : garder la mention de copyright et la licence.
+- **Hallmark, Motion design, Web Interface Guidelines et Reanimate (MIT)** : garder la mention de copyright et la licence.
 - **Photos de Hallmark** : `hallmark/scripts/photos.json` pointe vers des photos de Wikimedia Commons, chacune avec sa propre licence (CC0, domaine public, CC BY, CC BY-SA). Toute photo utilisée doit être créditée sur la page.
 
 ## Notes d'installation

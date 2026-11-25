@@ -24,11 +24,13 @@ Arguments : `$ARGUMENTS`
   - Si l'utilisateur approuve un changement que le scénario de logique observe (ex. un texte réécrit), déclare-le :
     `node outils/approbation.cjs exception <nom> <observation> --raison "<ce qu'il a approuvé>"`. N'en déclare jamais sans son accord explicite.
 - `/refonte <nom> variante …` (l'utilisateur veut voir autre chose avant de choisir) → renvoie la demande à `expert-frontend` pour modifier ou ajouter une variante du bac à sable, relance `apercu.cjs`, remontre.
-- Sans nom : liste les dossiers de `entrees/` et demande lequel traiter.
+- Sans nom : liste les dossiers de `entrees/` avec leur mode (refonte, création, inspiration) et demande lequel traiter.
 
 **Une refonte = une branche `travaux/<nom>`.** La branche principale ne contient que la solution (outils, agents, skills, modèles) et l'interface d'exemple `demo`. Avant toute écriture pour `<nom>` (références, tests, bac à sable, approbation, sortie, commit), place-toi sur `travaux/<nom>` : `git switch travaux/<nom>` si elle existe, sinon `git switch -c travaux/<nom>` depuis la branche principale à jour. Si l'interface a été déposée sur la branche principale, emporte-la (elle n'est pas encore commitée : `git switch -c` la garde) et ne la commite que sur `travaux/<nom>`. Une amélioration de l'outil découverte en chemin (dans `outils/`, `.claude/`, `modeles/`) se fait sur la branche principale, dans un commit séparé, puis se récupère sur la branche du travail avec `git merge`.
 
 Avant tout : vérifie que `entrees/<nom>/` existe et qu'il contient du **code source** (HTML, CSS, JS, gabarits ou projet avec build). Un site Wix, Shopify, Squarespace ou une simple adresse web n'a pas de code à refaire : dis-le tout de suite, en une phrase, et propose une autre voie (ses captures comme inspiration, ou un nouveau design avec `motionsites-web-builder`). S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
+
+**Refonte, création ou inspiration ?** `/refonte` traite une interface existante. Si `entrees/<nom>/` ne contient ni `index.html` ni `atelier.json` (`node -e "console.log(require('./outils/commun.cjs').modeDe('<nom>'))"` renvoie `creation` ou `inspiration`), c'est une interface **neuve** : dis-le en une ligne et suis `.claude/skills/creation/SKILL.md`. Des inspirations déposées à côté d'une interface existante restent une refonte : elles passent par l'étape « Inspirations » de l'agent.
 
 ## Phase 1 : audit et directions (point de validation 1, rien n'est codé)
 

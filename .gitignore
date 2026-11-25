@@ -56,3 +56,6 @@ tests/*/resultat-*.json
 
 # Dépendances du skill reanimate (Bun : Playwright, ffmpeg-static…), installées par son scripts/setup.sh
 .claude/skills/reanimate/scripts/node_modules/
+
+# Dossiers de travail de Reanimate (captures, images, comparaisons ; la fiche du mouvement est copiée dans references/<nom>/mouvements/)
+/.reanimate/

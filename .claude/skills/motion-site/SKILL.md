@@ -138,6 +138,18 @@ Et en CSS : `@media (prefers-reduced-motion: reduce) { *, *::before, *::after { 
 
 En mouvement réduit : pas de défilement fluide, pas de scrub, pas de parallaxe, vidéos en pause sur leur poster, animations signature remplacées par leur état final (ou un fondu court). **L'information et les actions restent identiques** (contrôlé par `outils/mouvement.cjs`).
 
+## 9. Mesurer le mouvement : Reanimate
+
+Le skill **`reanimate`** (`.claude/skills/reanimate/`, MIT) filme une animation image par image et la compare à une autre (déclencheur, ordre, décalages, durées à ±80 ms, famille de courbe). Dans l'atelier, **deux usages seulement** (note en tête de son SKILL.md) :
+
+1. **Fidélité du mouvement de nos pages** : la variante approuvée est la référence, la refonte ou la création livrée est le « clone » ; les écarts vont dans `LIVRAISON.md` et au relecteur.
+2. **Mesurer le mouvement d'une inspiration** (un lien, une vidéo, un gif donnés dans le brief, ou `reprendre: "mouvement"` dans `inspirations.json`) : **spécification chiffrée seulement**, versée dans la fiche `references/<nom>/inspirations/<n>-<source>.md`. On écrit ensuite notre propre mouvement d'après ces chiffres, avec les outils de ce skill ; jamais de reconstruction à l'identique ni de niveau pixel, jamais de texte, image, police, couleur, shader ou modèle repris.
+
+- **Installation, une fois par poste** : `bash .claude/skills/reanimate/scripts/setup.sh` (demande [Bun](https://bun.sh) ≥ 1.1 ; installe dans `scripts/node_modules` sa propre version de Playwright, un Chromium à côté de celui de l'atelier et ffmpeg, environ 250 Mo). Hors CI.
+- **Les règles de ce skill l'emportent sur la spécification** : un mouvement de référence qui anime `top`, `width` ou `filter` se traduit en `transform`/`opacity` ; le mouvement réduit est toujours ajouté ; `motion-lint` et `mouvement.cjs` doivent passer.
+- **Traces** : le dossier de travail `.reanimate/` n'est pas versionné.
+- **Réseau** : filmer un lien demande l'accès à ce site ; une page protégée, YouTube ou Loom ne s'enregistrent pas : demander un enregistrement d'écran.
+
 ## Contrôle
 
 `node outils/motion-lint.cjs <dossier>` vérifie, dans le HTML, le CSS et le JS d'une variante ou d'une sortie :

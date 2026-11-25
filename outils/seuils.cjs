@@ -103,4 +103,4 @@ if (echecs.length) {
   echecs.forEach((e) => console.log('  ' + e));
   process.exit(2);
 }
-console.log(`✓ ${nom} : seuils respectés (aucune note en baisse, accessibilité ≥ ${ACCESSIBILITE_MIN}, budgets LCP/CLS/TBT/poids, ni débordement ni console${axeApres ? ', WCAG 2.2 sans violation grave' : ''}${inter ? ', clavier, zoom et mouvement réduit conformes' : ''})`);
+console.log(`✓ ${nom} : seuils respectés (${avant ? 'aucune note en baisse' : 'seuils absolus, sans original'}, accessibilité ≥ ${ACCESSIBILITE_MIN}, budgets LCP/CLS/TBT/poids, ni débordement ni console${axeApres ? ', WCAG 2.2 sans violation grave' : ''}${inter ? ', clavier, zoom et mouvement réduit conformes' : ''})`);

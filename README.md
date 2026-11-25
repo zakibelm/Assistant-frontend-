@@ -1,6 +1,6 @@
 # Atelier de refonte frontend
 
-Un atelier pour refaire des interfaces existantes avec Claude Code. On dépose une page, un agent expert l'audite, propose deux variantes cliquables avec sa recommandation, attend votre choix, puis livre une version refaite. Chaque livraison est mesurée (Lighthouse, console, débordement), sa logique métier est vérifiée par un test, et elle est relue par un agent indépendant.
+Un atelier pour refaire des interfaces existantes, ou en créer de nouvelles, avec Claude Code. On dépose une page (ou seulement un brief, avec des inspirations si on veut), un agent expert l'étudie, propose des directions puis deux variantes cliquables avec sa recommandation, attend votre choix, puis livre l'interface. Chaque livraison est mesurée (Lighthouse, console, débordement), sa logique métier est vérifiée par un test, et elle est relue par un agent indépendant.
 
 ## Démarrer
 
@@ -22,6 +22,8 @@ Puis, dans Claude Code, à la racine du dépôt :
 4. Validez : `/refonte <nom> valide` (toutes les recommandations), `/refonte <nom> valide B 2A`, ou avec vos remarques.
 5. À la fin : `npm run serveur <nom>`, puis ouvrez `/references/<nom>/comparaison.html` (curseur avant/après, notes Lighthouse).
 
+**Une interface neuve ?** Copiez `modeles/BRIEF-CREATION.md` dans `entrees/<nom>/BRIEF.md` (sans `index.html`) et tapez `/creation <nom>`. Pour partir de références (sites, vidéos, gifs), déposez-les dans `entrees/<nom>/inspirations/` ou listez-les dans `entrees/<nom>/inspirations.json`, puis tapez `/inspiration <nom>` : l'agent en tire des principes et mesure leur mouvement avec [Reanimate](https://github.com/NiazMorshed2007/reanimate) (`bash .claude/skills/reanimate/scripts/setup.sh` une fois, demande [Bun](https://bun.sh)) pour écrire le sien, jamais leur apparence. Pour une simple page vitrine cinématique, le parcours « Nouveau design » (skill `motionsites-web-builder`, dossier `creations/`) reste plus rapide. Mêmes validations, mêmes contrôles, sans « avant » : seuils absolus et attentes du brief.
+
 Le mode d'emploi détaillé et les règles sont dans [`CLAUDE.md`](CLAUDE.md).
 
 ## Solution et travaux
@@ -34,7 +36,7 @@ Chaque refonte réalisée avec l'atelier est **un travail**, sur sa propre branc
 
 | Commande | Ce qu'elle vérifie |
 | --- | --- |
-| `npm run logique <nom>` | Les **attentes** du scénario `tests/<nom>/scenario.cjs` (ex. « un formulaire incomplet est refusé ») sur l'original et la refonte, puis l'égalité des observations avant/après. |
+| `npm run logique <nom>` | Les **attentes** du scénario `tests/<nom>/scenario.cjs` (ex. « un formulaire incomplet est refusé ») sur l'original et la refonte, puis l'égalité des observations avant/après. En création : les attentes seules, sur la livraison (ou une variante avec `--url-apres`). |
 | `npm run captures <nom> avant\|apres` | Captures mobile, tablette, bureau ; débordement horizontal ; messages de la console. |
 | `npm run lighthouse <nom> avant\|apres` | Performance, accessibilité, bonnes pratiques, SEO, en mobile et bureau, plus les mesures LCP, CLS, TBT, FCP, Speed Index et poids transféré. |
 | `npm run accessibilite <nom> avant\|apres` | Toutes les règles WCAG 2.2 A et AA d'axe-core (Lighthouse n'en lance qu'une partie), sur chaque page en mobile et bureau : chaque violation avec son impact, ses éléments et le lien vers la règle. |

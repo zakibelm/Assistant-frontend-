@@ -9,7 +9,7 @@
 // Page autonome (aucune dépendance) : s'ouvre directement dans le navigateur.
 const fs = require('fs');
 const path = require('path');
-const { RACINE, TAILLES, lireArguments, arreter, slugRoute } = require('./commun.cjs');
+const { RACINE, TAILLES, lireArguments, arreter, slugRoute, modeDe, sansOriginal } = require('./commun.cjs');
 
 const lire = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -35,6 +35,8 @@ let scenario = {};
 try { scenario = require(path.join(RACINE, 'tests', nom, 'scenario.cjs')); } catch { /* pas de scénario */ }
 const routes = scenario.pages || ['/'];
 const NOMS = { mobile: 'Mobile', tablette: 'Tablette', bureau: 'Bureau' };
+// Création / inspiration : pas d'original ; la page montre la livraison seule, sans colonne « avant ».
+const original = !sansOriginal(nom);
 
 // ---------- Avant / après par route et par taille
 const prefixe = (etat, i, route) => (i === 0 ? etat : `${etat}-${slugRoute(route)}`);
@@ -52,6 +54,8 @@ routes.forEach((route, i) => {
         <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
         <input type="range" min="0" max="100" value="50" aria-label="Curseur avant/après, ${echapper(route)}, ${NOMS[t].toLowerCase()}">
         <span class="poignee" aria-hidden="true"></span></div>`;
+    } else if (!original && existe(ap)) {
+      corps = `<div class="seule" style="--largeur:${width}px"><img src="${ap}" alt="Livraison, ${echapper(route)}, ${NOMS[t].toLowerCase()}" loading="lazy"></div>`;
     } else if (existe(av) || existe(ap)) {
       const f = existe(av) ? av : ap;
       corps = `<p class="note">Seule la capture « ${existe(av) ? 'avant' : 'après'} » existe.</p><div class="seule" style="--largeur:${width}px"><img src="${f}" alt="" loading="lazy"></div>`;
@@ -84,7 +88,7 @@ function blocDecision() {
 // ---------- Lighthouse
 const LIB = { performance: 'Performance', accessibilite: 'Accessibilité', bonnesPratiques: 'Bonnes pratiques', seo: 'SEO' };
 function tableauLighthouse() {
-  if (!lhAvant && !lhApres) return `<p class="note">Lighthouse pas encore lancé (<code>node outils/lighthouse.cjs ${echapper(nom)} avant</code>).</p>`;
+  if (!lhAvant && !lhApres) return `<p class="note">Lighthouse pas encore lancé (<code>node outils/lighthouse.cjs ${echapper(nom)} ${original ? 'avant' : 'apres'}</code>).</p>`;
   const lignes = [];
   for (const app of ['mobile', 'bureau']) {
     for (const [cle, lib] of Object.entries(LIB)) {
@@ -150,6 +154,10 @@ function resumeInteractions(r) {
   return l.join('<br>');
 }
 let logique = '<span class="note">Pas de scénario lancé.</span>';
+if (!original && logApres) {
+  const nb = Object.keys(scenario.attentes || {}).length;
+  logique = logApres.erreurs.length ? '<span class="moins">Scénario en erreur : voir tests/' + echapper(nom) + '/resultat-apres.json</span>' : `<span class="mieux">${nb} attente(s) du brief vérifiée(s) sur la livraison (pas d'original à comparer)</span>`;
+}
 if (logAvant && !logApres) logique = 'Référence enregistrée, sortie pas encore testée.';
 if (logAvant && logApres) {
   const identique = JSON.stringify([logAvant.observations, logAvant.dialogues]) === JSON.stringify([logApres.observations, logApres.dialogues]) && !logApres.erreurs.length;
@@ -225,13 +233,13 @@ code{font-size:14px}
 </head>
 <body>
 <main>
-<h1>${echapper(nom)} : livraison</h1>
+<h1>${echapper(nom)} : livraison${original ? '' : ` (${modeDe(nom)})`}</h1>
 <p class="sous">Page générée le ${new Date().toLocaleString('fr-FR')} par <code>outils/comparaison.cjs</code>.</p>
 
 <h2>Décision</h2>
 ${blocDecision()}
 
-<h2>Avant / après</h2>
+<h2>${original ? 'Avant / après' : 'La livraison'}</h2>
 ${routes.length > 1 ? `<div class="barre" role="group" aria-label="Route">${ongletsRoutes.join('')}</div>` : ''}
 <div class="barre" role="group" aria-label="Taille d'écran">${ongletsTailles}</div>
 ${panneaux.join('\n')}
@@ -247,11 +255,11 @@ ${tableauMesures()}
 
 <h2>Contrôles</h2>
 <dl>
-<dt>Pages avant</dt><dd>${resumeControle(ctrlAvant)}</dd>
+${original ? `<dt>Pages avant</dt><dd>${resumeControle(ctrlAvant)}</dd>` : ''}
 <dt>Pages après</dt><dd>${resumeControle(ctrlApres)}</dd>
-<dt>Interactions avant</dt><dd>${resumeInteractions(intAvant)}</dd>
+${original ? `<dt>Interactions avant</dt><dd>${resumeInteractions(intAvant)}</dd>` : ''}
 <dt>Interactions après</dt><dd>${resumeInteractions(intApres)}</dd>
-<dt>WCAG 2.2 avant</dt><dd>${resumeAxe(axeAvant)}</dd>
+${original ? `<dt>WCAG 2.2 avant</dt><dd>${resumeAxe(axeAvant)}</dd>` : ''}
 <dt>WCAG 2.2 après</dt><dd>${resumeAxe(axeApres)}</dd>
 <dt>Logique métier</dt><dd>${logique}</dd>
 </dl>

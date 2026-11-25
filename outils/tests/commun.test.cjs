@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { lireArguments, slugRoute, empreintes } = require('../commun.cjs');
+const { lireArguments, slugRoute, empreintes, modeDe } = require('../commun.cjs');
 
 test('lireArguments sépare positionnels, options à valeur et drapeaux', () => {
   const { pos, opts } = lireArguments(['demo', 'apres', '--url', 'http://localhost:5173', '--revue']);
@@ -39,6 +39,32 @@ test('empreintes : stable, sensible au contenu, ignore node_modules et les fichi
   } finally {
     fs.rmSync(d, { recursive: true, force: true });
   }
+});
+
+test('modeDe : refonte, inspiration ou création selon le contenu de entrees/<nom>/', () => {
+  const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'mode-'));
+  const entree = (nom, fichiers) => {
+    const d = path.join(racine, 'entrees', nom);
+    fs.mkdirSync(d, { recursive: true });
+    for (const f of fichiers) {
+      if (f.endsWith('/')) fs.mkdirSync(path.join(d, f), { recursive: true });
+      else fs.writeFileSync(path.join(d, f), '');
+    }
+  };
+  entree('site', ['index.html', 'BRIEF.md']);
+  entree('appli', ['atelier.json', 'BRIEF.md']);
+  entree('nouveau', ['BRIEF.md']);
+  entree('inspire', ['BRIEF.md', 'inspirations/']);
+  entree('inspire2', ['BRIEF.md', 'inspirations.json']);
+  entree('refonte-avec-inspirations', ['index.html', 'inspirations/']);
+  assert.equal(modeDe('site', racine), 'refonte');
+  assert.equal(modeDe('appli', racine), 'refonte');
+  assert.equal(modeDe('nouveau', racine), 'creation');
+  assert.equal(modeDe('inspire', racine), 'inspiration');
+  assert.equal(modeDe('inspire2', racine), 'inspiration');
+  // Une interface existante reste une refonte, même accompagnée d'inspirations.
+  assert.equal(modeDe('refonte-avec-inspirations', racine), 'refonte');
+  fs.rmSync(racine, { recursive: true, force: true });
 });
 
 test('nomDuTravail retrouve le travail d\'un dossier servi (pour déléguer à tests/<nom>/serveur.cjs)', () => {

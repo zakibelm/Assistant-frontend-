@@ -1,5 +1,6 @@
 # Brief : <nom de l'interface>
 
+> Pour refaire une interface existante (`/refonte`). Pour une interface neuve, utilisez `modeles/BRIEF-CREATION.md`.
 > Copiez ce fichier dans `entrees/<nom>/BRIEF.md` et remplissez ce que vous savez.
 > Une ligne suffit par rubrique. Laissez vide ce que vous ignorez : l'agent fera une
 > hypothèse et la signalera dans l'audit.
