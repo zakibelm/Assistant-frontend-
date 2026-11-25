@@ -20,6 +20,8 @@
 //   - aucune approbation n'existe ;
 //   - un fichier source de l'entrée a changé, disparu ou été ajouté (les sources doivent rester intactes) ;
 //   - la variante approuvée a changé après la validation (il faut une nouvelle approbation).
+// Création / inspiration (pas d'interface d'origine) : le brief ET les inspirations sont la source ;
+// ils entrent donc dans l'empreinte de l'entrée (un brief réécrit après la validation bloque aussi).
 // « exception » déclare un écart de logique approuvé par l'utilisateur (ex. un texte réécrit que le
 // scénario observe) : outils/logique.cjs ne compare plus cette observation, mais ses attentes restent vérifiées.
 const fs = require('fs');
@@ -27,7 +29,9 @@ const path = require('path');
 const { execSync } = require('child_process');
 const { RACINE, lireArguments, arreter } = require('./commun.cjs');
 
-const { empreintes } = require('./commun.cjs');
+const { empreintes: empreintesDossier, sansOriginal } = require('./commun.cjs');
+// En refonte, le brief n'est pas une source (il peut être complété) ; sans original, il l'est.
+const empreintes = (dossier) => (dossier === dossierEntree && sansOriginal(nom) ? empreintesDossier(dossier, []) : empreintesDossier(dossier));
 
 function differences(enregistre, actuel) {
   const diffs = [];

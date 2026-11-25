@@ -1,5 +1,6 @@
 # Brief : <nom de l'interface>
 
+> Pour refaire une interface existante (`/refonte`). Pour une interface neuve, utilisez `modeles/BRIEF-CREATION.md`.
 > Copiez ce fichier dans `entrees/<nom>/BRIEF.md` et remplissez ce que vous savez.
 > Une ligne suffit par rubrique. Laissez vide ce que vous ignorez : l'agent fera une
 > hypothèse et la signalera dans l'audit.
@@ -18,6 +19,7 @@
 - **Ton souhaité** (3 adjectifs) :
 - **Sites qui vous plaisent** (liens, ou captures déposées dans `references/<nom>/inspirations/`) :
 - **DESIGN.md de référence** (facultatif : un fichier, ou une entrée de https://github.com/VoltAgent/awesome-design-md) — l'agent en reprend les principes pertinents (densité, échelle typographique, rythme…) et note lesquels ont guidé chaque variante :
+- **Animation de référence** (facultatif : lien, vidéo ou gif, avec le moment précis ; à déposer dans `entrees/<nom>/inspirations/`) — l'agent en reprend le mouvement avec Reanimate, jamais l'apparence :
 - **Ce que vous ne voulez surtout pas** :
 
 ## Les contraintes

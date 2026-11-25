@@ -11,6 +11,8 @@
 //   cote 'apres'    : la régression est injectée dans une copie de sorties/<nom> seulement ;
 //   cote 'les-deux' : dans des copies de l'entrée ET de la sortie (même bogue des deux côtés :
 //                     seule une attente explicite peut l'attraper).
+// Création / inspiration (pas d'original) : chaque régression est injectée dans la copie de la sortie
+// seulement, et seules les attentes peuvent la bloquer ; « les-deux » revient alors à « apres ».
 // Pour chaque régression, outils/logique.cjs doit ÉCHOUER. Si l'une passe, la preuve échoue (code 2) :
 // le scénario ne protège pas ce parcours et doit être renforcé.
 // Les copies sont faites dans un dossier temporaire : entrees/ et sorties/ ne sont jamais touchés.
@@ -21,11 +23,11 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
-const { RACINE, lireArguments, arreter, servir, dossierDe } = require('./commun.cjs');
+const { RACINE, lireArguments, arreter, servir, dossierDe, sansOriginal } = require('./commun.cjs');
 
 function lancerLogique(nom, urlAvant, urlApres) {
   return new Promise((ok) => {
-    const p = spawn(process.execPath, [path.join(__dirname, 'logique.cjs'), nom, '--url-avant', urlAvant, '--url-apres', urlApres, '--sans-ecriture'], { cwd: RACINE });
+    const p = spawn(process.execPath, [path.join(__dirname, 'logique.cjs'), nom, ...(urlAvant ? ['--url-avant', urlAvant] : []), '--url-apres', urlApres, '--sans-ecriture'], { cwd: RACINE });
     let sortie = '';
     p.stdout.on('data', (d) => { sortie += d; });
     p.stderr.on('data', (d) => { sortie += d; });
@@ -59,6 +61,7 @@ const outilsModification = (dossier) => ({
     arreter(`sorties/${nom}/ n'existe pas encore : la preuve porte sur une livraison.`);
   }
   const regressions = require(fichier);
+  const original = !sansOriginal(nom);
   console.log(`Preuve : ${regressions.length} régression(s) volontaire(s) sur ${nom}, chacune doit être bloquée.`);
 
   let passees = 0;
@@ -66,15 +69,16 @@ const outilsModification = (dossier) => ({
   for (const [i, r] of regressions.entries()) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'regression-'));
     try {
-      const avant = copier(dossierDe(nom, 'avant'), 'avant', tmp);
+      const avant = original ? copier(dossierDe(nom, 'avant'), 'avant', tmp) : null;
       const apres = copier(dossierDe(nom, 'apres'), 'apres', tmp);
-      if (r.cote === 'les-deux') r.appliquer(avant, outilsModification(avant));
+      if (avant && r.cote === 'les-deux') r.appliquer(avant, outilsModification(avant));
       r.appliquer(apres, outilsModification(apres));
       const lancer = regressions.servir || servir;
-      const sa = await lancer(avant);
+      const sa = avant ? await lancer(avant) : null;
       const sb = await lancer(apres);
-      const { code, sortie } = await lancerLogique(nom, sa.url, sb.url);
-      await sa.fermer(); await sb.fermer();
+      const { code, sortie } = await lancerLogique(nom, sa && sa.url, sb.url);
+      if (sa) await sa.fermer();
+      await sb.fermer();
       const bloquee = code !== 0;
       if (!bloquee) passees++;
       const lignes = sortie.split('\n');

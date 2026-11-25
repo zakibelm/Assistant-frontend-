@@ -5,6 +5,9 @@
 //      versions qui ont le même bogue passeraient la comparaison.
 //   2. COMPARAISON : l'après donne exactement les mêmes observations que l'avant.
 // Joue tests/<nom>/scenario.cjs sur entrees/<nom> (référence) puis sur sorties/<nom> s'il existe.
+// Création et inspiration (pas d'interface d'origine, voir modeDe dans commun.cjs) : pas de
+// référence ni de comparaison ; seules les ATTENTES sont vérifiées, sur la sortie (ou --url-apres,
+// par exemple une variante du bac à sable). Le scénario est alors écrit d'après le brief.
 // Usage : node outils/logique.cjs <nom> [--url-avant URL] [--url-apres URL] [--sans-ecriture]
 //   --sans-ecriture : n'enregistre pas tests/<nom>/resultat-*.json (utilisé par preuve-regressions.cjs).
 //
@@ -27,7 +30,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { RACINE, TAILLES, lireArguments, dossierDe, arreter, servir } = require('./commun.cjs');
+const { RACINE, TAILLES, lireArguments, dossierDe, arreter, servir, modeDe, sansOriginal } = require('./commun.cjs');
 
 async function jouer(url, scenario) {
   const navigateur = await chromium.launch();
@@ -65,6 +68,26 @@ function verifierAttentes(scenario, resultat) {
   return echecs;
 }
 
+// Création / inspiration : la sortie (ou la variante passée en --url-apres) doit respecter les attentes.
+async function attentesSeules(nom, scenario, opts) {
+  const nbAttentes = Object.keys(scenario.attentes || {}).length;
+  if (!nbAttentes) arreter(`${modeDe(nom)} sans original : le scénario n'a rien à comparer, son bloc « attentes » est obligatoire.`);
+  const sortie = dossierDe(nom, 'apres');
+  const aSortie = opts['url-apres'] || ['index.html', 'atelier.json'].some((f) => fs.existsSync(path.join(sortie, f)));
+  if (!aSortie) { console.log(`${modeDe(nom)} : pas encore de sorties/${nom} ; passez --url-apres pour vérifier une variante.`); return; }
+  const apres = await lancer(nom, 'apres', opts['url-apres'], scenario);
+  if (!opts['sans-ecriture']) fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-apres.json'), JSON.stringify(apres, null, 2));
+  const echecs = verifierAttentes(scenario, apres);
+  if (!echecs.length && !apres.erreurs.length) {
+    console.log(`apres : ✓ ${nbAttentes} attente(s) respectée(s) (${modeDe(nom)} : pas d'original à comparer)`);
+    return;
+  }
+  console.log('apres : ✗ ATTENTES NON RESPECTÉES');
+  if (apres.erreurs.length) console.log('  erreurs : ' + apres.erreurs.join(' ; '));
+  echecs.forEach((e) => console.log('  ' + e));
+  process.exit(2);
+}
+
 async function lancer(nom, etat, url, scenario) {
   let serveur = null;
   if (!url) { serveur = await servir(dossierDe(nom, etat)); url = serveur.url; }
@@ -80,6 +103,7 @@ async function lancer(nom, etat, url, scenario) {
   const scenario = require(fichier);
 
   console.log(`Scénario : ${scenario.description || nom}`);
+  if (sansOriginal(nom)) return attentesSeules(nom, scenario, opts);
   const avant = await lancer(nom, 'avant', opts['url-avant'], scenario);
   if (!opts['sans-ecriture']) fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-avant.json'), JSON.stringify(avant, null, 2));
   if (avant.erreurs.length) {

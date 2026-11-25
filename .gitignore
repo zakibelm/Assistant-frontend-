@@ -48,3 +48,6 @@ tests/*/resultat-*.json
 
 # Copies préparées pour la publication (outils/publier.cjs)
 /.publication/
+
+# Dossiers de travail de Reanimate (captures, images, comparaisons ; la fiche du mouvement est copiée dans references/<nom>/mouvements/)
+/.reanimate/

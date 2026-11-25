@@ -21,7 +21,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { RACINE, TAILLES, lireArguments, arreter, servir, attendrePret } = require('./commun.cjs');
+const { RACINE, TAILLES, lireArguments, arreter, servir, attendrePret, sansOriginal } = require('./commun.cjs');
 
 const SEUIL = 0.85;
 const AXES = { composition: 'composition', hierarchie: 'hiérarchie', preuve: 'preuve', premierGeste: 'premier geste' };
@@ -93,7 +93,8 @@ async function ressemblance(page, a, b) {
   const dossierImages = path.join(RACINE, 'references', nom, `silhouettes${suffixe}`);
   fs.mkdirSync(dossierImages, { recursive: true });
 
-  const sources = [['original', path.join(RACINE, 'entrees', nom)], ...ids.map((id) => [id, path.join(bac, id)])];
+  // L'original n'est photographié que s'il existe (refonte) : en création il n'y en a pas.
+  const sources = [...(sansOriginal(nom) ? [] : [['original', path.join(RACINE, 'entrees', nom)]]), ...ids.map((id) => [id, path.join(bac, id)])];
   const navigateur = await chromium.launch();
   const resultat = { nom, date: new Date().toISOString(), seuil: SEUIL, variantes: {}, paires: [] };
   for (const [id, dossier] of sources) {

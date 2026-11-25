@@ -2,7 +2,13 @@
 
 ## But
 
-Cet atelier sert à refaire des interfaces existantes. On dépose une interface dans `entrees/`, un agent expert l'audite, propose une direction visuelle, attend la validation, puis livre une version refaite dans `sorties/`. La livraison est mesurée (Lighthouse, console, débordement), sa logique métier est vérifiée par un test, elle est relue par un agent indépendant et son système de design est documenté.
+Cet atelier sert à refaire des interfaces existantes **et à en créer de nouvelles**. Trois parcours, mêmes validations et mêmes contrôles :
+
+- **Refonte** (`/refonte`) : on dépose une interface dans `entrees/`, un agent expert l'audite, propose une direction visuelle, attend la validation, puis livre une version refaite dans `sorties/`.
+- **Création** (`/creation`) : on dépose seulement un brief ; l'agent en tire un cahier des charges et un scénario, propose des directions puis des variantes, et construit l'interface neuve dans `sorties/`.
+- **Inspiration** (`/inspiration`) : comme la création, avec des références (sites, vidéos, gifs) dont l'agent reprend le mouvement avec Reanimate, et les principes, jamais l'apparence.
+
+Le parcours est déduit de `entrees/<nom>/` : une interface (`index.html` ou `atelier.json`) → refonte ; un brief et des inspirations (`inspirations/` ou `inspirations.json`) → inspiration ; un brief seul → création. La livraison est mesurée (Lighthouse, console, débordement), sa logique métier est vérifiée par un test, elle est relue par un agent indépendant et son système de design est documenté.
 
 ## Solution et travaux : deux choses séparées
 
@@ -28,6 +34,13 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
    5. `LIVRAISON.md` et la page de comparaison.
 6. **Ouvrir `references/<nom>/comparaison.html`** dans le navigateur : curseur avant/après pour chaque taille, notes Lighthouse avant → après, contrôles.
 
+### Créer une interface neuve (création ou inspiration)
+
+1. **Déposer** `modeles/BRIEF-CREATION.md` dans `entrees/<nom>/BRIEF.md` et le remplir (produit, public, objectif, contenu, parcours). Pour une **inspiration**, ajouter les références : vidéos, gifs et captures dans `entrees/<nom>/inspirations/`, liens dans `entrees/<nom>/inspirations.json` (modèle `modeles/inspirations.json`), avec ce qui plaît dans chacune.
+2. **Taper `/creation <nom>`** (ou `/inspiration <nom>`). L'agent écrit le cahier des charges (`references/<nom>/cahier.md` : contenu, parcours, contrat d'ids et de champs) et le scénario avec ses attentes ; en inspiration, il capture chaque référence et en tire les principes et les fiches de mouvement (`references/<nom>/inspirations.md`, `mouvements/`). Puis les directions : **point de validation 1**.
+3. **Choisir la direction**, puis la **variante**, exactement comme pour une refonte : `/creation <nom> direction …`, `/creation <nom> valide …` (**point de validation 2**).
+4. Le circuit continue tout seul : construction en 5 passes (passe 0 « structure, contenu et logique », puis les 4 passes habituelles), contrôles de la livraison seule (pas d'avant), relecture, `DESIGN.md`, `LIVRAISON.md` (modèle `modeles/LIVRAISON-CREATION.md`) et la page de livraison.
+
 ## Arborescence
 
 ```
@@ -37,14 +50,14 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── LICENCES.md            licence et provenance de chaque skill
 ├── .mcp.json              serveur MCP chrome-devtools (contrôle visuel)
 ├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | apercu | serveur | comparaison)
-├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design)
-├── entrees/<nom>/         interfaces déposées + BRIEF.md (jamais modifiées par l'agent) ; sur la branche principale : demo seulement
+├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design, web-design-guidelines, reanimate)
+├── entrees/<nom>/         interfaces déposées + BRIEF.md, ou brief seul (création), + inspirations/ (inspiration) ; jamais modifiées par l'agent ; sur la branche principale : demo seulement
 ├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
 ├── sorties/<nom>/         versions refaites + LIVRAISON.md + DESIGN.md
 ├── references/<nom>/      captures, *-controle.json, lighthouse-*.json, apercu.html (décision), comparaison.html (livraison)
 ├── tests/<nom>/           scenario.cjs (attentes, pages, états) et regressions.cjs (régressions volontaires à bloquer)
 ├── approbations/<nom>.json  validation liée à une variante précise (empreintes)
-├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
+├── modeles/               BRIEF.md (refonte), BRIEF-CREATION.md et inspirations.json (création), LIVRAISON.md et LIVRAISON-CREATION.md (remplis par l'agent)
 ├── outils/                captures, lighthouse, accessibilite, logique, apercu, serveur, comparaison… (.cjs) + commun.cjs
 │   └── tests/             tests unitaires des outils (npm test, sans navigateur)
 └── .claude/
@@ -55,7 +68,10 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
     │   ├── impeccable-asset-producer.md     produit des images à partir d'une maquette (au besoin)
     │   └── impeccable-manual-edit-applier.md  mode « live » d'impeccable (au besoin)
     └── skills/
-        ├── refonte/             /refonte : orchestre le circuit complet
+        ├── refonte/             /refonte : orchestre le circuit complet d'une refonte
+        ├── creation/            /creation : le même circuit pour une interface neuve (brief seul ou avec inspirations)
+        ├── inspiration/         /inspiration : raccourci de /creation en mode inspiration
+        ├── reanimate/           capture une animation de référence et la reconstruit, vérifiée image par image (NiazMorshed2007, MIT)
         ├── frontend-design/     direction esthétique (Anthropic)
         ├── hallmark/            audit et refonte de pages
         ├── impeccable/          critique de design et détecteur
@@ -67,11 +83,11 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 
 ## Règles
 
-- **Toute demande de refonte, d'audit ou de polissage d'interface passe par `/refonte`**, qui lance l'agent `expert-frontend` puis le relecteur et le documenteur. Ne pas refaire une interface directement dans la conversation principale.
+- **Toute demande de refonte, d'audit ou de polissage d'interface passe par `/refonte`, toute demande de nouveau design par `/creation` (ou `/inspiration` s'il part de références)**. Ces skills lancent l'agent `expert-frontend` puis le relecteur et le documenteur. Ne pas refaire ni créer une interface directement dans la conversation principale.
 - **L'orchestration se fait dans la conversation principale** : un sous-agent ne peut pas en lancer un autre. C'est `/refonte` qui enchaîne `expert-frontend` → `impeccable-finish-reviewer` → `expert-frontend` (corrections) → `impeccable-documenter` → `expert-frontend` (livraison).
 - **Deux points de validation, toujours** : la direction (point 1, avant tout code de variante) puis la variante (point 2, avant la refonte). L'agent ne décide jamais seul de l'identité visuelle ; toute demande de validation donne sa recommandation pour chaque décision. `outils/apercu.cjs` refuse de présenter des variantes sans direction validée.
-- **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte. Chaque scénario de `tests/<nom>/` contient un bloc `attentes` qui écrit en clair les parcours critiques (formulaire incomplet refusé, liens d'inscription…) : ils sont vérifiés sur l'original ET sur la refonte.
-- **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
+- **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte. En création et en inspiration, il n'y a pas d'original : les attentes du scénario, écrites d'après le brief, sont le seul juge et doivent toutes être respectées avant chaque commit. Chaque scénario de `tests/<nom>/` contient un bloc `attentes` qui écrit en clair les parcours critiques (formulaire incomplet refusé, liens d'inscription…) : ils sont vérifiés sur l'original ET sur la refonte.
+- **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée (en création : le brief et les inspirations) ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
 - **Contrôles reproductibles** : `npm test` vérifie les outils eux-mêmes ; `npm run ci` rejoue tout (logique, captures, interactions, accessibilité WCAG 2.2 par axe-core, Lighthouse avant/après avec budgets Core Web Vitals, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
 
 ## Langue
@@ -82,4 +98,6 @@ Toutes les réponses, rapports, commentaires et messages de commit sont en fran�
 
 - **Outils** : Node 18 ou plus récent ; `npm ci` installe Playwright et Lighthouse aux versions figées par `package-lock.json`, puis `npx playwright install chromium`. Pour une interface avec build, lancer son serveur de dev et passer `--url http://localhost:PORT` aux outils.
 - **Chrome DevTools** : le serveur démarre avec `npx chrome-devtools-mcp@1.12.0` et a besoin de Chrome ; Claude Code demande d'approuver les serveurs de `.mcp.json` au premier lancement. Dans un conteneur sans écran ou en root, il ne démarre pas : les scripts de `outils/` font alors les mêmes contrôles.
+- **Reprendre le mouvement d'une référence, jamais son apparence** : Reanimate s'utilise au niveau « mouvement » sur une référence tierce (déclencheur, ordre, décalages, durées, courbe) ; textes, images, logo, polices et couleurs d'un autre site ne sont jamais repris. Les règles de `motion-site` l'emportent sur la fidélité.
+- **Reanimate** : `bash .claude/skills/reanimate/scripts/setup.sh` une fois par poste (demande Bun ≥ 1.1, macOS ou Linux ; installe dans le dossier du skill sa propre version de Playwright, un Chromium à côté de celui de l'atelier et ffmpeg, environ 250 Mo). Ses dossiers de travail `.reanimate/` ne sont pas versionnés. La CI n'en dépend pas.
 - **Hooks d'impeccable** (contrôle de design après chaque modification) : ils sont dans `.claude/settings.local.json`, fichier personnel non versionné. Sur un nouveau poste, relancer `npx impeccable install --providers=claude --scope=project`.

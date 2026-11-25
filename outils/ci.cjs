@@ -17,12 +17,15 @@
 // ci lance l'avant (entrees/<nom>) et l'après (sorties/<nom>) avec, puis passe leurs URL aux outils
 // (--url-avant / --url-apres pour la logique, --url pour captures, interactions et Lighthouse).
 // Sans ce fichier, rien ne change : chaque outil sert le dossier en statique.
+// Création / inspiration (entrees/<nom>/ sans interface, voir modeDe dans commun.cjs) : pas d'« avant ».
+// Les mesures ne portent que sur la sortie ; les seuils sont absolus (accessibilité ≥ 95, budgets,
+// aucune violation WCAG grave, ni débordement ni console) ; la logique se limite aux attentes.
 // Écrit references/<nom>/ci.json (statut de chaque étape, commit) et un résumé dans
 // $GITHUB_STEP_SUMMARY quand il tourne dans GitHub Actions. Code de sortie : 0 si tout passe, 1 sinon.
 const fs = require('fs');
 const path = require('path');
 const { spawn, execSync } = require('child_process');
-const { RACINE } = require('./commun.cjs');
+const { RACINE, sansOriginal, modeDe } = require('./commun.cjs');
 const { projets, manquants, verdict, aLivrable } = require('./verdict.cjs');
 
 const noms = process.argv.slice(2).length ? process.argv.slice(2) : projets(RACINE);
@@ -47,7 +50,8 @@ const ok = (b) => (b === undefined ? '—' : b ? '✓' : '✗');
 
 (async () => {
 for (const nom of noms) {
-  console.log(`\n══════ ${nom} ══════`);
+  const original = !sansOriginal(nom);
+  console.log(`\n══════ ${nom} (${modeDe(nom)}) ══════`);
   const sortie = path.join(RACINE, 'sorties', nom);
   const aSortie = aLivrable(RACINE, nom);
   const manques = manquants(RACINE, nom);
@@ -60,7 +64,7 @@ for (const nom of noms) {
   if (!sansScenario && fs.existsSync(fichierServeur)) {
     const { servir } = require(fichierServeur);
     console.log(`\n▶ Serveurs de l'interface (tests/${nom}/serveur.cjs)`);
-    serveurs.avant = await servir(path.join(RACINE, 'entrees', nom));
+    if (original) serveurs.avant = await servir(path.join(RACINE, 'entrees', nom));
     if (aSortie) serveurs.apres = await servir(sortie);
     for (const etat of Object.keys(serveurs)) { url[etat] = ['--url', serveurs[etat].url]; console.log(`  ${etat} : ${serveurs[etat].url}`); }
   }
@@ -73,10 +77,13 @@ for (const nom of noms) {
     r.approbation = await etape('Approbation liée à la variante', 'approbation.cjs', ['verifier', nom]);
     // Obligatoire pour une livraison : son absence est un manque (voir verdict.cjs), jamais une étape sautée.
     r.regressions = fs.existsSync(path.join(RACINE, 'tests', nom, 'regressions.cjs')) && await etape('Preuve : les régressions sont bloquées', 'preuve-regressions.cjs', [nom]);
-    r.captures = (await etape('Captures avant', 'captures.cjs', [nom, 'avant', ...url.avant])) & await etape('Captures après', 'captures.cjs', [nom, 'apres', ...url.apres]);
-    r.interactions = (await etape('Interactions avant', 'interactions.cjs', [nom, 'avant', ...url.avant])) & await etape('Interactions après', 'interactions.cjs', [nom, 'apres', ...url.apres]);
-    r.accessibilite = (await etape('Accessibilité WCAG 2.2 avant (axe-core)', 'accessibilite.cjs', [nom, 'avant', ...url.avant])) & await etape('Accessibilité WCAG 2.2 après (axe-core)', 'accessibilite.cjs', [nom, 'apres', ...url.apres]);
-    r.lighthouse = (await etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant', ...url.avant])) & await etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres', ...url.apres]);
+    // Mesure « avant » (si l'interface a un original) puis « après », dans le même environnement.
+    const mesurer = async (titre, script) => (original ? await etape(`${titre} avant`, script, [nom, 'avant', ...url.avant]) : true)
+      & await etape(`${titre} après`, script, [nom, 'apres', ...url.apres]);
+    r.captures = await mesurer('Captures', 'captures.cjs');
+    r.interactions = await mesurer('Interactions', 'interactions.cjs');
+    r.accessibilite = await mesurer('Accessibilité WCAG 2.2 (axe-core)', 'accessibilite.cjs');
+    r.lighthouse = await mesurer('Lighthouse', 'lighthouse.cjs');
     for (const k of ['captures', 'interactions', 'accessibilite', 'lighthouse']) r[k] = !!r[k];
     r.seuils = r.lighthouse && await etape('Seuils de qualité', 'seuils.cjs', [nom]);
     r.decision = await etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);

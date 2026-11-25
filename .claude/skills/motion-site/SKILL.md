@@ -119,6 +119,18 @@ Et en CSS : `@media (prefers-reduced-motion: reduce) { *, *::before, *::after { 
 
 En mouvement réduit : pas de défilement fluide, pas de scrub, pas de parallaxe, vidéos en pause sur leur poster, animations signature remplacées par leur état final (ou un fondu court). **L'information et les actions restent identiques** (contrôlé par `outils/mouvement.cjs`).
 
+## 9. Reprendre le mouvement d'une référence : Reanimate
+
+Quand le brief fournit une animation de référence (un lien, une vidéo, un gif, un fichier Lottie), on ne la refait pas à l'œil : le skill **`reanimate`** (`.claude/skills/reanimate/`, licence MIT) la capture image par image, en tire la fiche du mouvement (déclencheur, ordre, décalages, durées, courbe, distances), la reconstruit et **vérifie** la copie contre la référence (`compare.ts`, `easing.ts` : timing à ±80 ms, même famille de courbe), en 2 à 5 tours.
+
+- **Installation, une fois par poste** : `bash .claude/skills/reanimate/scripts/setup.sh` (demande [Bun](https://bun.sh) ≥ 1.1 ; télécharge dans le dossier du skill sa propre version de Playwright, un Chromium à côté de celui de l'atelier et ffmpeg, environ 250 Mo). Il ne touche ni au `package.json` ni au Playwright figé de l'atelier, et ne sert pas à la CI.
+- **Quand** : mode inspiration (`/inspiration`), animation de référence donnée dans un brief, ou, en refonte, pour garder à l'identique une animation réussie de l'original.
+- **Niveau « mouvement » seulement** sur une référence tierce : jamais « match it exactly » ni « pixel-perfect », qui reprendraient polices, couleurs et images. L'identité visuelle reste celle de la direction validée.
+- **Les règles de ce skill l'emportent sur la fidélité** : un mouvement de référence qui anime `top`, `width` ou `filter` se traduit en `transform`/`opacity` ; le mouvement réduit est toujours ajouté ; `motion-lint` et `mouvement.cjs` doivent passer.
+- **Moteur** : Reanimate écrit avec le moteur déjà présent ; dans l'atelier, c'est GSAP. Demande-lui GSAP explicitement si la page n'a encore rien.
+- **Traces** : son dossier de travail `.reanimate/` n'est pas versionné ; la fiche du mouvement est copiée dans `references/<nom>/mouvements/<id>.md`, et la fidélité mesurée est notée dans `propositions.json › references`.
+- **Réseau** : capturer un lien demande l'accès à ce site ; une page protégée, YouTube ou Loom ne s'enregistrent pas : demander un enregistrement d'écran.
+
 ## Contrôle
 
 `node outils/motion-lint.cjs <dossier>` vérifie, dans le HTML, le CSS et le JS d'une variante ou d'une sortie :

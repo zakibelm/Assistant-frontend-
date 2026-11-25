@@ -36,9 +36,25 @@ function lireArguments(argv = process.argv.slice(2)) {
   return { pos, opts };
 }
 
+// Trois façons de travailler, déduites du contenu de entrees/<nom>/ :
+//   - « refonte »     : une interface existe (index.html ou atelier.json) ; on la refait ;
+//   - « inspiration » : pas d'interface, mais des références à étudier (dossier inspirations/, ou
+//                       fichier inspirations.json) ; on crée une interface neuve qui s'en inspire ;
+//   - « creation »    : seulement le brief ; on crée une interface neuve.
+// En création et en inspiration, il n'y a pas d'« avant » : pas de mesures de l'original, pas de
+// comparaison de logique, seulement les attentes du scénario et les seuils absolus.
+function modeDe(nom, racine = RACINE) {
+  const d = path.join(racine, 'entrees', nom);
+  if (['index.html', 'atelier.json'].some((f) => fs.existsSync(path.join(d, f)))) return 'refonte';
+  if (['inspirations', 'inspirations.json'].some((f) => fs.existsSync(path.join(d, f)))) return 'inspiration';
+  return 'creation';
+}
+const sansOriginal = (nom, racine = RACINE) => modeDe(nom, racine) !== 'refonte';
+
 // « avant » = entrees/<nom>, « apres » = sorties/<nom>.
 function dossierDe(nom, etat) {
   if (!['avant', 'apres'].includes(etat)) arreter(`État inconnu « ${etat} » : utilisez avant ou apres.`);
+  if (etat === 'avant' && sansOriginal(nom)) arreter(`${nom} est une ${modeDe(nom)} : il n'y a pas d'interface d'origine, donc pas de mesure « avant ». Mesurez « apres », ou une variante avec --url.`);
   return path.join(RACINE, etat === 'avant' ? 'entrees' : 'sorties', nom);
 }
 
@@ -316,4 +332,4 @@ function empreintes(dossier, horsSource = ['BRIEF.md']) {
 }
 
 
-module.exports = { preparer, connecter, empreintes, slugRoute, attendrePret, reveler, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, trierConsole, envoyerFichier };
+module.exports = { modeDe, sansOriginal, preparer, connecter, empreintes, slugRoute, attendrePret, reveler, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, trierConsole, envoyerFichier };
