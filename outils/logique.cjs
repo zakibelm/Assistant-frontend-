@@ -8,8 +8,16 @@
 // Création et inspiration (pas d'interface d'origine, voir modeDe dans commun.cjs) : pas de
 // référence ni de comparaison ; seules les ATTENTES sont vérifiées, sur la sortie (ou --url-apres,
 // par exemple une variante du bac à sable). Le scénario est alors écrit d'après le brief.
-// Usage : node outils/logique.cjs <nom> [--url-avant URL] [--url-apres URL] [--sans-ecriture]
+// Usage : node outils/logique.cjs <nom> [--url-avant URL] [--url-apres URL] [--sans-ecriture] [--resultat FICHIER]
 //   --sans-ecriture : n'enregistre pas tests/<nom>/resultat-*.json (utilisé par preuve-regressions.cjs).
+//   --resultat      : écrit le résultat structuré (contrat de outils/preuves.cjs) :
+//     { statut, assertions: [{ cle, cote, message }], raison }
+//     statut PASS             → code 0 : attentes respectées, logique identique ;
+//            ASSERTION_FAILED → code 2 : une assertion nommée a échoué (attente, observation qui a
+//                               changé, « dialogues », ou « scenario » si le scénario s'interrompt) ;
+//            INFRA_ERROR      → code 3 : navigateur, serveur ou chargement de page en échec : rien vérifié ;
+//            INVALID_EVIDENCE → code 4 : scénario absent, illisible ou sans attentes.
+//   Seul ASSERTION_FAILED compte comme une régression détectée (outils/preuve-regressions.cjs).
 //
 // Format de tests/<nom>/scenario.cjs :
 //   module.exports = {
@@ -30,39 +38,58 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { RACINE, TAILLES, lireArguments, dossierDe, arreter, servir, modeDe, sansOriginal } = require('./commun.cjs');
+const { RACINE, TAILLES, lireArguments, dossierDe, servir, modeDe, sansOriginal } = require('./commun.cjs');
+const { STATUTS_PREUVE: S, CODES_SORTIE } = require('./preuves.cjs');
+
+// Fin unique : affiche, écrit le résultat structuré si demandé, et sort avec le code du statut.
+const { pos: POS, opts: OPTS } = lireArguments();
+function terminer(statut, { assertions = [], raison = '' } = {}) {
+  if (raison) console.log(`${statut === S.PASS ? '' : 'Erreur : '}${raison}`);
+  if (OPTS.resultat && OPTS.resultat !== true) fs.writeFileSync(OPTS.resultat, JSON.stringify({ statut, assertions, raison, date: new Date().toISOString() }, null, 2));
+  process.exit(CODES_SORTIE[statut]);
+}
+// Erreur d'infrastructure (navigateur, serveur, page qui ne se charge pas) : rien n'a été vérifié.
+class ErreurInfra extends Error {}
 
 async function jouer(url, scenario) {
-  const navigateur = await chromium.launch();
+  let navigateur;
+  try { navigateur = await chromium.launch(); } catch (e) { throw new ErreurInfra(`navigateur : ${e.message.split('\n')[0]}`); }
   const page = await navigateur.newPage({ viewport: TAILLES.bureau });
   page.setDefaultTimeout(8000); // un élément introuvable doit échouer vite, pas au bout de 30 s
   const dialogues = [];
   const erreurs = [];
   page.on('dialog', async (d) => { dialogues.push(`${d.type()} : ${d.message()}`); await d.accept(); });
   page.on('pageerror', (e) => erreurs.push(e.message));
-  await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
+  try { await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }); } // chargement (CDN, polices) : 30 s ; recherche d'éléments : 8 s
+  catch (e) { await navigateur.close(); throw new ErreurInfra(`page ${url} : ${e.message.split('\n')[0]}`); }
   // Coupe animations et transitions : un élément qui pulse en boucle n'est jamais « stable »
   // pour Playwright. Le mouvement ne fait pas partie de la logique métier testée ici.
   await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' });
   let observations;
   try { observations = await scenario.scenario(page); }
-  catch (e) { erreurs.push(`scénario interrompu : ${e.message.split('\n')[0]}`); }
+  catch (e) {
+    // Le navigateur qui tombe en cours de route est une panne, pas un comportement de la page.
+    if (/Target (page, context or browser )?(has been )?closed|Browser has been closed|browser has disconnected/i.test(e.message)) { await navigateur.close().catch(() => {}); throw new ErreurInfra(`navigateur fermé pendant le scénario : ${e.message.split('\n')[0]}`); }
+    erreurs.push(`scénario interrompu : ${e.message.split('\n')[0]}`);
+  }
   await navigateur.close();
   return { observations, dialogues, erreurs };
 }
 
 // Vérifie les attentes du scénario sur un résultat ; renvoie la liste des échecs.
-function verifierAttentes(scenario, resultat) {
+function verifierAttentes(scenario, resultat, cote = 'apres') {
   const echecs = [];
+  echecs.assertions = [];
+  const echec = (cle, message) => { echecs.push(message); echecs.assertions.push({ cle, cote, message }); };
   const obs = resultat.observations || {};
   for (const [cle, attendu] of Object.entries(scenario.attentes || {})) {
     const valeur = cle === 'dialogues' && !(cle in obs) ? resultat.dialogues : obs[cle];
     if (typeof attendu === 'function') {
       let r;
       try { r = attendu(valeur, obs); } catch (e) { r = `exception : ${e.message}`; }
-      if (r !== true) echecs.push(`${cle} : ${typeof r === 'string' ? r : 'attente non respectée'} (obtenu ${JSON.stringify(valeur)})`);
+      if (r !== true) echec(cle, `${cle} : ${typeof r === 'string' ? r : 'attente non respectée'} (obtenu ${JSON.stringify(valeur)})`);
     } else if (JSON.stringify(valeur) !== JSON.stringify(attendu)) {
-      echecs.push(`${cle} : attendu ${JSON.stringify(attendu)}, obtenu ${JSON.stringify(valeur)}`);
+      echec(cle, `${cle} : attendu ${JSON.stringify(attendu)}, obtenu ${JSON.stringify(valeur)}`);
     }
   }
   return echecs;
@@ -70,22 +97,22 @@ function verifierAttentes(scenario, resultat) {
 
 // Création / inspiration : la sortie (ou la variante passée en --url-apres) doit respecter les attentes.
 async function attentesSeules(nom, scenario, opts) {
-  const nbAttentes = Object.keys(scenario.attentes || {}).length;
-  if (!nbAttentes) arreter(`${modeDe(nom)} sans original : le scénario n'a rien à comparer, son bloc « attentes » est obligatoire.`);
+  const nbAttentes = Object.keys(scenario.attentes).length;
   const sortie = dossierDe(nom, 'apres');
   const aSortie = opts['url-apres'] || ['index.html', 'atelier.json'].some((f) => fs.existsSync(path.join(sortie, f)));
-  if (!aSortie) { console.log(`${modeDe(nom)} : pas encore de sorties/${nom} ; passez --url-apres pour vérifier une variante.`); return; }
+  if (!aSortie) { console.log(`${modeDe(nom)} : pas encore de sorties/${nom} ; passez --url-apres pour vérifier une variante.`); return terminer(S.PASS); }
   const apres = await lancer(nom, 'apres', opts['url-apres'], scenario);
   if (!opts['sans-ecriture']) fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-apres.json'), JSON.stringify(apres, null, 2));
   const echecs = verifierAttentes(scenario, apres);
-  if (!echecs.length && !apres.erreurs.length) {
+  const assertions = [...echecs.assertions, ...apres.erreurs.map((m) => ({ cle: 'scenario', cote: 'apres', message: m }))];
+  if (!assertions.length) {
     console.log(`apres : ✓ ${nbAttentes} attente(s) respectée(s) (${modeDe(nom)} : pas d'original à comparer)`);
-    return;
+    return terminer(S.PASS);
   }
   console.log('apres : ✗ ATTENTES NON RESPECTÉES');
   if (apres.erreurs.length) console.log('  erreurs : ' + apres.erreurs.join(' ; '));
   echecs.forEach((e) => console.log('  ' + e));
-  process.exit(2);
+  return terminer(S.ASSERTION_FAILED, { assertions });
 }
 
 async function lancer(nom, etat, url, scenario) {
@@ -95,33 +122,38 @@ async function lancer(nom, etat, url, scenario) {
 }
 
 (async () => {
-  const { pos, opts } = lireArguments();
+  const pos = POS; const opts = OPTS;
   const [nom] = pos;
-  if (!nom) arreter('usage : node outils/logique.cjs <nom>');
+  if (!nom) return terminer(S.INVALID_EVIDENCE, { raison: 'usage : node outils/logique.cjs <nom>' });
   const fichier = path.join(RACINE, 'tests', nom, 'scenario.cjs');
-  if (!fs.existsSync(fichier)) arreter(`${path.relative(RACINE, fichier)} introuvable : l'agent l'écrit pendant l'audit.`);
-  const scenario = require(fichier);
+  if (!fs.existsSync(fichier)) return terminer(S.INVALID_EVIDENCE, { raison: `${path.relative(RACINE, fichier)} introuvable : l'agent l'écrit pendant l'audit.` });
+  let scenario;
+  try { scenario = require(fichier); } catch (e) { return terminer(S.INVALID_EVIDENCE, { raison: `${path.relative(RACINE, fichier)} illisible : ${e.message.split('\n')[0]}` }); }
+  if (typeof scenario.scenario !== 'function') return terminer(S.INVALID_EVIDENCE, { raison: `${path.relative(RACINE, fichier)} : « scenario(page) » doit être une fonction.` });
+  // Aucune validation métier sans assertion vérifiable : le bloc « attentes » est obligatoire partout.
+  const nbAttentes = scenario.attentes && typeof scenario.attentes === 'object' ? Object.keys(scenario.attentes).length : 0;
+  if (!nbAttentes) return terminer(S.INVALID_EVIDENCE, { raison: `${path.relative(RACINE, fichier)} n'a pas de bloc « attentes » : écrivez en clair les parcours critiques (ex. « un formulaire incomplet est refusé »). Sans elles, deux versions qui ont le même bogue passeraient.` });
+  const nonVerifiables = Object.entries(scenario.attentes).filter(([, v]) => v === undefined).map(([k]) => k);
+  if (nonVerifiables.length) return terminer(S.INVALID_EVIDENCE, { raison: `attente(s) sans valeur ni fonction : ${nonVerifiables.join(', ')}.` });
 
   console.log(`Scénario : ${scenario.description || nom}`);
   if (sansOriginal(nom)) return attentesSeules(nom, scenario, opts);
   const avant = await lancer(nom, 'avant', opts['url-avant'], scenario);
   if (!opts['sans-ecriture']) fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-avant.json'), JSON.stringify(avant, null, 2));
-  if (avant.erreurs.length) {
-    console.log(`avant : ✗ ${avant.erreurs.join(' ; ')}`);
-    arreter('le scénario échoue déjà sur l\'interface d\'origine : corrigez tests/' + nom + '/scenario.cjs avant de comparer.');
+  // Côté original : un échec est une vraie détection quand la régression y est injectée (« les-deux ») ;
+  // hors preuve, il signale un scénario à corriger. Dans les deux cas, ce n'est pas un succès.
+  const echecsAvant = verifierAttentes(scenario, avant, 'avant');
+  const assertionsAvant = [...echecsAvant.assertions, ...avant.erreurs.map((m) => ({ cle: 'scenario', cote: 'avant', message: m }))];
+  if (assertionsAvant.length) {
+    console.log('avant : ✗ l\'original ne respecte pas les attentes ou le scénario s\'y interrompt :');
+    assertionsAvant.forEach((a) => console.log('  ' + a.message));
+    console.log(`  → corrigez tests/${nom}/scenario.cjs (ou signalez le bogue de l'original) avant de comparer.`);
+    return terminer(S.ASSERTION_FAILED, { assertions: assertionsAvant });
   }
-  const nbAttentes = Object.keys(scenario.attentes || {}).length;
-  if (!nbAttentes) console.log('⚠ aucune attente dans le scénario : seule la comparaison avant/après est faite. Ajoutez un bloc « attentes ».');
-  const echecsAvant = verifierAttentes(scenario, avant);
-  if (echecsAvant.length) {
-    console.log('avant : ✗ l\'original ne respecte pas les attentes :');
-    echecsAvant.forEach((e) => console.log('  ' + e));
-    arreter('corrigez les attentes de tests/' + nom + '/scenario.cjs (ou signalez le bogue de l\'original) avant de comparer.');
-  }
-  console.log(`avant : ✓ référence enregistrée${nbAttentes ? `, ${nbAttentes} attente(s) respectée(s)` : ''}`);
+  console.log(`avant : ✓ référence enregistrée, ${nbAttentes} attente(s) respectée(s)`);
 
-  const aSortie = opts['url-apres'] || fs.existsSync(path.join(dossierDe(nom, 'apres'), 'index.html'));
-  if (!aSortie) { console.log('apres : pas encore de sorties/' + nom + ', seule la référence est enregistrée.'); return; }
+  const aSortie = opts['url-apres'] || ['index.html', 'atelier.json'].some((f) => fs.existsSync(path.join(dossierDe(nom, 'apres'), f)));
+  if (!aSortie) { console.log('apres : pas encore de sorties/' + nom + ', seule la référence est enregistrée.'); return terminer(S.PASS); }
 
   const apres = await lancer(nom, 'apres', opts['url-apres'], scenario);
   if (!opts['sans-ecriture']) fs.writeFileSync(path.join(RACINE, 'tests', nom, 'resultat-apres.json'), JSON.stringify(apres, null, 2));
@@ -142,12 +174,17 @@ async function lancer(nom, etat, url, scenario) {
   const nonApprouves = ecarts.filter((k) => !exclues.has(k));
   approuves.forEach((k) => console.log(`  écart approuvé « ${k} » : ${exceptions.find((e) => e.observation === k).raison}`));
 
-  if (!nonApprouves.length && !apres.erreurs.length && !echecsApres.length) {
-    console.log(`apres : ✓ logique métier identique${approuves.length ? ` (hors ${approuves.length} écart(s) approuvé(s))` : ''}${nbAttentes ? `, ${nbAttentes} attente(s) respectée(s)` : ''}`);
-    return;
+  const assertions = [
+    ...echecsApres.assertions,
+    ...nonApprouves.map((k) => ({ cle: k, cote: 'apres', message: `${k} : avant ${JSON.stringify(oa[k])} → après ${JSON.stringify(ob[k])}` })),
+    ...apres.erreurs.map((m) => ({ cle: 'scenario', cote: 'apres', message: m })),
+  ];
+  if (!assertions.length) {
+    console.log(`apres : ✓ logique métier identique${approuves.length ? ` (hors ${approuves.length} écart(s) approuvé(s))` : ''}, ${nbAttentes} attente(s) respectée(s)`);
+    return terminer(S.PASS);
   }
   if (nonApprouves.length || apres.erreurs.length) console.log('apres : ✗ LA LOGIQUE MÉTIER A CHANGÉ');
   if (apres.erreurs.length) console.log('  erreurs : ' + apres.erreurs.join(' ; '));
   nonApprouves.forEach((k) => console.log(`  ${k} : avant ${JSON.stringify(oa[k])} → après ${JSON.stringify(ob[k])}`));
-  process.exit(2);
-})().catch((e) => arreter(e.message));
+  return terminer(S.ASSERTION_FAILED, { assertions });
+})().catch((e) => terminer(S.INFRA_ERROR, { raison: e instanceof ErreurInfra ? e.message : `erreur inattendue : ${e.message.split('\n')[0]}` }));

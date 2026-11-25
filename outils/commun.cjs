@@ -93,7 +93,10 @@ function envoyerFichier(req, res, fichier, entetes = {}) {
 //   atelier.json : { "installation": "npm ci", "build": "npm run build", "dist": "dist", "spa": true }
 // L'installation n'est lancée que si node_modules manque ; le build, que si dist manque ou est plus
 // ancien qu'un fichier source (hors node_modules et dist). Renvoie { racine, spa }.
-function preparer(dossier) {
+// reconstruire : supprime le dossier produit et relance le build, quel que soit son âge. La CI et la
+// publication l'utilisent : l'artefact livré est toujours reconstruit depuis les sources engagées par
+// l'approbation et la décision, jamais repris tel quel (un dist/ modifié à la main serait sinon servi).
+function preparer(dossier, { reconstruire = false } = {}) {
   const fichierConfig = path.join(dossier, 'atelier.json');
   if (!fs.existsSync(fichierConfig)) return { racine: dossier, spa: false };
   const config = JSON.parse(fs.readFileSync(fichierConfig, 'utf8'));
@@ -114,7 +117,8 @@ function preparer(dossier) {
     return max;
   };
   const distAJour = fs.existsSync(path.join(dist, 'index.html')) && fs.statSync(path.join(dist, 'index.html')).mtimeMs >= plusRecent(dossier);
-  if (config.build && !distAJour) executer(config.build, 'build');
+  if (config.build && reconstruire) fs.rmSync(dist, { recursive: true, force: true });
+  if (config.build && (reconstruire || !distAJour)) executer(config.build, 'build');
   return { racine: dist, spa: !!config.spa };
 }
 
@@ -142,11 +146,22 @@ function servir(dossierSource) {
     arreter(`${path.relative(RACINE, dossierSource)}/index.html introuvable. Pour un projet avec build, ajoutez un atelier.json (voir modeles/atelier.json), ou lancez son serveur et passez --url http://localhost:PORT.`);
   }
   const { racine: dossier, spa } = preparer(dossierSource);
+  // Frontière stricte (outils/preuves.cjs › dansDossier) : le fichier servi, liens symboliques résolus,
+  // doit être DANS le dossier servi, ou dans l'entrée du même travail (une sortie peut lier un fichier
+  // protégé de son entrée, voir outils/perimetre.cjs). Jamais ailleurs : ni dossier voisin, ni « .. »
+  // encodé, ni lien qui sort. Une URL mal encodée est refusée (400) au lieu de faire tomber le serveur.
+  const { dansDossier } = require('./preuves.cjs');
+  const autorises = [dossier, ...(nom ? [path.join(RACINE, 'entrees', nom)] : [])];
+  const permis = (f) => autorises.some((r) => dansDossier(r, f));
   const serveur = http.createServer((req, res) => {
-    let chemin = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let chemin;
+    try { chemin = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); res.end('Requête invalide'); return; }
+    if (chemin.includes('\0')) { res.writeHead(400); res.end('Requête invalide'); return; }
     if (chemin.endsWith('/')) chemin += 'index.html';
     const fichier = path.join(dossier, path.normalize(chemin));
-    if (!fichier.startsWith(dossier) || !fs.existsSync(fichier) || fs.statSync(fichier).isDirectory()) {
+    const existe = fs.existsSync(fichier);
+    if (existe && !permis(fichier)) { res.writeHead(403); res.end('Interdit'); return; }
+    if (!existe || !(fichier === dossier || fichier.startsWith(dossier + path.sep)) || fs.statSync(fichier).isDirectory()) {
       if (spa && !path.extname(chemin)) { envoyerFichier(req, res, path.join(dossier, 'index.html')); return; }
       res.writeHead(404); res.end('Introuvable'); return;
     }

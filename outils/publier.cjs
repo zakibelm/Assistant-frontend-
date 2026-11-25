@@ -11,6 +11,12 @@
 //   - retirant le squelette du document (doctype, html, head, body) : la plateforme ajoute le sien ;
 //     le <title> et les <link>/<style>/<script> restent en tête, dans le même ordre ;
 //   - excluant les fichiers de l'atelier (signature.cjs, BRIEF.md, atelier.json…).
+// Sécurité (M0, RT-06) :
+//   - liste POSITIVE : seuls les fichiers web (pages, styles, scripts, images, polices, vidéos) sont
+//     copiés ; fichiers cachés (.env, .git…), clés, bases de données et tout le reste sont écartés ;
+//   - recherche de secrets dans la copie (clés privées, jetons, clés d'API, mots de passe en clair) :
+//     un secret trouvé bloque la publication (code 2) ;
+//   - domaines externes comparés EXACTEMENT (unpkg.com.attaquant.net n'est pas unpkg.com).
 // Vérifie la politique de sécurité de la plateforme : scripts externes seulement depuis cdnjs, jsdelivr,
 // unpkg, cdn.tailwindcss.com, code.jquery.com ; feuilles de style externes seulement Google Fonts ;
 // aucune autre ressource externe (images, vidéos, fetch). Signale aussi alert()/confirm(), que la
@@ -19,9 +25,24 @@ const fs = require('fs');
 const path = require('path');
 const { RACINE, lireArguments, arreter, preparer } = require('./commun.cjs');
 
-const EXCLUS = new Set(['signature.cjs', 'BRIEF.md', 'atelier.json', 'node_modules', '.git', 'LIVRAISON.md', 'DESIGN.md', 'decision.json', '.impeccable']);
-const SCRIPTS_OK = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net\/npm\/|unpkg\.com|cdn\.tailwindcss\.com|code\.jquery\.com)/;
-const STYLES_OK = /^https:\/\/fonts\.(googleapis|gstatic)\.com/;
+const { chercherSecrets } = require('./preuves.cjs');
+const EXCLUS = new Set(['signature.cjs', 'BRIEF.md', 'atelier.json', 'node_modules', 'LIVRAISON.md', 'DESIGN.md', 'decision.json']);
+const PUBLIABLES = /\.(html?|css|m?js|json|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf|mp4|webm|txt|map)$/i;
+// Hôtes autorisés, comparés exactement ; jsdelivr seulement sous /npm/.
+const HOTES_SCRIPTS = new Set(['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com', 'cdn.tailwindcss.com', 'code.jquery.com']);
+const HOTES_STYLES = new Set(['fonts.googleapis.com', 'fonts.gstatic.com']);
+const hote = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && !x.username && !x.password && !x.port ? x : null; } catch { return null; } };
+const SCRIPTS_OK = { test: (u) => { const x = hote(u); return !!x && HOTES_SCRIPTS.has(x.hostname) && (x.hostname !== 'cdn.jsdelivr.net' || x.pathname.startsWith('/npm/')); } };
+const STYLES_OK = { test: (u) => { const x = hote(u); return !!x && HOTES_STYLES.has(x.hostname); } };
+const ecartes = [];
+const garder = (s) => {
+  const n = path.basename(s);
+  if (EXCLUS.has(n)) return false;
+  if (n.startsWith('.')) { ecartes.push(path.relative(source, s) || n); return false; }
+  if (fs.statSync(s).isDirectory()) return true;
+  if (!PUBLIABLES.test(n)) { ecartes.push(path.relative(source, s)); return false; }
+  return true;
+};
 
 const { pos } = lireArguments();
 const [nom, id] = pos;
@@ -33,13 +54,16 @@ if (id === 'directions') {
   source = fs.mkdtempSync(path.join(require('os').tmpdir(), 'directions-'));
   fs.copyFileSync(page, path.join(source, 'index.html'));
 }
-if (fs.existsSync(path.join(source, 'atelier.json'))) source = preparer(source).racine;
+if (fs.existsSync(path.join(source, 'atelier.json'))) source = preparer(source, { reconstruire: true }).racine;
 if (!fs.existsSync(path.join(source, 'index.html'))) arreter(`${path.relative(RACINE, source)}/index.html introuvable (projet avec build : publier son dossier dist).`);
 const dest = path.join(RACINE, '.publication', nom, id);
 fs.rmSync(dest, { recursive: true, force: true });
-fs.cpSync(source, dest, { recursive: true, dereference: true, filter: (s) => !EXCLUS.has(path.basename(s)) });
+fs.cpSync(source, dest, { recursive: true, dereference: true, filter: garder });
+if (ecartes.length) console.log(`  écartés (hors liste des fichiers publiables) : ${ecartes.join(', ')}`);
 
 const problemes = [];
+// Secrets : bloquants, avant toute autre vérification.
+for (const s of chercherSecrets(dest)) problemes.push(`secret ou fichier sensible : ${s}`);
 const fichiers = [];
 (function parcourir(d) {
   for (const n of fs.readdirSync(d)) {

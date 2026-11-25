@@ -1,7 +1,7 @@
 {
   "nom": "demo",
   "etat": "avant",
-  "date": "2026-11-21T02:09:11.842Z",
+  "date": "2026-11-25T18:44:49.224Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -11,11 +11,11 @@
         "seo": 90
       },
       "mesures": {
-        "lcp": 951,
+        "lcp": 905,
         "cls": 0,
         "tbt": 0,
-        "fcp": 951,
-        "si": 951,
+        "fcp": 905,
+        "si": 905,
         "poids": 6447
       },
       "echecs": [
@@ -23,6 +23,23 @@
         "Background and foreground colors do not have a sufficient contrast ratio.",
         "Touch targets do not have sufficient size or spacing.",
         "Document does not have a meta description"
+      ],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 905,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 1041,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 905,
+          "cls": 0
+        }
       ]
     },
     "bureau": {
@@ -33,19 +50,36 @@
         "seo": 90
       },
       "mesures": {
-        "lcp": 256,
+        "lcp": 254,
         "cls": 0,
         "tbt": 0,
-        "fcp": 256,
-        "si": 256,
+        "fcp": 254,
+        "si": 254,
         "poids": 6447
       },
       "echecs": [
         "Browser errors were logged to the console",
         "Background and foreground colors do not have a sufficient contrast ratio.",
         "Document does not have a meta description"
+      ],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 252,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 255,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 254,
+          "cls": 0
+        }
       ]
     }
   },
-  "page": "http://127.0.0.1:33157/"
+  "page": "http://127.0.0.1:44767/"
 }

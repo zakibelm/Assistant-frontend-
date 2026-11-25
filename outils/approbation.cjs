@@ -4,7 +4,7 @@
 //   node outils/approbation.cjs enregistrer <nom> --variante a [--options "1A 2A 3A"]
 //        [--remarques "…"] [--texte "validation mot pour mot"] [--note "…"]
 //   node outils/approbation.cjs verifier <nom>
-//   node outils/approbation.cjs exception <nom> <cle-observation> --raison "…"
+//   node outils/approbation.cjs exception <nom> <cle-observation> --raison "…" --auteur "…" [--preuve "…"]
 //   node outils/approbation.cjs direction <nom> --choix 1 [--options "1A 2B"] [--remarques "…"] [--texte "…"]
 //   node outils/approbation.cjs verifier-direction <nom>
 //
@@ -99,8 +99,13 @@ if (action === 'enregistrer') {
   const a = lireApprobation(nom);
   if (!a) arreter(`aucune approbation pour ${nom} : enregistrez-la d'abord.`);
   if (!cle) arreter('usage : node outils/approbation.cjs exception <nom> <cle-observation> --raison "…"');
-  if (!opts.raison || opts.raison === true) arreter('--raison est obligatoire : quel changement l\'utilisateur a approuvé.');
-  a.exceptions = a.exceptions.filter((e) => e.observation !== cle).concat({ observation: cle, raison: opts.raison, date: new Date().toISOString() });
+  if (!opts.raison || opts.raison === true || String(opts.raison).trim().length < 15) arreter('--raison est obligatoire (15 caractères au moins) : quel changement l\'utilisateur a approuvé.');
+  if (!opts.auteur || opts.auteur === true || !String(opts.auteur).trim()) arreter('--auteur est obligatoire : qui a approuvé cet écart (l\'utilisateur, jamais l\'agent seul).');
+  // Périmètre : l'exception ne couvre que cette observation ; preuve : où l'accord est écrit (facultatif).
+  a.exceptions = a.exceptions.filter((e) => e.observation !== cle).concat({
+    observation: cle, perimetre: `observation « ${cle} » du scénario de ${nom}`, raison: String(opts.raison).trim(), auteur: String(opts.auteur).trim(),
+    ...(opts.preuve && opts.preuve !== true ? { preuve: String(opts.preuve) } : {}), date: new Date().toISOString(),
+  });
   fs.writeFileSync(fichierApprobation(nom), JSON.stringify(a, null, 2) + '\n');
   console.log(`✓ Écart approuvé enregistré pour ${nom} : « ${cle} » (${opts.raison})`);
 } else if (action === 'direction') {

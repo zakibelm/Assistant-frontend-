@@ -22,7 +22,7 @@ Arguments : `$ARGUMENTS` (mêmes formes que `/refonte` : `<nom>`, `<nom> directi
 
 Le brief se copie depuis `modeles/BRIEF-CREATION.md`, les liens d'inspiration depuis `modeles/inspirations.json`. Sans brief, arrête-toi et demande-le : une création ne part pas de rien (au minimum : le produit, le public, l'objectif de la page).
 
-**Une création = une branche `travaux/<nom>`**, exactement comme une refonte (voir `/refonte`).
+**Une création = une branche `travaux/<nom>`**, exactement comme une refonte (voir `/refonte`), avec la même règle de confidentialité : `node outils/depot.cjs verifier-prive` avant le premier envoi, jamais de travail client sur un dépôt public.
 
 ## Ce qui change par rapport à `/refonte`
 

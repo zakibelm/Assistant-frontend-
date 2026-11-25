@@ -1,7 +1,7 @@
 {
   "nom": "demo",
   "etat": "apres",
-  "date": "2026-11-21T02:09:33.692Z",
+  "date": "2026-11-25T18:45:54.752Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -11,14 +11,31 @@
         "seo": 100
       },
       "mesures": {
-        "lcp": 1356,
+        "lcp": 1502,
         "cls": 0,
         "tbt": 0,
-        "fcp": 983,
-        "si": 983,
+        "fcp": 902,
+        "si": 902,
         "poids": 98402
       },
-      "echecs": []
+      "echecs": [],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 1355,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 1509,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 1502,
+          "cls": 0
+        }
+      ]
     },
     "bureau": {
       "notes": {
@@ -28,15 +45,32 @@
         "seo": 100
       },
       "mesures": {
-        "lcp": 328,
+        "lcp": 323,
         "cls": 0,
         "tbt": 0,
-        "fcp": 248,
-        "si": 248,
+        "fcp": 260,
+        "si": 260,
         "poids": 98402
       },
-      "echecs": []
+      "echecs": [],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 324,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 323,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 323,
+          "cls": 0
+        }
+      ]
     }
   },
-  "page": "http://127.0.0.1:43273/"
+  "page": "http://127.0.0.1:41269/"
 }

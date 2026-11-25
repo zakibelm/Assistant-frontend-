@@ -24,6 +24,7 @@
     "mouvement": "node outils/mouvement.cjs",
     "publier": "node outils/publier.cjs",
     "perimetre": "node outils/perimetre.cjs",
+    "depot": "node outils/depot.cjs",
     "motion": "node outils/motion-lint.cjs",
     "directions": "node outils/directions.cjs",
     "test": "node --test outils/tests/*.test.cjs"
