@@ -195,3 +195,23 @@ test('RT-06 : .env et secrets jamais publiés ; un faux domaine de CDN est refus
     assert.match(secret.sortie, /secret|clé/i);
   } finally { t.nettoyer(); }
 });
+
+test('RT-05 : un lien d\'une sortie vers un fichier de SON entrée reste servi (fichiers protégés liés)', async () => {
+  const { servir } = require('../commun.cjs');
+  const t = travailTemporaire();
+  try {
+    ecrire(RACINE, `entrees/${t.nom}/services.js`, 'export const service = 1;');
+    ecrire(RACINE, `sorties/${t.nom}/index.html`, '<p>ok</p>');
+    fs.symlinkSync(path.join(RACINE, 'entrees', t.nom, 'services.js'), path.join(RACINE, 'sorties', t.nom, 'services.js'));
+    const s = await servir(path.join(RACINE, 'sorties', t.nom));
+    try { assert.equal((await obtenir(`${s.url}services.js`)).statut, 200); } finally { await s.fermer(); }
+  } finally { t.nettoyer(); }
+});
+
+test('confidentialité : l\'URL du dépôt distant est reconnue (ssh, https, proxy local)', () => {
+  const { lireDistant } = require('../depot.cjs');
+  assert.deepEqual(lireDistant('git@github.com:moi/atelier.git'), { proprietaire: 'moi', depot: 'atelier' });
+  assert.deepEqual(lireDistant('https://github.com/moi/atelier'), { proprietaire: 'moi', depot: 'atelier' });
+  assert.deepEqual(lireDistant('http://127.0.0.1:8080/git/moi/atelier'), { proprietaire: 'moi', depot: 'atelier' });
+  assert.equal(lireDistant('https://gitlab.com/moi/atelier.git'), null);
+});

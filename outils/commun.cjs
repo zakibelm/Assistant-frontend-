@@ -142,11 +142,22 @@ function servir(dossierSource) {
     arreter(`${path.relative(RACINE, dossierSource)}/index.html introuvable. Pour un projet avec build, ajoutez un atelier.json (voir modeles/atelier.json), ou lancez son serveur et passez --url http://localhost:PORT.`);
   }
   const { racine: dossier, spa } = preparer(dossierSource);
+  // Frontière stricte (outils/preuves.cjs › dansDossier) : le fichier servi, liens symboliques résolus,
+  // doit être DANS le dossier servi, ou dans l'entrée du même travail (une sortie peut lier un fichier
+  // protégé de son entrée, voir outils/perimetre.cjs). Jamais ailleurs : ni dossier voisin, ni « .. »
+  // encodé, ni lien qui sort. Une URL mal encodée est refusée (400) au lieu de faire tomber le serveur.
+  const { dansDossier } = require('./preuves.cjs');
+  const autorises = [dossier, ...(nom ? [path.join(RACINE, 'entrees', nom)] : [])];
+  const permis = (f) => autorises.some((r) => dansDossier(r, f));
   const serveur = http.createServer((req, res) => {
-    let chemin = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let chemin;
+    try { chemin = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); res.end('Requête invalide'); return; }
+    if (chemin.includes('\0')) { res.writeHead(400); res.end('Requête invalide'); return; }
     if (chemin.endsWith('/')) chemin += 'index.html';
     const fichier = path.join(dossier, path.normalize(chemin));
-    if (!fichier.startsWith(dossier) || !fs.existsSync(fichier) || fs.statSync(fichier).isDirectory()) {
+    const existe = fs.existsSync(fichier);
+    if (existe && !permis(fichier)) { res.writeHead(403); res.end('Interdit'); return; }
+    if (!existe || !(fichier === dossier || fichier.startsWith(dossier + path.sep)) || fs.statSync(fichier).isDirectory()) {
       if (spa && !path.extname(chemin)) { envoyerFichier(req, res, path.join(dossier, 'index.html')); return; }
       res.writeHead(404); res.end('Introuvable'); return;
     }
