@@ -22,7 +22,7 @@ Arguments : `$ARGUMENTS`
     `node outils/approbation.cjs enregistrer <nom> --variante <x> --options "<…>" --remarques "<…>" --texte "<la réponse de l'utilisateur, mot pour mot>"`.
     Elle fige l'empreinte de la variante validée et des sources de l'entrée. Puis lance la phase 2 sans redemander.
   - Si l'utilisateur approuve un changement que le scénario de logique observe (ex. un texte réécrit), déclare-le :
-    `node outils/approbation.cjs exception <nom> <observation> --raison "<ce qu'il a approuvé>"`. N'en déclare jamais sans son accord explicite.
+    `node outils/approbation.cjs exception <nom> <observation> --raison "<ce qu'il a approuvé>" --auteur "utilisateur" --preuve "<sa réponse, mot pour mot>"`. N'en déclare jamais sans son accord explicite. Une exception ajoutée après une décision l'invalide : nouvelle CI et nouvelle décision.
 - `/refonte <nom> variante …` (l'utilisateur veut voir autre chose avant de choisir) → renvoie la demande à `expert-frontend` pour modifier ou ajouter une variante du bac à sable, relance `apercu.cjs`, remontre.
 - Sans nom : liste les dossiers de `entrees/` avec leur mode (refonte, création, inspiration) et demande lequel traiter.
 

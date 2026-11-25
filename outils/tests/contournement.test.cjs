@@ -16,12 +16,13 @@ const NOM = 'projet';
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-contournement-'));
   fs.mkdirSync(path.join(racine, 'outils'));
-  for (const f of ['approbation.cjs', 'decision.cjs', 'commun.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
+  for (const f of ['approbation.cjs', 'decision.cjs', 'commun.cjs', 'verdict.cjs', 'preuves.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
   ecrire(racine, `entrees/${NOM}/index.html`, '<p>original</p>');
   ecrire(racine, `entrees/${NOM}/BRIEF.md`, 'brief');
   ecrire(racine, `bac-a-sable/${NOM}/a/index.html`, '<p>variante a</p>');
   ecrire(racine, `bac-a-sable/${NOM}/b/index.html`, '<p>variante b</p>');
   ecrire(racine, `sorties/${NOM}/index.html`, '<p>refonte</p>');
+  ecrire(racine, `tests/${NOM}/scenario.cjs`, 'module.exports = {};');
   ecrireCi(racine, { passe: true, manques: [], etapes: { logique: true, approbation: true, regressions: true, captures: true, interactions: true, accessibilite: true, lighthouse: true, seuils: true, decision: false, comparaison: true } });
   return racine;
 }
@@ -32,12 +33,23 @@ function ecrireCi(racine, ci) {
   const statuts = ci.statuts ?? Object.fromEntries(Object.entries(ci.etapes || {}).map(([k, v]) => [k, statutDe(v)]));
   ecrire(racine, `references/${NOM}/ci.json`, JSON.stringify({ nom: NOM, commit: null, date: new Date().toISOString(), statuts, ...ci }));
 }
+// Une CI « fraîche » : son manifeste et la preuve des régressions portent sur l'instantané actuel
+// (comme si ci.cjs venait de tourner). Les étapes et statuts écrits par le test sont conservés.
+function rafraichirCi(racine) {
+  const { manifeste } = require(path.join(racine, 'outils', 'preuves.cjs'));
+  const f = path.join(racine, 'references', NOM, 'ci.json');
+  if (!fs.existsSync(f)) return;
+  const m = manifeste(racine, NOM);
+  const ci = JSON.parse(fs.readFileSync(f, 'utf8'));
+  fs.writeFileSync(f, JSON.stringify({ execution: 'essai', ...ci, manifeste: m }));
+  ecrire(racine, `references/${NOM}/preuve-regressions.json`, JSON.stringify({ nom: NOM, manifeste: m, controle: { statut: 'PASS' }, regressions: [1, 2, 3, 4].map((i) => ({ description: `r${i}`, bloquee: true })) }));
+}
 function outil(racine, script, ...args) {
   const r = spawnSync(process.execPath, [path.join(racine, 'outils', script), ...args], { cwd: racine, encoding: 'utf8' });
   return { code: r.status, sortie: r.stdout + r.stderr };
 }
 const approuver = (racine, variante = 'a') => outil(racine, 'approbation.cjs', 'enregistrer', NOM, '--variante', variante, '--texte', 'valide');
-const decider = (racine, relecture = 'ship') => outil(racine, 'decision.cjs', 'enregistrer', NOM, '--relecture', relecture);
+const decider = (racine, relecture = 'ship') => { rafraichirCi(racine); return outil(racine, 'decision.cjs', 'enregistrer', NOM, '--relecture', relecture); };
 const nettoyer = (racine) => fs.rmSync(racine, { recursive: true, force: true });
 
 // ── Approbation ─────────────────────────────────────────────────────────────
@@ -185,7 +197,7 @@ test('décision : un contrôle en échec dans le rapport de CI est refusé ; un 
     assert.equal(d.code, 1);
     assert.match(d.sortie, /a échoué \(accessibilite\)/);
     const raison = 'Outil interne sans clavier ni lecteur d\'écran, accepté par écrit le 2026-11-21.';
-    ecrireCi(r, { passe: true, manques: [], exemptions: { accessibilite: raison }, etapes: { logique: true, approbation: true, regressions: true, accessibilite: 'exempte', comparaison: true } });
+    ecrireCi(r, { passe: true, manques: [], exemptions: { accessibilite: raison }, etapes: { logique: true, approbation: true, regressions: true, captures: true, interactions: true, accessibilite: 'exempte', lighthouse: true, seuils: true, comparaison: true } });
     assert.equal(decider(r).code, 0);
     const enregistree = JSON.parse(fs.readFileSync(path.join(r, 'sorties', NOM, 'decision.json'), 'utf8'));
     assert.equal(enregistree.controles.etapes.accessibilite, 'exempte');

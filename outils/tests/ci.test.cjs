@@ -18,7 +18,7 @@ const ETAPES = ['diagnostic', 'modernite', 'logique', 'perimetre', 'approbation'
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-ci-'));
   fs.mkdirSync(path.join(racine, 'outils'));
-  for (const f of ['ci.cjs', 'commun.cjs', 'verdict.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
+  for (const f of ['ci.cjs', 'commun.cjs', 'verdict.cjs', 'preuves.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
   for (const e of ETAPES) {
     fs.writeFileSync(path.join(racine, 'outils', `${e}.cjs`),
       `if ((process.env.BLOQUE || '').split(',').includes('${e}')) setTimeout(() => {}, 60000);\n`
@@ -308,4 +308,21 @@ test('ci : un périmètre écrit est contrôlé ; s\'il est touché, la livraiso
     assert.equal(ci.statuts.perimetre, 'ÉCHEC');
     assert.equal(ci.echecs.find((e) => e.etape === 'perimetre').categorie, 'fonctionnel');
   } finally { nettoyer(racine); }
+});
+
+test('ci (M0-06) : un livrable modifié pendant la CI est refusé (instantané unique) ; ci.json porte manifeste et exécution', () => {
+  const r = atelier();
+  try {
+    livraisonComplete(r, 'demo');
+    const propre = lancerCi(r, ['demo']);
+    const ci = propre.lireCi('demo');
+    assert.match(ci.execution, /^[0-9a-f-]{36}$|^gh-/);
+    assert.match(ci.manifeste.livrable, /^[0-9a-f]{64}$/);
+    assert.ok(!ci.manques.some((m) => m.piece === 'instantane'), propre.sortie);
+    // Une étape modifie le livrable en cours de route.
+    fs.writeFileSync(path.join(r, 'outils', 'captures.cjs'), `require('fs').appendFileSync(${JSON.stringify(path.join(r, 'sorties', 'demo', 'index.html'))}, '<!-- modifié pendant la CI -->');`);
+    const derive = lancerCi(r, ['demo']);
+    assert.notEqual(derive.code, 0);
+    assert.ok(derive.lireCi('demo').manques.some((m) => m.piece === 'instantane'), derive.sortie);
+  } finally { nettoyer(r); }
 });

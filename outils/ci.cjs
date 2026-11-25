@@ -20,12 +20,18 @@
 // Création / inspiration (entrees/<nom>/ sans interface, voir modeDe dans commun.cjs) : pas d'« avant ».
 // Les mesures ne portent que sur la sortie ; les seuils sont absolus (accessibilité ≥ 95, budgets,
 // aucune violation WCAG grave, ni débordement ni console) ; la logique se limite aux attentes.
+// Instantané (outils/preuves.cjs › manifeste) : empreintes du livrable, de l'approbation, des tests et de
+// l'entrée prises AVANT les contrôles et vérifiées APRÈS ; s'ils ont changé en cours de route, la CI est
+// refusée (pièce « instantane »). ci.json porte ce manifeste et un identifiant d'exécution : une décision
+// (outils/decision.cjs) ne s'appuie que sur une CI qui a testé exactement le livrable qu'elle engage.
 // Écrit references/<nom>/ci.json (statut de chaque étape, commit) et un résumé dans
 // $GITHUB_STEP_SUMMARY quand il tourne dans GitHub Actions. Code de sortie : 0 si tout passe, 1 sinon.
 const fs = require('fs');
 const path = require('path');
 const { spawn, execSync } = require('child_process');
 const { RACINE, sansOriginal, modeDe } = require('./commun.cjs');
+const { manifeste, ecartsManifeste } = require('./preuves.cjs');
+const EXECUTION = `${process.env.GITHUB_RUN_ID ? `gh-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT || 1}-` : ''}${require('crypto').randomUUID()}`;
 const { projets, manquants, verdict, echecs, exemptions, typeProjet, aLivrable, statuts, attenduesLivraison } = require('./verdict.cjs');
 
 const noms = process.argv.slice(2).length ? process.argv.slice(2) : projets(RACINE);
@@ -91,6 +97,7 @@ for (const nom of noms) {
   const aSortie = aLivrable(RACINE, nom);
   environnement = {};
   const manques = manquants(RACINE, nom);
+  const instantane = manifeste(RACINE, nom);
   const ex = exemptions(RACINE, nom);
   manques.push(...ex.manques);
   const exempte = ex.exemptions;
@@ -151,10 +158,14 @@ for (const nom of noms) {
     for (const s of Object.values(serveurs)) await s.fermer();
   }
   fs.mkdirSync(path.join(RACINE, 'references', nom), { recursive: true });
+  // Le livrable, l'approbation, les tests ou l'entrée ont changé pendant les contrôles : rien de ce qui a
+  // été mesuré ne porte sur un instantané unique.
+  const deriveEnCours = ecartsManifeste(instantane, manifeste(RACINE, nom)).filter((k) => !(k === 'approbation' && !instantane.approbation));
+  if (deriveEnCours.length) manques.push({ piece: 'instantane', message: `${deriveEnCours.join(', ')} modifié(s) pendant la CI : les preuves ne portent pas sur un instantané unique.`, action: 'Relancer la CI sans modifier le travail pendant son exécution.' });
   const ecrireCi = () => {
     const passe = verdict(r, manques);
     fs.writeFileSync(path.join(RACINE, 'references', nom, 'ci.json'), JSON.stringify({
-      nom, commit, date: new Date().toISOString(), type: typeProjet(RACINE, nom), passe,
+      nom, commit, execution: EXECUTION, date: new Date().toISOString(), type: typeProjet(RACINE, nom), passe, manifeste: instantane,
       manques, exemptions: exempte, etapes: r,
       statuts: aSortie ? statuts(r, attenduesLivraison(RACINE, nom)) : statuts(r, ['logique']), echecs: echecs(r, manques, environnement), constats,
     }, null, 2));
