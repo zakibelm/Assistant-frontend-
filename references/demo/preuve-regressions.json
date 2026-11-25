@@ -1,36 +1,114 @@
 {
   "nom": "demo",
-  "date": "2026-11-21T02:08:09.450Z",
+  "date": "2026-11-25T18:43:43.544Z",
+  "manifeste": {
+    "livrable": "ac18f505d0483245006ac98e51320b1a414e23cd032a38bdfb38253c05346545",
+    "approbation": "c31863d1a4577532b58fa228af58635c883d9084aafcee542338c6e2945ba966",
+    "tests": "16d74f4cf47fa48ca4c6a05d480b510dc065b005c2d101f389708374eb9407e3",
+    "entree": "72a0a3f0945b6a32bba6c7d28de2e640c66e9184846811224eafbabd47d288e3",
+    "configuration": "dcf5978e40825498588eb329f4633dffd27b9ccd8104a77d2cd0ba0993c32d99"
+  },
+  "controle": {
+    "statut": "PASS",
+    "assertions": [],
+    "raison": "",
+    "date": "2026-11-25T18:43:16.933Z"
+  },
   "regressions": [
     {
       "description": "le champ email est renommé (le formulaire n'envoie plus « email »)",
       "cote": "apres",
+      "detectePar": [
+        "champs"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "boutonsEssai",
+        "formules",
+        "champs",
+        "statutIncomplet",
+        "statutEnvoye",
+        "champsApresEnvoi",
+        "boutonsEssai",
+        "formules",
+        "champs",
+        "statutIncomplet",
+        "statutEnvoye",
+        "champsApresEnvoi",
+        "scenario"
+      ],
       "bloquee": true,
-      "raison": "erreurs : scénario interrompu : locator.fill: Timeout 8000ms exceeded."
+      "raison": "champs : attendu [\"email\",\"message\",\"nom\"], obtenu undefined ; champs : avant [\"email\",\"message\",\"nom\"] → après undefined"
     },
     {
       "description": "la formule Pro ne déclenche plus choosePlan()",
       "cote": "apres",
+      "detectePar": [
+        "formules",
+        "scenario"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "boutonsEssai",
+        "formules",
+        "champs",
+        "statutIncomplet",
+        "statutEnvoye",
+        "champsApresEnvoi",
+        "boutonsEssai",
+        "formules",
+        "champs",
+        "statutIncomplet",
+        "statutEnvoye",
+        "champsApresEnvoi",
+        "scenario"
+      ],
       "bloquee": true,
-      "raison": "erreurs : scénario interrompu : page.click: Timeout 8000ms exceeded."
+      "raison": "formules : attendu [\"free\",\"pro\",\"team\"], obtenu undefined ; formules : avant [\"free\",\"pro\",\"team\"] → après undefined ; scénario interrompu : page.click: Timeout 8000ms exceeded."
     },
     {
       "description": "les champs ne sont plus vidés après l'envoi",
       "cote": "apres",
+      "detectePar": [
+        "champsApresEnvoi"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "champsApresEnvoi",
+        "champsApresEnvoi"
+      ],
       "bloquee": true,
-      "raison": "champsApresEnvoi : les trois champs doivent être vidés après envoi (obtenu [\"Alice\",\"alice@example.com\",\"Bonjour\"])"
+      "raison": "champsApresEnvoi : les trois champs doivent être vidés après envoi (obtenu [\"Alice\",\"alice@example.com\",\"Bonjour\"]) ; champsApresEnvoi : avant [\"\",\"\",\"\"] → après [\"Alice\",\"alice@example.com\",\"Bonjour\""
     },
     {
       "description": "un formulaire incomplet est accepté, dans l'original ET la refonte",
       "cote": "les-deux",
+      "detectePar": [
+        "statutIncomplet"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "statutIncomplet",
+        "statutEnvoye"
+      ],
       "bloquee": true,
       "raison": "statutIncomplet : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\""
     },
     {
       "description": "un bouton d'essai gratuit disparaît",
       "cote": "apres",
+      "detectePar": [
+        "boutonsEssai"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "boutonsEssai",
+        "dialogues",
+        "boutonsEssai",
+        "dialogues"
+      ],
       "bloquee": true,
-      "raison": "boutonsEssai : attendu 2, obtenu 1"
+      "raison": "boutonsEssai : attendu 2, obtenu 1 ; boutonsEssai : avant 2 → après 1"
     }
   ]
 }

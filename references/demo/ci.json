@@ -1,8 +1,19 @@
 {
   "nom": "demo",
-  "commit": "15f85ad",
-  "date": "2026-11-21T02:09:55.418Z",
-  "passe": true,
+  "commit": "057e8ae",
+  "execution": "f8f47d33-ed7e-4b47-8c64-02162e2be205",
+  "date": "2026-11-25T18:47:02.411Z",
+  "type": "statique",
+  "passe": false,
+  "manifeste": {
+    "livrable": "ac18f505d0483245006ac98e51320b1a414e23cd032a38bdfb38253c05346545",
+    "approbation": "c31863d1a4577532b58fa228af58635c883d9084aafcee542338c6e2945ba966",
+    "tests": "16d74f4cf47fa48ca4c6a05d480b510dc065b005c2d101f389708374eb9407e3",
+    "entree": "72a0a3f0945b6a32bba6c7d28de2e640c66e9184846811224eafbabd47d288e3",
+    "configuration": "dcf5978e40825498588eb329f4633dffd27b9ccd8104a77d2cd0ba0993c32d99"
+  },
+  "manques": [],
+  "exemptions": {},
   "etapes": {
     "logique": true,
     "approbation": true,
@@ -12,6 +23,35 @@
     "accessibilite": true,
     "lighthouse": true,
     "seuils": true,
-    "decision": true
+    "decision": false,
+    "comparaison": true
+  },
+  "statuts": {
+    "logique": "RÉUSSI",
+    "approbation": "RÉUSSI",
+    "regressions": "RÉUSSI",
+    "captures": "RÉUSSI",
+    "interactions": "RÉUSSI",
+    "accessibilite": "RÉUSSI",
+    "lighthouse": "RÉUSSI",
+    "seuils": "RÉUSSI",
+    "decision": "ÉCHEC",
+    "comparaison": "RÉUSSI"
+  },
+  "echecs": [
+    {
+      "etape": "decision",
+      "categorie": "livraison",
+      "message": "l'étape « decision » a échoué.",
+      "action": "Nouvelle relecture, puis node outils/decision.cjs enregistrer <nom> --relecture <mot du relecteur>."
+    }
+  ],
+  "constats": {
+    "modernite": {
+      "avant": 0,
+      "apres": 0,
+      "ajouts": [],
+      "version": "1.0.1"
+    }
   }
 }
