@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 const { projets, manquants, verdict } = require('../verdict.cjs');
 
 const OUTILS = path.join(__dirname, '..');
-const ETAPES = ['logique', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
+const ETAPES = ['diagnostic', 'modernite', 'logique', 'perimetre', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
 
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-ci-'));
@@ -21,7 +21,8 @@ function atelier() {
   for (const f of ['ci.cjs', 'commun.cjs', 'verdict.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
   for (const e of ETAPES) {
     fs.writeFileSync(path.join(racine, 'outils', `${e}.cjs`),
-      `process.exit((process.env.ECHEC || '').split(',').includes('${e}') ? 1 : 0);\n`);
+      `if ((process.env.BLOQUE || '').split(',').includes('${e}')) setTimeout(() => {}, 60000);\n`
+      + `else process.exit((process.env.ECHEC || '').split(',').includes('${e}') ? 1 : 0);\n`);
   }
   for (const d of ['tests', 'sorties', 'entrees', 'references']) fs.mkdirSync(path.join(racine, d));
   return racine;
@@ -33,9 +34,9 @@ function livraisonComplete(racine, nom) {
   ecrire(racine, `tests/${nom}/regressions.cjs`, 'module.exports = [];');
   ecrire(racine, `sorties/${nom}/index.html`, '<p>après</p>');
 }
-function lancerCi(racine, args = [], echec = '') {
+function lancerCi(racine, args = [], echec = '', env = {}) {
   const r = spawnSync(process.execPath, [path.join(racine, 'outils', 'ci.cjs'), ...args], {
-    cwd: racine, encoding: 'utf8', env: { ...process.env, ECHEC: echec, GITHUB_STEP_SUMMARY: '' },
+    cwd: racine, encoding: 'utf8', env: { ...process.env, ECHEC: echec, BLOQUE: '', GITHUB_STEP_SUMMARY: '', ...env },
   });
   const lireCi = (nom) => JSON.parse(fs.readFileSync(path.join(racine, 'references', nom, 'ci.json'), 'utf8'));
   return { code: r.status, sortie: r.stdout + r.stderr, lireCi };
@@ -155,5 +156,156 @@ test('ci : une interface encore en audit (scénario, pas de sortie) passe avec l
     const r = lancerCi(racine, ['audit']);
     assert.equal(r.code, 0, r.sortie);
     assert.deepEqual(r.lireCi('audit').etapes, { logique: true });
+  } finally { nettoyer(racine); }
+});
+
+// ── Catégories d'échec, exemptions, environnement ───────────────────────────
+
+test('ci : chaque échec porte sa catégorie et son action corrective', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    const r = lancerCi(racine, ['complet'], 'accessibilite,logique');
+    assert.equal(r.code, 1);
+    const ci = r.lireCi('complet');
+    const parEtape = Object.fromEntries(ci.echecs.map((e) => [e.etape, e]));
+    assert.equal(parEtape.logique.categorie, 'fonctionnel');
+    assert.equal(parEtape.accessibilite.categorie, 'qualite');
+    assert.match(parEtape.accessibilite.action, /WCAG/);
+    assert.match(r.sortie, /\[fonctionnel\] logique/);
+    assert.match(r.sortie, /\[qualite\] accessibilite/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un manque est classé « livraison » avec son action', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'p');
+    fs.rmSync(path.join(racine, 'tests', 'p', 'regressions.cjs'));
+    const ci = lancerCi(racine, ['p']).lireCi('p');
+    const m = ci.echecs.find((e) => e.etape === 'regressions' && e.categorie === 'livraison');
+    assert.ok(m, JSON.stringify(ci.echecs));
+    assert.match(m.action, /regressions\.cjs/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une exemption écrite et justifiée est appliquée, visible, et ne compte pas comme réussite', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/exemptions.json', JSON.stringify({ lighthouse: 'Application interne sans réseau public : Lighthouse non représentatif, accepté par Zakaria le 2026-11-21.' }));
+    const r = lancerCi(racine, ['complet'], 'lighthouse');
+    assert.equal(r.code, 0, r.sortie);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.etapes.lighthouse, 'exempte');
+    assert.equal(ci.etapes.seuils, 'exempte', 'les seuils dépendent de Lighthouse');
+    assert.ok(ci.exemptions.lighthouse);
+    assert.match(r.sortie, /lighthouse exempté/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une exemption sans raison est refusée', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/exemptions.json', JSON.stringify({ accessibilite: 'non' }));
+    const r = lancerCi(racine, ['complet']);
+    assert.equal(r.code, 1);
+    assert.match(r.lireCi('complet').manques[0].message, /n'a pas de raison écrite/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une garantie de livraison ne peut pas être exemptée', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/exemptions.json', JSON.stringify({ comparaison: 'La page de comparaison nous gêne pour ce projet précis.', logique: 'Pas le temps de faire le scénario cette fois-ci.' }));
+    const r = lancerCi(racine, ['complet']);
+    assert.equal(r.code, 1);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.manques.filter((m) => /ne peut pas être exempté/.test(m.message)).length, 2);
+    assert.equal(ci.etapes.comparaison, true, 'le contrôle tourne quand même');
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une étape qui dépasse son délai est arrêtée et classée « environnement »', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    const debut = Date.now();
+    const r = lancerCi(racine, ['complet'], '', { BLOQUE: 'captures', ATELIER_DELAI_ETAPE: '1' });
+    assert.ok(Date.now() - debut < 30000, 'la CI ne reste pas bloquée');
+    assert.equal(r.code, 1);
+    const e = r.lireCi('complet').echecs.find((x) => x.etape === 'captures');
+    assert.equal(e.categorie, 'environnement');
+    assert.match(e.message, /délai dépassé/);
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un serveur d\'interface qui ne démarre pas est un échec d\'environnement, sans plantage', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    livraisonComplete(racine, 'voisin');
+    ecrire(racine, 'tests/complet/serveur.cjs', "exports.servir = async () => { throw new Error('initdb introuvable'); };");
+    ecrire(racine, 'tests/complet/perimetre.json', JSON.stringify({ proteges: ['services/**'], raison: 'logique métier, jamais modifiée' }));
+    const r = lancerCi(racine);
+    assert.equal(r.code, 1);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.type, 'serveur');
+    assert.equal(ci.echecs[0].categorie, 'environnement');
+    assert.match(ci.echecs[0].message, /initdb introuvable/);
+    assert.equal(r.lireCi('voisin').passe, true, 'les autres interfaces sont quand même contrôlées');
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un environnement non prêt arrête la CI avant toute interface, classé « environnement »', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    const r = lancerCi(racine, [], 'diagnostic');
+    assert.equal(r.code, 1);
+    assert.match(r.sortie, /environnement\*\* non prêt/);
+    assert.ok(!fs.existsSync(path.join(racine, 'references', 'complet', 'ci.json')), 'aucune interface contrôlée');
+  } finally { nettoyer(racine); }
+});
+
+test('ci : le constat de modernité ne bloque jamais la livraison', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    const r = lancerCi(racine, ['complet'], 'modernite');
+    assert.equal(r.code, 0, r.sortie);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.passe, true);
+    assert.equal(ci.etapes.modernite, undefined, 'hors verdict');
+    assert.deepEqual(ci.constats.modernite, { indisponible: true });
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une interface à serveur sans perimetre.json est refusée (pièce « perimetre »)', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/serveur.cjs', "exports.servir = async () => ({ url: 'http://127.0.0.1:1/', fermer: async () => {} });");
+    const r = lancerCi(racine);
+    assert.equal(r.code, 1);
+    assert.ok(r.lireCi('complet').manques.some((m) => m.piece === 'perimetre'));
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un périmètre écrit est contrôlé ; s\'il est touché, la livraison est refusée et le statut vaut ÉCHEC', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'complet');
+    ecrire(racine, 'tests/complet/perimetre.json', JSON.stringify({ proteges: ['services/**'], raison: 'logique métier, jamais modifiée' }));
+    const ok = lancerCi(racine);
+    assert.equal(ok.code, 0, ok.sortie);
+    assert.equal(ok.lireCi('complet').statuts.perimetre, 'RÉUSSI');
+    const r = lancerCi(racine, [], 'perimetre');
+    assert.equal(r.code, 1);
+    const ci = r.lireCi('complet');
+    assert.equal(ci.statuts.perimetre, 'ÉCHEC');
+    assert.equal(ci.echecs.find((e) => e.etape === 'perimetre').categorie, 'fonctionnel');
   } finally { nettoyer(racine); }
 });

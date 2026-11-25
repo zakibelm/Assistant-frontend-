@@ -2,6 +2,7 @@
 
 > Modèle que l'agent expert-frontend remplit dans `sorties/<nom>/LIVRAISON.md` pour une interface
 > neuve. Il n'y a pas d'original : pas de colonne « avant », les seuils sont absolus.
+> Fidélité du mouvement (Reanimate, usage 1 : variante approuvée → livraison) : écarts dans « Points restants ».
 
 **Page de livraison** : [`references/<nom>/comparaison.html`](../../references/<nom>/comparaison.html)
 
@@ -48,9 +49,9 @@
 
 ## Inspirations (mode inspiration)
 
-| Référence | Repris | Fidélité mesurée (Reanimate) | Pas repris |
+| Référence (fiche `references/<nom>/inspirations/…`) | Repris (principe, ou mouvement d'après sa spécification chiffrée) | Où dans la page | Pas repris |
 | --- | --- | --- | --- |
-| <id — source> | <mouvement ou principe, où dans la page> | <timing ±80 ms : n/n étapes, courbe> | <apparence, et ce qui a été adapté pour motion-lint> |
+| <n — source> | <principe ou spécification : durées, courbe, décalages> | <section> | <apparence, et ce qui a été adapté pour motion-lint> |
 
 ## Construction par passe
 

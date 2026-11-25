@@ -66,3 +66,14 @@ test('modeDe : refonte, inspiration ou création selon le contenu de entrees/<no
   assert.equal(modeDe('refonte-avec-inspirations', racine), 'refonte');
   fs.rmSync(racine, { recursive: true, force: true });
 });
+
+test('nomDuTravail retrouve le travail d\'un dossier servi (pour déléguer à tests/<nom>/serveur.cjs)', () => {
+  const { nomDuTravail } = require('../commun.cjs');
+  const racine = path.resolve(__dirname, '..', '..');
+  assert.equal(nomDuTravail(path.join(racine, 'entrees', 'adt')), 'adt');
+  assert.equal(nomDuTravail(path.join(racine, 'sorties', 'adt')), 'adt');
+  assert.equal(nomDuTravail(path.join(racine, 'bac-a-sable', 'adt', 'a')), 'adt');
+  assert.equal(nomDuTravail(path.join(racine, 'creations', 'adt')), null);
+  assert.equal(nomDuTravail(path.join(os.tmpdir(), 'entrees', 'adt')), null);
+  assert.equal(nomDuTravail(path.join(racine, 'entrees')), null);
+});

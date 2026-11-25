@@ -1,6 +1,6 @@
 ---
 name: motion-site
-description: Donner de la vie à un site sans le rendre cheap ni lourd - GSAP (gratuit, plugins inclus), ScrollTrigger, SplitText, Lenis, React Bits, 21st.dev, avec deux règles vérifiables (n'animer que transform et opacity ; respecter prefers-reduced-motion via gsap.matchMedia). À utiliser pour toute variante du bac à sable et pour la passe « mouvement » d'une refonte, et chaque fois qu'un rendu paraît statique ou « fait par une IA ».
+description: Donner de la vie à un site sans le rendre cheap ni lourd - CSS natif d'abord (animations liées au défilement, transitions de vue, @starting-style), puis GSAP (gratuit, plugins inclus), ScrollTrigger, SplitText, Lenis, React Bits, 21st.dev quand le natif ne suffit pas, avec deux règles vérifiables (n'animer que transform et opacity ; respecter prefers-reduced-motion via gsap.matchMedia). À utiliser pour toute variante du bac à sable et pour la passe « mouvement » d'une refonte, et chaque fois qu'un rendu paraît statique ou « fait par une IA ».
 ---
 
 # Motion site
@@ -12,8 +12,8 @@ Source de départ : la liste « 8 éléments » du reel de Distrimanager (14 nov
 ## Ce qu'une page vivante doit avoir (au minimum)
 
 1. **Une entrée chorégraphiée du premier écran** : le titre se révèle (SplitText), puis le sous-titre, puis les actions, puis la preuve, en décalé, en moins de 1,2 s au total.
-2. **Un défilement qui raconte** : chaque section se dévoile à son arrivée (ScrollTrigger), et au moins un moment est **épinglé et lié au défilement** (scrub) ou **déclenché par un geste**.
-3. **Un défilement fluide** sur ordinateur (Lenis), branché sur ScrollTrigger.
+2. **Un défilement qui raconte** : chaque section se dévoile à son arrivée (CSS `animation-timeline: view()`, ou ScrollTrigger), et au moins un moment est **lié au défilement** (`animation-timeline: scroll()`, ou un scrub épinglé) ou **déclenché par un geste** (transition de vue, Flip).
+3. **Le défilement natif du navigateur, par défaut.** Lenis seulement si la direction validée demande explicitement un défilement « amorti », sur ordinateur, jamais avec le mouvement réduit : il remplace le défilement natif (inertie, ancres, accessibilité).
 4. **Une animation signature** propre au produit (voir `expert-frontend`, étape 4.2).
 5. **Des micro-interactions partout où l'on touche** : appui (`:active` en moins de 100 ms), survol (souris seulement), focus, changement d'état (ce qui vient de changer attire le regard).
 6. **De la vie ambiante discrète** quand le concept s'y prête : éléments qui respirent, ruban qui défile à la vitesse du défilement, compteur qui roule. Jamais au détriment de la lecture.
@@ -21,7 +21,26 @@ Source de départ : la liste « 8 éléments » du reel de Distrimanager (14 nov
 
 Ce qui reste interdit : les gadgets qui se disputent l'attention ou cachent le contenu (curseur personnalisé, écran de chargement, halos partout, texte illisible pendant qu'il bouge), et tout contenu laissé à `opacity: 0` sans JavaScript.
 
-## 1. GSAP — le moteur (gratuit à 100 %, plugins inclus)
+## 0. CSS natif d'abord, GSAP quand il le faut
+
+Règle de l'atelier (2026-11-22), alignée sur Modern Web Guidance (skill `modern-web-guidance`) : la plateforme web sait désormais faire seule la plupart des effets. Le natif est plus léger (aucune bibliothèque), tourne hors du fil principal et ménage Lighthouse.
+
+| Besoin | D'abord, en natif | GSAP seulement si |
+| --- | --- | --- |
+| Section qui se dévoile en arrivant | `animation-timeline: view()` + `animation-range` (guide `scroll-entry-exit-effects`) | l'effet doit être identique dans les navigateurs qui ne le supportent pas encore |
+| Effet lié à la position de défilement (parallaxe, barre de progression, fond qui change) | `animation-timeline: scroll()` / `view-timeline` (guides `parallax-scroll-effects`, `scrollytelling`) | séquence épinglée longue, plusieurs éléments synchronisés sur une même timeline |
+| Changement d'état ou de page animé | transitions de vue (`document.startViewTransition`, `@view-transition`) | liste réordonnée complexe : Flip |
+| Apparition d'un élément (dialogue, menu, message) | `@starting-style` + `transition` (guide `animate-element-entry-exit`) | — |
+| Titre qui se compose lettre à lettre | — | SplitText (pas d'équivalent natif) |
+| Chorégraphie d'entrée en plusieurs temps | `animation-delay` en CSS si elle reste simple | timeline à plus de 3 étapes ou dépendante d'un événement |
+
+**Avant d'écrire un effet**, cherche son guide : `DISABLE_TELEMETRY=1 npx modern-web-guidance search "<effet>"` puis `retrieve "<id>"`. Applique sa solution de repli.
+
+**Compatibilité** : les animations liées au défilement ne sont Baseline que depuis le 2026-10-27. Déclare-les toujours derrière `@supports ((animation-timeline: view()) and (animation-range: entry))`, dans `@media (prefers-reduced-motion: no-preference)`. Si l'effet est décoratif : pas de repli (le contenu reste visible, simplement immobile). S'il porte du sens (progression, étape d'un récit) : repli par `IntersectionObserver`, jamais le polyfill `scroll-timeline` (incomplet). `motion-lint` avertit quand `@supports` manque.
+
+**Ne mélange pas** sur un même élément une animation CSS et un tween GSAP : choisis l'un ou l'autre par élément.
+
+## 1. GSAP — le moteur quand le natif ne suffit pas (gratuit à 100 %, plugins inclus)
 
 Depuis la version 3.13, GSAP et **tous** ses plugins (ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin, MorphSVG, CustomEase…) sont gratuits, y compris pour un usage commercial (licence « GSAP Standard »). Plus de raison de s'en priver.
 
@@ -119,17 +138,17 @@ Et en CSS : `@media (prefers-reduced-motion: reduce) { *, *::before, *::after { 
 
 En mouvement réduit : pas de défilement fluide, pas de scrub, pas de parallaxe, vidéos en pause sur leur poster, animations signature remplacées par leur état final (ou un fondu court). **L'information et les actions restent identiques** (contrôlé par `outils/mouvement.cjs`).
 
-## 9. Reprendre le mouvement d'une référence : Reanimate
+## 9. Mesurer le mouvement : Reanimate
 
-Quand le brief fournit une animation de référence (un lien, une vidéo, un gif, un fichier Lottie), on ne la refait pas à l'œil : le skill **`reanimate`** (`.claude/skills/reanimate/`, licence MIT) la capture image par image, en tire la fiche du mouvement (déclencheur, ordre, décalages, durées, courbe, distances), la reconstruit et **vérifie** la copie contre la référence (`compare.ts`, `easing.ts` : timing à ±80 ms, même famille de courbe), en 2 à 5 tours.
+Le skill **`reanimate`** (`.claude/skills/reanimate/`, MIT) filme une animation image par image et la compare à une autre (déclencheur, ordre, décalages, durées à ±80 ms, famille de courbe). Dans l'atelier, **deux usages seulement** (note en tête de son SKILL.md) :
 
-- **Installation, une fois par poste** : `bash .claude/skills/reanimate/scripts/setup.sh` (demande [Bun](https://bun.sh) ≥ 1.1 ; télécharge dans le dossier du skill sa propre version de Playwright, un Chromium à côté de celui de l'atelier et ffmpeg, environ 250 Mo). Il ne touche ni au `package.json` ni au Playwright figé de l'atelier, et ne sert pas à la CI.
-- **Quand** : mode inspiration (`/inspiration`), animation de référence donnée dans un brief, ou, en refonte, pour garder à l'identique une animation réussie de l'original.
-- **Niveau « mouvement » seulement** sur une référence tierce : jamais « match it exactly » ni « pixel-perfect », qui reprendraient polices, couleurs et images. L'identité visuelle reste celle de la direction validée.
-- **Les règles de ce skill l'emportent sur la fidélité** : un mouvement de référence qui anime `top`, `width` ou `filter` se traduit en `transform`/`opacity` ; le mouvement réduit est toujours ajouté ; `motion-lint` et `mouvement.cjs` doivent passer.
-- **Moteur** : Reanimate écrit avec le moteur déjà présent ; dans l'atelier, c'est GSAP. Demande-lui GSAP explicitement si la page n'a encore rien.
-- **Traces** : son dossier de travail `.reanimate/` n'est pas versionné ; la fiche du mouvement est copiée dans `references/<nom>/mouvements/<id>.md`, et la fidélité mesurée est notée dans `propositions.json › references`.
-- **Réseau** : capturer un lien demande l'accès à ce site ; une page protégée, YouTube ou Loom ne s'enregistrent pas : demander un enregistrement d'écran.
+1. **Fidélité du mouvement de nos pages** : la variante approuvée est la référence, la refonte ou la création livrée est le « clone » ; les écarts vont dans `LIVRAISON.md` et au relecteur.
+2. **Mesurer le mouvement d'une inspiration** (un lien, une vidéo, un gif donnés dans le brief, ou `reprendre: "mouvement"` dans `inspirations.json`) : **spécification chiffrée seulement**, versée dans la fiche `references/<nom>/inspirations/<n>-<source>.md`. On écrit ensuite notre propre mouvement d'après ces chiffres, avec les outils de ce skill ; jamais de reconstruction à l'identique ni de niveau pixel, jamais de texte, image, police, couleur, shader ou modèle repris.
+
+- **Installation, une fois par poste** : `bash .claude/skills/reanimate/scripts/setup.sh` (demande [Bun](https://bun.sh) ≥ 1.1 ; installe dans `scripts/node_modules` sa propre version de Playwright, un Chromium à côté de celui de l'atelier et ffmpeg, environ 250 Mo). Hors CI.
+- **Les règles de ce skill l'emportent sur la spécification** : un mouvement de référence qui anime `top`, `width` ou `filter` se traduit en `transform`/`opacity` ; le mouvement réduit est toujours ajouté ; `motion-lint` et `mouvement.cjs` doivent passer.
+- **Traces** : le dossier de travail `.reanimate/` n'est pas versionné.
+- **Réseau** : filmer un lien demande l'accès à ce site ; une page protégée, YouTube ou Loom ne s'enregistrent pas : demander un enregistrement d'écran.
 
 ## Contrôle
 

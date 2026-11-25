@@ -39,11 +39,11 @@
 
 > Déposez vidéos, gifs et captures dans `entrees/<nom>/inspirations/`, et listez les liens dans
 > `entrees/<nom>/inspirations.json` (modèle : `modeles/inspirations.json`). Pour chacune : ce qui vous
-> plaît. L'agent en reprend le mouvement et les principes, jamais l'apparence (textes, images, logo,
-> polices, couleurs).
+> plaît. L'agent en tire des principes et mesure leur mouvement (Reanimate) pour écrire le sien,
+> jamais l'apparence (textes, images, logo, polices, couleurs).
 
 - **Ce qui vous plaît dans chaque référence** (« l'entrée du titre », « le défilement des logos »…) :
-- **Animation de référence à reprendre fidèlement** (lien, vidéo ou gif, et le moment précis, ex. 0:03 à 0:05) :
+- **Animation de référence dont le mouvement doit vous inspirer** (lien, vidéo ou gif, et le moment précis, ex. 0:03 à 0:05) :
 
 ## Les contraintes
 

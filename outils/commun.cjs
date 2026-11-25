@@ -118,9 +118,26 @@ function preparer(dossier) {
   return { racine: dist, spa: !!config.spa };
 }
 
-// Petit serveur statique. Pour un projet avec build (atelier.json), construit puis sert le dossier
-// produit, avec repli SPA : une route sans extension renvoie index.html. Renvoie { url, fermer }.
+// Le travail auquel appartient un dossier : entrees/<nom>, sorties/<nom> ou bac-a-sable/<nom>/<id>.
+function nomDuTravail(dossierSource) {
+  const rel = path.relative(RACINE, path.resolve(dossierSource)).split(path.sep);
+  return ['entrees', 'sorties', 'bac-a-sable'].includes(rel[0]) && rel[1] ? rel[1] : null;
+}
+
+// Sert un dossier et renvoie { url, fermer }.
+// Si le travail a son propre serveur (tests/<nom>/serveur.cjs : application avec API, base, build ou
+// données de test), c'est lui qui sert le dossier, pour TOUS les outils (captures, Lighthouse, aperçu,
+// silhouettes, mouvement…), exactement comme dans ci.cjs : jamais de build direct d'une application
+// qui viserait ses vrais services (base de données, API d'IA).
+// Sinon : petit serveur statique ; pour un projet avec build (atelier.json), construit puis sert le
+// dossier produit, avec repli SPA : une route sans extension renvoie index.html.
 function servir(dossierSource) {
+  const nom = nomDuTravail(dossierSource);
+  const serveurDuTravail = nom && path.join(RACINE, 'tests', nom, 'serveur.cjs');
+  if (serveurDuTravail && fs.existsSync(serveurDuTravail)) {
+    console.log(`  (servi par tests/${nom}/serveur.cjs)`);
+    return require(serveurDuTravail).servir(path.resolve(dossierSource));
+  }
   if (!fs.existsSync(path.join(dossierSource, 'index.html')) && !fs.existsSync(path.join(dossierSource, 'atelier.json'))) {
     arreter(`${path.relative(RACINE, dossierSource)}/index.html introuvable. Pour un projet avec build, ajoutez un atelier.json (voir modeles/atelier.json), ou lancez son serveur et passez --url http://localhost:PORT.`);
   }
@@ -332,4 +349,4 @@ function empreintes(dossier, horsSource = ['BRIEF.md']) {
 }
 
 
-module.exports = { modeDe, sansOriginal, preparer, connecter, empreintes, slugRoute, attendrePret, reveler, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, trierConsole, envoyerFichier };
+module.exports = { modeDe, sansOriginal, nomDuTravail, preparer, connecter, empreintes, slugRoute, attendrePret, reveler, RACINE, TAILLES, lireArguments, dossierDe, dossierReferences, arreter, servir, cible, capturerTailles, afficherBilan, trierConsole, envoyerFichier };

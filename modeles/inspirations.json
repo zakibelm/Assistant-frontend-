@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Copiez ce fichier dans entrees/<nom>/inspirations.json. Une entrée par référence. source : un lien, ou un fichier de entrees/<nom>/inspirations/. reprendre : mouvement (Reanimate en reprend le timing, l'ordre et la courbe) ou principes (composition, rythme, hiérarchie). L'apparence (textes, images, logo, polices, couleurs) n'est jamais reprise.",
+  "_lisezmoi": "Copiez ce fichier dans entrees/<nom>/inspirations.json. Une entrée par référence. source : un lien, ou un fichier de entrees/<nom>/inspirations/. reprendre : mouvement (Reanimate en mesure le déclencheur, l'ordre, les durées et la courbe ; l'agent écrit ensuite son propre mouvement d'après ces chiffres) ou principes (composition, rythme, hiérarchie). Les fiches sont écrites dans references/<nom>/inspirations/. L'apparence (textes, images, logo, polices, couleurs) n'est jamais reprise.",
   "inspirations": [
     {
       "id": "entree-titre",

@@ -28,9 +28,9 @@ Arguments : `$ARGUMENTS`
 
 **Une refonte = une branche `travaux/<nom>`.** La branche principale ne contient que la solution (outils, agents, skills, modèles) et l'interface d'exemple `demo`. Avant toute écriture pour `<nom>` (références, tests, bac à sable, approbation, sortie, commit), place-toi sur `travaux/<nom>` : `git switch travaux/<nom>` si elle existe, sinon `git switch -c travaux/<nom>` depuis la branche principale à jour. Si l'interface a été déposée sur la branche principale, emporte-la (elle n'est pas encore commitée : `git switch -c` la garde) et ne la commite que sur `travaux/<nom>`. Une amélioration de l'outil découverte en chemin (dans `outils/`, `.claude/`, `modeles/`) se fait sur la branche principale, dans un commit séparé, puis se récupère sur la branche du travail avec `git merge`.
 
-Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
+Avant tout : vérifie que `entrees/<nom>/` existe et qu'il contient du **code source** (HTML, CSS, JS, gabarits ou projet avec build). Un site Wix, Shopify, Squarespace ou une simple adresse web n'a pas de code à refaire : dis-le tout de suite, en une phrase, et propose une autre voie (ses captures comme inspiration, ou un nouveau design avec `motionsites-web-builder`). S'il n'a pas de `BRIEF.md`, dis-le en une ligne (modèle : `modeles/BRIEF.md`) et continue : l'agent fera des hypothèses.
 
-**Refonte, création ou inspiration ?** `/refonte` traite une interface existante. Si `entrees/<nom>/` ne contient ni `index.html` ni `atelier.json` (`node -e "console.log(require('./outils/commun.cjs').modeDe('<nom>'))"` renvoie `creation` ou `inspiration`), c'est une interface **neuve** : dis-le en une ligne et suis `.claude/skills/creation/SKILL.md`. Des inspirations déposées à côté d'une interface existante (`entrees/<nom>/inspirations/`) restent une refonte : l'agent s'en sert pour les directions, et peut en reprendre le mouvement avec Reanimate (skill `motion-site`, section 9).
+**Refonte, création ou inspiration ?** `/refonte` traite une interface existante. Si `entrees/<nom>/` ne contient ni `index.html` ni `atelier.json` (`node -e "console.log(require('./outils/commun.cjs').modeDe('<nom>'))"` renvoie `creation` ou `inspiration`), c'est une interface **neuve** : dis-le en une ligne et suis `.claude/skills/creation/SKILL.md`. Des inspirations déposées à côté d'une interface existante restent une refonte : elles passent par l'étape « Inspirations » de l'agent.
 
 ## Phase 1 : audit et directions (point de validation 1, rien n'est codé)
 
@@ -48,6 +48,7 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
    - `node outils/silhouettes.cjs <nom>` : aucune paire « trop proche » ;
    - `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` pour chaque variante : une page statique est refusée ;
    - `node outils/mouvement.cjs <nom> <id>` pour chaque variante : réponse, stabilité, mouvement réduit et absence d'erreur au vert ;
+   - si `tests/<nom>/perimetre.json` existe (obligatoire pour une interface à serveur) : `node outils/perimetre.cjs <nom>` passe pour chaque variante (fichiers protégés identiques à l'entrée) ;
    - `references/<nom>/apercu.html` existe, et chaque variante de `propositions.json` a `concept`, `premierEcran`, `axes`, `references`, `signature` et `geste` ;
    - chaque question du rapport a une option recommandée.
    Si un point échoue, renvoie-le à l'agent (SendMessage) et revérifie.
@@ -63,11 +64,14 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
    - le chemin de l'artefact `sorties/<nom>/` et du brief `entrees/<nom>/BRIEF.md` (à la place de PRODUCT.md) ;
    - les captures `.impeccable/review/desktop.png`, `mobile.png` et `tablet.png` ;
    - le chemin `.claude/skills/impeccable/reference/craft-floor.md` ;
+   - la grille `.claude/skills/motionsites-web-builder/references/review.md` : 10 critères notés sur 10, barre « moyenne ≥ 8 et aucune note sous 7 » ; un livrable techniquement conforme mais sous la barre reçoit la disposition `fix`, avec les trois critères les plus faibles et les changements chiffrés ;
+   - s'ils existent, les rapports `references/<nom>/mouvement-fidelite/` (reanimate : mouvement de la variante approuvée comparé à celui de la refonte) ;
+   - le dossier `references/<nom>/inspirations/` et la section « Code réutilisé et inspirations » de `LIVRAISON.md` : il vérifie qu'aucune source n'est reconnaissable dans le livrable et que tout code repris a sa licence ;
    - cette précision : « Ce n'est pas un build Impeccable : il n'y a ni comp, ni state.json, ni seed, ni direction contract au format THESIS/OWN-WORLD. Ne compte pas leur absence comme défaut. Juge la fidélité à la direction validée ci-dessus, le plafond de qualité et le plancher (craft-floor). »
 3. **Corrections** : si la disposition est `fix`, `rebuild` ou `recapture`, renvoie la liste `material_fixes` à `expert-frontend` (SendMessage vers son identifiant). Il corrige, recontrôle, recapture avec `--revue` et fait un commit `refonte(<nom>): corrections de relecture`. Puis relance le relecteur en **passe de verdict** (mêmes chemins de captures). Au plus **2 tours** : au-delà, garde les points ouverts pour « Points restants ». Rapporte le mot de disposition tel quel, sans l'adoucir.
 4. **Documentation** : lance **`impeccable-documenter`** avec la racine `sorties/<nom>/` comme frontière d'écriture, la direction validée, le brief à la place de PRODUCT.md et le chemin `.claude/skills/impeccable/reference/document.md`. Il écrit `sorties/<nom>/DESIGN.md`.
 5. **Contrôles et décision** :
-   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, accessibilité WCAG 2.2 (axe-core), Lighthouse avec budgets Core Web Vitals, seuils, et la page de comparaison. Il refuse une livraison sans scénario, sans `regressions.cjs` ou sans livrable ;
+   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, accessibilité WCAG 2.2 (axe-core), Lighthouse avec budgets Core Web Vitals, seuils, et la page de comparaison. Il contrôle aussi le **périmètre** (`tests/<nom>/perimetre.json` : fichiers de logique identiques à l'entrée, octet pour octet). Il refuse une livraison sans scénario, sans `regressions.cjs`, sans livrable, ou, pour une interface à serveur, sans `perimetre.json`. Chaque contrôle attendu reçoit un statut dans `references/<nom>/ci.json` : RÉUSSI, ÉCHEC, SANS OBJET (exempté par écrit) ou INCONNU (pas lancé) ; **inconnu = pas de livraison** (`decision.cjs` refuse) ;
    - s'il échoue, renvoie le problème à `expert-frontend` ;
    - s'il passe, enregistre la décision avec le mot exact du relecteur :
      `node outils/decision.cjs enregistrer <nom> --relecture <ship|fix|…> --tours <n>`.
@@ -80,4 +84,6 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
 - Ne passe jamais à l'étape suivante si `npm run logique <nom>` signale un changement de logique : renvoie d'abord le problème à `expert-frontend`.
 - Pas de livraison sans approbation valide (`node outils/approbation.cjs verifier <nom>`) ni décision « ship » (`node outils/decision.cjs verifier <nom>`).
 - Les fichiers de `entrees/` ne sont jamais modifiés.
+- Les fichiers protégés de `tests/<nom>/perimetre.json` ne sont jamais modifiés dans une variante ni dans la sortie : un lien symbolique vers l'entrée est la façon la plus sûre de les garder.
+- Dans un rapport, un contrôle qui n'a pas tourné s'écrit INCONNU, jamais « réussi » ni passé sous silence.
 - Tout se dit en français, les messages de commit aussi.

@@ -1,6 +1,6 @@
 ---
 name: inspiration
-description: Crée une interface neuve qui s'inspire de références (sites, vidéos, gifs, captures) - leur mouvement est repris avec Reanimate, jamais leur apparence. Raccourci de /creation en mode inspiration. À utiliser quand l'utilisateur tape /inspiration, ou demande un nouveau design « comme tel site » ou « avec l'animation de cette vidéo ».
+description: Crée une interface neuve qui s'inspire de références (sites, vidéos, gifs, captures) - leur mouvement est mesuré avec Reanimate pour en tirer une spécification chiffrée, jamais leur apparence reprise. Raccourci de /creation en mode inspiration. À utiliser quand l'utilisateur tape /inspiration, ou demande un nouveau design « comme tel site » ou « avec l'animation de cette vidéo ».
 argument-hint: "<nom> | <nom> direction [choix] | <nom> valide [ajustements]"
 ---
 

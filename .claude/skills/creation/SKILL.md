@@ -37,7 +37,7 @@ Le brief se copie depuis `modeles/BRIEF-CREATION.md`, les liens d'inspiration de
 2. **Vérifie toi-même** :
    - `references/<nom>/cahier.md` existe et liste contenu, parcours, pages, états et les ids / `name` du contrat ;
    - `tests/<nom>/scenario.cjs` existe et a un bloc `attentes` non vide ;
-   - mode inspiration : `references/<nom>/inspirations.md` existe, chaque inspiration y a « repris / pas repris », et chaque référence de mouvement a sa fiche `references/<nom>/mouvements/<id>.md` (ou la raison pour laquelle elle n'a pas pu être capturée) ;
+   - mode inspiration : chaque référence de l'utilisateur a sa fiche `references/<nom>/inspirations/<n>-<source>.md` avec « repris / pas repris », et une spécification chiffrée pour chaque `reprendre: "mouvement"` (ou la raison pour laquelle elle n'a pas pu être capturée) ;
    - `node outils/directions.cjs <nom>` passe, et aucune variante n'a été créée.
 3. Publie `directions.html` comme `/refonte` (étape 3) et **arrête-toi**.
 
@@ -46,18 +46,19 @@ Le brief se copie depuis `modeles/BRIEF-CREATION.md`, les liens d'inspiration de
 Comme `/refonte`, avec `/creation <nom> direction …` pour enregistrer la direction. Dans le message à `expert-frontend`, précise « mode `<creation|inspiration>` : variantes construites de zéro d'après le cahier ; chaque variante passe `node outils/logique.cjs <nom> --url-apres <url de la variante>` ». Vérifications identiques à `/refonte`, plus :
 
 - `node outils/logique.cjs <nom> --url-apres <url>` passe pour chaque variante (servir la variante : `node -e "require('./outils/commun.cjs').servir(require('path').resolve('bac-a-sable/<nom>/<id>')).then(s=>console.log(s.url))"`, ou `node outils/serveur.cjs <nom>`) ;
-- mode inspiration : chaque mouvement repris d'une référence est cité dans `propositions.json › references` avec sa fidélité mesurée par Reanimate (`compare.ts`), et la variante passe quand même `motion-lint` et `mouvement.cjs`.
+- mode inspiration : chaque mouvement tiré d'une référence est écrit d'après sa spécification (pas recopié), cité dans `propositions.json › references`, et la variante passe `motion-lint` et `mouvement.cjs`.
 
 ## Phase 2 : construction, contrôle, relecture, documentation
 
 Comme `/refonte`, avec ces différences :
 
 1. Message à `expert-frontend` : « Phase CONSTRUCTION, mode `<creation|inspiration>`, sur `<nom>`. Validation, mot pour mot : … Applique les étapes d') et e) de la section « Modes création et inspiration » jusqu'au contrôle inclus, sans écrire LIVRAISON.md. »
-2. Relecteur : donne-lui le brief, `references/<nom>/cahier.md` et, en inspiration, `references/<nom>/inspirations.md`. Ajoute : « Création sans original : ne compte pas l'absence d'avant/après comme défaut ; juge la fidélité au brief, au cahier et à la direction validée. En inspiration, signale toute reprise de l'apparence d'une référence (textes, images, logo, polices, couleurs) : seuls le mouvement et les principes peuvent être repris. »
+2. Relecteur : donne-lui le brief, `references/<nom>/cahier.md` et, en inspiration, les fiches `references/<nom>/inspirations/`. Ajoute : « Création sans original : ne compte pas l'absence d'avant/après comme défaut ; juge la fidélité au brief, au cahier et à la direction validée. En inspiration, signale toute reprise de l'apparence d'une référence (textes, images, logo, polices, couleurs) : seuls le mouvement et les principes peuvent être repris. »
 3. Livraison : `sorties/<nom>/LIVRAISON.md` d'après `modeles/LIVRAISON-CREATION.md`, commit `creation(<nom>): livraison`. Les commits du travail s'écrivent `creation(<nom>): …`.
 4. Rapport final : notes Lighthouse de la livraison (pas d'avant), attentes du brief respectées, disposition du relecteur, inspirations reprises (et ce qui ne l'a pas été), paquets ajoutés, points restants, chemin de `references/<nom>/comparaison.html`.
 
 ## Garde-fous propres à la création
 
 - Jamais de lorem ipsum ni de faux chiffres présentés comme vrais : un texte manquant se rédige d'après le brief (et se signale comme proposition), une donnée inventée est marquée comme exemple.
-- **Inspiration ≠ copie** : d'une référence, on reprend le mouvement (déclencheur, ordre, décalages, durées, courbe) et des principes (composition, rythme, hiérarchie) ; jamais ses textes, images, logo, polices ni couleurs. Reanimate s'utilise au niveau « mouvement » seulement (voir le skill `motion-site`).
+- **Inspiration ≠ copie** : d'une référence, on tire des principes (composition, rythme, hiérarchie) et une spécification chiffrée du mouvement (Reanimate, usage 2 : voir la note en tête de son SKILL.md), d'après laquelle on écrit notre propre mouvement ; jamais ses textes, images, logo, polices, couleurs, shaders ni modèles.
+- **Création ou « Nouveau design » ?** Pour une simple page vitrine cinématique, sans parcours à vérifier, le parcours « Nouveau design » (skill `motionsites-web-builder`, `creations/<nom>/`) est plus rapide : propose-le en une ligne si le brief ne décrit aucun parcours.

@@ -35,9 +35,18 @@ if (action === 'enregistrer') {
   if (verif.status !== 0) arreter(`approbation invalide : ${verif.stdout.trim()}`);
   const ci = lire(path.join(RACINE, 'references', nom, 'ci.json'));
   if (!ci) arreter(`aucun passage de outils/ci.cjs pour ${nom} : lancez \`node outils/ci.cjs ${nom}\` d'abord.`);
+  // Une décision ne s'appuie que sur un passage complet : aucune pièce manquante, la logique vérifiée,
+  // et chaque étape réussie ou exemptée par écrit (un ci.json sans étape, par ex. faute de scénario,
+  // ne compte pas comme un succès).
+  if (ci.manques && ci.manques.length) arreter(`le dernier passage de ci.cjs signale des pièces manquantes (${ci.manques.map((m) => m.piece).join(', ')}) : pas de décision de livraison possible.`);
+  if (!ci.etapes || ci.etapes.logique !== true) arreter(`le dernier passage de ci.cjs n'a pas vérifié la logique de ${nom} : pas de décision de livraison possible.`);
   const { decision: _ignore, ...etapesHorsDecision } = ci.etapes;
-  const echecs = Object.entries(etapesHorsDecision).filter(([, v]) => !v).map(([k]) => k);
+  const echecs = Object.entries(etapesHorsDecision).filter(([, v]) => v !== true && v !== 'exempte').map(([k]) => k);
   if (echecs.length) arreter(`le dernier passage de ci.cjs a échoué (${echecs.join(', ')}) : pas de décision de livraison possible.`);
+  // Inconnu = pas de livraison : un contrôle attendu qui n'a pas tourné n'est jamais compté comme réussi.
+  const inconnus = Object.entries(ci.statuts || {}).filter(([k, v]) => v === 'INCONNU' && !['decision', 'comparaison'].includes(k)).map(([k]) => k);
+  if (!ci.statuts) arreter(`le dernier passage de ci.cjs est antérieur aux statuts : relancez \`node outils/ci.cjs ${nom}\`.`);
+  if (inconnus.length) arreter(`contrôle(s) attendu(s) sans résultat (INCONNU : ${inconnus.join(', ')}) : inconnu = pas de livraison.`);
   let commit = null;
   try { commit = execSync('git rev-parse --short HEAD', { cwd: RACINE }).toString().trim(); } catch { /* hors git */ }
   const decision = {
@@ -52,7 +61,7 @@ if (action === 'enregistrer') {
       options: approbation.options, remarques: approbation.remarques, exceptions: approbation.exceptions,
     },
     livrable_empreinte: empreintes(path.join(RACINE, 'sorties', nom), HORS_LIVRABLE).empreinte,
-    controles: { commit: ci.commit, date: ci.date, etapes: etapesHorsDecision },
+    controles: { commit: ci.commit, date: ci.date, etapes: etapesHorsDecision, exemptions: ci.exemptions || {} },
     ...(opts.note && opts.note !== true ? { note: opts.note } : {}),
   };
   fs.writeFileSync(fichier, JSON.stringify(decision, null, 2) + '\n');
