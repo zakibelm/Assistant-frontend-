@@ -56,6 +56,14 @@
 
 Voir `sorties/<nom>/DESIGN.md` (rédigé par `impeccable-documenter`).
 
+## Contenus à fournir avant la mise en ligne
+
+Espaces réservés `{{…}}` laissés à la place des preuves que ni le brief ni l'original ne donnaient (aucun chiffre, avis ou logo inventé).
+
+| Espace réservé | Page et section | Ce qu'il faut fournir |
+| --- | --- | --- |
+| | | |
+
 ## Points restants
 
 -

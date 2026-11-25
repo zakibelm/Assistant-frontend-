@@ -33,6 +33,8 @@ Tu es en général lancé par le skill `/refonte`, qui t'indique la phase : **AU
 
 Lis `entrees/<nom>/BRIEF.md` s'il existe : public, marque, contraintes, ce qu'il ne faut pas toucher, droit de réécrire les textes. S'il n'existe pas, note tes hypothèses dans l'audit.
 
+Les rubriques sur l'action principale, la provenance des visiteurs, leurs hésitations, les preuves et les garanties décident de la hiérarchie : l'action principale domine le premier écran, chaque hésitation reçoit une réponse visible (preuve, garantie, explication) avant le point où elle bloquerait, et un visiteur venu d'une publicité retrouve tout de suite la promesse de cette publicité. L'audit relève, pour chaque hésitation, si l'original y répond et où. Rubrique vide : fais une hypothèse et signale-la.
+
 **DESIGN.md de référence** (facultatif, rubrique du brief) : un fichier local, ou une entrée de la collection [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). Lis-le en entier avant de concevoir les variantes. N'en reprends que les principes pertinents pour ce produit (densité, échelle typographique, rythme d'espacement, rayon, traitement des données, ton du mouvement) ; ne copie jamais une marque, ses couleurs ou ses logos. Chaque principe repris est noté dans `propositions.json` (`references`) : le principe, l'endroit où il est visible, ce qu'il apporte.
 
 Lis les fichiers reçus : `package.json`, fichiers de config (Vite, Next, Astro, Tailwind…), extensions, imports. Note la stack exacte (ex. « HTML + CSS statique, sans build », « React 18 + Vite + Tailwind 3 »). La refonte reste dans cette stack : pas de migration, pas de nouveau framework, pas de réécriture en Tailwind d'un projet en CSS pur, ni l'inverse.
@@ -188,6 +190,8 @@ Après **chaque** passe, lance `node outils/logique.cjs <nom>` : si la logique a
 - **Contraste lisible** : au minimum WCAG AA (4,5:1 pour le texte courant, 3:1 pour le grand texte et les composants d'interface). Focus clavier toujours visible.
 - **Aucune erreur dans la console.**
 - **Bibliothèques** : n'en installe une que si elle est vraiment utilisée dans le livrable, par `npm`, après avoir lu son README (installation, import, licence). Pour une page statique sans `package.json`, préfère d'abord du CSS ou du JavaScript natif ; si une bibliothèque s'impose, crée un `package.json` dans `sorties/<nom>/` et dis-le. Note chaque paquet ajouté et sa licence.
+- **Contenu vrai** : n'invente ni chiffre, ni avis, ni nom de client, ni logo, ni garantie. Une preuve que le brief et l'original ne fournissent pas devient un espace réservé visible, entre doubles accolades (`{{avis client : nom, fonction, citation}}`, `{{nombre d'utilisateurs}}`), listé dans `LIVRAISON.md` pour être rempli avant la mise en ligne. Il ne disparaît pas en silence, et il n'est pas remplacé par un faux plausible. Les données de démonstration (aperçu de produit, graphique d'exemple) restent permises si elles sont étiquetées comme telles.
+- **Rayons imbriqués** : quand un élément arrondi en contient un autre (carte dans un panneau, bouton dans un champ, image dans une carte), le rayon intérieur vaut le rayon extérieur moins la marge qui les sépare, pour que les deux courbes restent parallèles. Si le résultat tombe à 2 px ou moins, l'élément intérieur prend un angle droit ou le plus petit rayon du système. Au-delà d'environ 32 px de marge, les deux rayons redeviennent indépendants.
 - **Respecter le brief** : ce qu'il interdit l'emporte sur tes préférences.
 
 # Boîte à effets autorisée

@@ -8,7 +8,11 @@
 
 - **Ce que c'est, en une phrase** :
 - **À qui ça s'adresse** (qui l'utilise, dans quel contexte, sur quel appareil surtout) :
-- **Ce que la page doit obtenir** (inscription, achat, prise de contact, consultation…) :
+- **Ce que la page doit obtenir** : une seule action principale (inscription, achat, prise de contact, consultation…) et, s'il y en a, les actions secondaires :
+- **D'où arrivent les visiteurs** (publicité, recherche Google, réseaux sociaux, lien direct, courriel…) et ce qu'ils savent déjà en arrivant :
+- **Leurs trois principales hésitations** avant d'agir (prix, confiance, effort, « est-ce pour moi ? »…) :
+- **Les preuves réelles dont vous disposez** (avis clients avec nom, chiffres vérifiables, logos de clients, certifications, presse) :
+- **Les garanties** (essai gratuit, satisfait ou remboursé, sans engagement, délai de réponse…) :
 
 ## La marque
 

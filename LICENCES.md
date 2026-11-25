@@ -25,3 +25,9 @@ Le fichier de licence de chaque dépôt est copié dans le dossier du skill (`LI
 - **Unslop** : le README recommande une installation en plugin (`claude plugin install unslop@heydamir --scope project`), ce qui ne place rien dans `.claude/skills/`. Comme l'atelier demande des skills dans le projet, le dossier `skills/unslop` a été copié. Si le plugin est installé un jour, supprimer cette copie : sinon `/unslop` lance la copie au lieu du plugin.
 - **Impeccable** : l'installateur a aussi ajouté 4 sous-agents (`.claude/agents/impeccable-*.md`) et des hooks de contrôle de design dans `.claude/settings.local.json` (fichier personnel, non versionné). Son moteur binaire (`scripts/bin/`, 23 Mo) est ignoré par git ; le lanceur `scripts/impeccable` le retélécharge et vérifie sa somme de contrôle. Pour le remettre à jour : `npx impeccable update`.
 - **Hallmark et Motion design** : l'outil `skills` tient un registre dans `skills-lock.json` (source et empreinte de chaque skill), versionné pour pouvoir réinstaller les mêmes versions.
+
+## Idées reprises sans copier de skill
+
+Ces règles ont été réécrites à notre manière, sans reprendre le texte d'origine. Elles sont notées ici par honnêteté.
+
+- **Questions d'admission du brief** (provenance des visiteurs, hésitations, preuves, garanties), **espaces réservés au lieu de preuves inventées** et **rayons imbriqués** : inspirés de `landing-page-design` de [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) (MIT), lui-même adapté en partie de [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT). Réécrits dans `modeles/BRIEF.md` et `.claude/agents/expert-frontend.md`.
