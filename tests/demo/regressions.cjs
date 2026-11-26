@@ -22,6 +22,16 @@ module.exports = [
     appliquer(d, { modifier }) { modifier('app.js', (t) => t.replace('if (!data.get("email") || !data.get("message"))', 'if (false)')); },
   },
   {
+    description: 'le message devient facultatif (un email seul suffit)',
+    cote: 'apres',
+    appliquer(d, { modifier }) { modifier('app.js', (t) => t.replace('if (!data.get("email") || !data.get("message"))', 'if (!data.get("email"))')); },
+  },
+  {
+    description: 'l\'email devient facultatif (un message seul suffit)',
+    cote: 'apres',
+    appliquer(d, { modifier }) { modifier('app.js', (t) => t.replace('if (!data.get("email") || !data.get("message"))', 'if (!data.get("message"))')); },
+  },
+  {
     description: 'un bouton d\'essai gratuit disparaît',
     cote: 'apres',
     appliquer(d, { modifier }) { modifier('index.html', (t) => t.replace(/onclick="startTrial\(\)"/, '')); },

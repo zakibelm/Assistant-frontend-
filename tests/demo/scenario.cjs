@@ -25,6 +25,15 @@ module.exports = {
     await form.locator('button[type="submit"], input[type="submit"]').click();
     obs.statutIncomplet = (await page.locator('#form-status').textContent()).trim();
 
+    // 3 bis. Un seul des deux champs obligatoires : toujours refusé (email sans message, puis l'inverse).
+    await form.locator('[name="email"]').fill('alice@example.com');
+    await form.locator('button[type="submit"], input[type="submit"]').click();
+    obs.statutSansMessage = (await page.locator('#form-status').textContent()).trim();
+    await form.locator('[name="email"]').fill('');
+    await form.locator('[name="message"]').fill('Bonjour');
+    await form.locator('button[type="submit"], input[type="submit"]').click();
+    obs.statutSansEmail = (await page.locator('#form-status').textContent()).trim();
+
     // 4. Formulaire complet : message de confirmation, champs vidés.
     await form.locator('[name="email"]').fill('alice@example.com');
     await form.locator('[name="message"]').fill('Bonjour');
@@ -79,6 +88,9 @@ module.exports = {
     champs: ['email', 'message', 'nom'],
     // Un formulaire incomplet (sans email ni message) est refusé avec un message clair.
     statutIncomplet: "Merci de remplir l'email et le message.",
+    // L'email ET le message sont obligatoires : un seul des deux ne suffit pas.
+    statutSansMessage: "Merci de remplir l'email et le message.",
+    statutSansEmail: "Merci de remplir l'email et le message.",
     // Un formulaire complet est accepté, avec le nom saisi dans la confirmation…
     statutEnvoye: 'Message envoyé, merci Alice !',
     // …et les champs sont vidés après l'envoi.

@@ -4,7 +4,7 @@
 //   node outils/approbation.cjs enregistrer <nom> --variante a [--options "1A 2A 3A"]
 //        [--remarques "…"] [--texte "validation mot pour mot"] [--note "…"]
 //   node outils/approbation.cjs verifier <nom>
-//   node outils/approbation.cjs exception <nom> <cle-observation> --raison "…"
+//   node outils/approbation.cjs exception <nom> <cle-observation> --raison "…" --texte "accord mot pour mot"
 //   node outils/approbation.cjs direction <nom> --choix 1 [--options "1A 2B"] [--remarques "…"] [--texte "…"]
 //   node outils/approbation.cjs verifier-direction <nom>
 //
@@ -25,12 +25,36 @@
 // « verifier » bloque si cette copie a été retouchée.
 // « exception » déclare un écart de logique approuvé par l'utilisateur (ex. un texte réécrit que le
 // scénario observe) : outils/logique.cjs ne compare plus cette observation, mais ses attentes restent vérifiées.
+//
+// Preuve de la validation : « direction », « enregistrer » et « exception » exigent --texte, la réponse
+// de l'utilisateur mot pour mot, et refusent si ce texte ne figure dans aucun de ses messages journalisés
+// (.git/atelier/journal.jsonl, tenu par le hook UserPromptSubmit de outils/garde-fous.cjs) postérieurs à
+// l'étape précédente : présentation des directions, direction validée, approbation. L'agent ne peut donc
+// pas valider à la place de l'utilisateur. L'enregistrement garde la date et l'empreinte du message.
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 const { RACINE, lireArguments, arreter } = require('./commun.cjs');
 
 const { empreintes } = require('./commun.cjs');
+const gardeFous = require('./garde-fous.cjs');
+const sha256 = (texte) => require('crypto').createHash('sha256').update(texte).digest('hex');
+
+// Retrouve le message de l'utilisateur qui contient texte, postérieur à depuis ; arrête sinon.
+function preuveUtilisateur(action, texte, depuis, minimum) {
+  if (process.env[gardeFous.VARIABLE_ECHAPPEMENT] === '1') return { contournee: true };
+  texte = texte === true ? '' : String(texte || '').trim();
+  if (texte.length < minimum) arreter(`--texte est obligatoire : la réponse de l'utilisateur, mot pour mot (${minimum} caractères au moins).`);
+  const journal = gardeFous.lireJournal(RACINE);
+  if (!journal.length) arreter(`aucun message de l'utilisateur n'est journalisé (.git/atelier/journal.jsonl) : le hook UserPromptSubmit de .claude/settings.json doit être actif. « ${action} » refusé.`);
+  const message = gardeFous.trouverMessage(journal, texte, depuis);
+  if (!message) {
+    arreter(`« ${texte} » ne figure dans aucun message de l'utilisateur${depuis ? ` postérieur au ${depuis}` : ''} : « ${action} » refusé. `
+      + 'Copiez sa réponse mot pour mot ; s\'il n\'a pas encore répondu, demandez-lui.');
+  }
+  return { date: message.date, empreinte: sha256(message.prompt) };
+}
+const dateDe = (fichier) => { try { return fs.statSync(fichier).mtime.toISOString(); } catch { return null; } };
 
 function differences(enregistre, actuel) {
   const diffs = [];
@@ -58,6 +82,9 @@ if (action === 'enregistrer') {
   const dossierVariante = path.join(RACINE, 'bac-a-sable', nom, String(variante).toLowerCase());
   if (!fs.existsSync(dossierVariante)) arreter(`bac-a-sable/${nom}/${variante}/ introuvable.`);
   const precedente = lireApprobation(nom);
+  let directionValidee = null;
+  try { directionValidee = JSON.parse(fs.readFileSync(path.join(RACINE, 'approbations', `${nom}-direction.json`), 'utf8')); } catch { /* sans direction */ }
+  const preuve = preuveUtilisateur('enregistrer', opts.texte, directionValidee?.date || null, 5);
   const fScenario = path.join(RACINE, 'tests', nom, 'scenario.cjs');
   let scenario;
   if (fs.existsSync(fScenario)) {
@@ -77,6 +104,7 @@ if (action === 'enregistrer') {
     entree: empreintes(dossierEntree),
     exceptions: precedente?.exceptions || [],
     ...(scenario ? { scenario } : {}),
+    preuve,
     ...(opts.note && opts.note !== true ? { note: opts.note } : {}),
     ...(precedente ? { remplace: { date: precedente.date, variante: precedente.variante.id, empreinte: precedente.variante.empreinte } } : {}),
   };
@@ -113,7 +141,8 @@ if (action === 'enregistrer') {
   if (!a) arreter(`aucune approbation pour ${nom} : enregistrez-la d'abord.`);
   if (!cle) arreter('usage : node outils/approbation.cjs exception <nom> <cle-observation> --raison "…"');
   if (!opts.raison || opts.raison === true) arreter('--raison est obligatoire : quel changement l\'utilisateur a approuvé.');
-  a.exceptions = a.exceptions.filter((e) => e.observation !== cle).concat({ observation: cle, raison: opts.raison, date: new Date().toISOString() });
+  const preuve = preuveUtilisateur('exception', opts.texte, a.date, 10);
+  a.exceptions = a.exceptions.filter((e) => e.observation !== cle).concat({ observation: cle, raison: opts.raison, texte: opts.texte, preuve, date: new Date().toISOString() });
   fs.writeFileSync(fichierApprobation(nom), JSON.stringify(a, null, 2) + '\n');
   console.log(`✓ Écart approuvé enregistré pour ${nom} : « ${cle} » (${opts.raison})`);
 } else if (action === 'direction') {
@@ -123,12 +152,14 @@ if (action === 'enregistrer') {
   const choix = opts.choix && opts.choix !== true ? String(opts.choix) : (d.directions.find((x) => x.recommandee) || {}).id;
   const direction = d.directions.find((x) => String(x.id) === choix);
   if (!direction) arreter(`direction « ${choix} » introuvable dans directions.json.`);
+  const preuve = preuveUtilisateur('direction', opts.texte, dateDe(fDirections), 5);
   const approbation = {
     nom, tour: d.tour, date: new Date().toISOString(), commit: commitActuel(),
     texte: opts.texte === true ? '' : (opts.texte || ''),
     choix, recommandee: !!direction.recommandee,
     options: opts.options && opts.options !== true ? String(opts.options).split(/[\s,]+/).filter(Boolean) : [],
     ajustements: opts.remarques === true ? '' : (opts.remarques || ''),
+    preuve,
     empreinteDirections: require('crypto').createHash('sha256').update(fs.readFileSync(fDirections)).digest('hex'),
     direction,
   };

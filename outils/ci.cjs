@@ -57,6 +57,11 @@ if (branche.intrus.length) {
   console.log('  → Un travail vit sur travaux/<nom> et n\'arrive jamais sur la branche principale (CLAUDE.md).');
   lignes.push(`| (branche ${branche.branche}) | ✗ travail de ${noms.join(', ')} présent |${COLONNES.slice(1).map(() => ' — |').join('')}`);
 }
+if (branche.reglages) {
+  toutPasse = false;
+  console.log(`\n✗ .claude/settings.json désarme les garde-fous : ${branche.reglages}.`);
+  lignes.push(`| (réglages) | ✗ ${branche.reglages} |${COLONNES.slice(1).map(() => ' — |').join('')}`);
+}
 for (const nom of noms) {
   console.log(`\n══════ ${nom} ══════`);
   const sortie = path.join(RACINE, 'sorties', nom);
