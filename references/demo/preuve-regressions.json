@@ -1,6 +1,6 @@
 {
   "nom": "demo",
-  "date": "2026-11-21T02:08:09.450Z",
+  "date": "2026-11-26T20:42:39.697Z",
   "regressions": [
     {
       "description": "le champ email est renommé (le formulaire n'envoie plus « email »)",
@@ -25,6 +25,18 @@
       "cote": "les-deux",
       "bloquee": true,
       "raison": "statutIncomplet : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\""
+    },
+    {
+      "description": "le message devient facultatif (un email seul suffit)",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "statutSansMessage : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\""
+    },
+    {
+      "description": "l'email devient facultatif (un message seul suffit)",
+      "cote": "apres",
+      "bloquee": true,
+      "raison": "statutSansEmail : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\""
     },
     {
       "description": "un bouton d'essai gratuit disparaît",

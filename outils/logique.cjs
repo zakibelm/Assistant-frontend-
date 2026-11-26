@@ -8,7 +8,8 @@
 // Création et inspiration (pas d'interface d'origine, voir modeDe dans commun.cjs) : pas de
 // référence ni de comparaison ; seules les ATTENTES sont vérifiées, sur la sortie (ou --url-apres,
 // par exemple une variante du bac à sable). Le scénario est alors écrit d'après le brief.
-// Usage : node outils/logique.cjs <nom> [--url-avant URL] [--url-apres URL] [--sans-ecriture]
+// Usage : node outils/logique.cjs <nom> [--url-avant URL] [--url-apres URL] [--sans-ecriture] [--scenario FICHIER]
+//   --scenario : joue un autre fichier de scénario (ex. approbations/<nom>-scenario.cjs, le scénario approuvé).
 //   --sans-ecriture : n'enregistre pas tests/<nom>/resultat-*.json (utilisé par preuve-regressions.cjs).
 //
 // Format de tests/<nom>/scenario.cjs :
@@ -98,7 +99,7 @@ async function lancer(nom, etat, url, scenario) {
   const { pos, opts } = lireArguments();
   const [nom] = pos;
   if (!nom) arreter('usage : node outils/logique.cjs <nom>');
-  const fichier = path.join(RACINE, 'tests', nom, 'scenario.cjs');
+  const fichier = opts.scenario && opts.scenario !== true ? path.resolve(opts.scenario) : path.join(RACINE, 'tests', nom, 'scenario.cjs');
   if (!fs.existsSync(fichier)) arreter(`${path.relative(RACINE, fichier)} introuvable : l'agent l'écrit pendant l'audit.`);
   const scenario = require(fichier);
 

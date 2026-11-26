@@ -26,7 +26,8 @@
     "perimetre": "node outils/perimetre.cjs",
     "motion": "node outils/motion-lint.cjs",
     "directions": "node outils/directions.cjs",
-    "test": "node --test outils/tests/*.test.cjs"
+    "test": "node --test outils/tests/*.test.cjs",
+    "prepare": "node outils/garde-fous.cjs installer"
   },
   "devDependencies": {
     "axe-core": "4.14.0",

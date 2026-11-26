@@ -27,6 +27,7 @@ const path = require('path');
 const { spawn, execSync } = require('child_process');
 const { RACINE, sansOriginal, modeDe } = require('./commun.cjs');
 const { projets, manquants, verdict, echecs, exemptions, typeProjet, aLivrable, statuts, attenduesLivraison } = require('./verdict.cjs');
+const { verifierBrancheCI } = require('./garde-fous.cjs');
 
 const noms = process.argv.slice(2).length ? process.argv.slice(2) : projets(RACINE);
 let commit = null;
@@ -84,6 +85,21 @@ if (!(await etape('Diagnostic de l\'environnement', 'diagnostic.cjs', []))) {
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resume);
   process.exit(1);
 }
+// Filet des garde-fous : un travail (autre que demo) ne vit que sur sa branche travaux/<nom>.
+// Attrape ce qui contourne les hooks git (fusion en avance rapide, cherry-pick, commit fait ailleurs).
+const branche = verifierBrancheCI(RACINE);
+if (branche.intrus.length) {
+  toutPasse = false;
+  const noms = [...new Set(branche.intrus.map((f) => f.split('/')[1].replace(/(-direction|-scenario)?\.(json|cjs)$/, '')))];
+  console.log(`\n✗ Branche ${branche.branche} : elle contient le travail de ${noms.join(', ')} (${branche.intrus.length} fichier(s), ex. ${branche.intrus.slice(0, 3).join(', ')}).`);
+  console.log('  → Un travail vit sur travaux/<nom> et n\'arrive jamais sur la branche principale (CLAUDE.md).');
+  lignes.push(`| (branche ${branche.branche}) | ✗ travail de ${noms.join(', ')} présent |${COLONNES.slice(1).map(() => ' — |').join('')}`);
+}
+if (branche.reglages) {
+  toutPasse = false;
+  console.log(`\n✗ .claude/settings.json désarme les garde-fous : ${branche.reglages}.`);
+  lignes.push(`| (réglages) | ✗ ${branche.reglages} |${COLONNES.slice(1).map(() => ' — |').join('')}`);
+}
 for (const nom of noms) {
   const original = !sansOriginal(nom);
   console.log(`\n══════ ${nom} (${modeDe(nom)}) ══════`);
@@ -122,6 +138,12 @@ for (const nom of noms) {
   pret = !sansScenario && r.serveur !== false;
   // Sans scénario, rien ne peut être vérifié : aucune étape n'est lancée et l'interface échoue.
   if (pret) r.logique = await etape('Logique métier', 'logique.cjs', [nom, ...urlLogique]);
+  // Le scénario approuvé (copié par approbation.cjs) doit passer aussi : le scénario courant peut être
+  // renforcé après la validation, pas affaibli.
+  const scenarioApprouve = path.join(RACINE, 'approbations', `${nom}-scenario.cjs`);
+  if (pret && fs.existsSync(scenarioApprouve)) {
+    r.logique = (await etape('Logique métier (scénario approuvé)', 'logique.cjs', [nom, '--scenario', scenarioApprouve, '--sans-ecriture', ...urlLogique])) && r.logique;
+  }
   if (pret && aSortie) {
     // Fichiers protégés (logique, services, types) identiques à l'entrée, si le périmètre est écrit.
     if (fs.existsSync(path.join(RACINE, 'tests', nom, 'perimetre.json'))) r.perimetre = await etape('Périmètre : fichiers protégés intacts', 'perimetre.cjs', [nom, 'apres']);

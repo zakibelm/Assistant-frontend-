@@ -16,7 +16,11 @@ const NOM = 'projet';
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-contournement-'));
   fs.mkdirSync(path.join(racine, 'outils'));
-  for (const f of ['approbation.cjs', 'decision.cjs', 'commun.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
+  for (const f of ['approbation.cjs', 'decision.cjs', 'commun.cjs', 'garde-fous.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
+  // Une approbation exige un vrai message de l'utilisateur (journal tenu par le hook UserPromptSubmit,
+  // dans .git/atelier/) : l'atelier de test est un dépôt git où « valide » a été écrit.
+  spawnSync('git', ['init', '-q'], { cwd: racine });
+  require('../garde-fous.cjs').journaliser(racine, { prompt: `/refonte ${NOM} valide` });
   ecrire(racine, `entrees/${NOM}/index.html`, '<p>original</p>');
   ecrire(racine, `entrees/${NOM}/BRIEF.md`, 'brief');
   ecrire(racine, `bac-a-sable/${NOM}/a/index.html`, '<p>variante a</p>');

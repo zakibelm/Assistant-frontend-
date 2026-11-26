@@ -81,8 +81,11 @@ Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-gu
 ├── approbations/<nom>.json  validation liée à une variante précise (empreintes)
 ├── modeles/               BRIEF.md (refonte), BRIEF-CREATION.md et inspirations.json (création), LIVRAISON.md et LIVRAISON-CREATION.md (remplis par l'agent)
 ├── outils/                captures, lighthouse, accessibilite, logique, apercu, serveur, comparaison… (.cjs) + commun.cjs
+│   ├── garde-fous.cjs     garde-fous : hook git, hooks Claude Code, contrôle de branche de la CI
+│   ├── git-hooks/         pre-commit et pre-merge-commit (core.hooksPath, posé par npm ci)
 │   └── tests/             tests unitaires des outils (npm test, sans navigateur)
 └── .claude/
+    ├── settings.json      réglages versionnés : outils/garde-fous.cjs avant Edit, Write et Bash, et après Bash
     ├── agents/
     │   ├── expert-frontend.md               audite et refait (le seul qui modifie les sorties)
     │   ├── impeccable-finish-reviewer.md    relecteur indépendant, lecture seule
@@ -114,6 +117,11 @@ Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-gu
 - **Le périmètre est vérifié, pas seulement écrit** : `tests/<nom>/perimetre.json` liste les fichiers protégés (services, types, accès aux données) ; `npm run perimetre <nom>` et la CI refusent toute variante ou sortie où l'un d'eux diffère de l'entrée. Obligatoire pour une interface à serveur.
 - **Statuts honnêtes** : chaque contrôle vaut RÉUSSI, ÉCHEC, SANS OBJET (exempté par écrit) ou INCONNU (pas lancé). Inconnu = pas de livraison ; un rapport n'omet jamais un contrôle qui n'a pas tourné.
 - **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée (en création : le brief et les inspirations) ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
+- **Garde-fous automatiques** (`outils/garde-fous.cjs`) : les règles ci-dessus ne dépendent pas de la mémoire de l'agent. Trois couches :
+  - **hook git** (`outils/git-hooks/`, activé par `npm ci`) : refuse tout commit qui modifie, supprime ou complète une entrée déjà déposée ; qui porte hors de `travaux/<nom>` le travail d'une interface autre que `demo` (ou, sur `travaux/<nom>`, celui d'une autre) ; qui modifie la solution sur `travaux/<nom>` ; qui touche `sorties/<nom>/` ou `tests/<nom>/` sans « logique métier identique » ;
+  - **hooks Claude Code** (`.claude/settings.json`) : les mêmes règles avant chaque écriture ; le refus de tout ce qui sauterait les hooks git (option qui les saute, changement de `core.hooksPath`) ou couperait les hooks des réglages ; après chaque commande, la détection d'une entrée retouchée ou d'une approbation écrite à la main ; chaque message de l'utilisateur est journalisé dans `.git/atelier/journal.jsonl` ;
+  - **CI** : la branche principale et ses pull requests échouent si un travail autre que `demo` y est présent, et toute branche si `.claude/settings.json` est désarmé.
+  **Une validation se prouve** : `approbation.cjs` (direction, variante, exception de logique) exige `--texte`, la réponse de l'utilisateur mot pour mot, et refuse si elle ne figure dans aucun de ses messages journalisés depuis l'étape précédente. `approbations/` n'est écrit que par cet outil. À l'approbation, le scénario est copié dans `approbations/<nom>-scenario.cjs` et la CI le rejoue : il peut être renforcé ensuite, pas affaibli. Un refus explique quoi faire ; ne jamais le contourner. Pour une manipulation voulue, l'utilisateur lance Claude Code (ou git) avec la variable d'échappement décrite en tête de `outils/garde-fous.cjs`.
 - **Contrôles reproductibles** : `npm test` vérifie les outils eux-mêmes ; `npm run ci` rejoue tout (logique, captures, interactions, accessibilité WCAG 2.2 par axe-core, Lighthouse avant/après avec budgets Core Web Vitals, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
 
 ## Langue
