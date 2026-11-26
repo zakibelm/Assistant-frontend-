@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr-CA" class="sans-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dept achat · Gestion des achats départementaux</title>
+  <meta name="description" content="Dept achat réunit demandes, commandes, fournisseurs et stocks dans un seul cockpit, posé sur vos outils actuels. Un assistant et neuf agents préparent le travail ; chaque chiffre se vérifie, chaque décision reste la vôtre.">
+  <meta name="theme-color" content="#12122B">
+  <script>document.documentElement.classList.remove('sans-js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Public+Sans:wght@400;600&family=Schibsted+Grotesk:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="variante.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-panier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.6"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-gauche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-lecture" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.6A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+  <symbol id="i-calcul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></symbol>
+  <symbol id="i-zero" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></symbol>
+  <symbol id="i-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V4.5a1.5 1.5 0 0 1 3 0V11M15 10.5V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L3.6 15a1.5 1.5 0 0 1 2.4-1.8L9 16V8.5a1.5 1.5 0 0 0-3 0"/></symbol>
+  <symbol id="i-cle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+  <symbol id="i-isole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-serveur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-puce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+</svg>
+
+<a class="evitement" href="#accueil">Aller au contenu</a>
+
+<header id="entete" class="entete">
+  <div class="conteneur">
+    <a class="marque" href="#accueil" aria-label="Dept achat, retour en haut de page">
+      <span class="marque-pastille" aria-hidden="true"><svg><use href="#i-panier"/></svg></span>
+      Dept achat
+    </a>
+    <nav class="nav-bureau" aria-label="Sections">
+      <ul>
+        <li><a href="#produit">Produit</a></li>
+        <li><a href="#principes">Principes</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#garde-fous">Garde-fous</a></li>
+        <li><a href="#pilote">Pilote</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-plein btn-petit" href="#demande"><span class="btn-entete-long">Demander une démonstration</span><span class="btn-entete-court">Démonstration</span></a>
+    <button class="menu-bouton" type="button" popovertarget="menu-mobile" aria-label="Ouvrir le menu des sections"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+  <nav id="menu-mobile" class="menu-mobile" popover aria-label="Sections">
+    <ul>
+      <li><a href="#produit"><span class="mono">01</span>Produit</a></li>
+      <li><a href="#principes"><span class="mono">02</span>Principes</a></li>
+      <li><a href="#modules"><span class="mono">03</span>Modules</a></li>
+      <li><a href="#garde-fous"><span class="mono">04</span>Garde-fous</a></li>
+      <li><a href="#pilote"><span class="mono">05</span>Pilote</a></li>
+      <li><a href="#faq"><span class="mono">06</span>Questions</a></li>
+      <li><a href="#demande"><span class="mono">07</span>Demander une démonstration</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. Premier écran : accroche centrée, puis le cockpit de démonstration qu'on interroge -->
+  <section id="accueil" class="accueil sombre" aria-labelledby="accroche">
+    <div class="conteneur accueil-centre">
+      <p class="surtitre entre" style="--d:0ms">Gestion des achats départementaux · Québec et Canada</p>
+      <h1 id="accroche" class="accroche" aria-label="Le département achats, sans angle mort.">
+        <span class="ligne" aria-hidden="true"><span style="--i:0">Le département achats,</span></span>
+        <span class="ligne" aria-hidden="true"><span style="--i:1">sans <span class="accent">angle mort.</span></span></span>
+      </h1>
+      <p class="chapo entre" style="--d:450ms">Dept achat réunit demandes, commandes, fournisseurs et stocks dans un seul cockpit, posé sur vos outils actuels.<span class="chapo-suite"> Un assistant et neuf agents préparent le travail ; chaque chiffre se vérifie, chaque décision reste la vôtre.</span></p>
+      <div class="actions entre" style="--d:600ms">
+        <a id="cta-demande" class="btn btn-plein" href="#demande">Demander une démonstration <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+        <a id="cta-produit" class="btn btn-ligne" href="#produit">Voir le produit <svg aria-hidden="true"><use href="#i-bas"/></svg></a>
+      </div>
+      <ul class="puces entre entre-court" style="--d:800ms" aria-label="Nos engagements de base">
+        <li><svg aria-hidden="true"><use href="#i-coche"/></svg>Aucun chiffre inventé</li>
+        <li><svg aria-hidden="true"><use href="#i-coche"/></svg>Validation humaine avant tout envoi</li>
+        <li><svg aria-hidden="true"><use href="#i-coche"/></svg>Sans migration d'ERP</li>
+      </ul>
+    </div>
+
+    <!-- Animation signature : le chiffre se justifie -->
+    <div class="conteneur cockpit-conteneur entre" style="--d:700ms">
+      <div class="cockpit" id="cockpit" data-demo data-donnees="demo" role="region" aria-labelledby="cockpit-titre">
+        <div class="cockpit-tete">
+          <div class="cockpit-nom">
+            <p id="cockpit-titre" class="cockpit-titre">Tableau de bord <span>achats</span></p>
+            <p class="etiquette-demo"><svg aria-hidden="true"><use href="#i-base"/></svg>Données de démonstration · jeu de test isolé</p>
+          </div>
+          <p class="cockpit-consigne"><svg aria-hidden="true"><use href="#i-main"/></svg>Touchez un chiffre : il montre d'où il vient.</p>
+        </div>
+        <div class="kpis" role="group" aria-label="Totaux de démonstration">
+          <button type="button" class="kpi" data-kpi="budget" aria-expanded="true" aria-controls="source-budget"><span class="kpi-nom">Budgets et entrées</span><span class="kpi-val">582&nbsp;500,00&nbsp;$</span><span class="kpi-pied">Dotations, économies et avoirs · 6 mois</span><span class="kpi-voir">Voir la source</span></button>
+          <button type="button" class="kpi" data-kpi="depenses" aria-expanded="false" aria-controls="source-depenses"><span class="kpi-nom">Dépenses réalisées</span><span class="kpi-val">174&nbsp;400,00&nbsp;$</span><span class="kpi-pied">Écritures comptabilisées</span><span class="kpi-voir">Voir la source</span></button>
+          <button type="button" class="kpi" data-kpi="engage" aria-expanded="false" aria-controls="source-engage"><span class="kpi-nom">Engagé non réalisé</span><span class="kpi-val">65&nbsp;400,00&nbsp;$</span><span class="kpi-pied">Approuvé ou en attente · 1 à valider</span><span class="kpi-voir">Voir la source</span></button>
+          <button type="button" class="kpi" data-kpi="economies" aria-expanded="false" aria-controls="source-economies"><span class="kpi-nom">Économies confirmées</span><span class="kpi-val kpi-vert">38&nbsp;900,00&nbsp;$</span><span class="kpi-pied">Estimées à part, jamais additionnées</span><span class="kpi-voir">Voir la source</span></button>
+          <button type="button" class="kpi kpi-vide" data-kpi="appro" aria-expanded="false" aria-controls="source-appro"><span class="kpi-nom">Approvisionnements</span><span class="kpi-val">—</span><span class="kpi-pied">Non connecté</span><span class="kpi-voir">Pourquoi ?</span></button>
+        </div>
+
+        <div class="sources">
+          <section id="source-budget" class="source" data-source="budget" data-total="582500" aria-label="Source du total Budgets et entrées">
+            <header class="source-tete"><span>Source · journal des écritures</span><span>3 écritures · juin à nov. 2026</span></header>
+            <ol class="ecritures">
+              <li style="--i:0"><span class="ecr-date">2026-06-02</span><span class="ecr-lib">Dotation annuelle · budget achats</span><span class="ecr-mt">520&nbsp;000,00&nbsp;$</span></li>
+              <li style="--i:1"><span class="ecr-date">2026-09-15</span><span class="ecr-lib">Économies confirmées, pièces jointes</span><span class="ecr-mt">38&nbsp;900,00&nbsp;$</span></li>
+              <li style="--i:2"><span class="ecr-date">2026-10-28</span><span class="ecr-lib">Avoirs fournisseurs</span><span class="ecr-mt">23&nbsp;600,00&nbsp;$</span></li>
+            </ol>
+            <p class="source-total"><span>Total recalculé</span><span class="source-somme" data-somme>582&nbsp;500,00&nbsp;$</span><span class="source-ok"><svg aria-hidden="true"><use href="#i-coche"/></svg>= total affiché</span></p>
+          </section>
+          <section id="source-depenses" class="source" hidden data-source="depenses" data-total="174400" aria-label="Source du total Dépenses réalisées">
+            <header class="source-tete"><span>Source · journal des écritures</span><span>6 écritures · juin à nov. 2026</span></header>
+            <ol class="ecritures">
+              <li style="--i:0"><span class="ecr-date">2 écritures</span><span class="ecr-lib">TechnoNord Québec</span><span class="ecr-mt">112&nbsp;800,00&nbsp;$</span></li>
+              <li style="--i:1"><span class="ecr-date">1 écriture</span><span class="ecr-lib">ErgoEspace Inc.</span><span class="ecr-mt">41&nbsp;800,00&nbsp;$</span></li>
+              <li style="--i:2"><span class="ecr-date">3 écritures</span><span class="ecr-lib">Autres fournisseurs</span><span class="ecr-mt">19&nbsp;800,00&nbsp;$</span></li>
+            </ol>
+            <p class="source-total"><span>Total recalculé</span><span class="source-somme" data-somme>174&nbsp;400,00&nbsp;$</span><span class="source-ok"><svg aria-hidden="true"><use href="#i-coche"/></svg>= total affiché</span></p>
+          </section>
+          <section id="source-engage" class="source" hidden data-source="engage" data-total="65400" aria-label="Source du total Engagé non réalisé">
+            <header class="source-tete"><span>Source · engagements approuvés ou en attente</span><span>3 engagements</span></header>
+            <ol class="ecritures">
+              <li style="--i:0"><span class="ecr-date">Approuvé</span><span class="ecr-lib">TechnoNord Québec</span><span class="ecr-mt">30&nbsp;000,00&nbsp;$</span></li>
+              <li style="--i:1"><span class="ecr-date">Approuvé</span><span class="ecr-lib">ErgoEspace Inc.</span><span class="ecr-mt">18&nbsp;600,00&nbsp;$</span></li>
+              <li style="--i:2" class="ecr-attente"><span class="ecr-date">À valider</span><span class="ecr-lib">CloudOps Canada · attend une signature</span><span class="ecr-mt">16&nbsp;800,00&nbsp;$</span></li>
+            </ol>
+            <p class="source-total"><span>Total recalculé</span><span class="source-somme" data-somme>65&nbsp;400,00&nbsp;$</span><span class="source-ok"><svg aria-hidden="true"><use href="#i-coche"/></svg>= total affiché</span></p>
+          </section>
+          <section id="source-economies" class="source" hidden data-source="economies" data-total="38900" aria-label="Source du total Économies confirmées">
+            <header class="source-tete"><span>Source · économies avec pièce justificative</span><span>3 écritures</span></header>
+            <ol class="ecritures">
+              <li style="--i:0"><span class="ecr-date">Confirmée</span><span class="ecr-lib">Négociation · TechnoNord Québec</span><span class="ecr-mt">21&nbsp;400,00&nbsp;$</span></li>
+              <li style="--i:1"><span class="ecr-date">Confirmée</span><span class="ecr-lib">Remise de volume · ErgoEspace Inc.</span><span class="ecr-mt">9&nbsp;800,00&nbsp;$</span></li>
+              <li style="--i:2"><span class="ecr-date">Confirmée</span><span class="ecr-lib">Avoir · CloudOps Canada</span><span class="ecr-mt">7&nbsp;700,00&nbsp;$</span></li>
+              <li style="--i:3" class="ecr-exclue"><span class="ecr-date">Estimée</span><span class="ecr-lib">Économies estimées, non confirmées · exclues du total</span><span class="ecr-mt">31&nbsp;200,00&nbsp;$</span></li>
+            </ol>
+            <p class="source-total"><span>Total recalculé</span><span class="source-somme" data-somme>38&nbsp;900,00&nbsp;$</span><span class="source-ok"><svg aria-hidden="true"><use href="#i-coche"/></svg>= total affiché</span></p>
+          </section>
+          <section id="source-appro" class="source source-vide" hidden data-source="appro" data-total="" aria-label="Pourquoi Approvisionnements n'affiche rien">
+            <header class="source-tete"><span>Source · module Stocks et approvisionnements</span><span>non connecté</span></header>
+            <p class="vide-message"><strong>Aucune donnée.</strong> Le module n'est pas branché : l'écran l'écrit au lieu d'inventer un chiffre.</p>
+            <p class="source-total"><span>Total affiché</span><span class="source-somme">—</span><span class="source-ok"><svg aria-hidden="true"><use href="#i-coche"/></svg>rien d'inventé</span></p>
+          </section>
+          <p class="vh" aria-live="polite" data-annonce></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b. Deux bandeaux croisés (décoratifs, doublés ; listes réelles dans « Modules » et Q.08) -->
+  <div class="croisement">
+    <div class="bandeau bandeau-mots bandeau-clair" data-bandeau data-sens="-1">
+      <div class="bandeau-fenetre">
+        <div class="bandeau-piste" aria-hidden="true">
+          <ul class="bandeau-jeu"><li>Demandes</li><li>Devis</li><li>Coût complet</li><li>Approbations</li><li>Bons de commande</li><li>Fournisseurs</li><li>Réceptions</li><li>Stocks</li><li>Échéances</li><li>Audit</li></ul>
+          <ul class="bandeau-jeu"><li>Demandes</li><li>Devis</li><li>Coût complet</li><li>Approbations</li><li>Bons de commande</li><li>Fournisseurs</li><li>Réceptions</li><li>Stocks</li><li>Échéances</li><li>Audit</li></ul>
+        </div>
+      </div>
+      <button class="bandeau-pause" type="button" data-bandeau-pause aria-pressed="false"><svg class="icone-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icone-lecture" aria-hidden="true"><use href="#i-lecture"/></svg><span class="vh">Mettre le bandeau en pause</span></button>
+    </div>
+    <div class="bandeau bandeau-agents bandeau-violet" data-bandeau data-sens="1">
+      <div class="bandeau-fenetre">
+        <div class="bandeau-piste" aria-hidden="true">
+          <ul class="bandeau-jeu"><li><span class="num">A.01</span>Reach</li><li><span class="num">A.02</span>RAG / Documents</li><li><span class="num">A.03</span>Normalisation</li><li><span class="num">A.04</span>Comparateur</li><li><span class="num">A.05</span>Analyse</li><li><span class="num">A.06</span>Planification</li><li><span class="num">A.07</span>Recommandations</li><li><span class="num">A.08</span>Commandes</li><li><span class="num">A.09</span>Communication</li></ul>
+          <ul class="bandeau-jeu"><li><span class="num">A.01</span>Reach</li><li><span class="num">A.02</span>RAG / Documents</li><li><span class="num">A.03</span>Normalisation</li><li><span class="num">A.04</span>Comparateur</li><li><span class="num">A.05</span>Analyse</li><li><span class="num">A.06</span>Planification</li><li><span class="num">A.07</span>Recommandations</li><li><span class="num">A.08</span>Commandes</li><li><span class="num">A.09</span>Communication</li></ul>
+        </div>
+      </div>
+      <button class="bandeau-pause" type="button" data-bandeau-pause aria-pressed="false"><svg class="icone-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icone-lecture" aria-hidden="true"><use href="#i-lecture"/></svg><span class="vh">Mettre le bandeau en pause</span></button>
+    </div>
+  </div>
+
+  <!-- 2. Le produit, tel qu'il est : deux écrans réels, un sélecteur, des annotations numérotées -->
+  <section id="produit" class="clair bloc produit" aria-labelledby="titre-produit">
+    <div class="conteneur">
+      <div class="produit-tete" data-revele>
+        <p class="rubrique">01 · Le produit</p>
+        <h2 id="titre-produit" class="titre-section">Le produit, tel qu'il est <span class="accent">aujourd'hui.</span></h2>
+        <p class="chapo">Pas de maquette retouchée : voici l'application. Les montants viennent d'un jeu de test isolé ; rien ici ne décrit un client réel.</p>
+        <div class="selecteur" role="group" aria-label="Écran à afficher">
+          <button type="button" class="selecteur-bouton" data-ecran="tableau" aria-pressed="true">Tableau de bord</button>
+          <button type="button" class="selecteur-bouton" data-ecran="assistant" aria-pressed="false">Assistant IA</button>
+        </div>
+      </div>
+
+      <div class="ecrans" data-preuve>
+        <figure class="ecran" data-ecran-contenu="tableau">
+          <div class="ecran-scene">
+            <div class="capture ecran-cadre">
+              <img src="medias/tableau-de-bord-900.webp" srcset="medias/tableau-de-bord-900.webp 900w, medias/tableau-de-bord-1672.webp 1672w" sizes="(min-width: 1100px) 1100px, 92vw" width="900" height="507" loading="lazy" decoding="async" alt="Capture réelle du tableau de bord achats de Dept achat, en données de démonstration : quatre cartes de totaux, un graphique des revenus et dépenses, et le panneau « Surveillance des approvisionnements » marqué « Non connecté ».">
+              <span class="pastille" style="--x:18.8%;--y:13.8%" aria-hidden="true">01</span>
+              <span class="pastille" style="--x:33%;--y:13.8%" aria-hidden="true">02</span>
+              <span class="pastille" style="--x:78.8%;--y:19.2%" aria-hidden="true">03</span>
+              <span class="pastille" style="--x:73.4%;--y:63.6%" aria-hidden="true">04</span>
+            </div>
+          </div>
+          <figcaption class="legende">Capture réelle · données de démonstration (jeu de test isolé).</figcaption>
+          <ol class="notes">
+            <li><span class="num mono">01</span><strong>La source est écrite sur l'écran.</strong><span>« Démonstration · jeu de test isolé » : on sait d'où viennent les chiffres avant de les lire.</span></li>
+            <li><span class="num mono">02</span><strong>Chaque total remonte à des écritures.</strong><span>Budget, engagé et réalisé sont calculés à partir du journal des écritures.</span></li>
+            <li><span class="num mono">03</span><strong>Confirmé et estimé ne se mélangent pas.</strong><span>Les économies confirmées et estimées sont deux chiffres distincts.</span></li>
+            <li><span class="num mono">04</span><strong>Sans données, l'écran le dit.</strong><span>« Non connecté » : rien n'est inventé à la place du module absent.</span></li>
+          </ol>
+        </figure>
+        <figure class="ecran" data-ecran-contenu="assistant" hidden>
+          <div class="ecran-scene">
+            <div class="capture ecran-cadre">
+              <img src="medias/assistant-ia-900.webp" srcset="medias/assistant-ia-900.webp 900w, medias/assistant-ia-1672.webp 1672w" sizes="(min-width: 1100px) 1100px, 92vw" width="900" height="507" loading="eager" decoding="async" alt="Capture réelle de l'Assistant IA / Orchestrateur de Dept achat : la zone de conversation, le volet « Agents IA spécialisés » avec 3 agents sur 9 autorisés, et la mention « Aucun serveur IA connecté ».">
+              <span class="pastille" style="--x:29%;--y:34%" aria-hidden="true">A</span>
+              <span class="pastille" style="--x:81.6%;--y:3.5%" aria-hidden="true">B</span>
+              <span class="pastille" style="--x:49.6%;--y:53.4%" aria-hidden="true">C</span>
+            </div>
+          </div>
+          <figcaption class="legende">Capture réelle · 3 agents sur 9 autorisés, aucun serveur IA connecté.</figcaption>
+          <ol class="notes notes-trois">
+            <li><span class="num mono">A</span><strong>Une seule conversation.</strong><span>Vous décrivez le besoin d'achat ; l'assistant répartit le travail.</span></li>
+            <li><span class="num mono">B</span><strong>Neuf agents, autorisés au cas par cas.</strong><span>Reach, RAG / Documents, Normalisation, Comparateur, Analyse, Planification, Recommandations, Commandes, Communication.</span></li>
+            <li><span class="num mono">C</span><strong>Gouvernance et validation humaine.</strong><span>Toute action future exigera une approbation ; aucun serveur IA n'est encore connecté.</span></li>
+          </ol>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Comment on pense -->
+  <section id="principes" class="blanc bloc" aria-labelledby="titre-principes">
+    <div class="conteneur">
+      <p class="rubrique">02 · Comment on pense</p>
+      <h2 id="titre-principes" class="vh">Comment on pense</h2>
+      <p class="manifeste" data-revele>Un outil d'achat affiche des chiffres. <span class="secondaire">Nous partons de la question que pose tout acheteur : d'où vient ce nombre ? Ensuite, nous préparons le travail. La signature reste la vôtre.</span></p>
+      <ol class="principes">
+        <li class="principe" data-revele><span class="num mono">01 / principe</span><h3>Aucun chiffre inventé.</h3><p>Un montant affiché vient d'une source qu'on peut ouvrir. Sinon, l'écran écrit « aucune donnée ».</p></li>
+        <li class="principe" data-revele><span class="num mono">02 / principe</span><h3>Vous gardez la signature.</h3><p>Les agents cherchent, comparent et rédigent. Rien ne part sans l'approbation d'une personne.</p></li>
+        <li class="principe" data-revele><span class="num mono">03 / principe</span><h3>Par-dessus vos outils.</h3><p>Pas de migration d'ERP : Dept achat se branche sur ce que vous utilisez déjà.</p></li>
+        <li class="principe" data-revele><span class="num mono">04 / principe</span><h3>Vos données restent les vôtres.</h3><p>Chaque organisation est isolée ; un moteur privé local est possible.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Modules -->
+  <section id="modules" class="clair bloc" aria-labelledby="titre-modules">
+    <div class="conteneur">
+      <div class="tete-section deux" data-revele>
+        <div>
+          <p class="rubrique">03 · Ce que fait Dept achat</p>
+          <h2 id="titre-modules" class="titre-section">Dix modules. <span class="accent">Un seul cockpit.</span></h2>
+        </div>
+        <p class="chapo">Chaque module porte son état réel : disponible en démonstration, en pilote, ou à venir. Rien n'est présenté comme livré s'il ne l'est pas.</p>
+      </div>
+      <ol class="modules">
+        <li class="module" data-module data-etat="disponible" data-revele><span class="num mono">001</span><h3>Tableau de bord achats</h3><p>Budget, engagé, réalisé ; économies estimées distinctes des confirmées ; période et source affichées.</p><span class="etat etat-disponible">Disponible en démonstration</span></li>
+        <li class="module" data-module data-etat="pilote" data-revele><span class="num mono">002</span><h3>Assistant IA et orchestrateur</h3><p>Une conversation, neuf agents à autoriser au cas par cas.</p><span class="etat etat-pilote">En pilote</span></li>
+        <li class="module" data-module data-etat="pilote" data-revele><span class="num mono">003</span><h3>Comparaison de devis</h3><p>Coût complet sourcé : prix, délais, conditions, garanties.</p><span class="etat etat-pilote">En pilote</span></li>
+        <li class="module" data-module data-etat="pilote" data-revele><span class="num mono">004</span><h3>Communications fournisseurs</h3><p>Tri des courriels, brouillons soumis à validation.</p><span class="etat etat-pilote">En pilote</span></li>
+        <li class="module" data-module data-etat="a-venir" data-revele><span class="num mono">005</span><h3>Demandes et approbations</h3><p>Du besoin à l'approbation, avec l'historique.</p><span class="etat etat-a-venir">À venir</span></li>
+        <li class="module" data-module data-etat="a-venir" data-revele><span class="num mono">006</span><h3>Achats et commandes</h3><p>Bons de commande préparés, envoyés après visa.</p><span class="etat etat-a-venir">À venir</span></li>
+        <li class="module" data-module data-etat="a-venir" data-revele><span class="num mono">007</span><h3>Fournisseurs et sourcing</h3><p>Fiches, qualité, repérage de nouveaux fournisseurs.</p><span class="etat etat-a-venir">À venir</span></li>
+        <li class="module" data-module data-etat="a-venir" data-revele><span class="num mono">008</span><h3>Stocks et approvisionnements</h3><p>Ruptures prévues, retards, réceptions du jour.</p><span class="etat etat-a-venir">À venir</span></li>
+        <li class="module" data-module data-etat="a-venir" data-revele><span class="num mono">009</span><h3>Kanban et calendrier</h3><p>Suivi des dossiers et des échéances (synchronisation Outlook ou Google envisagée).</p><span class="etat etat-a-venir">À venir</span></li>
+        <li class="module" data-module data-etat="a-venir" data-revele><span class="num mono">010</span><h3>Analyses et rapports</h3><p>Dépenses par fournisseur, répartition, comparatifs.</p><span class="etat etat-a-venir">À venir</span></li>
+      </ol>
+      <p class="legende-etats">États tirés de la feuille de route du produit <span class="a-confirmer">à confirmer</span></p>
+    </div>
+  </section>
+
+  <!-- 5. Garde-fous -->
+  <section id="garde-fous" class="sombre bloc" aria-labelledby="titre-garde-fous">
+    <div class="conteneur garde-fous-grille">
+      <div class="garde-fous-tete" data-revele>
+        <p class="rubrique">04 · Garde-fous et confidentialité</p>
+        <h2 id="titre-garde-fous" class="titre-section">Des garde-fous, <span class="accent">pas des promesses.</span></h2>
+        <p class="chapo" style="margin-top:24px">Ce que l'application fait déjà, et ce qu'elle refuse de faire. Chaque point se vérifie pendant la démonstration.</p>
+      </div>
+      <ul class="garde-fous">
+        <li class="garde-fou" data-garde-fou data-revele><span class="icone" aria-hidden="true"><svg><use href="#i-calcul"/></svg></span><span class="num mono">01</span><h3>Calculs vérifiables</h3><p>Chaque total indique sa période, sa source et sa date d'actualisation.</p></li>
+        <li class="garde-fou" data-garde-fou data-revele><span class="icone" aria-hidden="true"><svg><use href="#i-zero"/></svg></span><span class="num mono">02</span><h3>Zéro chiffre inventé</h3><p>Sans données, l'écran affiche « aucune donnée » ou « non connecté », jamais une estimation déguisée.</p></li>
+        <li class="garde-fou" data-garde-fou data-revele><span class="icone" aria-hidden="true"><svg><use href="#i-main"/></svg></span><span class="num mono">03</span><h3>Validation humaine</h3><p>Un courriel, un bon de commande ou une recommandation ne sort qu'après approbation.</p></li>
+        <li class="garde-fou" data-garde-fou data-revele><span class="icone" aria-hidden="true"><svg><use href="#i-cle"/></svg></span><span class="num mono">04</span><h3>Accès protégés</h3><p>Comptes par rôle (administrateur, acheteur, lecteur), sessions sécurisées, mots de passe chiffrés (Argon2id), journal des connexions et des refus d'accès.</p></li>
+        <li class="garde-fou" data-garde-fou data-revele><span class="icone" aria-hidden="true"><svg><use href="#i-isole"/></svg></span><span class="num mono">05</span><h3>Données isolées</h3><p>Chaque organisation est séparée des autres ; vos documents ne servent pas à d'autres clients.</p></li>
+        <li class="garde-fou" data-garde-fou data-revele><span class="icone" aria-hidden="true"><svg><use href="#i-serveur"/></svg></span><span class="num mono">06</span><h3>Moteur privé possible</h3><p>L'IA peut tourner sur un moteur local plutôt qu'en nuage, décision prise avec vous.</p></li>
+        <li class="garde-fou large" data-garde-fou data-revele><span class="icone" aria-hidden="true"><svg><use href="#i-puce"/></svg></span><span class="num mono">07</span><h3>Aucun SDK d'IA imposé</h3><p>Le produit ne dépend d'aucun fournisseur d'IA en particulier : le moteur se choisit avec vous.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Programme pilote et engagements -->
+  <section id="pilote" class="blanc bloc" aria-labelledby="titre-pilote">
+    <div class="conteneur">
+      <div class="tete-section deux" data-revele>
+        <div>
+          <p class="rubrique">05 · Programme pilote</p>
+          <h2 id="titre-pilote" class="titre-section">Devenir <span class="accent">pilote.</span></h2>
+        </div>
+        <p class="chapo">Nous cherchons nos premiers départements achats pilotes. Un pilote, c'est un module, vos vrais documents anonymisés et des mesures écrites d'avance.</p>
+      </div>
+      <ol class="deroule">
+        <li class="etape" data-revele><span class="duree mono">Étape 1 · 2 semaines</span><h3>Entretien et choix du cas d'usage</h3><p>On part de votre irritant le plus coûteux, et on écrit ensemble ce qui sera mesuré.</p><div class="jauge" aria-hidden="true"><span style="--part:0.2"></span></div></li>
+        <li class="etape" data-revele><span class="duree mono">Étape 2 · 4 semaines</span><h3>Premier module livré de bout en bout</h3><p>Un seul module, branché sur vos documents anonymisés, utilisable par vos acheteurs.</p><div class="jauge" aria-hidden="true"><span style="--part:0.6"></span></div></li>
+        <li class="etape" data-revele><span class="duree mono">Étape 3 · 4 semaines</span><h3>Pilote réel et mesures</h3><p>Vos dossiers, vos acheteurs, et un bilan chiffré contre les mesures convenues au départ.</p><div class="jauge" aria-hidden="true"><span style="--part:1"></span></div></li>
+      </ol>
+      <p class="mesures"><strong>Ce qu'on mesure :</strong> précision d'extraction, chiffres inventés (cible : zéro), temps gagné par acheteur.</p>
+
+      <div class="engagements-tete" data-revele>
+        <h3>Ce qu'on s'engage à tenir.</h3>
+        <p class="chapo">Nous n'affichons ni clients ni résultats que nous ne pouvons pas prouver. Voici des engagements, pas des résultats.</p>
+      </div>
+      <ul class="engagements">
+        <li class="engagement" data-revele><p class="chiffre"><span data-compte="0">0</span><span class="unite">chiffre inventé</span></p><p>Un montant sans source n'est jamais affiché.</p></li>
+        <li class="engagement" data-revele><p class="chiffre"><span data-compte="100">100</span><span class="unite">%</span></p><p>des envois validés par une personne avant de partir.</p></li>
+        <li class="engagement" data-revele><p class="chiffre"><span data-compte="2">2</span><span class="unite">jours ouvrables</span></p><p>pour répondre à une demande. <span class="a-confirmer">délai à confirmer</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Questions fréquentes -->
+  <section id="faq" class="clair bloc" aria-labelledby="titre-faq">
+    <div class="conteneur faq-grille">
+      <div class="faq-tete" data-revele>
+        <p class="rubrique">06 · Avant de demander</p>
+        <h2 id="titre-faq" class="titre-section">Vos questions, <span class="accent">réponses franches.</span></h2>
+        <p class="chapo" style="margin-top:24px">Les limites d'abord : c'est ce qu'on aimerait lire à votre place.</p>
+        <p style="margin-top:16px"><a class="lien-fleche" href="#demande">Poser une autre question <svg aria-hidden="true"><use href="#i-fleche"/></svg></a></p>
+      </div>
+      <div class="questions">
+        <details class="question" data-revele><summary><span class="num mono">Q.01</span><span>Avez-vous déjà des clients ?</span><span class="signe" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="reponse">Pas encore. Nous cherchons nos premiers pilotes ; c'est pour cela que tout ce que vous voyez ici est étiqueté « démonstration ».</p></details>
+        <details class="question" data-revele><summary><span class="num mono">Q.02</span><span>Faut-il remplacer notre ERP ?</span><span class="signe" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="reponse">Non. Dept achat se pose par-dessus vos outils ; le pilote commence par un seul module.</p></details>
+        <details class="question" data-revele><summary><span class="num mono">Q.03</span><span>D'où viennent les chiffres affichés ?</span><span class="signe" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="reponse">De vos écritures et documents. Chaque total montre sa source ; sans source, l'écran l'indique.</p></details>
+        <details class="question" data-revele><summary><span class="num mono">Q.04</span><span>L'IA peut-elle commander à notre place ?</span><span class="signe" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="reponse">Non. Les agents préparent ; une personne approuve chaque envoi.</p></details>
+        <details class="question" data-revele><summary><span class="num mono">Q.05</span><span>Où sont nos données ?</span><span class="signe" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="reponse">Isolées par organisation, en nuage ou sur un moteur privé local, selon ce que vous choisissez avec nous.</p></details>
+        <details class="question" data-revele><summary><span class="num mono">Q.06</span><span>Que comprend un pilote ?</span><span class="signe" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="reponse">Environ dix semaines, un module, des mesures convenues au départ. Les conditions se discutent au premier appel.</p></details>
+        <details class="question" data-revele><summary><span class="num mono">Q.07</span><span>Quelles langues, quelle devise ?</span><span class="signe" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="reponse">Français canadien, dollars canadiens, fuseau de l'Est. <span class="a-confirmer">anglais à confirmer</span></p></details>
+        <details class="question" data-revele><summary><span class="num mono">Q.08</span><span>Quels agents sont disponibles ?</span><span class="signe" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="reponse">L'interface présente neuf agents (Reach, RAG / Documents, Normalisation, Comparateur, Analyse, Planification, Recommandations, Commandes, Communication) ; ils sont connectés un à un, avec les pilotes, selon le cas d'usage retenu.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Formulaire -->
+  <section id="demande" class="sombre bloc demande" aria-labelledby="titre-demande">
+    <div class="conteneur demande-grille">
+      <div data-revele>
+        <p class="rubrique">07 · Demande</p>
+        <h2 id="titre-demande" class="titre-section">Parlons de vos <span class="accent">achats.</span></h2>
+        <p class="chapo" style="margin-top:24px">Dites-nous ce que vous voulez voir. Nous répondons par courriel.</p>
+        <ol class="etapes-demande">
+          <li><span class="num mono">01</span><div><strong>Vous décrivez le besoin</strong><p>Une démonstration, ou une candidature de pilote.</p></div></li>
+          <li><span class="num mono">02</span><div><strong>Nous répondons par courriel</strong><p>Avec les questions utiles pour préparer l'échange.</p></div></li>
+          <li><span class="num mono">03</span><div><strong>On choisit un module ensemble</strong><p>Celui qui vous fera gagner du temps en premier.</p></div></li>
+        </ol>
+      </div>
+      <form id="form-demande" class="formulaire" novalidate data-revele>
+        <fieldset>
+          <legend>Que voulez-vous ?</legend>
+          <div class="pastilles-choix">
+            <label class="choix"><input type="radio" name="type" value="demonstration" checked><span>Une démonstration</span></label>
+            <label class="choix"><input type="radio" name="type" value="pilote"><span>Devenir pilote</span></label>
+          </div>
+        </fieldset>
+        <div class="champs">
+          <div class="champ"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required></div>
+          <div class="champ"><label for="f-courriel">Courriel professionnel</label><input id="f-courriel" name="courriel" type="email" autocomplete="email" inputmode="email" placeholder="prenom.nom@organisation.ca" required></div>
+          <div class="champ"><label for="f-organisation">Organisation</label><input id="f-organisation" name="organisation" type="text" autocomplete="organization" required></div>
+          <div class="champ"><label for="f-taille">Taille du service achats</label>
+            <select id="f-taille" name="taille" required>
+              <option value="">Choisir</option>
+              <option value="1-3">1 à 3 personnes</option>
+              <option value="4-10">4 à 10</option>
+              <option value="11-25">11 à 25</option>
+              <option value="25+">Plus de 25</option>
+            </select>
+          </div>
+          <div class="champ plein"><label for="f-message">Message <span class="facultatif">(facultatif)</span></label><textarea id="f-message" name="message" rows="4" placeholder="Ce que vous aimeriez voir, ou l'irritant à régler en premier."></textarea></div>
+        </div>
+        <div class="envoi">
+          <button class="btn btn-plein" type="submit">Préparer ma demande <svg aria-hidden="true"><use href="#i-fleche"/></svg></button>
+          <p class="sans-js-note" data-sans-js>Ce formulaire demande JavaScript pour préparer votre demande.</p>
+          <p class="confidentialite" data-confidentialite>Vos renseignements personnels servent uniquement à répondre à cette demande. Ils ne sont ni vendus ni partagés. Pour les consulter ou les faire supprimer : <span class="a-confirmer">adresse à confirmer</span></p>
+        </div>
+        <div id="demande-statut" class="statut" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="pied" class="pied">
+  <div class="conteneur">
+    <a class="pied-appel" href="#demande">Demander une démonstration <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+    <div class="pied-grille">
+      <div>
+        <p class="marque" style="color:var(--clair)"><span class="marque-pastille" aria-hidden="true"><svg><use href="#i-panier"/></svg></span>Dept achat</p>
+        <p style="margin-top:12px">Dept achat · Gestion des achats départementaux · fr-CA</p>
+      </div>
+      <nav aria-label="Pied de page">
+        <ul>
+          <li><a href="#produit">Le produit</a></li>
+          <li><a href="#principes">Principes</a></li>
+          <li><a href="#modules">Modules</a></li>
+        </ul>
+      </nav>
+      <ul>
+        <li><a href="#garde-fous">Garde-fous</a></li>
+        <li><a href="#pilote">Programme pilote</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </div>
+    <p class="mention">Toutes les données affichées sur cette page sont des données de démonstration.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
+<script src="mouvement.js" defer></script>
+</body>
+</html>

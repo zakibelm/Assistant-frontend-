@@ -1,0 +1,78 @@
+{
+  "nom": "dept-achat-vitrine",
+  "id": "b",
+  "date": "2026-11-26T01:49:48.550Z",
+  "signature": {
+    "nom": "Le chiffre se justifie",
+    "declencheur": "toucher (ou cliquer, ou Entrée au clavier) un des chiffres du cockpit de démonstration, dès le premier écran",
+    "role": "montrer qu'un total affiché remonte à des écritures qu'on peut lire : les lignes arrivent une à une, la somme roule jusqu'au total, et la pastille « = total affiché » confirme ; le module non branché répond « aucune donnée »",
+    "etatFinal": "le chiffre choisi souligné, sa source ouverte sous le cockpit avec ses écritures, le total recalculé égal au total affiché et la mention « données de démonstration » visible"
+  },
+  "mobile": {
+    "reponseMs": 5,
+    "cls": 0,
+    "images": 68,
+    "p95Ms": 33,
+    "partSaccadee": 4,
+    "etat": {
+      "chiffre": "engage",
+      "source": "source-engage",
+      "lignes": [
+        "ApprouvéTechnoNord Québec30 000,00 $",
+        "ApprouvéErgoEspace Inc.18 600,00 $",
+        "À validerCloudOps Canada · attend une signature16 800,00 $"
+      ],
+      "total": "65 400,00 $",
+      "verifie": "engage",
+      "etiquette": true
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 68,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "chiffre": "engage",
+      "source": "source-engage",
+      "lignes": [
+        "ApprouvéTechnoNord Québec30 000,00 $",
+        "ApprouvéErgoEspace Inc.18 600,00 $",
+        "À validerCloudOps Canada · attend une signature16 800,00 $"
+      ],
+      "total": "65 400,00 $",
+      "verifie": "engage",
+      "etiquette": true
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 68,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "chiffre": "engage",
+      "source": "source-engage",
+      "lignes": [
+        "ApprouvéTechnoNord Québec30 000,00 $",
+        "ApprouvéErgoEspace Inc.18 600,00 $",
+        "À validerCloudOps Canada · attend une signature16 800,00 $"
+      ],
+      "total": "65 400,00 $",
+      "verifie": "engage",
+      "etiquette": true
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

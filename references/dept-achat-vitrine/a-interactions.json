@@ -1,0 +1,80 @@
+{
+  "nom": "dept-achat-vitrine",
+  "etat": "apres",
+  "date": "2026-11-26T01:42:42.992Z",
+  "clavier": {
+    "arrets": 46,
+    "sansFocusVisible": [],
+    "piege": false,
+    "ordre": [
+      "a « Aller au contenu »",
+      "a « Dept achat, retour en haut de page »",
+      "a « Produit »",
+      "a « Principes »",
+      "a « Modules »",
+      "a « Garde-fous »",
+      "a « Pilote »",
+      "a « Questions »",
+      "a « Demander une démonstrationDémonstration »",
+      "a « Demander une démonstration »",
+      "a « Voir le produit »",
+      "button « Mettre le bandeau en pause »",
+      "button « 01La source est écrite sur l'écran. « Démonstratio »",
+      "button « 02Chaque total remonte à des écritures. Budget, en »",
+      "button « 03Confirmé et estimé ne se mélangent pas. Les écon »"
+    ]
+  },
+  "zoom": {
+    "zoom-200": {
+      "largeur": 720,
+      "debordement": false,
+      "largeurContenu": 720
+    },
+    "zoom-400": {
+      "largeur": 320,
+      "debordement": false,
+      "largeurContenu": 320
+    }
+  },
+  "mouvementReduit": {
+    "pages": {
+      "/": {
+        "animationsEnBoucle": [],
+        "tweensGsapActifs": 0,
+        "videosEnLecture": 0
+      }
+    }
+  },
+  "etats": [
+    {
+      "etat": "formulaire-refuse",
+      "taille": "mobile",
+      "capture": "references/dept-achat-vitrine/interactions/a-formulaire-refuse-mobile.png"
+    },
+    {
+      "etat": "formulaire-refuse",
+      "taille": "bureau",
+      "capture": "references/dept-achat-vitrine/interactions/a-formulaire-refuse-bureau.png"
+    },
+    {
+      "etat": "formulaire-prepare",
+      "taille": "mobile",
+      "capture": "references/dept-achat-vitrine/interactions/a-formulaire-prepare-mobile.png"
+    },
+    {
+      "etat": "formulaire-prepare",
+      "taille": "bureau",
+      "capture": "references/dept-achat-vitrine/interactions/a-formulaire-prepare-bureau.png"
+    },
+    {
+      "etat": "question-ouverte",
+      "taille": "mobile",
+      "capture": "references/dept-achat-vitrine/interactions/a-question-ouverte-mobile.png"
+    },
+    {
+      "etat": "question-ouverte",
+      "taille": "bureau",
+      "capture": "references/dept-achat-vitrine/interactions/a-question-ouverte-bureau.png"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "tour": 1,
+  "direction": "1",
+  "recommandation": "Variante A, « Le catalogue annoté » : c'est la plus proche du modèle que vous avez donné (premier écran sombre en deux colonnes, accroche courte à gauche, preuve visuelle forte à droite, puis un catalogue numéroté), et sa signature prouve les garde-fous sur la vraie capture de l'application. B convainc plus vite au toucher, mais son cockpit refait en HTML s'éloigne de la composition du modèle et montre des écritures de démonstration rédigées pour la vitrine.",
+  "variantes": [
+    {
+      "id": "a",
+      "titre": "Le catalogue annoté",
+      "recommandee": true,
+      "resume": "Charte V35 (bleu nuit → violet, lavande, accent #A797FF sur fond sombre, #5A45D6 sur fond clair), Schibsted Grotesk 800 + Public Sans + JetBrains Mono ; premier écran en deux colonnes avec les vraies captures superposées ; lecture annotée épinglée.",
+      "concept": "La vitrine se lit comme le modèle : un premier écran sombre et dense (accroche en trois lignes à gauche, les deux vraies captures de l'application superposées à droite), puis un catalogue numéroté où la capture du tableau de bord est commentée point par point.",
+      "premierEcran": {
+        "comprendre": "Dept achat est le cockpit d'un département achats, posé sur les outils existants, et rien n'y est inventé.",
+        "voir": "L'accroche « Le département achats, sans angle mort. » sur trois lignes, la phrase, deux actions, trois puces de confiance au pied, les captures réelles du tableau de bord et de l'Assistant IA en cartes superposées (pastilles 01 à 04, étiquette « Données de démonstration · jeu de test isolé »), et le bandeau de mots-clés qui défile.",
+        "faire": "Demander une démonstration, ou descendre voir le produit."
+      },
+      "axes": {
+        "composition": "Deux colonnes (7/6) : texte à gauche, pile de captures inclinées à droite ; sur téléphone, texte puis captures ; puces de confiance en pied de premier écran, bandeau dessous.",
+        "hierarchie": "L'accroche géante d'abord (84 px, trois lignes), la preuve visuelle ensuite.",
+        "preuve": "Les vraies captures de l'application, dès le premier écran, puis commentées zone par zone dans une section épinglée.",
+        "premiereInteraction": "Le bouton « Demander une démonstration » ; ensuite le défilement, qui fait avancer la lecture annotée."
+      },
+      "signature": "La lecture annotée du cockpit : la vraie capture du tableau de bord reste en place pendant que les pastilles 01 à 04 s'allument l'une après l'autre sur leur zone ; la zone commentée se détache, le reste s'estompe, l'annotation se déplie.",
+      "geste": "Sur téléphone, descendez jusqu'à « Le produit, tel qu'il est » et touchez la pastille 03 sur la capture (ou les flèches sous les annotations) ; sur ordinateur, faites simplement défiler.",
+      "references": [
+        {
+          "source": "Inspiration 1 : landingpageworks.com, structure (references/dept-achat-vitrine/inspirations/1-landingpageworks.md)",
+          "principe": "premier écran sombre en deux colonnes avec une barre de pied (puces de confiance, invitation à défiler) ; numérotation qui sert la lecture (01 / principe, 001 à 010, Q.01 à Q.08) ; fond qui change quand le rôle de la section change ; engagements chiffrés à la place des résultats ; formulaire à pastilles",
+          "ou": "premier écran, sections Principes, Modules (lignes de catalogue), Pilote (« Ce qu'on s'engage à tenir »), Questions, Demande ; alternance nuit / blanc / lavande",
+          "apport": "le rythme de catalogue demandé, sans colibri, anneaux, textes, couleurs, Poppins ni mot d'accent en serif italique"
+        },
+        {
+          "source": "Inspiration 2 : landingpageworks.com, mouvement mesuré avec Reanimate (references/dept-achat-vitrine/inspirations/2-landingpageworks-mouvement.md)",
+          "principe": "titre par lignes masquées (+102 %, pas de 55 ms, 1 150 ms, cubic-bezier(0.16, 1, 0.3, 1)), phrase à +450 ms et actions à +600 ms (30 px), pied à +800 ms (8 px) ; bandeaux à 30 px/s accélérés par le défilement (≈ 0,29 px par pixel défilé, rendu en ≈ 250 ms), bords en fondu sur 8 %, arrêt hors écran ; révélations au défilement 1 s / 1,2 s",
+          "ou": "entrée du premier écran (CSS natif), bandeau des mots-clés sous le premier écran et bandeau des neuf agents avant les garde-fous (app.js), révélations de toutes les sections depuis une opacité de 0,35 (mouvement.js)",
+          "apport": "« des animations comme ça », réécrites avec nos outils : pausables, transform et opacité seulement, figées sous mouvement réduit"
+        },
+        {
+          "source": "Direction 1 validée « Le cockpit annoté » et charte V35 de l'application (entrees/dept-achat-vitrine/charte-originale-v35.md)",
+          "principe": "le thème de l'application tel quel ; « non connecté » plutôt qu'une donnée artificielle ; statuts en chasse fixe",
+          "ou": "palette, pastille panier du nom, numéros et étiquettes en JetBrains Mono, annotation 04",
+          "apport": "la vitrine est reconnaissable à côté de l'application le jour de la démonstration"
+        },
+        {
+          "source": "Inspiration 3 : Zip (references/dept-achat-vitrine/inspirations/3-zip.md)",
+          "principe": "l'écran réel du produit dès le premier écran, deux actions de poids différent",
+          "ou": "pile de captures à droite de l'accroche ; bouton plein + bouton contour",
+          "apport": "l'acheteur reconnaît son travail avant de lire"
+        },
+        {
+          "source": "skill motion-site (ScrollTrigger épinglé, CSS natif d'abord)",
+          "principe": "un moment épinglé lié au défilement sur ordinateur, remplacé par des gestes au toucher sur téléphone ; effets décoratifs en animation-timeline derrière @supports",
+          "ou": "section « Le produit » épinglée ≈ 1,2 écran ; captures qui s'écartent en quittant le premier écran ; filets des principes qui se tracent",
+          "apport": "la page se raconte au défilement sans texte de plus"
+        }
+      ],
+      "notes": {
+        "premierCoupDOeil": 8,
+        "signature": 8,
+        "typographie": 8,
+        "composition": 8,
+        "couleur": 8,
+        "medias": 8,
+        "mouvement": 8,
+        "mobile": 8,
+        "textes": 8,
+        "finition": 8,
+        "moyenne": 8.0
+      }
+    },
+    {
+      "id": "b",
+      "titre": "Le chiffre qui se justifie",
+      "resume": "Même charte et mêmes polices ; premier écran centré, cockpit de démonstration interactif juste dessous, bandeaux croisés, écrans réels derrière un sélecteur.",
+      "concept": "On ne regarde pas une capture : on interroge un chiffre. Le premier écran centré pose l'accroche, puis un cockpit de démonstration où chaque total, touché, déroule les écritures qui le composent.",
+      "premierEcran": {
+        "comprendre": "Chaque chiffre de Dept achat remonte à une source lisible, et un module absent affiche « aucune donnée ».",
+        "voir": "L'accroche centrée sur deux lignes, la phrase, deux actions et trois puces, puis le cockpit « Tableau de bord achats » (étiquette « Données de démonstration · jeu de test isolé ») avec cinq chiffres, dont « Approvisionnements — Non connecté », et la source du premier chiffre déjà ouverte.",
+        "faire": "Toucher un chiffre pour voir d'où il vient, ou demander une démonstration."
+      },
+      "axes": {
+        "composition": "Une colonne centrée : accroche, actions et puces au centre, puis le cockpit clair en pleine largeur posé sur le fond sombre ; bandeaux croisés en diagonale à la jointure avec la page claire.",
+        "hierarchie": "L'accroche puis les chiffres du cockpit, qui deviennent le centre de gravité de l'écran.",
+        "preuve": "Interactive et immédiate : un cockpit HTML en données de démonstration où chaque total se décompose en écritures et se recalcule ; les vraies captures viennent ensuite, derrière un sélecteur Tableau de bord / Assistant IA.",
+        "premiereInteraction": "Toucher un chiffre du cockpit (un seul geste, sans défiler)."
+      },
+      "signature": "Le chiffre se justifie : on touche « Engagé non réalisé », le trait se tire sous le chiffre, les trois engagements arrivent un à un, la somme roule jusqu'à 65 400,00 $ et la pastille « = total affiché » s'allume ; « Approvisionnements » répond « Aucune donnée ».",
+      "geste": "Sur téléphone, touchez « Engagé non réalisé » dans le cockpit sous les boutons, puis « Approvisionnements ».",
+      "references": [
+        {
+          "source": "Inspiration 1 : landingpageworks.com, structure (references/dept-achat-vitrine/inspirations/1-landingpageworks.md)",
+          "principe": "numérotation 01 / 001 / Q.01, catalogue en lignes, engagements chiffrés, FAQ numérotée, formulaire à pastilles, fond qui change avec le rôle ; un sélecteur à deux onglets au-dessus d'un écran (section « Apps and websites » de la référence)",
+          "ou": "toutes les sections après le premier écran ; sélecteur Tableau de bord / Assistant IA dans « Le produit »",
+          "apport": "le même rythme de catalogue que A, avec un premier écran qui s'en écarte volontairement"
+        },
+        {
+          "source": "Inspiration 2 : landingpageworks.com, mouvement mesuré avec Reanimate (references/dept-achat-vitrine/inspirations/2-landingpageworks-mouvement.md)",
+          "principe": "mêmes chiffres que A pour l'entrée par lignes, les bandeaux (30 px/s, accélération au défilement, fondu de bord 8 %) et les révélations",
+          "ou": "entrée du premier écran, les deux bandeaux croisés sous le cockpit, révélations des sections",
+          "apport": "la sensation du modèle, sur une composition différente"
+        },
+        {
+          "source": "Inspiration 4 : Omnea (references/dept-achat-vitrine/inspirations/4-omnea.md) et direction 1 « Le cockpit annoté »",
+          "principe": "la preuve par le produit manipulable dès le premier écran ; chaque total montre sa source, « non connecté » plutôt qu'un chiffre inventé",
+          "ou": "cockpit de démonstration du premier écran (cinq chiffres, sources dépliables)",
+          "apport": "on vérifie soi-même la promesse « aucun chiffre inventé » en un geste"
+        },
+        {
+          "source": "Données de démonstration de l'application (capture medias/apres-tableau-de-bord-anime.png)",
+          "principe": "les totaux affichés dans le jeu de test isolé (582 500,00 $, 174 400,00 $, 65 400,00 $, 38 900,00 $ confirmées et 31 200,00 $ estimées, TechnoNord Québec, ErgoEspace Inc., CloudOps Canada)",
+          "ou": "les cinq chiffres du cockpit ; la ventilation des écritures est rédigée pour la vitrine (proposition) et étiquetée « données de démonstration »",
+          "apport": "le cockpit dit la même chose que la vraie capture montrée plus bas"
+        },
+        {
+          "source": "skill motion-site et modern-web-guidance (scroll-entry-exit-effects, transitions de vue)",
+          "principe": "CSS natif d'abord : écran qui se redresse à l'arrivée (animation-timeline: view() derrière @supports), transition de vue pour changer d'écran ; GSAP seulement pour les révélations temporisées",
+          "ou": "section « Le produit » (cadre incliné qui se redresse, sélecteur)",
+          "apport": "une page vivante sans moment épinglé, plus légère"
+        }
+      ],
+      "notes": {
+        "premierCoupDOeil": 8,
+        "signature": 9,
+        "typographie": 8,
+        "composition": 7,
+        "couleur": 8,
+        "medias": 7,
+        "mouvement": 8,
+        "mobile": 8,
+        "textes": 8,
+        "finition": 8,
+        "moyenne": 7.9
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": "Quelle expérience retenir ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "A, « Le catalogue annoté » : accroche à gauche, vraies captures superposées à droite, lecture annotée au défilement"
+        },
+        {
+          "id": "B",
+          "texte": "B, « Le chiffre qui se justifie » : accroche centrée, cockpit de démonstration qu'on touche dès le premier écran"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Vous avez demandé que la vitrine ressemble au modèle : A en reprend la composition du premier écran et le rythme, et sa preuve est la vraie capture de l'application, sans aucune écriture rédigée pour la vitrine."
+    },
+    {
+      "question": "Reprendre dans A le cockpit interactif de B (plus bas, dans « Le produit », sous la lecture annotée) ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Non : A reste sur les vraies captures seulement"
+        },
+        {
+          "id": "B",
+          "texte": "Oui : ajouter le cockpit qu'on touche, étiqueté « données de démonstration »"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Une seule animation signature par page ; et la ventilation des écritures du cockpit est rédigée pour la vitrine, alors que la capture est l'application elle-même."
+    },
+    {
+      "question": "Taille des bandeaux de mots-clés",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Grands (20 à 32 px), comme posés dans A et B"
+        },
+        {
+          "id": "B",
+          "texte": "Discrets (14 px en chasse fixe), comme une ligne d'état"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le modèle donne aux bandeaux une vraie présence ; en petit, ils deviennent du bruit qu'on ne lit pas."
+    },
+    {
+      "question": "Engagement « Réponse sous 2 jours ouvrables » (section Pilote)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Le garder, étiqueté « délai à confirmer » jusqu'à votre confirmation"
+        },
+        {
+          "id": "B",
+          "texte": "Le retirer : deux engagements seulement (0 chiffre inventé, 100 % des envois validés)"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Trois engagements chiffrés font le rythme de la section ; l'étiquette évite de promettre un délai que vous n'avez pas validé."
+    }
+  ]
+}

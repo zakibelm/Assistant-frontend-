@@ -1,0 +1,78 @@
+{
+  "nom": "dept-achat-vitrine",
+  "id": "a",
+  "date": "2026-11-26T01:49:34.872Z",
+  "signature": {
+    "nom": "La lecture annotée du cockpit",
+    "declencheur": "bureau : le défilement (section épinglée) ; téléphone et clavier : toucher une pastille 01 à 04 sur la capture, ou les flèches sous les annotations",
+    "role": "prouver les garde-fous sur l'écran réel du produit : la zone commentée se détache, le reste s'estompe, l'annotation correspondante se déplie",
+    "etatFinal": "la capture réelle entière, la pastille choisie allumée sur sa zone, son annotation dépliée, l'étiquette « Capture réelle · données de démonstration » visible"
+  },
+  "mobile": {
+    "reponseMs": 2,
+    "cls": 0,
+    "images": 43,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "etape": "2",
+      "annotation": "Confirmé et estimé ne se mélangent pas.",
+      "pastilleAllumee": [
+        "03"
+      ],
+      "cadresVisibles": [
+        "2"
+      ],
+      "compteur": "03",
+      "legende": "Capture réelle · données de démonstration (jeu de test isolé)."
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 43,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "etape": "2",
+      "annotation": "Confirmé et estimé ne se mélangent pas.",
+      "pastilleAllumee": [
+        "03"
+      ],
+      "cadresVisibles": [
+        "2"
+      ],
+      "compteur": "03",
+      "legende": "Capture réelle · données de démonstration (jeu de test isolé)."
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 43,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "etape": "2",
+      "annotation": "Confirmé et estimé ne se mélangent pas.",
+      "pastilleAllumee": [
+        "03"
+      ],
+      "cadresVisibles": [
+        "2"
+      ],
+      "compteur": "03",
+      "legende": "Capture réelle · données de démonstration (jeu de test isolé)."
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}
