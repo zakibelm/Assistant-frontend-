@@ -56,7 +56,7 @@ const os = require('os');
 const path = require('path');
 const { execFileSync, spawn } = require('child_process');
 
-const DOSSIERS_TRAVAIL = ['entrees', 'bac-a-sable', 'sorties', 'references', 'tests'];
+const DOSSIERS_TRAVAIL = ['entrees', 'bac-a-sable', 'creations', 'sorties', 'references', 'tests'];
 const INTERFACE_SOLUTION = 'demo';
 const CHEMIN_HOOKS = 'outils/git-hooks';
 const DELAI_LOGIQUE_MS = 4 * 60 * 1000;

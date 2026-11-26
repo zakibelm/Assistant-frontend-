@@ -30,6 +30,19 @@
 | TBT | ≤ 200 ms | | |
 | Poids transféré | ≤ 1,6 Mo | | |
 
+## Statut des contrôles
+
+Copié de `references/<nom>/ci.json` (champ `statuts`). Quatre valeurs seulement : **RÉUSSI**, **ÉCHEC**, **SANS OBJET** (exempté, avec la raison écrite dans `tests/<nom>/exemptions.json`), **INCONNU** (pas lancé ou sans résultat). Un INCONNU n'est jamais une réussite : la livraison est refusée tant qu'il en reste un.
+
+| Contrôle | Statut | Preuve |
+| --- | --- | --- |
+| Logique métier | | `tests/<nom>/resultat-*.json` |
+| Périmètre (fichiers protégés) | | `node outils/perimetre.cjs <nom> apres` |
+| Approbation | | `approbations/<nom>.json` |
+| Régressions bloquées | | `tests/<nom>/regressions.cjs` |
+| Captures / Interactions / Accessibilité / Lighthouse / Seuils | | `references/<nom>/` |
+| Relecture | | disposition du relecteur |
+
 ## Contrôles
 
 - **Console** : (aucune erreur aux trois tailles / détails)
@@ -51,6 +64,22 @@
 | Paquet | Version | Licence | Usage |
 | --- | --- | --- | --- |
 | aucun | | | |
+
+## Modernité du code (Modern Web Guidance)
+
+- Constats de code ancien : original … → refonte … (`references/<nom>/modernite-*.json`) ; motifs ajoutés par la refonte : aucun / … (corrigés ou faux positif justifié).
+- Guides qui ont guidé un choix non évident : `<id>` — choix appliqué et piège évité (une ligne chacun).
+
+## Code réutilisé et inspirations
+
+Code repris d'un projet sous licence libre (même modifié) : sa source et sa licence. Le code d'un site ou d'une maquette sans licence n'est jamais repris.
+
+| Source (URL, commit) | Licence | Ce qui est repris | Où dans la livraison |
+| --- | --- | --- | --- |
+| aucun | | | |
+
+Inspirations retenues (`references/<nom>/inspirations/`) : source et principe tiré, une ligne chacune.
+Test de reconnaissance : quelqu'un qui connaît une source la reconnaîtrait-il ici ? (non / oui, retravaillé : …)
 
 ## Système de design
 

@@ -48,3 +48,14 @@ tests/*/resultat-*.json
 
 # Copies préparées pour la publication (outils/publier.cjs)
 /.publication/
+
+# Exemples et médias MotionSites (© MotionSites, non redistribuables) : installés par npm run motionsites
+.claude/skills/motionsites-web-builder/examples/
+.claude/skills/motionsites-web-builder/media/
+.claude/skills/motionsites-web-builder/.motionsites-version
+
+# Dépendances du skill reanimate (Bun : Playwright, ffmpeg-static…), installées par son scripts/setup.sh
+.claude/skills/reanimate/scripts/node_modules/
+
+# Dossiers de travail de Reanimate (captures, images, comparaisons ; la fiche du mouvement est copiée dans references/<nom>/mouvements/)
+/.reanimate/

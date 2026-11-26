@@ -1,5 +1,6 @@
 # Brief : <nom de l'interface>
 
+> Pour refaire une interface existante (`/refonte`). Pour une interface neuve, utilisez `modeles/BRIEF-CREATION.md`.
 > Copiez ce fichier dans `entrees/<nom>/BRIEF.md` et remplissez ce que vous savez.
 > Une ligne suffit par rubrique. Laissez vide ce que vous ignorez : l'agent fera une
 > hypothèse et la signalera dans l'audit.
@@ -16,8 +17,8 @@
 - **Polices imposées** :
 - **Logo ou éléments à garder** :
 - **Ton souhaité** (3 adjectifs) :
-- **Sites qui vous plaisent** (liens, ou captures déposées dans `references/<nom>/inspirations/`) :
-- **DESIGN.md de référence** (facultatif : un fichier, ou une entrée de https://github.com/VoltAgent/awesome-design-md) — l'agent en reprend les principes pertinents (densité, échelle typographique, rythme…) et note lesquels ont guidé chaque variante :
+- **Sites qui vous plaisent** (liens, ou captures déposées dans `references/<nom>/inspirations/` ; pour Figma Community, Behance ou Awwwards, des captures : ces sites bloquent l'agent). Ils servent d'inspiration, jamais de matière reprise :
+- **DESIGN.md de référence** (facultatif : un fichier, ou le nom d'une entrée de https://github.com/VoltAgent/awesome-design-md, ex. `linear.app`, `stripe`, `notion`) — l'agent en reprend les principes transposables (densité, échelle typographique, rythme…), jamais la marque, et note lesquels ont guidé chaque direction et chaque variante :
 - **Ce que vous ne voulez surtout pas** :
 
 ## Les contraintes

@@ -23,6 +23,8 @@
 // « enregistrer » copie aussi tests/<nom>/scenario.cjs dans approbations/<nom>-scenario.cjs (scénario
 // approuvé) : la CI le rejoue en plus du scénario courant, qui peut être renforcé mais pas affaibli.
 // « verifier » bloque si cette copie a été retouchée.
+// Création / inspiration (pas d'interface d'origine) : le brief ET les inspirations sont la source ;
+// ils entrent donc dans l'empreinte de l'entrée (un brief réécrit après la validation bloque aussi).
 // « exception » déclare un écart de logique approuvé par l'utilisateur (ex. un texte réécrit que le
 // scénario observe) : outils/logique.cjs ne compare plus cette observation, mais ses attentes restent vérifiées.
 //
@@ -36,7 +38,9 @@ const path = require('path');
 const { execSync } = require('child_process');
 const { RACINE, lireArguments, arreter } = require('./commun.cjs');
 
-const { empreintes } = require('./commun.cjs');
+const { empreintes: empreintesDossier, sansOriginal } = require('./commun.cjs');
+// En refonte, le brief n'est pas une source (il peut être complété) ; sans original, il l'est.
+const empreintes = (dossier) => (dossier === dossierEntree && sansOriginal(nom) ? empreintesDossier(dossier, []) : empreintesDossier(dossier));
 const gardeFous = require('./garde-fous.cjs');
 const sha256 = (texte) => require('crypto').createHash('sha256').update(texte).digest('hex');
 

@@ -30,7 +30,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, servir, capturerTailles, afficherBilan } = require('./commun.cjs');
+const { RACINE, TAILLES, lireArguments, dossierReferences, arreter, servir, capturerTailles, afficherBilan, sansOriginal } = require('./commun.cjs');
 
 const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -56,7 +56,8 @@ const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
   for (const v of variantes) {
     if (!fs.existsSync(path.join(bac, v.id, 'index.html'))) arreter(`bac-a-sable/${nom}/${v.id}/index.html introuvable.`);
   }
-  if (!fs.existsSync(path.join(RACINE, 'entrees', nom, 'index.html'))) {
+  const original = !sansOriginal(nom);
+  if (original && !fs.existsSync(path.join(RACINE, 'entrees', nom, 'index.html'))) {
     console.log(`Note : entrees/${nom}/index.html absent (interface avec build ?) : la colonne « Original » affichera la capture « avant ».`);
   }
 
@@ -79,8 +80,9 @@ const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
   // Colonnes : original + variantes (recommandée en premier).
   const triees = [...variantes].sort((a, b) => (b.recommandee ? 1 : 0) - (a.recommandee ? 1 : 0));
   const origineHtml = fs.existsSync(path.join(RACINE, 'entrees', nom, 'index.html'));
+  // Création / inspiration : pas d'original, seulement les variantes.
   const colonnes = [
-    { id: 'original', titre: 'Original', resume: 'L\'interface telle que déposée.', src: origineHtml ? `../../entrees/${nom}/index.html` : null, image: 'avant' },
+    ...(original ? [{ id: 'original', titre: 'Original', resume: 'L\'interface telle que déposée.', src: origineHtml ? `../../entrees/${nom}/index.html` : null, image: 'avant' }] : []),
     ...triees.map((v) => {
       // Variante avec build (atelier.json) : l'aperçu en direct montre son dossier produit.
       let dist = '';
@@ -208,7 +210,7 @@ h3{margin:16px 0 4px}
 <body>
 <main>
 <h1>${echapper(nom)} : propositions à valider</h1>
-<p class="sous">Bac à sable : les variantes ci-dessous sont des pages réelles et cliquables, construites à partir de l'original. Rien n'est encore modifié dans <code>sorties/</code>. Faites défiler et cliquez dans chaque écran.</p>
+<p class="sous">Bac à sable : les variantes ci-dessous sont des pages réelles et cliquables, ${original ? 'construites à partir de l\'original' : 'conçues d\'après le brief (aucune interface d\'origine)'}. Rien n'est encore modifié dans <code>sorties/</code>. Faites défiler et cliquez dans chaque écran.</p>
 
 ${historique ? '<p class="note" style="border:1px solid var(--filet);padding:8px 12px;max-width:80ch">Tour antérieur au point de validation de la direction : ces variantes ont été construites sans direction validée au préalable.</p>' : (validee ? `<p class="note">Direction validée : ${echapper(validee.choix)} « ${echapper(validee.direction.titre)} » le ${echapper(validee.date.slice(0, 10))}${validee.ajustements ? ` ; ajustements : ${echapper(validee.ajustements)}` : ''}.</p>` : '')}
 <div class="reco"><p class="titre">Recommandation de l'agent</p><p>${echapper(props.recommandation || (recoVariante ? `Variante ${recoVariante.id.toUpperCase()}.` : ''))}</p></div>
