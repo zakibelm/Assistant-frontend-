@@ -1,0 +1,72 @@
+{
+  "nom": "dept-achat-vitrine",
+  "id": "b2",
+  "date": "2026-11-26T02:24:03.324Z",
+  "signature": {
+    "nom": "La pile des quatre couches",
+    "declencheur": "toucher une des quatre couches sous l'accroche, dès le premier écran (la pile s'est dépliée à l'arrivée)",
+    "role": "montrer comment Dept achat est construit et où sont les garde-fous : la couche choisie se soulève de la pile, les autres s'estompent, et sa légende dit son garde-fou",
+    "etatFinal": "la pile dépliée, la couche choisie soulevée et cerclée, son bouton enfoncé, sa légende (numéro, titre, garde-fou) lisible à côté"
+  },
+  "mobile": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 49,
+    "p95Ms": 33,
+    "partSaccadee": 4,
+    "etat": {
+      "actif": "2",
+      "bouton": "03Assistant et validation",
+      "plaque": "2",
+      "legende": [
+        "Couche 03 / 04",
+        "L'assistant et la validation humaine",
+        "Les agents préparent ; un courriel, un bon de commande ou une recommandation ne sort qu'après approbation."
+      ]
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 49,
+    "p95Ms": 17,
+    "partSaccadee": 2,
+    "etat": {
+      "actif": "2",
+      "bouton": "03Assistant et validation",
+      "plaque": "2",
+      "legende": [
+        "Couche 03 / 04",
+        "L'assistant et la validation humaine",
+        "Les agents préparent ; un courriel, un bon de commande ou une recommandation ne sort qu'après approbation."
+      ]
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 49,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "actif": "2",
+      "bouton": "03Assistant et validation",
+      "plaque": "2",
+      "legende": [
+        "Couche 03 / 04",
+        "L'assistant et la validation humaine",
+        "Les agents préparent ; un courriel, un bon de commande ou une recommandation ne sort qu'après approbation."
+      ]
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

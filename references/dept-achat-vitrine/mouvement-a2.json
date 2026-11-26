@@ -1,0 +1,60 @@
+{
+  "nom": "dept-achat-vitrine",
+  "id": "a2",
+  "date": "2026-11-26T02:25:59.991Z",
+  "signature": {
+    "nom": "La visite dans l'écran fixe",
+    "declencheur": "bureau : le défilement (l'écran reste fixe, épinglé ~2 écrans) ; téléphone et clavier : toucher une étape 01 à 04 sous l'écran",
+    "role": "montrer l'application réelle sans maquette : la caméra glisse et zoome dans les vraies captures (cockpit, source affichée, assistant et ses agents, validation humaine) pendant que l'étape s'allume",
+    "etatFinal": "l'écran cadré sur la zone de l'étape choisie, l'étape allumée, sa phrase lisible dessous, l'étiquette « Données de démonstration » visible dans l'écran"
+  },
+  "mobile": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 62,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "etape": "2",
+      "etapeAllumee": "03 L'assistant et ses agents",
+      "texte": "L'Assistant IA : une conversation, et le volet des neuf agents, autorisés un à un (3 sur 9 ici).",
+      "etiquette": true
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 4,
+    "cls": 0,
+    "images": 62,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "etape": "2",
+      "etapeAllumee": "03 L'assistant et ses agents",
+      "texte": "L'Assistant IA : une conversation, et le volet des neuf agents, autorisés un à un (3 sur 9 ici).",
+      "etiquette": true
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 2,
+    "cls": 0,
+    "images": 62,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "etape": "2",
+      "etapeAllumee": "03 L'assistant et ses agents",
+      "texte": "L'Assistant IA : une conversation, et le volet des neuf agents, autorisés un à un (3 sur 9 ici).",
+      "etiquette": true
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}
