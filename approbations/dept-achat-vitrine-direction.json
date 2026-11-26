@@ -1,0 +1,114 @@
+{
+  "nom": "dept-achat-vitrine",
+  "tour": 1,
+  "date": "2026-11-26T01:14:47.763Z",
+  "commit": "440a59a",
+  "texte": "Je veux garder le même thème de couleur c'est le design que je veux changer je veux que tu m'aimais quelque chose qui ressemble au modèle que je t'ai donné avec des animations comme ça",
+  "choix": "1",
+  "recommandee": true,
+  "options": [
+    "1A",
+    "2B",
+    "3A",
+    "4A",
+    "5A",
+    "6A",
+    "7A"
+  ],
+  "ajustements": "Garder exactement le thème de couleur de l'application (charte V35 : bleu nuit → violet, lavande, accent violet). Changer le design pour qu'il ressemble au modèle landingpageworks.com (structure, rythme, composition), avec des animations comme celles du modèle : entrée du titre ligne par ligne, deux bandeaux qui défilent, révélations au défilement. Principes et mouvement mesurés seulement, jamais l'apparence du modèle.",
+  "empreinteDirections": "dc2cad04c6a355b14884832aace674b46f32ab30aee71b316f49932740731364",
+  "direction": {
+    "id": "1",
+    "titre": "Le cockpit annoté",
+    "recommandee": true,
+    "concept": "La vitrine prolonge l'application : un premier écran bleu nuit où la vraie capture du tableau de bord sert de preuve, puis un catalogue clair et numéroté où chaque garde-fou est montré sur l'écran réel, annotation par annotation.",
+    "palette": {
+      "fond": "#12122B",
+      "surface": "#1D1A3E",
+      "texte": "#F5F3FF",
+      "texteSecondaire": "#B8B3DD",
+      "accent": "#A797FF",
+      "surAccent": "#12122B",
+      "panneau": "#F8F7FC",
+      "surPanneau": "#12122B",
+      "accentSurPanneau": "#5A45D6"
+    },
+    "typo": {
+      "titres": {
+        "famille": "Schibsted Grotesk",
+        "google": "Schibsted+Grotesk:wght@600;800",
+        "graisse": 800
+      },
+      "texte": {
+        "famille": "Public Sans",
+        "google": "Public+Sans:wght@400;600",
+        "graisse": 400
+      },
+      "echelle": "14 / 16 / 20 / 30 / 48 px (mobile) · 14 / 17 / 24 / 44 / 88 px (bureau) ; numéros 001, 01, Q.01 en JetBrains Mono 13 px, comme les statuts de l'application"
+    },
+    "ton": "Direct, concret, rassurant. On parle comme un collègue acheteur : des phrases courtes, des faits qu'on peut vérifier sur l'écran, et les limites dites avant qu'on les demande.",
+    "composition": {
+      "blocs": {
+        "nav": "Dept achat · ancres · Demander une démonstration",
+        "titre": "Surtitre + accroche courte + phrase",
+        "actions": "Demander une démonstration · Voir le produit · 3 puces de confiance",
+        "capture": "Vraie capture du tableau de bord, 4 pastilles numérotées (données de démonstration)",
+        "bandeau": "Bandeau lent : DEMANDES · DEVIS · APPROBATIONS · STOCKS… (pause)"
+      },
+      "accent": "capture",
+      "bureau": {
+        "colonnes": "5fr 7fr",
+        "zones": [
+          "nav nav",
+          "titre capture",
+          "titre capture",
+          "actions capture",
+          "bandeau bandeau"
+        ]
+      },
+      "mobile": {
+        "zones": [
+          "nav",
+          "titre",
+          "titre",
+          "actions",
+          "capture",
+          "capture",
+          "bandeau"
+        ]
+      }
+    },
+    "signature": {
+      "idee": "La lecture annotée du cockpit : dans « Le produit, tel qu'il est », la capture réelle du tableau de bord reste en place pendant que quatre pastilles 01 à 04 s'allument l'une après l'autre sur la zone exacte qu'elles commentent (source « Démonstration · jeu de test isolé », économies confirmées et estimées séparées, panneau « Non connecté », totaux tirés du journal des écritures) ; la zone commentée se détache légèrement, le reste s'estompe.",
+      "declencheur": "Bureau : le défilement (section épinglée sur environ 1,5 écran, avancée liée au défilement). Téléphone : pas d'épinglage ; toucher une pastille ou les boutons « Précédent / Suivant » sous la capture (cibles de 44 px).",
+      "role": "Prouver les garde-fous sur l'écran réel du produit, sans aucun chiffre ni client inventé : on voit que l'application dit d'où vient chaque nombre et avoue ce qu'elle ne sait pas.",
+      "etatFinal": "La capture entière, nette, avec ses quatre pastilles numérotées et leur légende lisible à côté ; l'étiquette « Capture réelle · données de démonstration » reste visible. Sous mouvement réduit : cet état final d'emblée, légendes en liste."
+    },
+    "references": [
+      {
+        "source": "Charte V35 de l'application (entrees/dept-achat-vitrine/charte-originale-v35.md)",
+        "principe": "bleu nuit de la barre latérale (#12122B → #24194C), lavande claire #F8F7FC, accent violet #5A45D6, statuts en chasse fixe, « non connecté » plutôt qu'une donnée artificielle",
+        "ou": "fond du premier écran et du formulaire (bleu nuit), catalogue et questions sur lavande claire, numéros en JetBrains Mono",
+        "apport": "la vitrine est reconnaissable à côté de l'application le jour de la démonstration"
+      },
+      {
+        "source": "Inspiration 1 : landingpageworks.com, structure (references/dept-achat-vitrine/inspirations/1-landingpageworks.md)",
+        "principe": "numérotation qui sert la lecture, fond qui change quand le rôle de la section change, engagements à la place des résultats",
+        "ou": "principes 01–04, modules 001–010, questions Q.01–Q.08 ; alternance nuit / lavande ; section « Devenir pilote »",
+        "apport": "le rythme de catalogue demandé par l'utilisateur, sans rien reprendre de l'apparence"
+      },
+      {
+        "source": "Inspiration 2 : landingpageworks.com, mouvement mesuré avec Reanimate (inspirations/2-landingpageworks-mouvement.md)",
+        "principe": "entrée par lignes masquées (montée ≈ 100 % de la ligne, pas de 55 ms, 1 150 ms, sortie exponentielle cubic-bezier(0.16, 1, 0.3, 1)), paragraphe à +450 ms, actions à +600 ms ; bandeau à 30 px/s accéléré par le défilement, bords en fondu sur 8 %",
+        "ou": "entrée du premier écran et bandeau de mots-clés sous l'accroche",
+        "apport": "la sensation de la référence, réécrite avec nos outils, pausable et arrêtée sous mouvement réduit"
+      },
+      {
+        "source": "Inspiration 3 : Zip (inspirations/3-zip.md)",
+        "principe": "l'écran réel du produit au premier écran, deux actions de poids différent",
+        "ou": "bloc « capture » à droite de l'accroche (bureau), sous les actions (téléphone)",
+        "apport": "l'acheteur reconnaît son travail avant de lire"
+      }
+    ]
+  }
+}
