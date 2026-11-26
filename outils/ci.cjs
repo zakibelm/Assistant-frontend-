@@ -24,6 +24,7 @@ const path = require('path');
 const { spawn, execSync } = require('child_process');
 const { RACINE } = require('./commun.cjs');
 const { projets, manquants, verdict, aLivrable } = require('./verdict.cjs');
+const { verifierBrancheCI } = require('./garde-fous.cjs');
 
 const noms = process.argv.slice(2).length ? process.argv.slice(2) : projets(RACINE);
 let commit = null;
@@ -46,6 +47,16 @@ let toutPasse = true;
 const ok = (b) => (b === undefined ? '—' : b ? '✓' : '✗');
 
 (async () => {
+// Filet des garde-fous : un travail (autre que demo) ne vit que sur sa branche travaux/<nom>.
+// Attrape ce qui contourne les hooks git (fusion en avance rapide, cherry-pick, commit fait ailleurs).
+const branche = verifierBrancheCI(RACINE);
+if (branche.intrus.length) {
+  toutPasse = false;
+  const noms = [...new Set(branche.intrus.map((f) => f.split('/')[1].replace(/(-direction|-scenario)?\.(json|cjs)$/, '')))];
+  console.log(`\n✗ Branche ${branche.branche} : elle contient le travail de ${noms.join(', ')} (${branche.intrus.length} fichier(s), ex. ${branche.intrus.slice(0, 3).join(', ')}).`);
+  console.log('  → Un travail vit sur travaux/<nom> et n\'arrive jamais sur la branche principale (CLAUDE.md).');
+  lignes.push(`| (branche ${branche.branche}) | ✗ travail de ${noms.join(', ')} présent |${COLONNES.slice(1).map(() => ' — |').join('')}`);
+}
 for (const nom of noms) {
   console.log(`\n══════ ${nom} ══════`);
   const sortie = path.join(RACINE, 'sorties', nom);
@@ -69,6 +80,12 @@ for (const nom of noms) {
   try {
   // Sans scénario, rien ne peut être vérifié : aucune étape n'est lancée et l'interface échoue.
   if (!sansScenario) r.logique = await etape('Logique métier', 'logique.cjs', [nom, ...urlLogique]);
+  // Le scénario approuvé (copié par approbation.cjs) doit passer aussi : le scénario courant peut être
+  // renforcé après la validation, pas affaibli.
+  const scenarioApprouve = path.join(RACINE, 'approbations', `${nom}-scenario.cjs`);
+  if (!sansScenario && fs.existsSync(scenarioApprouve)) {
+    r.logique = (await etape('Logique métier (scénario approuvé)', 'logique.cjs', [nom, '--scenario', scenarioApprouve, '--sans-ecriture', ...urlLogique])) && r.logique;
+  }
   if (!sansScenario && aSortie) {
     r.approbation = await etape('Approbation liée à la variante', 'approbation.cjs', ['verifier', nom]);
     // Obligatoire pour une livraison : son absence est un manque (voir verdict.cjs), jamais une étape sautée.

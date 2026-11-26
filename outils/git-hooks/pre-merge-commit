@@ -1,0 +1,4 @@
+#!/bin/sh
+# Garde-fous de l'atelier (voir outils/garde-fous.cjs) : une fusion qui crée un commit est contrôlée
+# comme un commit (règle « un travail = une branche »). Activés par npm ci (script prepare).
+exec node "$(git rev-parse --show-toplevel)/outils/garde-fous.cjs" pre-commit

@@ -7,7 +7,19 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/outils/garde-fous.cjs\"",
-            "timeout": 300
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/outils/garde-fous.cjs\"",
+            "timeout": 30
           }
         ]
       }

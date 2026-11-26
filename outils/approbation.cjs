@@ -20,6 +20,9 @@
 //   - aucune approbation n'existe ;
 //   - un fichier source de l'entrée a changé, disparu ou été ajouté (les sources doivent rester intactes) ;
 //   - la variante approuvée a changé après la validation (il faut une nouvelle approbation).
+// « enregistrer » copie aussi tests/<nom>/scenario.cjs dans approbations/<nom>-scenario.cjs (scénario
+// approuvé) : la CI le rejoue en plus du scénario courant, qui peut être renforcé mais pas affaibli.
+// « verifier » bloque si cette copie a été retouchée.
 // « exception » déclare un écart de logique approuvé par l'utilisateur (ex. un texte réécrit que le
 // scénario observe) : outils/logique.cjs ne compare plus cette observation, mais ses attentes restent vérifiées.
 const fs = require('fs');
@@ -55,6 +58,14 @@ if (action === 'enregistrer') {
   const dossierVariante = path.join(RACINE, 'bac-a-sable', nom, String(variante).toLowerCase());
   if (!fs.existsSync(dossierVariante)) arreter(`bac-a-sable/${nom}/${variante}/ introuvable.`);
   const precedente = lireApprobation(nom);
+  const fScenario = path.join(RACINE, 'tests', nom, 'scenario.cjs');
+  let scenario;
+  if (fs.existsSync(fScenario)) {
+    const copie = path.join(RACINE, 'approbations', `${nom}-scenario.cjs`);
+    fs.mkdirSync(path.dirname(copie), { recursive: true });
+    fs.copyFileSync(fScenario, copie);
+    scenario = { fichier: path.relative(RACINE, copie), sha256: require('crypto').createHash('sha256').update(fs.readFileSync(copie)).digest('hex') };
+  }
   const approbation = {
     nom,
     date: new Date().toISOString(),
@@ -65,6 +76,7 @@ if (action === 'enregistrer') {
     remarques: opts.remarques === true ? '' : (opts.remarques || ''),
     entree: empreintes(dossierEntree),
     exceptions: precedente?.exceptions || [],
+    ...(scenario ? { scenario } : {}),
     ...(opts.note && opts.note !== true ? { note: opts.note } : {}),
     ...(precedente ? { remplace: { date: precedente.date, variante: precedente.variante.id, empreinte: precedente.variante.empreinte } } : {}),
   };
@@ -79,6 +91,11 @@ if (action === 'enregistrer') {
   const problemes = [];
   const entree = differences(a.entree.fichiers, empreintes(dossierEntree).fichiers);
   if (entree.length) problemes.push(`les sources de entrees/${nom}/ ont changé depuis la validation :`, ...entree.map((d) => `  ${d}`));
+  if (a.scenario) {
+    const copie = path.join(RACINE, a.scenario.fichier);
+    const sha = fs.existsSync(copie) ? require('crypto').createHash('sha256').update(fs.readFileSync(copie)).digest('hex') : null;
+    if (sha !== a.scenario.sha256) problemes.push(`le scénario approuvé ${a.scenario.fichier} a ${sha ? 'été retouché' : 'disparu'} après la validation`);
+  }
   const dossierVariante = path.join(RACINE, 'bac-a-sable', nom, a.variante.id);
   if (!fs.existsSync(dossierVariante)) problemes.push(`la variante approuvée bac-a-sable/${nom}/${a.variante.id}/ a disparu`);
   else {

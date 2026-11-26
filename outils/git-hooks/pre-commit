@@ -1,0 +1,3 @@
+#!/bin/sh
+# Garde-fous de l'atelier (voir outils/garde-fous.cjs). Activés par npm ci (script prepare).
+exec node "$(git rev-parse --show-toplevel)/outils/garde-fous.cjs" pre-commit

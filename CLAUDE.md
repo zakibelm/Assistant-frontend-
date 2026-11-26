@@ -46,10 +46,11 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── approbations/<nom>.json  validation liée à une variante précise (empreintes)
 ├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
 ├── outils/                captures, lighthouse, accessibilite, logique, apercu, serveur, comparaison… (.cjs) + commun.cjs
-│   ├── garde-fous.cjs     hook PreToolUse : applique les règles « entrées intactes », « un travail = une branche », « logique identique »
+│   ├── garde-fous.cjs     garde-fous : hook git, hooks Claude Code, contrôle de branche de la CI
+│   ├── git-hooks/         pre-commit et pre-merge-commit (core.hooksPath, posé par npm ci)
 │   └── tests/             tests unitaires des outils (npm test, sans navigateur)
 └── .claude/
-    ├── settings.json      réglages versionnés : branche outils/garde-fous.cjs sur Edit, Write et Bash
+    ├── settings.json      réglages versionnés : outils/garde-fous.cjs avant Edit, Write et Bash, et après Bash
     ├── agents/
     │   ├── expert-frontend.md               audite et refait (le seul qui modifie les sorties)
     │   ├── impeccable-finish-reviewer.md    relecteur indépendant, lecture seule
@@ -74,7 +75,11 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 - **Deux points de validation, toujours** : la direction (point 1, avant tout code de variante) puis la variante (point 2, avant la refonte). L'agent ne décide jamais seul de l'identité visuelle ; toute demande de validation donne sa recommandation pour chaque décision. `outils/apercu.cjs` refuse de présenter des variantes sans direction validée.
 - **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte. Chaque scénario de `tests/<nom>/` contient un bloc `attentes` qui écrit en clair les parcours critiques (formulaire incomplet refusé, liens d'inscription…) : ils sont vérifiés sur l'original ET sur la refonte.
 - **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
-- **Garde-fous automatiques** : trois règles ci-dessus ne dépendent pas de la mémoire de l'agent. Le hook `outils/garde-fous.cjs` (déclaré dans `.claude/settings.json`, actif pour tous les agents) refuse : la modification d'un fichier existant de `entrees/` (en déposer un nouveau reste permis) ; un commit hors de `travaux/<nom>` qui contient le travail d'une interface autre que `demo`, ou sur `travaux/<nom>` celui d'une autre interface ; sur `travaux/<nom>`, un commit qui touche `sorties/<nom>/` ou `tests/<nom>/` sans « logique métier identique ». Un refus explique quoi faire ; ne jamais le contourner. Pour une manipulation voulue par l'utilisateur, il lance Claude Code avec `ATELIER_SANS_GARDE_FOUS=1`.
+- **Garde-fous automatiques** (`outils/garde-fous.cjs`) : les règles ci-dessus ne dépendent pas de la mémoire de l'agent. Trois couches :
+  - **hook git** (`outils/git-hooks/`, activé par `npm ci`) : refuse tout commit qui modifie, supprime ou complète une entrée déjà déposée ; qui porte hors de `travaux/<nom>` le travail d'une interface autre que `demo` (ou, sur `travaux/<nom>`, celui d'une autre) ; qui modifie la solution sur `travaux/<nom>` ; qui touche `sorties/<nom>/` ou `tests/<nom>/` sans « logique métier identique » ;
+  - **hooks Claude Code** (`.claude/settings.json`) : les mêmes règles avant chaque écriture ; le refus de tout ce qui sauterait les hooks git (option qui les saute, changement de `core.hooksPath`) ; après chaque commande, la détection d'une entrée retouchée ;
+  - **CI** : la branche principale et ses pull requests échouent si un travail autre que `demo` y est présent.
+  À l'approbation, `approbation.cjs` copie le scénario dans `approbations/<nom>-scenario.cjs` et la CI le rejoue : le scénario peut être renforcé ensuite, pas affaibli. Un refus explique quoi faire ; ne jamais le contourner. Pour une manipulation voulue, l'utilisateur lance Claude Code (ou git) avec la variable d'échappement décrite en tête de `outils/garde-fous.cjs`.
 - **Contrôles reproductibles** : `npm test` vérifie les outils eux-mêmes ; `npm run ci` rejoue tout (logique, captures, interactions, accessibilité WCAG 2.2 par axe-core, Lighthouse avant/après avec budgets Core Web Vitals, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
 
 ## Langue

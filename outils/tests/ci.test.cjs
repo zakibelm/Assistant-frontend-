@@ -18,7 +18,7 @@ const ETAPES = ['logique', 'approbation', 'preuve-regressions', 'captures', 'int
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-ci-'));
   fs.mkdirSync(path.join(racine, 'outils'));
-  for (const f of ['ci.cjs', 'commun.cjs', 'verdict.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
+  for (const f of ['ci.cjs', 'commun.cjs', 'verdict.cjs', 'garde-fous.cjs']) fs.copyFileSync(path.join(OUTILS, f), path.join(racine, 'outils', f));
   for (const e of ETAPES) {
     fs.writeFileSync(path.join(racine, 'outils', `${e}.cjs`),
       `process.exit((process.env.ECHEC || '').split(',').includes('${e}') ? 1 : 0);\n`);

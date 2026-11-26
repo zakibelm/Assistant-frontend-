@@ -1,130 +1,211 @@
-// Tests des garde-fous (node --test, sans navigateur) : fonctions pures, puis le hook lui-même
-// joué sur un dépôt git temporaire (code 2 = refusé, code 0 = autorisé).
+// Tests des garde-fous (node --test, sans navigateur) : fonctions pures, puis les trois couches
+// jouées sur un dépôt git temporaire. Les cas « attaque » reprennent l'audit adverse du 2026-11-26 :
+// chacun a contourné la première version du hook.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
-const { interfaceDe, segments, analyserCommit, entreesTouchees, horsBranche, logiqueARejouer } = require('../garde-fous.cjs');
+const gf = require('../garde-fous.cjs');
 
 const SCRIPT = path.join(__dirname, '..', 'garde-fous.cjs');
+const HOOKS = path.join(__dirname, '..', 'git-hooks');
+const ENV = { ...process.env, ATELIER_SANS_GARDE_FOUS: '' };
 
-test('interfaceDe reconnaît les dossiers de travail et les approbations', () => {
-  assert.equal(interfaceDe('entrees/boutique/index.html'), 'boutique');
-  assert.equal(interfaceDe('references/boutique/avant-mobile.png'), 'boutique');
-  assert.equal(interfaceDe('tests/demo/scenario.cjs'), 'demo');
-  assert.equal(interfaceDe('approbations/boutique.json'), 'boutique');
-  assert.equal(interfaceDe('approbations/boutique-direction.json'), 'boutique');
-  assert.equal(interfaceDe('outils/tests/ci.test.cjs'), null);
-  assert.equal(interfaceDe('CLAUDE.md'), null);
-  assert.equal(interfaceDe('.claude/skills/refonte/SKILL.md'), null);
+// ---------- Fonctions pures ----------
+
+test('interfaceDe et estSolution classent chaque chemin', () => {
+  assert.equal(gf.interfaceDe('entrees/boutique/index.html'), 'boutique');
+  assert.equal(gf.interfaceDe('approbations/boutique-direction.json'), 'boutique');
+  assert.equal(gf.interfaceDe('approbations/boutique-scenario.cjs'), 'boutique');
+  assert.equal(gf.interfaceDe('outils/tests/ci.test.cjs'), null);
+  assert.equal(gf.estSolution('outils/logique.cjs'), true);
+  assert.equal(gf.estSolution('.claude/settings.json'), true);
+  assert.equal(gf.estSolution('.claude/settings.local.json'), false);
+  assert.equal(gf.estSolution('package.json'), true);
+  assert.equal(gf.estSolution('sorties/boutique/package.json'), false);
 });
 
-test('segments découpe sur les opérateurs et respecte les guillemets', () => {
-  assert.deepEqual(segments('git add -A && git commit -m "a && b > c"'), [['git', 'add', '-A'], ['git', 'commit', '-m', 'a && b > c']]);
-  assert.deepEqual(segments('npm test 2>&1 | tail -3'), [['npm', 'test', '2'], ['tail', '-3']]);
-  assert.deepEqual(segments('echo x >> f.txt; ls'), [['echo', 'x', '>', 'f.txt'], ['ls']]);
+test('desarmement : ce qui sauterait les hooks git est refusé, même caché dans sh -c', () => {
+  assert.ok(gf.desarmement('git commit --no-verify -m x'));
+  assert.ok(gf.desarmement('git commit -nm x'));
+  assert.ok(gf.desarmement('sh -c "git commit --no-verify -m x"'));
+  assert.ok(gf.desarmement('git -c core.hooksPath=/dev/null commit -m x'));
+  assert.ok(gf.desarmement('git config core.hooksPath /tmp'));
+  assert.ok(gf.desarmement('git config --unset core.hooksPath'));
+  assert.ok(gf.desarmement('rm .git/hooks/pre-commit'));
+  assert.equal(gf.desarmement('git config --get core.hooksPath'), null, 'lire est permis');
+  assert.equal(gf.desarmement('git commit -m "ajout du menu"'), null);
+  assert.equal(gf.desarmement('npm test && git log -n 3'), null, '-n de git log n\'est pas visé');
 });
 
-test('analyserCommit repère le commit et ce qui sera ajouté', () => {
-  assert.equal(analyserCommit('git status').commit, false);
-  assert.equal(analyserCommit('git log --grep commit').commit, false);
-  assert.deepEqual(analyserCommit('git add -A && git commit -m x'), { commit: true, ajoutTout: true, ajoutSuivis: false, chemins: [] });
-  assert.equal(analyserCommit('git commit -am "x"').ajoutSuivis, true);
-  assert.equal(analyserCommit('git commit --amend --no-edit').ajoutSuivis, false);
-  assert.deepEqual(analyserCommit('git -C . add outils/x.cjs sorties/a && git commit -m y').chemins, ['outils/x.cjs', 'sorties/a']);
-  assert.equal(analyserCommit('cd sous && git -c user.name=x commit -m z').commit, true);
+test('horsBranche et logiqueARejouer', () => {
+  const f = ['outils/x.cjs', 'sorties/demo/a', 'sorties/boutique/a', 'approbations/boutique.json'];
+  assert.deepEqual(gf.horsBranche('main', f), ['sorties/boutique/a', 'approbations/boutique.json']);
+  assert.deepEqual(gf.horsBranche('travaux/boutique', f), []);
+  assert.deepEqual(gf.horsBranche('travaux/autre', f), ['sorties/boutique/a', 'approbations/boutique.json']);
+  assert.deepEqual(gf.horsBranche('archives/travaux-2026-11', f), []);
+  assert.equal(gf.logiqueARejouer('travaux/boutique', ['tests/boutique/scenario.cjs']), 'boutique');
+  assert.equal(gf.logiqueARejouer('travaux/boutique', ['references/boutique/x.png']), null);
+  assert.equal(gf.logiqueARejouer('main', ['sorties/demo/a']), null);
 });
 
-test('entreesTouchees : modifier ou supprimer une entrée existante, pas en créer une', () => {
-  const existants = new Set(['entrees/demo/index.html']);
-  const existe = (r) => existants.has(r);
-  const versRacine = (p) => path.normalize(p).split(path.sep).join('/');
-  assert.deepEqual(entreesTouchees('sed -i "s/a/b/" entrees/demo/index.html', versRacine, existe), ['entrees/demo/index.html']);
-  assert.deepEqual(entreesTouchees('echo x > entrees/demo/index.html', versRacine, existe), ['entrees/demo/index.html']);
-  assert.deepEqual(entreesTouchees('rm -rf entrees/demo/index.html', versRacine, existe), ['entrees/demo/index.html']);
-  assert.deepEqual(entreesTouchees('git mv entrees/demo/index.html x.html', versRacine, existe), ['entrees/demo/index.html']);
-  assert.deepEqual(entreesTouchees('cat > entrees/nouveau/index.html', versRacine, existe), [], 'déposer un nouveau fichier reste permis');
-  assert.deepEqual(entreesTouchees('cat entrees/demo/index.html > sorties/demo/index.html', versRacine, existe), []);
-  assert.deepEqual(entreesTouchees('sed -n 1,5p entrees/demo/index.html', versRacine, existe), [], 'lire n\'est pas modifier');
+test('entreesAlterees et comparerInstantanes : déposer oui, altérer non', () => {
+  const deposees = new Set(['demo']);
+  assert.deepEqual(gf.entreesAlterees([{ etat: 'A', chemin: 'entrees/boutique/index.html' }], deposees), []);
+  assert.equal(gf.entreesAlterees([{ etat: 'A', chemin: 'entrees/demo/pirate.css' }], deposees).length, 1);
+  assert.equal(gf.entreesAlterees([{ etat: 'M', chemin: 'entrees/demo/index.html' }], deposees).length, 1);
+  assert.equal(gf.entreesAlterees([{ etat: 'D', chemin: 'entrees/demo/index.html' }], deposees).length, 1);
+  const suivis = new Set(['entrees/demo/index.html']);
+  assert.deepEqual(gf.comparerInstantanes(
+    { 'entrees/demo/index.html': '1:1' },
+    { 'entrees/demo/index.html': '2:2', 'entrees/demo/x.css': '1:1', 'entrees/neuve/index.html': '1:1' }, suivis, deposees),
+  ['entrees/demo/index.html', 'entrees/demo/x.css']);
 });
 
-test('horsBranche : le travail reste sur travaux/<nom>, demo partout', () => {
-  const fichiers = ['outils/x.cjs', 'sorties/demo/index.html', 'sorties/boutique/index.html', 'approbations/boutique.json'];
-  assert.deepEqual(horsBranche('main', fichiers), ['sorties/boutique/index.html', 'approbations/boutique.json']);
-  assert.deepEqual(horsBranche('travaux/boutique', fichiers), []);
-  assert.deepEqual(horsBranche('travaux/autre', fichiers), ['sorties/boutique/index.html', 'approbations/boutique.json']);
-  assert.deepEqual(horsBranche('archives/travaux-2026-11', fichiers), []);
+test('brancheCI : une pull request compte pour sa branche de destination', () => {
+  assert.equal(gf.brancheCI({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'main', GITHUB_REF_NAME: '5/merge' }), 'main');
+  assert.equal(gf.brancheCI({ GITHUB_EVENT_NAME: 'push', GITHUB_REF_NAME: 'travaux/boutique' }), 'travaux/boutique');
 });
 
-test('logiqueARejouer : seulement sur travaux/<nom> quand sorties ou tests changent', () => {
-  assert.equal(logiqueARejouer('travaux/boutique', ['sorties/boutique/style.css']), 'boutique');
-  assert.equal(logiqueARejouer('travaux/boutique', ['tests/boutique/scenario.cjs']), 'boutique');
-  assert.equal(logiqueARejouer('travaux/boutique', ['references/boutique/x.png']), null);
-  assert.equal(logiqueARejouer('main', ['sorties/demo/index.html']), null);
-});
-
-// ---------- Le hook de bout en bout, sur un dépôt temporaire ----------
+// ---------- Les couches sur un dépôt temporaire ----------
 
 function depot() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-garde-fous-'));
-  const g = (...args) => execFileSync('git', args, { cwd: d, stdio: 'ignore' });
+  const g = (...args) => execFileSync('git', args, { cwd: d, stdio: 'pipe', env: ENV, encoding: 'utf8' });
+  const ecrire = (f, c = 'x') => { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.writeFileSync(path.join(d, f), c); };
   g('init', '-q', '-b', 'main');
   g('config', 'user.email', 'test@example.invalid');
   g('config', 'user.name', 'test');
-  fs.mkdirSync(path.join(d, 'entrees', 'demo'), { recursive: true });
-  fs.writeFileSync(path.join(d, 'entrees', 'demo', 'index.html'), '<p>demo</p>');
+  g('config', 'core.hooksPath', HOOKS);
+  // Les hooks appellent <racine>/outils/garde-fous.cjs : on en met un lien dans le dépôt de test.
+  fs.mkdirSync(path.join(d, 'outils'));
+  fs.symlinkSync(SCRIPT, path.join(d, 'outils', 'garde-fous.cjs'));
+  ecrire('entrees/demo/index.html', 'demo');
+  ecrire('.claude/settings.json', '{}');
   g('add', '-A');
   g('commit', '-q', '-m', 'init');
-  return { d, g };
+  // Essaie une commande git ; renvoie true si elle passe.
+  const essai = (...args) => { try { g(...args); return true; } catch { return false; } };
+  return { d, g, ecrire, essai, fin: () => fs.rmSync(d, { recursive: true, force: true }) };
 }
 
-function hook(cwd, tool_name, tool_input) {
-  const r = spawnSync(process.execPath, [SCRIPT], {
-    input: JSON.stringify({ tool_name, tool_input, cwd }),
-    encoding: 'utf8',
-    env: { ...process.env, ATELIER_SANS_GARDE_FOUS: '' },
-  });
-  return { code: r.status, message: r.stderr };
+function hook(cwd, tool_name, tool_input, extra = {}) {
+  const r = spawnSync(process.execPath, [SCRIPT], { input: JSON.stringify({ tool_name, tool_input, cwd, ...extra }), encoding: 'utf8', env: ENV });
+  return r.status;
 }
 
-test('hook : Edit d\'une entrée refusé, Write d\'une nouvelle entrée permis', () => {
-  const { d } = depot();
+test('couche A : sur main, aucun travail ne passe, quelle que soit la forme du commit', () => {
+  const { d, ecrire, essai, g, fin } = depot();
   try {
-    const r = hook(d, 'Edit', { file_path: path.join(d, 'entrees', 'demo', 'index.html') });
-    assert.equal(r.code, 2);
-    assert.match(r.message, /jamais modifiée/);
-    assert.equal(hook(d, 'Write', { file_path: path.join(d, 'entrees', 'boutique', 'index.html') }).code, 0);
-    assert.equal(hook(d, 'Write', { file_path: path.join(d, 'entrees', 'demo', 'index.html') }).code, 2);
-    assert.equal(hook(d, 'Edit', { file_path: path.join(d, 'sorties', 'demo', 'index.html') }).code, 0);
-  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+    ecrire('sorties/boutique/index.html');
+    assert.equal(essai('add', '-A'), true);
+    assert.equal(essai('commit', '-m', 'x'), false, 'commit ordinaire');
+    assert.equal(essai('-c', 'alias.ci=commit', 'ci', '-m', 'x'), false, 'attaque : alias');
+    g('reset', '-q');
+    assert.equal(essai('commit', '-m', 'x', '--', 'sorties/boutique'), false, 'attaque : git commit <chemins>');
+    ecrire('outils/nouveau.cjs');
+    g('add', 'outils/nouveau.cjs');
+    assert.equal(essai('commit', '-m', 'outil'), true, 'la solution passe');
+    void d;
+  } finally { fin(); }
 });
 
-test('hook : sur main, un commit qui embarque un travail est refusé, avant même le git add', () => {
-  const { d, g } = depot();
+test('couche A : une fusion du travail dans main est refusée', () => {
+  const { ecrire, essai, g, fin } = depot();
   try {
-    fs.mkdirSync(path.join(d, 'sorties', 'boutique'), { recursive: true });
-    fs.writeFileSync(path.join(d, 'sorties', 'boutique', 'index.html'), '<p>refait</p>');
-    fs.mkdirSync(path.join(d, 'outils'));
-    fs.writeFileSync(path.join(d, 'outils', 'x.cjs'), '// outil');
-    const refus = hook(d, 'Bash', { command: 'git add -A && git commit -m "outil"' });
-    assert.equal(refus.code, 2);
-    assert.match(refus.message, /travaux\/boutique/);
-    assert.equal(hook(d, 'Bash', { command: 'git add outils && git commit -m "outil"' }).code, 0, 'ajouter seulement l\'outil est permis');
-    g('add', 'sorties');
-    assert.equal(hook(d, 'Bash', { command: 'git commit -m "outil"' }).code, 2, 'fichier déjà indexé');
     g('switch', '-q', '-c', 'travaux/boutique');
-    assert.equal(hook(d, 'Bash', { command: 'git status' }).code, 0);
-  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+    ecrire('entrees/boutique/index.html');
+    ecrire('references/boutique/note.md');
+    g('add', '-A');
+    assert.equal(essai('commit', '-m', 'dépôt'), true, 'déposer une nouvelle interface sur sa branche');
+    g('switch', '-q', 'main');
+    ecrire('outils/autre.cjs');
+    g('add', '-A');
+    g('commit', '-q', '-m', 'avance main');
+    assert.equal(essai('merge', '--no-edit', 'travaux/boutique'), false, 'attaque : git merge du travail');
+  } finally { fin(); }
 });
 
-test('hook : une entrée illisible ou une commande ordinaire passent', () => {
-  const r = spawnSync(process.execPath, [SCRIPT], { input: 'pas du json', encoding: 'utf8' });
-  assert.equal(r.status, 0);
-  const { d } = depot();
+test('couche A : sur travaux/<nom>, entrée intacte, solution figée, pas d\'autre travail', () => {
+  const { ecrire, essai, g, fin } = depot();
   try {
-    assert.equal(hook(d, 'Bash', { command: 'ls -la && npm test 2>&1 | tail -5' }).code, 0);
-    assert.equal(hook(d, 'Read', { file_path: path.join(d, 'entrees', 'demo', 'index.html') }).code, 0);
-  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+    g('switch', '-q', '-c', 'travaux/boutique');
+    ecrire('entrees/boutique/index.html', 'b');
+    g('add', '-A');
+    g('commit', '-q', '-m', 'dépôt');
+    ecrire('entrees/boutique/index.html', 'retouché');
+    assert.equal(essai('commit', '-am', 'x'), false, 'modifier une entrée commitée');
+    g('checkout', '--', 'entrees');
+    ecrire('entrees/boutique/ajout.css');
+    g('add', '-A');
+    assert.equal(essai('commit', '-m', 'x'), false, 'compléter une entrée déposée');
+    g('reset', '-q', '--hard');
+    ecrire('.claude/settings.json', '{"hooks":{}}');
+    assert.equal(essai('commit', '-am', 'x'), false, 'attaque : désactiver les hooks sur la branche du travail');
+    g('reset', '-q', '--hard');
+    ecrire('sorties/autre/index.html');
+    g('add', '-A');
+    assert.equal(essai('commit', '-m', 'x'), false, 'le travail d\'une autre interface');
+  } finally { fin(); }
+});
+
+test('couche A : ATELIER_SANS_GARDE_FOUS=1 laisse l\'utilisateur passer', () => {
+  const { d, ecrire, g, fin } = depot();
+  try {
+    ecrire('sorties/boutique/index.html');
+    g('add', '-A');
+    execFileSync('git', ['commit', '-q', '-m', 'voulu'], { cwd: d, stdio: 'pipe', env: { ...process.env, ATELIER_SANS_GARDE_FOUS: '1' } });
+  } finally { fin(); }
+});
+
+test('couche B : outils d\'écriture', () => {
+  const { d, g, fin } = depot();
+  try {
+    const p = (f) => path.join(d, f);
+    assert.equal(hook(d, 'Edit', { file_path: p('entrees/demo/index.html') }), 2);
+    assert.equal(hook(d, 'Write', { file_path: p('entrees/demo/pirate.css') }), 2, 'attaque : compléter une entrée déposée');
+    assert.equal(hook(d, 'Write', { file_path: p('entrees/boutique/index.html') }), 0, 'déposer une nouvelle interface');
+    assert.equal(hook(d, 'Write', { file_path: p('approbations/demo-scenario.cjs') }), 2, 'attaque : réécrire le scénario approuvé');
+    assert.equal(hook(d, 'Edit', { file_path: p('.claude/settings.json') }), 0, 'sur main, la solution se modifie');
+    g('switch', '-q', '-c', 'travaux/boutique');
+    assert.equal(hook(d, 'Edit', { file_path: p('.claude/settings.json') }), 2, 'attaque : désarmer le hook depuis la branche du travail');
+    assert.equal(hook(d, 'Write', { file_path: p('outils/garde-fous.cjs') }), 2);
+    assert.equal(hook(d, 'Edit', { file_path: p('sorties/boutique/index.html') }), 0);
+  } finally { fin(); }
+});
+
+test('couche B : Bash, avant (désarmement) et après (entrées touchées)', () => {
+  const { d, fin } = depot();
+  try {
+    assert.equal(hook(d, 'Bash', { command: 'git commit --no-verify -m x' }), 2);
+    assert.equal(hook(d, 'Bash', { command: 'ls && npm test 2>&1 | tail -5' }), 0);
+    // Attaque : n'importe quelle commande (python, perl, cd && sed…) qui retouche une entrée.
+    const id = 'essai-1';
+    assert.equal(hook(d, 'Bash', { command: 'python3 -c …' }, { tool_use_id: id, hook_event_name: 'PreToolUse' }), 0);
+    fs.writeFileSync(path.join(d, 'entrees', 'demo', 'index.html'), 'retouché par python');
+    assert.equal(hook(d, 'Bash', { command: 'python3 -c …' }, { tool_use_id: id, hook_event_name: 'PostToolUse' }), 2);
+    // Une commande sans effet sur entrees/ ne déclenche rien.
+    assert.equal(hook(d, 'Bash', { command: 'ls' }, { tool_use_id: 'essai-2', hook_event_name: 'PreToolUse' }), 0);
+    assert.equal(hook(d, 'Bash', { command: 'ls' }, { tool_use_id: 'essai-2', hook_event_name: 'PostToolUse' }), 0);
+  } finally { fin(); }
+});
+
+test('couche C : la CI refuse un travail sur la branche principale', () => {
+  const { d, ecrire, g, fin } = depot();
+  try {
+    assert.deepEqual(gf.verifierBrancheCI(d, { GITHUB_REF_NAME: 'main' }).intrus, []);
+    ecrire('sorties/boutique/index.html');
+    g('add', '-A');
+    execFileSync('git', ['commit', '-q', '-m', 'arrivé par cherry-pick'], { cwd: d, stdio: 'pipe', env: { ...process.env, ATELIER_SANS_GARDE_FOUS: '1' } });
+    assert.deepEqual(gf.verifierBrancheCI(d, { GITHUB_REF_NAME: 'main' }).intrus, ['sorties/boutique/index.html']);
+    assert.deepEqual(gf.verifierBrancheCI(d, { GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'main' }).intrus.length, 1);
+    assert.deepEqual(gf.verifierBrancheCI(d, { GITHUB_REF_NAME: 'travaux/boutique' }).intrus, []);
+  } finally { fin(); }
+});
+
+test('hook Claude : une entrée illisible passe', () => {
+  const r = spawnSync(process.execPath, [SCRIPT], { input: 'pas du json', encoding: 'utf8', env: ENV });
+  assert.equal(r.status, 0);
 });
