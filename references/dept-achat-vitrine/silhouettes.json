@@ -1,16 +1,16 @@
 {
   "nom": "dept-achat-vitrine",
-  "date": "2026-11-26T02:28:00.733Z",
+  "date": "2026-11-26T02:49:21.785Z",
   "seuil": 0.85,
   "variantes": {
-    "a2": {
+    "a3": {
       "mobile": {
         "titre": {
           "texte": "Le département achats, sans angle mort.",
           "zone": {
             "x": 4,
-            "y": 19,
-            "l": 92,
+            "y": 22,
+            "l": 76,
             "h": 14
           }
         },
@@ -19,129 +19,147 @@
           "element": "a",
           "zone": {
             "x": 4,
-            "y": 59,
-            "l": 75,
+            "y": 54,
+            "l": 76,
             "h": 6
           }
         },
-        "preuve": null,
-        "actionsVisibles": 4,
-        "capture": "references/dept-achat-vitrine/silhouettes/a2-mobile.png"
+        "preuve": {
+          "element": "img",
+          "zone": {
+            "x": 7,
+            "y": 85,
+            "l": 86,
+            "h": 22
+          },
+          "partEcran": 19
+        },
+        "actionsVisibles": 5,
+        "capture": "references/dept-achat-vitrine/silhouettes/a3-mobile.png"
       },
       "bureau": {
         "titre": {
           "texte": "Le département achats, sans angle mort.",
           "zone": {
-            "x": 6,
-            "y": 27,
-            "l": 46,
-            "h": 27
+            "x": 9,
+            "y": 26,
+            "l": 35,
+            "h": 22
           }
         },
         "premiereAction": {
           "texte": "Demander une démonstration",
           "element": "a",
           "zone": {
-            "x": 6,
-            "y": 73,
-            "l": 20,
+            "x": 9,
+            "y": 62,
+            "l": 21,
             "h": 5
           }
         },
-        "preuve": null,
-        "actionsVisibles": 11,
-        "capture": "references/dept-achat-vitrine/silhouettes/a2-bureau.png"
+        "preuve": {
+          "element": "img",
+          "zone": {
+            "x": 51,
+            "y": 28,
+            "l": 40,
+            "h": 36
+          },
+          "partEcran": 14
+        },
+        "actionsVisibles": 10,
+        "capture": "references/dept-achat-vitrine/silhouettes/a3-bureau.png"
       }
     },
-    "b2": {
+    "b3": {
       "mobile": {
         "titre": {
           "texte": "Le département achats, sans angle mort.",
           "zone": {
-            "x": 4,
-            "y": 17,
-            "l": 92,
+            "x": 9,
+            "y": 37,
+            "l": 82,
             "h": 13
           }
         },
         "premiereAction": {
-          "texte": "démonstration : 01Vos données et outils",
-          "element": "button",
+          "texte": "Demander une démonstration",
+          "element": "a",
           "zone": {
-            "x": 4,
-            "y": 61,
-            "l": 45,
-            "h": 7
+            "x": 12,
+            "y": 68,
+            "l": 76,
+            "h": 6
           }
         },
         "preuve": {
-          "element": "div",
+          "element": "img",
           "zone": {
-            "x": 4,
-            "y": 58,
-            "l": 92,
-            "h": 18
+            "x": 7,
+            "y": 3,
+            "l": 86,
+            "h": 22
           },
-          "partEcran": 17
+          "partEcran": 19
         },
         "actionsVisibles": 8,
-        "capture": "references/dept-achat-vitrine/silhouettes/b2-mobile.png"
+        "capture": "references/dept-achat-vitrine/silhouettes/b3-mobile.png"
       },
       "bureau": {
         "titre": {
           "texte": "Le département achats, sans angle mort.",
           "zone": {
-            "x": 15,
-            "y": 17,
-            "l": 69,
-            "h": 18
+            "x": 31,
+            "y": 14,
+            "l": 55,
+            "h": 16
           }
         },
         "premiereAction": {
-          "texte": "démonstration : 01Vos données et outils",
-          "element": "button",
+          "texte": "Demander une démonstration",
+          "element": "a",
           "zone": {
-            "x": 6,
-            "y": 68,
-            "l": 26,
+            "x": 42,
+            "y": 44,
+            "l": 21,
             "h": 5
           }
         },
         "preuve": {
-          "element": "div",
+          "element": "img",
           "zone": {
-            "x": 6,
-            "y": 65,
-            "l": 26,
-            "h": 27
+            "x": 32,
+            "y": 58,
+            "l": 54,
+            "h": 49
           },
-          "partEcran": 7
+          "partEcran": 26
         },
-        "actionsVisibles": 14,
-        "capture": "references/dept-achat-vitrine/silhouettes/b2-bureau.png"
+        "actionsVisibles": 11,
+        "capture": "references/dept-achat-vitrine/silhouettes/b3-bureau.png"
       }
     }
   },
   "paires": [
     {
-      "a": "a2",
-      "b": "b2",
-      "mobile": 0.62,
-      "bureau": 0.46,
+      "a": "a3",
+      "b": "b3",
+      "mobile": 0.55,
+      "bureau": 0.55,
       "axes": {
         "mobile": {
           "composition": true,
-          "hierarchie": false,
+          "hierarchie": true,
           "preuve": true,
-          "premierGeste": true,
+          "premierGeste": false,
           "distincts": 3
         },
         "bureau": {
           "composition": true,
           "hierarchie": true,
           "preuve": true,
-          "premierGeste": true,
-          "distincts": 4
+          "premierGeste": false,
+          "distincts": 3
         }
       },
       "tropProches": false

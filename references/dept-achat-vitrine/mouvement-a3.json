@@ -1,0 +1,75 @@
+{
+  "nom": "dept-achat-vitrine",
+  "id": "a3",
+  "date": "2026-11-26T02:44:58.965Z",
+  "signature": {
+    "nom": "L'écran réel commenté",
+    "declencheur": "toucher l'onglet « Assistant IA » (ou « Tableau de bord ») au-dessus de la capture, dans « Le produit »",
+    "role": "montrer les vraies captures de l'application et ce qu'elles prouvent : l'écran change en fondu (transition de vue), puis les pastilles 1 à 3 et leurs annotations arrivent une à une",
+    "etatFinal": "la capture choisie avec ses trois pastilles, les trois annotations lisibles à côté, l'étiquette « Capture réelle · données de démonstration » visible"
+  },
+  "mobile": {
+    "reponseMs": 2,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 33,
+    "partSaccadee": 4,
+    "etat": {
+      "onglet": "Assistant IA",
+      "vue": "vue-assistant",
+      "notes": [
+        "Une seule conversation.",
+        "Neuf agents, un à un.",
+        "Validation humaine."
+      ],
+      "pastilles": 3,
+      "etiquette": "Capture réelle · 3 agents sur 9 autorisés"
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 2,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 17,
+    "partSaccadee": 2,
+    "etat": {
+      "onglet": "Assistant IA",
+      "vue": "vue-assistant",
+      "notes": [
+        "Une seule conversation.",
+        "Neuf agents, un à un.",
+        "Validation humaine."
+      ],
+      "pastilles": 3,
+      "etiquette": "Capture réelle · 3 agents sur 9 autorisés"
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 55,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "onglet": "Assistant IA",
+      "vue": "vue-assistant",
+      "notes": [
+        "Une seule conversation.",
+        "Neuf agents, un à un.",
+        "Validation humaine."
+      ],
+      "pastilles": 3,
+      "etiquette": "Capture réelle · 3 agents sur 9 autorisés"
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}

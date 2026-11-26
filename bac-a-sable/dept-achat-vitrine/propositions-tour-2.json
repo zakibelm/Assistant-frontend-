@@ -1,0 +1,191 @@
+{
+  "tour": 1,
+  "manche": 2,
+  "direction": "1",
+  "historique": "Manche 1 (a, b) refusée par l'utilisateur : « Je ne suis pas satisfait c est loin du model fourni ». Archivée dans propositions-tour-1.json ; a et b restent intacts. Le champ « tour » reste 1 : c'est le tour de la direction validée (approbations/dept-achat-vitrine-direction.json), que apercu.cjs compare.",
+  "recommandation": "Variante A2, « Le modèle, section par section » : elle reprend les neuf motifs de landingpageworks.com dans le même ordre et la même composition (anneaux de mots autour d'un emblème, manifeste et piliers, catalogue typographique géant, pile en perspective, écran fixe, grands chiffres, FAQ crème, contact à pastilles, grande adresse), avec le thème de l'application. B2 garde les mêmes motifs mais ouvre sur la pile des couches au centre : plus didactique, moins proche du modèle.",
+  "variantes": [
+    {
+      "id": "a2",
+      "titre": "Le modèle, section par section",
+      "recommandee": true,
+      "resume": "Charte V35 inchangée ; Schibsted Grotesk 800 + Public Sans + JetBrains Mono, mot d'accent en Fraunces italique #A797FF (≠ serif de la référence) ; premier écran sombre en deux colonnes avec anneaux de mots qui tournent autour de la pastille panier.",
+      "concept": "Le squelette du modèle, rempli avec Dept achat : premier écran sombre (titre sur trois lignes à gauche, anneaux de mots métier qui tournent autour de la pastille panier à droite, barre basse), puis manifeste, catalogue géant, pile en perspective, écran fixe, chiffres signés, FAQ crème, contact et grande adresse.",
+      "premierEcran": {
+        "comprendre": "Dept achat est le cockpit du département achats, et rien n'y est inventé.",
+        "voir": "« Le département / achats, sans / angle mort. » (mort. en italique violet clair), la phrase, deux actions, quatre anneaux de mots (approbations, devis, bons de commande, fournisseurs, agents…) qui tournent lentement en sens alternés autour de la pastille panier violette, et la barre basse : « Données de démonstration partout sur cette page », trois puces, « Faire défiler ».",
+        "faire": "Demander une démonstration, ou descendre voir le produit."
+      },
+      "axes": {
+        "composition": "Deux colonnes : titre à gauche, anneaux à droite, barre basse sur toute la largeur (comme le modèle) ; sur téléphone, texte puis anneaux.",
+        "hierarchie": "Le titre géant à gauche, aligné à gauche, d'abord ; l'emblème ensuite.",
+        "preuve": "Différée : les anneaux sont une ambiance (décoratifs) ; la preuve est l'écran fixe du produit, plus bas, avec les vraies captures.",
+        "premiereInteraction": "Le bouton « Demander une démonstration »."
+      },
+      "signature": "La visite dans l'écran fixe : l'ordinateur reste au centre (épinglé ≈ 2 écrans sur ordinateur) et la caméra glisse et zoome dans les vraies captures (cockpit → source affichée → assistant et agents → validation humaine) pendant que les étapes 01 à 04 s'allument en bas.",
+      "geste": "Sur téléphone, dans « Le produit, tel qu'il est », touchez l'étape 03 « L'assistant et ses agents » sous l'écran ; sur ordinateur, faites défiler.",
+      "references": [
+        {
+          "source": "Inspiration 1 : landingpageworks.com, structure (references/dept-achat-vitrine/inspirations/1-landingpageworks.md, planche 1-landingpageworks-sections.png)",
+          "principe": "les 11 sections dans l'ordre : premier écran sombre à anneaux, manifeste + 4 piliers « 01 / pilier », catalogue géant « 001 / » à « + », pile isométrique avec liste numérotée, écran d'appareil épinglé avec étapes, « chiffres qu'on signe » + bandeau d'outils, FAQ crème Q.01, contact à pastilles, pied à grande adresse ; mot d'accent italique dans chaque titre",
+          "ou": "toute la page, section par section",
+          "apport": "la ressemblance de composition demandée par l'utilisateur (« quelque chose qui ressemble au modèle »)"
+        },
+        {
+          "source": "Inspiration 2 : landingpageworks.com, mouvement mesuré avec Reanimate (inspirations/2-landingpageworks-mouvement.md)",
+          "principe": "titre par lignes masquées (+102 %, 55 ms, 1 150 ms, mot final 1 600 ms, cubic-bezier(0.16,1,0.3,1)), phrase +450 ms, actions +600 ms, barre +800 ms ; anneaux en rotation linéaire lente (70 à 150 s par tour, sens alternés, pause hors écran) ; bandeaux 30 px/s accélérés au défilement, fondu de bord 8 % ; révélations 1 s / 1,2 s",
+          "ou": "premier écran (CSS natif), anneaux (CSS + IntersectionObserver), bandeau des agents et bandeau des outils (app.js), révélations (GSAP)",
+          "apport": "« des animations comme ça », réécrites avec nos outils"
+        },
+        {
+          "source": "Charte V35 de l'application (entrees/dept-achat-vitrine/charte-originale-v35.md) et direction 1 validée",
+          "principe": "bleu nuit → violet, lavande, accent violet ; pastille panier ; « non connecté » plutôt qu'un chiffre inventé",
+          "ou": "palette, emblème central des anneaux, plaques de la pile, étiquettes de démonstration",
+          "apport": "la vitrine reste reconnaissable à côté de l'application"
+        },
+        {
+          "source": "skill motion-site (CSS natif d'abord, ScrollTrigger épinglé)",
+          "principe": "pile qui s'écarte liée au défilement (animation-timeline: view() derrière @supports) ; écran épinglé sur ordinateur seulement, gestes au toucher ailleurs ; translate/scale seulement",
+          "ou": "« Comment c'est construit », « Le produit, tel qu'il est »",
+          "apport": "la page se raconte au défilement, sans saccade"
+        }
+      ],
+      "ecartsAuModele": [
+        "Pas d'oiseau : l'emblème central est la pastille panier de Dept achat.",
+        "Serif d'accent : Fraunces italique, pas celle du modèle ; Poppins remplacée par Schibsted Grotesk.",
+        "Couleurs : charte V35 (pas de bleu marine ni de corail).",
+        "Pas de bandeau de logos : le bandeau d'outils est en libellés génériques (ERP, tableurs, courriels…) ; Outlook et Google marqués « envisagé ».",
+        "La taille du service reste une liste déroulante (contrat : name=taille en select, attente du scénario) au lieu de pastilles.",
+        "Les sections épinglées sont plus courtes (≈ 2 écrans au lieu de ≈ 15 000 px) pour mener au formulaire.",
+        "Pas de bouton WhatsApp ni de numéro de téléphone."
+      ],
+      "notes": {
+        "premierCoupDOeil": 9,
+        "signature": 8,
+        "typographie": 8,
+        "composition": 9,
+        "couleur": 8,
+        "medias": 8,
+        "mouvement": 8,
+        "mobile": 8,
+        "textes": 8,
+        "finition": 8,
+        "moyenne": 8.2
+      }
+    },
+    {
+      "id": "b2",
+      "titre": "La pile des couches",
+      "resume": "Mêmes motifs, même charte ; premier écran centré avec la pile en perspective qu'on manipule ; les anneaux passent dans les garde-fous.",
+      "concept": "On ouvre sur l'architecture : titre centré, puis la pile des quatre couches (données, agents, assistant et validation, cockpit) qui se déplie à l'arrivée et qu'on interroge couche par couche ; le reste suit le modèle, les anneaux tournant autour de l'emblème dans « Des garde-fous tout autour ».",
+      "premierEcran": {
+        "comprendre": "Dept achat se pose en couches par-dessus vos outils, et chaque couche a son garde-fou.",
+        "voir": "Le titre centré sur deux lignes (mort. en italique), la phrase, deux actions, puis quatre boutons de couches, la pile isométrique qui se déplie et la légende de la couche active.",
+        "faire": "Toucher une couche pour la soulever et lire son garde-fou, ou demander une démonstration."
+      },
+      "axes": {
+        "composition": "Une colonne centrée, puis un bandeau en trois parties (choix / pile / légende) ; sur téléphone, choix en 2 × 2 sous les actions, pile dessous.",
+        "hierarchie": "Le titre centré, puis la pile au centre de gravité de l'écran.",
+        "preuve": "Une démonstration manipulable dès le premier écran (couches et leurs garde-fous) au lieu d'une ambiance décorative.",
+        "premiereInteraction": "Toucher une couche (01 à 04)."
+      },
+      "signature": "La pile des couches : la pile se déplie à l'arrivée ; on touche « 03 Assistant et validation », la plaque se soulève, les autres s'estompent, la légende dit son garde-fou.",
+      "geste": "Sur téléphone, touchez « 03 Assistant et validation » sous les boutons du premier écran.",
+      "references": [
+        {
+          "source": "Inspiration 1 : landingpageworks.com, structure (1-landingpageworks.md)",
+          "principe": "mêmes sections et motifs que A2 ; la pile isométrique du modèle remontée au premier écran, les anneaux descendus dans les garde-fous",
+          "ou": "premier écran et « Comment c'est construit »",
+          "apport": "le vocabulaire du modèle, dans une composition différente"
+        },
+        {
+          "source": "Inspiration 2 : landingpageworks.com, mouvement (2-landingpageworks-mouvement.md)",
+          "principe": "entrée par lignes, anneaux, bandeaux et révélations aux mêmes valeurs que A2",
+          "ou": "toute la page",
+          "apport": "la sensation du modèle"
+        },
+        {
+          "source": "skill motion-site",
+          "principe": "dépliement de la pile à l'arrivée (propriété enregistrée @property animée en CSS), soulèvement par translate 3D en transition ; écran fixe épinglé comme A2",
+          "ou": "premier écran, « Le produit »",
+          "apport": "une signature qu'on déclenche du doigt dès le premier écran"
+        }
+      ],
+      "notes": {
+        "premierCoupDOeil": 8,
+        "signature": 8,
+        "typographie": 8,
+        "composition": 8,
+        "couleur": 8,
+        "medias": 7,
+        "mouvement": 8,
+        "mobile": 8,
+        "textes": 8,
+        "finition": 8,
+        "moyenne": 7.9
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": "Quelle expérience retenir ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "A2, « Le modèle, section par section » : anneaux au premier écran, comme le modèle"
+        },
+        {
+          "id": "B",
+          "texte": "B2, « La pile des couches » : premier écran centré, pile manipulable"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Vous avez demandé que la vitrine ressemble au modèle : A2 en reprend aussi la composition du premier écran, que B2 change volontairement."
+    },
+    {
+      "question": "Mot d'accent en italique serif dans chaque titre (Fraunces, violet clair)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Le garder, comme le modèle"
+        },
+        {
+          "id": "B",
+          "texte": "Le retirer : titres entièrement en Schibsted Grotesk"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "C'est ce qui donne le plus la sensation du modèle ; la police (Fraunces) et la couleur sont les nôtres. Risque : la référence reste reconnaissable par ce procédé, ce qui est l'effet que vous demandez."
+    },
+    {
+      "question": "Adresse de contact affichée en très grand dans le pied de page",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Garder l'emplacement avec « adresse@à-confirmer » jusqu'à ce que vous donniez la vraie adresse"
+        },
+        {
+          "id": "B",
+          "texte": "Remplacer par « Demander une démonstration » en très grand"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le motif du modèle est l'adresse ; il suffit de la confirmer avant la mise en ligne."
+    },
+    {
+      "question": "Engagement « 2 jours ouvrables » (chiffres signés et contact)",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Le garder, étiqueté « à confirmer »"
+        },
+        {
+          "id": "B",
+          "texte": "Le retirer"
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Quatre chiffres font le rythme de la section ; l'étiquette évite une promesse non validée."
+    }
+  ]
+}

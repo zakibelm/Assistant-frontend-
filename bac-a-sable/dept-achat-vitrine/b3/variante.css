@@ -1,0 +1,97 @@
+/* Variante B3 · « Le rail de l'application » : menu en rail latéral bleu nuit flottant (comme la barre
+   latérale de l'application), barre d'onglets en bas sur téléphone ; premier écran centré dans un panneau
+   bleu nuit flottant que la vraie capture chevauche ; signature : filtrer les modules par état. */
+
+html { scroll-padding-top: 16px; }
+:root { --rail: 236px; }
+
+/* ---------- Rail ---------- */
+.rail {
+  position: fixed; z-index: 50; color: var(--clair);
+  left: 8px; right: 8px; bottom: 8px;
+  padding: 6px; border-radius: 22px;
+  background: linear-gradient(160deg, var(--nuit), var(--nuit-2));
+  box-shadow: 0 20px 40px -16px rgba(18, 18, 43, 0.55);
+}
+.rail-marque, .rail-pied, .rail-bureau { display: none; }
+.rail-nav ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.rail-nav a {
+  display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 6px 2px; border-radius: 16px;
+  font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--clair-2); text-decoration: none; text-align: center;
+  touch-action: manipulation; transition: background-color 250ms var(--sortie), color 250ms, scale var(--rapide) var(--sortie);
+}
+.rail-nav a svg { width: 20px; height: 20px; }
+.rail-nav a:active { scale: 0.94; }
+.rail-nav a:hover { color: #fff; }
+.rail-nav a[aria-current] { background: #fff; color: var(--nuit); }
+.rail-nav a[aria-current] svg { color: var(--violet); }
+body { padding-bottom: 88px; }
+
+@media (min-width: 1100px) {
+  body { padding-bottom: 0; padding-left: calc(var(--rail) + 16px); }
+  .rail {
+    top: 16px; bottom: 16px; left: 16px; right: auto; width: var(--rail);
+    display: flex; flex-direction: column; gap: 24px; padding: 20px 14px; border-radius: 28px;
+  }
+  .rail-marque { display: inline-flex; color: #fff; padding-inline: 8px; }
+  .rail-bureau { display: block; }
+  .rail-nav ul { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .rail-nav a { display: flex; justify-items: start; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 14px; font-size: 15px; text-align: left; }
+  .rail-nav a:hover { background: rgba(245, 243, 255, 0.07); }
+  .rail-nav a[aria-current] { background: #fff; }
+  .rail-pied { display: grid; gap: 12px; margin-top: auto; }
+  .rail-pied p { font-size: 12px; color: var(--clair-2); line-height: 1.45; padding-inline: 6px; }
+  .rail-pied .btn { white-space: normal; text-align: center; }
+}
+.btn-lumiere { background: var(--accent-clair); color: var(--nuit); }
+.btn-lumiere:hover { background: #BBAEFF; }
+.btn-lumiere:hover svg { translate: 3px 0; }
+
+/* ---------- Premier écran : panneau centré ---------- */
+.accueil { padding-top: 16px; }
+.heros { display: grid; justify-items: center; text-align: center; gap: 20px; padding: 40px 20px 150px; border-radius: 28px; margin-top: 8px; }
+@media (min-width: 720px) { .heros { padding: 56px 40px 230px; } }
+.marque-hero { color: #fff; }
+@media (min-width: 1100px) { .marque-hero { display: none; } }
+.heros .surtitre { background: rgba(245, 243, 255, 0.08); border-color: rgba(245, 243, 255, 0.16); color: var(--clair-2); }
+.heros .accroche { color: #fff; font-size: clamp(38px, 5.2vw, 72px); }
+.heros .chapo { color: var(--clair-2); max-width: 56ch; }
+.heros .actions, .heros .puces { justify-content: center; }
+.heros .puces { color: var(--clair-2); }
+.heros .puces svg { color: #7FD8A9; }
+.capture-b { position: relative; width: min(88%, 800px); margin: -130px auto 0; padding: 10px; }
+@media (min-width: 720px) { .capture-b { margin-top: -200px; } }
+.capture-b img { width: 100%; border-radius: 16px; aspect-ratio: 1672 / 941; }
+.capture-b .etiquette-demo { position: absolute; left: 20px; bottom: 20px; }
+@media (max-width: 519px) { .capture-b { width: 94%; } .capture-b .etiquette-demo { font-size: 11px; left: 14px; bottom: 14px; } }
+.accueil + .conteneur .bandeau { margin-top: 16px; }
+
+/* ---------- Signature : filtrer les modules par état ---------- */
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filtres button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--bord-2); background: var(--blanc); color: var(--encre-2); font-weight: 600; font-size: 15px;
+  touch-action: manipulation; transition: background-color 250ms var(--sortie), color 250ms, border-color 250ms, scale var(--rapide) var(--sortie);
+}
+.filtres button .mono { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: var(--fond); }
+.filtres button:hover { border-color: #B9AFF5; color: var(--encre); }
+.filtres button:active { scale: 0.96; }
+.filtres button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: #fff; }
+.filtres button[aria-pressed="true"] .mono { background: rgba(255, 255, 255, 0.2); }
+.module[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+}
+
+/* Téléphone : la vraie capture vient d'abord, posée sur le haut du panneau (preuve immédiate) */
+@media (max-width: 719px) {
+  .accueil > .conteneur { display: flex; flex-direction: column; }
+  .capture-b { order: -1; width: 100%; margin: 0 0 -48px; z-index: 2; }
+  .heros { padding: 72px 20px 36px; margin-top: 0; }
+  .marque-hero { display: none; }
+}
+@media (max-width: 379px) {
+  .heros { padding-inline: 12px; }
+  .heros .accroche { font-size: 32px; }
+  .heros .btn { white-space: normal; text-align: center; }
+}

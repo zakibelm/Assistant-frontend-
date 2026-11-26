@@ -1,0 +1,81 @@
+{
+  "nom": "dept-achat-vitrine",
+  "id": "b3",
+  "date": "2026-11-26T02:45:16.074Z",
+  "signature": {
+    "nom": "L'état réel, trié",
+    "declencheur": "toucher un filtre d'état (« En pilote », « Disponible », « À venir », « Tous ») au-dessus de la liste des modules",
+    "role": "montrer honnêtement ce qui existe : les lignes qui ne correspondent pas s'effacent et les autres glissent à leur nouvelle place (transition de vue native), le compteur dit combien il en reste",
+    "etatFinal": "seuls les modules de l'état choisi restent, avec leur numéro et leur pastille d'état ; le filtre choisi est enfoncé"
+  },
+  "mobile": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 43,
+    "p95Ms": 33,
+    "partSaccadee": 5,
+    "etat": {
+      "filtre": "pilote",
+      "visibles": [
+        "Assistant IA et orchestrateur",
+        "Comparaison de devis",
+        "Communications fournisseurs"
+      ],
+      "etats": [
+        "pilote",
+        "pilote",
+        "pilote"
+      ]
+    },
+    "erreurs": []
+  },
+  "bureau": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 43,
+    "p95Ms": 17,
+    "partSaccadee": 2,
+    "etat": {
+      "filtre": "pilote",
+      "visibles": [
+        "Assistant IA et orchestrateur",
+        "Comparaison de devis",
+        "Communications fournisseurs"
+      ],
+      "etats": [
+        "pilote",
+        "pilote",
+        "pilote"
+      ]
+    },
+    "erreurs": []
+  },
+  "reduit": {
+    "reponseMs": 3,
+    "cls": 0,
+    "images": 43,
+    "p95Ms": 17,
+    "partSaccadee": 0,
+    "etat": {
+      "filtre": "pilote",
+      "visibles": [
+        "Assistant IA et orchestrateur",
+        "Comparaison de devis",
+        "Communications fournisseurs"
+      ],
+      "etats": [
+        "pilote",
+        "pilote",
+        "pilote"
+      ]
+    },
+    "erreurs": []
+  },
+  "verdict": {
+    "reponse": true,
+    "stabilite": true,
+    "fluidite": true,
+    "mouvementReduit": true,
+    "sansErreur": true
+  }
+}
