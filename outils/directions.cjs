@@ -7,7 +7,10 @@
 // contrastes CALCULÉS, un spécimen typographique (Google Fonts), un croquis de composition du premier écran
 // (mobile et bureau), l'idée d'animation signature, les références, puis les décisions à prendre avec
 // l'option recommandée et la manière de valider.
-// Bloque (code 2) si un champ manque ou si un contraste de la palette est sous le minimum AA.
+// Bloque (code 2) si un champ manque, si un contraste est sous le minimum AA, si la palette n'est pas un
+// système (primaire + secondaire de teintes distinctes) ou si la police des titres est une police par défaut.
+// La page montre chaque direction en PREMIER ÉCRAN RENDU (héros, boutons, carte produit, graphique, panneau
+// sombre) : on choisit une combinaison de couleurs sur un écran, pas sur des pastilles.
 //
 // Format de directions.json :
 // {
@@ -16,8 +19,14 @@
 //   "directions": [{
 //     "id": "1", "titre": "Le bureau", "recommandee": true,
 //     "concept": "une phrase",
-//     "palette": { "fond": "#f2f3f5", "surface": "#ffffff", "texte": "#10131a", "texteSecondaire": "#4a5262",
-//                  "accent": "#2433d6", "surAccent": "#ffffff" },
+//     // Palette v2 = un SYSTÈME de couleurs (règles et contrôles : outils/couleurs.cjs). Neutres teintés,
+//     // une primaire, une secondaire de teinte distincte (≥ 30°), une expressive facultative, un dégradé
+//     // signature facultatif. L'ancienne palette à un seul « accent » est refusée.
+//     "palette": { "fond": "#f6f4ef", "surface": "#ffffff", "texte": "#141318", "texteSecondaire": "#545260",
+//                  "primaire": "#3b2bd9", "surPrimaire": "#ffffff", "secondaire": "#ff6b3d", "surSecondaire": "#1a0d06",
+//                  "expressive": "#14b8a6", "panneau": "#0f0e1a", "surPanneau": "#f4f2ff", "accentSurPanneau": "#ffb199",
+//                  "degrade": { "de": "#3b2bd9", "vers": "#ff6b3d", "role": "halo du héros derrière la démo" } },
+//     "proportions": "60 neutres / 30 primaire / 10 secondaire+expressive (où chacune apparaît)",
 //     "typo": { "titres": { "famille": "Bricolage Grotesque", "google": "Bricolage+Grotesque:wght@700", "graisse": 700 },
 //               "texte": { "famille": "Figtree", "google": "Figtree:wght@400;600", "graisse": 400 },
 //               "echelle": "14 / 16 / 20 / 32 / 64 px" },
@@ -44,27 +53,7 @@ const { RACINE, lireArguments, arreter } = require('./commun.cjs');
 
 const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Contraste WCAG entre deux couleurs #rrggbb.
-function luminance(hex) {
-  const h = hex.replace('#', '');
-  const v = [0, 2, 4].map((i) => parseInt(h.length === 3 ? h[i / 2] + h[i / 2] : h.slice(i, i + 2), 16) / 255)
-    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
-}
-function contraste(a, b) {
-  const [l1, l2] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return Math.round(((l1 + 0.05) / (l2 + 0.05)) * 10) / 10;
-}
-const PAIRES = [
-  ['texte', 'fond', 4.5, 'texte sur fond'],
-  ['texte', 'surface', 4.5, 'texte sur surface'],
-  ['texteSecondaire', 'fond', 4.5, 'texte secondaire sur fond'],
-  ['surAccent', 'accent', 4.5, 'texte sur accent (boutons)'],
-  ['accent', 'fond', 3, 'accent sur fond (composants)'],
-  ['texteSecondaire', 'surface', 4.5, 'texte secondaire sur surface'],
-  ['surPanneau', 'panneau', 4.5, 'texte sur panneau sombre'],
-  ['accentSurPanneau', 'panneau', 3, 'accent sur panneau sombre'],
-];
+const { verifierPalette, policeGenerique } = require('./couleurs.cjs');
 
 const { pos } = lireArguments();
 const [nom] = pos;
@@ -82,11 +71,12 @@ for (const x of dirs) {
   for (const champ of ['id', 'titre', 'concept', 'palette', 'typo', 'ton', 'composition', 'signature', 'references']) {
     if (!x[champ] || (Array.isArray(x[champ]) && !x[champ].length)) problemes.push(`direction ${x.id || '?'} : champ « ${champ} » manquant`);
   }
-  x.contrastes = PAIRES.filter(([a, b]) => x.palette?.[a] && x.palette?.[b]).map(([a, b, min, lib]) => {
-    const c = contraste(x.palette[a], x.palette[b]);
-    if (c < min) problemes.push(`direction ${x.id} : ${lib} ${c}:1 < ${min}:1`);
-    return { lib, valeur: c, min, ok: c >= min };
-  });
+  const v = verifierPalette(x.palette || {});
+  x.contrastes = v.contrastes; x.notesCouleur = v.notes;
+  v.problemes.forEach((m) => problemes.push(`direction ${x.id} : ${m}`));
+  if (!x.proportions) problemes.push(`direction ${x.id} : « proportions » manquant (ex. « 60 neutres / 30 primaire / 10 secondaire », et où chacune apparaît)`);
+  const titres = x.typo?.titres?.famille;
+  if (titres && policeGenerique(titres)) problemes.push(`direction ${x.id} : « ${titres} » en titres est une police par défaut des interfaces générées ; choisir une police de titre qui a du caractère`);
 }
 for (const q of d.questions || []) if (!q.recommandation) problemes.push(`question sans option recommandée : « ${q.question} »`);
 
@@ -99,7 +89,41 @@ function croquis(x, format, ecran) {
   const zones = f.zones || []; const noms = [...new Set(zones.join(' ').split(/\s+/).filter((n) => n && n !== '.'))];
   const p = x.palette || {};
   return `<div class="croquis ${format}" style="grid-template-columns:${echapper(f.colonnes || '1fr')};grid-template-areas:${zones.map((z) => `'${echapper(z)}'`).join(' ')};background:${echapper(p.fond)};">
-    ${noms.map((n) => `<div class="bloc${n === c.accent ? ' accent' : ''}" style="grid-area:${echapper(n)};${n === c.accent ? `background:${echapper(p.accent)};color:${echapper(p.surAccent)};` : `background:${echapper(p.surface)};color:${echapper(p.texte)};`}">${echapper(blocs[n] || n)}</div>`).join('')}
+    ${noms.map((n) => `<div class="bloc${n === c.accent ? ' accent' : ''}" style="grid-area:${echapper(n)};${n === c.accent ? `background:${echapper(p.primaire)};color:${echapper(p.surPrimaire)};` : `background:${echapper(p.surface)};color:${echapper(p.texte)};`}">${echapper(blocs[n] || n)}</div>`).join('')}
+  </div>`;
+}
+
+
+// Premier écran RENDU dans la palette et la typographie de la direction : héros, deux boutons, carte
+// produit avec graphique (primaire / secondaire / expressive), puce, panneau sombre. C'est sur cet écran
+// qu'on juge une combinaison de couleurs, pas sur des pastilles.
+function maquette(x) {
+  const p = x.palette || {}; const t = x.typo || {};
+  const tf = `'${echapper(t.titres?.famille)}',serif`; const xf = `'${echapper(t.texte?.famille)}',sans-serif`;
+  const ex = p.expressive || p.secondaire;
+  const halo = p.degrade
+    ? `radial-gradient(60% 70% at 78% 30%, ${echapper(p.degrade.de)}55, transparent 70%), radial-gradient(50% 60% at 95% 85%, ${echapper(p.degrade.vers)}55, transparent 70%)`
+    : `radial-gradient(55% 65% at 80% 30%, ${echapper(p.primaire)}22, transparent 70%)`;
+  const barres = [62, 80, 48, 92, 70, 100, 84].map((h, i) => `<span style="height:${h}%;background:${echapper(i === 5 ? p.primaire : i === 3 ? ex : p.secondaire)};opacity:${i === 5 || i === 3 ? 1 : 0.55}"></span>`).join('');
+  const titre = d.specimen?.titre || 'Votre semaine, rangée.';
+  const mots = String(titre).split(' '); const dernier = mots.pop();
+  return `<div class="maq" style="background:${echapper(p.fond)};color:${echapper(p.texte)};font-family:${xf}">
+    <div class="maq-halo" style="background:${halo}"></div>
+    <div class="maq-nav"><span class="maq-logo"><i style="background:${echapper(p.primaire)}"></i><i style="background:${echapper(p.secondaire)}"></i></span><span style="color:${echapper(p.texteSecondaire)}">Produit · Tarifs · Clients</span></div>
+    <div class="maq-heros">
+      <div>
+        <span class="maq-puce" style="background:${echapper(p.secondaire)}22;color:${echapper(p.texte)}"><b style="background:${echapper(p.secondaire)}"></b>Nouveau</span>
+        <p class="maq-titre" style="font-family:${tf};font-weight:${echapper(t.titres?.graisse || 700)}">${echapper(mots.join(' '))} <span style="color:${echapper(p.primaire)}">${echapper(dernier)}</span></p>
+        <p class="maq-texte" style="color:${echapper(p.texteSecondaire)}">${echapper(d.specimen?.texte || 'Ajoutez, triez et cochez vos tâches, seul ou en équipe.')}</p>
+        <p class="maq-actions"><span style="background:${echapper(p.primaire)};color:${echapper(p.surPrimaire)}">${echapper(d.specimen?.bouton || 'Commencer')}</span><span style="background:${echapper(p.secondaire)};color:${echapper(p.surSecondaire)}">Voir la démo</span></p>
+      </div>
+      <div class="maq-carte" style="background:${echapper(p.surface)};box-shadow:0 18px 40px -18px ${echapper(p.primaire)}66">
+        <p class="maq-chiffre" style="font-family:${tf}">+38 %<small style="color:${echapper(p.texteSecondaire)}"> ce mois</small></p>
+        <div class="maq-barres">${barres}</div>
+        <p class="maq-legende"><b style="background:${echapper(p.primaire)}"></b>primaire <b style="background:${echapper(p.secondaire)}"></b>secondaire <b style="background:${echapper(ex)}"></b>expressive</p>
+      </div>
+    </div>
+    ${p.panneau ? `<div class="maq-panneau" style="background:${echapper(p.panneau)};color:${echapper(p.surPanneau)}"><span style="font-family:${tf}">Section sombre</span><span style="color:${echapper(p.accentSurPanneau || p.secondaire)}">● en direct</span></div>` : ''}
   </div>`;
 }
 
@@ -107,15 +131,13 @@ const cartes = dirs.map((x) => {
   const p = x.palette || {}; const t = x.typo || {};
   return `<article class="direction${x.recommandee ? ' reco' : ''}">
   <header><p class="num">Direction ${echapper(x.id)}${x.recommandee ? ' · <strong>recommandée</strong>' : ''}</p><h2>${echapper(x.titre)}</h2><p class="concept">${echapper(x.concept)}</p></header>
+  <h3>Premier écran rendu</h3>
+  ${maquette(x)}
   <h3>Palette</h3>
-  <div class="pastilles">${Object.entries(p).map(([k, v]) => `<div class="pastille"><span class="couleur" style="background:${echapper(v)}"></span><span>${echapper(k)}</span><code>${echapper(v)}</code></div>`).join('')}</div>
+  <div class="pastilles">${Object.entries(p).filter(([k]) => k !== 'degrade').map(([k, v]) => `<div class="pastille"><span class="couleur" style="background:${echapper(v)}"></span><span>${echapper(k)}</span><code>${echapper(v)}</code></div>`).join('')}</div>
+  <p class="note">Proportions : ${echapper(x.proportions)}${p.degrade ? ` · dégradé ${echapper(p.degrade.de)} → ${echapper(p.degrade.vers)} : ${echapper(p.degrade.role)}` : ''}</p>
+  <ul class="contrastes">${(x.notesCouleur || []).map((n) => `<li>· ${echapper(n)}</li>`).join('')}</ul>
   <ul class="contrastes">${x.contrastes.map((c) => `<li class="${c.ok ? 'ok' : 'ko'}">${c.ok ? '✓' : '✗'} ${echapper(c.lib)} : ${c.valeur}:1 (min. ${c.min}:1)</li>`).join('')}</ul>
-  <h3>Typographie</h3>
-  <div class="specimen" style="background:${echapper(p.fond)};color:${echapper(p.texte)}">
-    <p class="spec-titre" style="font-family:'${echapper(t.titres?.famille)}',sans-serif;font-weight:${echapper(t.titres?.graisse || 700)}">${echapper(d.specimen?.titre || 'Votre semaine, rangée.')}</p>
-    <p class="spec-texte" style="font-family:'${echapper(t.texte?.famille)}',sans-serif;font-weight:${echapper(t.texte?.graisse || 400)};color:${echapper(p.texteSecondaire)}">${echapper(d.specimen?.texte || 'Ajoutez, triez et cochez vos tâches, seul ou en équipe. 0123456789 €')}</p>
-    <p class="spec-bouton"><span style="background:${echapper(p.accent)};color:${echapper(p.surAccent)};font-family:'${echapper(t.texte?.famille)}',sans-serif">${echapper(d.specimen?.bouton || 'Commencer gratuitement')}</span></p>
-  </div>
   <p class="note">${echapper(t.titres?.famille)} pour les titres, ${echapper(t.texte?.famille)} pour le texte · échelle ${echapper(t.echelle)}</p>
   <h3>Ton</h3><p>${echapper(x.ton)}</p>
   ${(x.composition?.ecrans || [null]).map((e) => `<h3>Composition du premier écran${e ? ` : ${echapper(e.nom)}` : ''}</h3>
@@ -153,6 +175,21 @@ h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:24px;margin:
 .pastille{display:grid;gap:2px;font-size:13px}.pastille code{font-size:12px;color:var(--d)}
 .couleur{display:block;height:44px;border-radius:10px;border:1px solid var(--l)}
 .contrastes{list-style:none;padding:0;margin:10px 0 0;font-size:13px}.ok{color:var(--ok)}.ko{color:var(--ko)}
+.maq{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--l);padding:14px 16px 16px;isolation:isolate}
+.maq-halo{position:absolute;inset:0;z-index:-1}
+.maq-nav{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:14px}
+.maq-logo{display:inline-flex;gap:3px}.maq-logo i{width:12px;height:12px;border-radius:4px;display:block}
+.maq-heros{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center}
+.maq-puce{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:600}.maq-puce b{width:6px;height:6px;border-radius:50%}
+.maq-titre{font-size:30px;line-height:1.02;letter-spacing:-.025em;margin:10px 0 8px}
+.maq-texte{font-size:13px;margin:0 0 12px}
+.maq-actions{display:flex;flex-wrap:wrap;gap:6px;margin:0}.maq-actions span{padding:8px 13px;border-radius:999px;font-size:12px;font-weight:600}
+.maq-carte{border-radius:12px;padding:12px}
+.maq-chiffre{font-size:24px;margin:0 0 8px;letter-spacing:-.02em}.maq-chiffre small{font-size:11px}
+.maq-barres{display:flex;align-items:flex-end;gap:5px;height:70px}.maq-barres span{flex:1;border-radius:4px 4px 2px 2px}
+.maq-legende{font-size:10px;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.maq-legende b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:-4px}
+.maq-panneau{display:flex;justify-content:space-between;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13px}
+@media (max-width:520px){.maq-heros{grid-template-columns:1fr}}
 .specimen{border-radius:12px;padding:18px;border:1px solid var(--l)}
 .spec-titre{font-size:34px;line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}.spec-texte{margin:0 0 14px}
 .spec-bouton span{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px}

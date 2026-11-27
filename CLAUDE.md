@@ -2,7 +2,7 @@
 
 ## But
 
-Cet atelier sert à refaire des interfaces existantes. On dépose une interface dans `entrees/`, un agent expert l'audite, propose une direction visuelle, attend la validation, puis livre une version refaite dans `sorties/`. La livraison est mesurée (Lighthouse, console, débordement), sa logique métier est vérifiée par un test, elle est relue par un agent indépendant et son système de design est documenté.
+Cet atelier sert à refaire des interfaces existantes. On dépose une interface dans `entrees/`, un agent expert l'audite, propose une direction visuelle, attend la validation, puis livre une version refaite dans `sorties/`. La cible est le **niveau d'une grande startup du marché** : moderne, colorée (système primaire / secondaire / expressive), dynamique et animée, définie par la doctrine `.claude/skills/rendu-startup/`. La livraison est mesurée (Lighthouse, console, débordement), sa **qualité de rendu** est notée et bloquante (`outils/qualite.cjs` + agent `critique-qualite`), sa logique métier est vérifiée par un test, elle est relue par un agent indépendant et son système de design est documenté.
 
 ## Solution et travaux : deux choses séparées
 
@@ -13,8 +13,8 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 
 ## Mode d'emploi
 
-1. **Déposer** l'interface dans `entrees/<nom>/` et copier `modeles/BRIEF.md` dans `entrees/<nom>/BRIEF.md`, à remplir (même partiellement).
-2. **Taper `/refonte <nom>`**. L'agent `expert-frontend` mesure l'existant (captures, Lighthouse, scénario de logique), fait la revue du code et l'audit, puis propose **2 ou 3 directions** (concept, palette avec contrastes calculés, typographie, ton, croquis de composition, idée d'animation), sans rien coder. Il s'arrête : c'est le **point de validation 1**. La page `references/<nom>/directions.html` est publiée pour être lue sur téléphone.
+1. **Déposer** l'interface dans `entrees/<nom>/` et copier `modeles/BRIEF.md` dans `entrees/<nom>/BRIEF.md`, à remplir (même partiellement). Les deux rubriques qui changent le plus le résultat : les **3 tâches principales** et **au moins 3 références visuelles** dans `references/<nom>/inspirations/`.
+2. **Taper `/refonte <nom>`**. L'agent `expert-frontend` mesure l'existant (captures, Lighthouse, scénario de logique), fait la revue du code et l'audit, puis propose **2 ou 3 directions** (concept, système de couleurs primaire / secondaire / expressive avec contrastes calculés, typographie d'affichage, ton, croquis de composition, idée d'animation), chacune **rendue en premier écran** pour être jugée sur un écran et non sur des pastilles, sans rien coder. Il s'arrête : c'est le **point de validation 1**. La page `references/<nom>/directions.html` est publiée pour être lue sur téléphone.
 3. **Choisir la direction** : `/refonte <nom> direction` (la recommandée), `/refonte <nom> direction 2`, ou avec vos ajustements (« direction 1, mais un accent vert »). Le choix est enregistré dans `approbations/<nom>-direction.json`.
 4. **Les deux variantes** sont alors construites dans cette direction : deux expériences distinctes (composition, hiérarchie, preuve, premier geste), vivantes (skill `motion-site`), publiées en pages interactives. L'agent s'arrête : **point de validation 2**. Répondre :
    - `/refonte <nom> valide` → la variante recommandée et toutes les recommandations ;
@@ -23,7 +23,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 5. Le circuit continue tout seul :
    1. refonte en 4 passes, un commit par passe, avec le test de logique après chaque passe ;
    2. contrôles en mobile, tablette et bureau, Lighthouse après ;
-   3. relecture par `impeccable-finish-reviewer`, corrections (2 tours au plus) ;
+   3. relecture par `impeccable-finish-reviewer` et critique notée par `critique-qualite`, corrections (2 tours au plus) ;
    4. `DESIGN.md` écrit par `impeccable-documenter` ;
    5. `LIVRAISON.md` et la page de comparaison.
 6. **Ouvrir `references/<nom>/comparaison.html`** dans le navigateur : curseur avant/après pour chaque taille, notes Lighthouse avant → après, contrôles.
@@ -36,7 +36,7 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── VEILLE.md              dépôts GitHub repérés, mis de côté pour plus tard
 ├── LICENCES.md            licence et provenance de chaque skill
 ├── .mcp.json              serveur MCP chrome-devtools (contrôle visuel)
-├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | apercu | serveur | comparaison)
+├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | qualite | apercu | serveur | comparaison)
 ├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design)
 ├── entrees/<nom>/         interfaces déposées + BRIEF.md (jamais modifiées par l'agent) ; sur la branche principale : demo seulement
 ├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
@@ -44,18 +44,20 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── references/<nom>/      captures, *-controle.json, lighthouse-*.json, apercu.html (décision), comparaison.html (livraison)
 ├── tests/<nom>/           scenario.cjs (attentes, pages, états) et regressions.cjs (régressions volontaires à bloquer)
 ├── approbations/<nom>.json  validation liée à une variante précise (empreintes)
-├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
-├── outils/                captures, lighthouse, accessibilite, logique, apercu, serveur, comparaison… (.cjs) + commun.cjs
+├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent), directions-exemple.json (format de palette en système)
+├── outils/                captures, lighthouse, accessibilite, logique, qualite, couleurs, apercu, serveur, comparaison… (.cjs) + commun.cjs
 │   └── tests/             tests unitaires des outils (npm test, sans navigateur)
 └── .claude/
     ├── agents/
     │   ├── expert-frontend.md               audite et refait (le seul qui modifie les sorties)
     │   ├── impeccable-finish-reviewer.md    relecteur indépendant, lecture seule
+    │   ├── critique-qualite.md              directeur artistique indépendant : note le rendu sur 6 critères (bloquant)
     │   ├── impeccable-documenter.md         écrit DESIGN.md d'après le livrable
     │   ├── impeccable-asset-producer.md     produit des images à partir d'une maquette (au besoin)
     │   └── impeccable-manual-edit-applier.md  mode « live » d'impeccable (au besoin)
     └── skills/
         ├── refonte/             /refonte : orchestre le circuit complet
+        ├── rendu-startup/       DOCTRINE de l'atelier : la cible (couleur en système, typo d'affichage, mouvement, ergonomie des tâches) ; l'emporte sur unslop/hallmark/craft-floor pour la couleur
         ├── frontend-design/     direction esthétique (Anthropic)
         ├── hallmark/            audit et refonte de pages
         ├── impeccable/          critique de design et détecteur
@@ -69,10 +71,11 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 
 - **Toute demande de refonte, d'audit ou de polissage d'interface passe par `/refonte`**, qui lance l'agent `expert-frontend` puis le relecteur et le documenteur. Ne pas refaire une interface directement dans la conversation principale.
 - **L'orchestration se fait dans la conversation principale** : un sous-agent ne peut pas en lancer un autre. C'est `/refonte` qui enchaîne `expert-frontend` → `impeccable-finish-reviewer` → `expert-frontend` (corrections) → `impeccable-documenter` → `expert-frontend` (livraison).
+- **La doctrine `rendu-startup` fixe la cible.** Une palette à un seul accent, une police de titre par défaut, un premier écran gris ou statique sont refusés par les outils (`directions.cjs`, `qualite.cjs`). Sur la couleur, les graisses, les dégradés et les ombres, elle l'emporte sur les autres skills.
 - **Deux points de validation, toujours** : la direction (point 1, avant tout code de variante) puis la variante (point 2, avant la refonte). L'agent ne décide jamais seul de l'identité visuelle ; toute demande de validation donne sa recommandation pour chaque décision. `outils/apercu.cjs` refuse de présenter des variantes sans direction validée.
 - **La logique métier ne change jamais** : `npm run logique <nom>` doit afficher « logique métier identique » avant chaque commit de refonte. Chaque scénario de `tests/<nom>/` contient un bloc `attentes` qui écrit en clair les parcours critiques (formulaire incomplet refusé, liens d'inscription…) : ils sont vérifiés sur l'original ET sur la refonte.
 - **Approbation et décision traçables** : `approbations/<nom>.json` fige la variante validée (empreintes) et les sources de l'entrée ; `sorties/<nom>/decision.json` fige le livrable relu, le verdict de relecture et les contrôles. Une variante, une entrée ou un livrable modifiés après coup bloquent la livraison.
-- **Contrôles reproductibles** : `npm test` vérifie les outils eux-mêmes ; `npm run ci` rejoue tout (logique, captures, interactions, accessibilité WCAG 2.2 par axe-core, Lighthouse avant/après avec budgets Core Web Vitals, seuils) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
+- **Contrôles reproductibles** : `npm test` vérifie les outils eux-mêmes ; `npm run ci` rejoue tout (logique, captures, interactions, accessibilité WCAG 2.2 par axe-core, Lighthouse avant/après avec budgets Core Web Vitals, seuils, qualité de rendu) ; la même commande tourne dans GitHub Actions à chaque commit. Une livraison n'est terminée que si `npm run ci` passe.
 
 ## Langue
 

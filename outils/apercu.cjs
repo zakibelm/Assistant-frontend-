@@ -93,6 +93,13 @@ const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
   const onglets = Object.keys(TAILLES).map((t) =>
     `<button role="tab" id="o-${t}" data-taille="${t}" aria-selected="${t === 'mobile'}">${NOMS[t]} <span class="dims">${TAILLES[t].width} px</span></button>`).join('');
 
+  // Porte de qualité (outils/qualite.cjs) : mesures et critique notée de chaque variante, si elles existent.
+  const noteQualite = (id) => {
+    let q = null;
+    try { q = JSON.parse(fs.readFileSync(path.join(refs, `qualite-${id === 'original' ? 'avant' : id}.json`), 'utf8')); } catch { return ''; }
+    const b = q.tailles?.bureau; const notes = q.critique?.notes;
+    return `<p class="sig"><strong>Qualité ${q.passe ? '✓' : '✗'}</strong> couleur ${b ? (b.partCouleur * 100).toFixed(1) : '—'} % · ${echapper((b?.famillesTeintes || []).join(' + ') || '—')}${notes ? ` · ${Object.entries(notes).map(([k, v]) => `${echapper(k)} ${v}/5`).join(' · ')}` : ''}</p>`;
+  };
   const cartes = colonnes.map((c) => `
     <article class="colonne${c.recommandee ? ' recommandee' : ''}">
       <header>
@@ -101,6 +108,7 @@ const echapper = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;
         <p class="resume">${echapper(c.concept || c.resume)}</p>
         ${c.signature ? `<p class="sig"><strong>Signature</strong> ${echapper(c.signature)}</p>` : ''}
         ${c.geste ? `<p class="sig"><strong>À essayer</strong> ${echapper(c.geste)}</p>` : ''}
+        ${noteQualite(c.id)}
       </header>
       <div class="ecran" data-src="${c.src ? echapper(c.src) : ''}" data-image="${echapper(c.image)}"></div>
       <p class="liens">${c.src ? `<a href="${echapper(c.src)}" target="_blank" rel="noopener">Ouvrir en grand</a> · ` : ''}<a class="lien-capture" href="#" data-image="${echapper(c.image)}" target="_blank" rel="noopener">Capture pleine page</a></p>

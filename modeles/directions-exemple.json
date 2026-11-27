@@ -1,0 +1,38 @@
+{
+  "tour": 1,
+  "recommandation": "Direction 1, parce que la démo manipulable prouve le produit avant toute lecture, et que le duo indigo × corail se reconnaît au premier coup d'œil sans tomber dans le violet-bleu des pages générées.",
+  "specimen": { "titre": "Votre semaine, enfin rangée.", "texte": "Ajoutez, triez et cochez vos tâches, seul ou en équipe. 0123456789 €", "bouton": "Essai gratuit" },
+  "directions": [
+    {
+      "id": "1", "titre": "Indigo et corail", "recommandee": true,
+      "concept": "Le produit avant le discours : le premier écran est une démo vivante posée sur un halo indigo-corail.",
+      "palette": { "fond": "#f7f5f0", "surface": "#ffffff", "texte": "#15131c", "texteSecondaire": "#55525f",
+        "primaire": "#3b2bd9", "surPrimaire": "#ffffff", "secondaire": "#e85a2c", "surSecondaire": "#1a0d06",
+        "expressive": "#0e9a86", "panneau": "#100e1f", "surPanneau": "#f3f1ff", "accentSurPanneau": "#ffb199",
+        "degrade": { "de": "#3b2bd9", "vers": "#e85a2c", "role": "halo du héros derrière la démo" } },
+      "proportions": "60 neutres crème / 30 indigo (actions, titres forts, section sombre) / 10 corail + menthe (données, puces, moment signature)",
+      "typo": { "titres": { "famille": "Bricolage Grotesque", "google": "Bricolage+Grotesque:opsz,wght@12..96,600..800", "graisse": 750 },
+                "texte": { "famille": "Figtree", "google": "Figtree:wght@400;500;600", "graisse": 400 }, "echelle": "14 / 16 / 20 / 32 / 72 px" },
+      "ton": "Énergique, net, sûr de lui. Le produit se montre en marche.",
+      "composition": { "blocs": { "nav": "Nav", "titre": "Titre", "demo": "Démo", "actions": "Essai" }, "accent": "demo",
+        "bureau": { "colonnes": "5fr 7fr", "zones": ["nav nav", "titre demo", "actions demo"] }, "mobile": { "zones": ["nav", "titre", "demo", "actions"] } },
+      "signature": { "idee": "Les tâches en vrac glissent vers leurs colonnes (Flip).", "declencheur": "toucher « Trier »", "role": "montrer le tri automatique", "etatFinal": "3 colonnes rangées" },
+      "references": [{ "source": "Linear (principe)", "principe": "démo produit comme héros", "ou": "premier écran", "apport": "preuve immédiate" }]
+    },
+    {
+      "id": "2", "titre": "Nuit et citron", "recommandee": false,
+      "concept": "Une page sombre éditoriale où les chiffres s'allument en citron au fil de la lecture.",
+      "palette": { "fond": "#0d1117", "surface": "#161c26", "texte": "#eef2f7", "texteSecondaire": "#a7b0bf",
+        "primaire": "#d4f53c", "surPrimaire": "#0d1117", "secondaire": "#7c8cff", "surSecondaire": "#0d1117", "expressive": "#ff5fa2" },
+      "proportions": "70 nuit / 20 citron (actions, chiffres) / 10 pervenche + rose (graphiques)",
+      "typo": { "titres": { "famille": "Space Grotesk", "google": "Space+Grotesk:wght@500;700", "graisse": 700 },
+                "texte": { "famille": "Figtree", "google": "Figtree:wght@400;500", "graisse": 400 }, "echelle": "14 / 16 / 22 / 40 / 80 px" },
+      "ton": "Technique, nocturne, précis.",
+      "composition": { "blocs": { "titre": "Titre", "chiffres": "Chiffres" }, "accent": "chiffres",
+        "bureau": { "colonnes": "1fr 1fr", "zones": ["titre chiffres"] }, "mobile": { "zones": ["titre", "chiffres"] } },
+      "signature": { "idee": "Compteurs qui roulent au défilement.", "declencheur": "défilement", "role": "prouver les résultats", "etatFinal": "valeurs finales" },
+      "references": [{ "source": "Vercel (principe)", "principe": "fond nuit, un accent électrique", "ou": "héros", "apport": "contraste" }]
+    }
+  ],
+  "questions": [{ "question": "Réécrire le titre ?", "options": [{ "id": "A", "texte": "oui" }, { "id": "B", "texte": "non" }], "recommandation": "A", "pourquoi": "plus concret" }]
+}

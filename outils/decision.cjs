@@ -37,6 +37,7 @@ if (action === 'enregistrer') {
   if (!ci) arreter(`aucun passage de outils/ci.cjs pour ${nom} : lancez \`node outils/ci.cjs ${nom}\` d'abord.`);
   const { decision: _ignore, ...etapesHorsDecision } = ci.etapes;
   const echecs = Object.entries(etapesHorsDecision).filter(([, v]) => !v).map(([k]) => k);
+  if (ci.etapes.qualite !== true && !echecs.includes('qualite')) echecs.push('qualite');
   if (echecs.length) arreter(`le dernier passage de ci.cjs a échoué (${echecs.join(', ')}) : pas de décision de livraison possible.`);
   let commit = null;
   try { commit = execSync('git rev-parse --short HEAD', { cwd: RACINE }).toString().trim(); } catch { /* hors git */ }
@@ -45,6 +46,8 @@ if (action === 'enregistrer') {
     date: new Date().toISOString(),
     commit,
     livrable: relecture === 'ship',
+    // Livraison relue et contrôlée sous la doctrine rendu-startup (porte outils/qualite.cjs bloquante en CI).
+    doctrine: 'rendu-startup',
     relecture: { disposition: relecture, tours: Number(opts.tours) || 1 },
     approbation: {
       date: approbation.date, texte: approbation.texte, variante: approbation.variante.id,

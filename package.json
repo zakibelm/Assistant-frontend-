@@ -21,6 +21,7 @@
     "publier": "node outils/publier.cjs",
     "motion": "node outils/motion-lint.cjs",
     "directions": "node outils/directions.cjs",
+    "qualite": "node outils/qualite.cjs",
     "test": "node --test outils/tests/*.test.cjs"
   },
   "devDependencies": {

@@ -46,7 +46,8 @@ Chaque refonte réalisée avec l'atelier est **un travail**, sur sa propre branc
 | `npm run silhouettes <nom>` | Compare les premiers écrans des variantes en niveaux de gris sur 4 axes (composition, hiérarchie, preuve, premier geste) : au moins 3 distincts, dont la composition. |
 | `npm run mouvement <nom> <id>` | Rejoue l'animation signature d'une variante (mobile tactile, bureau, mouvement réduit) : images avant/pendant/après, réponse au geste, décalages, information conservée. |
 | `npm run ci` | Tout ce qui précède (hors bac à sable), pour chaque interface de `tests/` ou de `sorties/`. Refuse une sortie sans scénario, une livraison sans `regressions.cjs` ou sans livrable, et une page de comparaison qui n'a pas pu être produite. |
-| `npm test` | Tests unitaires des outils eux-mêmes (arguments, empreintes, règles des seuils), sans navigateur. |
+| `npm run qualite <nom> [apres\|avant\|id]` | Porte de qualité du rendu (doctrine `rendu-startup`) : part de couleur ≥ 6 % et au moins 2 familles de teintes au premier écran, moins de 60 % d'aplats unis, rapport titre / texte ≥ 2,5, police de titre non générique, mouvement au chargement, plus la critique notée de l'agent `critique-qualite` (6 critères, moyenne ≥ 4, aucun sous 3). Bloquante en CI pour toute nouvelle livraison. |
+| `npm test` | Tests unitaires des outils eux-mêmes (arguments, empreintes, règles des seuils, système de couleurs, règles de qualité), sans navigateur. |
 
 **Intégration continue** : `.github/workflows/atelier.yml` lance `npm run ci` à chaque commit (un nouveau commit annule les contrôles en cours du précédent ; Chromium et les dépendances des interfaces sont mis en cache) et, si un contrôle échoue, publie captures, rapports et pages de comparaison en artefact du commit (conservés 7 jours). Dependabot (`.github/dependabot.yml`) propose chaque semaine une PR groupée pour les outils et une pour les actions : elle passe par les mêmes contrôles.
 

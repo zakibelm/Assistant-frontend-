@@ -8,7 +8,8 @@
 //   - si sorties/<nom>/ existe (une livraison) :
 //       approbation liée à la variante et sources intactes, preuve que les régressions volontaires
 //       sont bloquées, captures, interactions, accessibilité WCAG 2.2 (axe-core) et Lighthouse avant ET après (refaits dans le même
-//       environnement pour être comparables), seuils de qualité, décision de livraison enregistrée,
+//       environnement pour être comparables), seuils de qualité, qualité de rendu (outils/qualite.cjs :
+//       couleur, teintes, hiérarchie, mouvement + critique notée), décision de livraison enregistrée,
 //       page de comparaison (son échec fait échouer la livraison).
 // Pièces obligatoires (outils/verdict.cjs) : un scénario pour toute interface, et pour toute livraison
 // un livrable et tests/<nom>/regressions.cjs. Une pièce manquante fait échouer l'interface.
@@ -40,7 +41,7 @@ function etape(titre, script, args) {
   });
 }
 
-const COLONNES = ['pieces', 'logique', 'approbation', 'regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
+const COLONNES = ['pieces', 'logique', 'approbation', 'regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'qualite', 'decision', 'comparaison'];
 const lignes = [`| Interface | ${COLONNES.join(' | ')} |`, `| --- |${COLONNES.map(() => ' --- |').join('')}`];
 let toutPasse = true;
 const ok = (b) => (b === undefined ? '—' : b ? '✓' : '✗');
@@ -79,6 +80,15 @@ for (const nom of noms) {
     r.lighthouse = (await etape('Lighthouse avant', 'lighthouse.cjs', [nom, 'avant', ...url.avant])) & await etape('Lighthouse après', 'lighthouse.cjs', [nom, 'apres', ...url.apres]);
     for (const k of ['captures', 'interactions', 'accessibilite', 'lighthouse']) r[k] = !!r[k];
     r.seuils = r.lighthouse && await etape('Seuils de qualité', 'seuils.cjs', [nom]);
+    // Qualité de rendu : bloquante pour toute livraison relue sous la doctrine rendu-startup (et toute
+    // nouvelle livraison). Un livrable décidé avant elle (decision.json sans « doctrine ») est mesuré à
+    // titre d'information seulement, et le journal le dit.
+    let decisionLue = null;
+    try { decisionLue = JSON.parse(fs.readFileSync(path.join(sortie, 'decision.json'), 'utf8')); } catch { /* pas encore de décision */ }
+    if (decisionLue && !decisionLue.doctrine) {
+      const info = await etape('Qualité de rendu (livrable antérieur à la doctrine rendu-startup : information, non bloquant)', 'qualite.cjs', [nom, 'apres', ...url.apres, '--sans-critique']);
+      if (!info) console.log(`\n⚠ ${nom} : livrable sous la barre de la doctrine rendu-startup. À refaire avec /refonte pour qu'il compte.`);
+    } else r.qualite = await etape('Qualité de rendu (doctrine rendu-startup)', 'qualite.cjs', [nom, 'apres', ...url.apres]);
     r.decision = await etape('Décision de livraison', 'decision.cjs', ['verifier', nom]);
   }
   } finally {

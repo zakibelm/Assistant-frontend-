@@ -6,7 +6,7 @@ argument-hint: "<nom> | <nom> valide [ajustements]"
 
 # /refonte : chef d'orchestre de l'atelier
 
-Ce skill s'exécute dans la **conversation principale**, parce qu'un sous-agent ne peut pas en lancer un autre. Il enchaîne les agents et les outils dans le bon ordre. Ne fais jamais toi-même le travail de design : tu délègues à `expert-frontend` et tu rapportes.
+Ce skill s'exécute dans la **conversation principale**, parce qu'un sous-agent ne peut pas en lancer un autre. Il enchaîne les agents et les outils dans le bon ordre. Ne fais jamais toi-même le travail de design : tu délègues à `expert-frontend` et tu rapportes. La cible de qualité est la doctrine `rendu-startup` (`.claude/skills/rendu-startup/SKILL.md`) : tu la passes à chaque agent.
 
 Arguments : `$ARGUMENTS`
 
@@ -47,10 +47,12 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
    - `node outils/motion-lint.cjs bac-a-sable/<nom>/<id> --exiger-vie` pour chaque variante : une page statique est refusée ;
    - `node outils/mouvement.cjs <nom> <id>` pour chaque variante : réponse, stabilité, mouvement réduit et absence d'erreur au vert ;
    - `references/<nom>/apercu.html` existe, et chaque variante de `propositions.json` a `concept`, `premierEcran`, `axes`, `references`, `signature` et `geste` ;
-   - chaque question du rapport a une option recommandée.
+   - chaque question du rapport a une option recommandée ;
+   - `node outils/qualite.cjs <nom> <id> --sans-critique` passe pour chaque variante (couleur, teintes, aplats, hiérarchie, mouvement).
    Si un point échoue, renvoie-le à l'agent (SendMessage) et revérifie.
+3 bis. **Critique notée, par variante** : lance **`critique-qualite`** pour chaque variante (en parallèle), avec ses captures `references/<nom>/apercu-<id>-{bureau,mobile}.png`, `references/<nom>/qualite-<id>.json`, la direction validée, le brief et la doctrine. Écris son bloc JSON tel quel dans `references/<nom>/qualite-critique-<id>.json`, puis `node outils/qualite.cjs <nom> <id>`. Si une variante échoue (moyenne < 4 ou un critère < 3), renvoie ses `corrections` à `expert-frontend`, puis recapture et refais la critique : **2 tours au plus**. Une variante encore sous la barre est présentée comme telle, avec ses notes, jamais recommandée.
 4. **Publie chaque variante en page interactive** : l'utilisateur juge en manipulant, pas sur une image, et souvent depuis son téléphone, où le serveur local du conteneur n'est pas joignable. Pour chaque variante : `node outils/publier.cjs <nom> <id>`, donne un `<title>` distinct à la copie, publie-la avec l'outil Artifact (`file_path` = son index.html, `files` = ses autres fichiers), et vérifie la copie publiée en rejouant sa signature. Donne les liens en tête de ton message. Signale que `alert()` ne s'affiche pas sur la plateforme si la logique métier en utilise.
-5. Montre le rapport en entier ; la section « Les deux concepts / Ma recommandation / Décisions à prendre / Pour valider » apparaît telle quelle, à la fin.
+5. Montre le rapport en entier, avec **les notes de la critique de chaque variante** (6 critères) ; la section « Les deux concepts / Ma recommandation / Décisions à prendre / Pour valider » apparaît telle quelle, à la fin.
 6. **Arrête-toi.** Ne lance pas la phase 2 sans réponse explicite.
 
 ## Phase 2 : refonte, contrôle, relecture, documentation
@@ -61,17 +63,19 @@ Avant tout : vérifie que `entrees/<nom>/` existe. S'il n'a pas de `BRIEF.md`, d
    - le chemin de l'artefact `sorties/<nom>/` et du brief `entrees/<nom>/BRIEF.md` (à la place de PRODUCT.md) ;
    - les captures `.impeccable/review/desktop.png`, `mobile.png` et `tablet.png` ;
    - le chemin `.claude/skills/impeccable/reference/craft-floor.md` ;
-   - cette précision : « Ce n'est pas un build Impeccable : il n'y a ni comp, ni state.json, ni seed, ni direction contract au format THESIS/OWN-WORLD. Ne compte pas leur absence comme défaut. Juge la fidélité à la direction validée ci-dessus, le plafond de qualité et le plancher (craft-floor). »
+   - le chemin de la doctrine `.claude/skills/rendu-startup/SKILL.md` ;
+   - cette précision : « Ce n'est pas un build Impeccable : il n'y a ni comp, ni state.json, ni seed, ni direction contract au format THESIS/OWN-WORLD. Ne compte pas leur absence comme défaut. Juge la fidélité à la direction validée ci-dessus et à la variante approuvée, le plafond de qualité et le plancher (craft-floor). Sur la couleur, les graisses, les dégradés signature, les ombres colorées et l'alternance clair / sombre, la doctrine rendu-startup l'emporte sur le craft-floor : un livrable plus gris, plus plat ou plus statique que la variante approuvée est un défaut de fidélité. »
 3. **Corrections** : si la disposition est `fix`, `rebuild` ou `recapture`, renvoie la liste `material_fixes` à `expert-frontend` (SendMessage vers son identifiant). Il corrige, recontrôle, recapture avec `--revue` et fait un commit `refonte(<nom>): corrections de relecture`. Puis relance le relecteur en **passe de verdict** (mêmes chemins de captures). Au plus **2 tours** : au-delà, garde les points ouverts pour « Points restants ». Rapporte le mot de disposition tel quel, sans l'adoucir.
+3 bis. **Critique notée du livrable** : lance **`critique-qualite`** sur la cible `apres` (captures `references/<nom>/apres-{bureau,mobile,tablette}.png`, `node outils/qualite.cjs <nom> apres --sans-critique` lancé d'abord pour ses mesures). Écris son bloc dans `references/<nom>/qualite-critique-apres.json`. Si la porte échoue, ses `corrections` partent à `expert-frontend` avec celles du relecteur (dans le même tour, 2 tours au plus en tout), puis nouvelle critique. La CI bloque une livraison sous la barre.
 4. **Documentation** : lance **`impeccable-documenter`** avec la racine `sorties/<nom>/` comme frontière d'écriture, la direction validée, le brief à la place de PRODUCT.md et le chemin `.claude/skills/impeccable/reference/document.md`. Il écrit `sorties/<nom>/DESIGN.md`.
 5. **Contrôles et décision** :
-   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, accessibilité WCAG 2.2 (axe-core), Lighthouse avec budgets Core Web Vitals, seuils, et la page de comparaison. Il refuse une livraison sans scénario, sans `regressions.cjs` ou sans livrable ;
+   - lance toi-même `node outils/ci.cjs <nom>`. Il vérifie : logique et attentes, approbation liée à la variante, preuve que les régressions de `tests/<nom>/regressions.cjs` sont bloquées (l'agent doit en écrire au moins 4), captures, interactions, accessibilité WCAG 2.2 (axe-core), Lighthouse avec budgets Core Web Vitals, seuils, **qualité de rendu (mesures + critique notée)**, et la page de comparaison. Il refuse une livraison sans scénario, sans `regressions.cjs` ou sans livrable ;
    - s'il échoue, renvoie le problème à `expert-frontend` ;
    - s'il passe, enregistre la décision avec le mot exact du relecteur :
      `node outils/decision.cjs enregistrer <nom> --relecture <ship|fix|…> --tours <n>`.
    - La décision fige l'empreinte du livrable. Toute retouche ultérieure de `sorties/<nom>/` demande une nouvelle relecture et une nouvelle décision.
 6. **Livraison** : renvoie à `expert-frontend` : « Finalise la livraison : `node outils/comparaison.cjs <nom>`, remplis `sorties/<nom>/LIVRAISON.md` d'après `modeles/LIVRAISON.md` (avec la disposition du relecteur et le lien vers DESIGN.md), puis fais le commit `refonte(<nom>): livraison`. »
-7. **Rapport final à l'utilisateur** : les notes Lighthouse avant → après, la logique métier (identique ou non), la disposition du relecteur, les paquets ajoutés, les points restants, et le chemin de `references/<nom>/comparaison.html` à ouvrir dans le navigateur.
+7. **Rapport final à l'utilisateur** : les notes de la critique (6 critères) et les mesures de couleur avant → après, les notes Lighthouse avant → après, la logique métier (identique ou non), la disposition du relecteur, les paquets ajoutés, les points restants, et le chemin de `references/<nom>/comparaison.html` à ouvrir dans le navigateur.
 
 ## Garde-fous
 
