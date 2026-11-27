@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 const { projets, manquants, verdict } = require('../verdict.cjs');
 
 const OUTILS = path.join(__dirname, '..');
-const ETAPES = ['logique', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'decision', 'comparaison'];
+const ETAPES = ['logique', 'approbation', 'preuve-regressions', 'captures', 'interactions', 'accessibilite', 'lighthouse', 'seuils', 'qualite', 'decision', 'comparaison'];
 
 function atelier() {
   const racine = fs.mkdtempSync(path.join(os.tmpdir(), 'atelier-ci-'));
@@ -132,6 +132,34 @@ test('ci : un échec de la page de comparaison fait échouer la livraison', () =
     assert.equal(ci.etapes.comparaison, false);
     const autres = Object.entries(ci.etapes).filter(([k]) => k !== 'comparaison');
     assert.ok(autres.every(([, v]) => v === true), 'seule la comparaison explique l\'échec');
+  } finally { nettoyer(racine); }
+});
+
+test('ci : une nouvelle livraison sous la barre de qualité de rendu est refusée', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'grise');
+    const r = lancerCi(racine, ['grise'], 'qualite');
+    assert.equal(r.code, 1, 'la CI doit échouer');
+    const ci = r.lireCi('grise');
+    assert.equal(ci.passe, false);
+    assert.equal(ci.etapes.qualite, false);
+    const autres = Object.entries(ci.etapes).filter(([k]) => k !== 'qualite');
+    assert.ok(autres.every(([, v]) => v === true), 'seule la qualité de rendu explique l\'échec');
+  } finally { nettoyer(racine); }
+});
+
+test('ci : un livrable décidé avant la doctrine est mesuré sans être bloqué ; après, il est bloqué', () => {
+  const racine = atelier();
+  try {
+    livraisonComplete(racine, 'ancien');
+    ecrire(racine, 'sorties/ancien/decision.json', JSON.stringify({ nom: 'ancien' }));
+    const r = lancerCi(racine, ['ancien'], 'qualite');
+    assert.equal(r.code, 0, r.sortie);
+    assert.match(r.sortie, /antérieur à la doctrine rendu-startup/);
+    assert.equal(r.lireCi('ancien').etapes.qualite, undefined);
+    ecrire(racine, 'sorties/ancien/decision.json', JSON.stringify({ nom: 'ancien', doctrine: 'rendu-startup' }));
+    assert.equal(lancerCi(racine, ['ancien'], 'qualite').code, 1, 'une décision prise sous la doctrine rend la porte bloquante');
   } finally { nettoyer(racine); }
 });
 
