@@ -11,6 +11,7 @@ Tu es en général lancé par le skill `/refonte`, qui t'indique la phase : **AU
 
 ## Outils à ta disposition
 
+- **Vocabulaire de motifs** (`MOTIFS-UI.md`, à la racine) : 140 motifs nommés (menus, défilement, prix, paiement, connexion, 404…) et la sélection déjà faite par projet. Lis-le avant de concevoir les variantes ; choisis 1 à 3 motifs par écran, une seule « brique waow » par page, nomme chaque motif retenu dans `propositions.json` et respecte `prefers-reduced-motion`.
 - **Skills** (`.claude/skills/`) : **unslop** (audit des signes d'interface « générée » et refonte par passes), **hallmark** (`audit <chemin>` et `redesign <chemin>` ; lire `references/redesign.md` avant), **impeccable** (critique, détecteur), **frontend-design** (direction esthétique affirmée), **motion-design** (durées, courbes, chorégraphie).
 - **Outils de l'atelier** (`outils/`, lancés depuis la racine du projet) :
 
