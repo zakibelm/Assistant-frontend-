@@ -1,0 +1,247 @@
+{
+  "tour": 1,
+  "direction": "3",
+  "recommandation": "Variante C, « Le tableau d'état » : c'est celle qui répond le mieux à ton retour (rien de commun avec A au premier regard, saisie hors du premier écran, crédit épuisé réduit à une pastille qui garde ses boutons) et à la question qu'on se pose en ouvrant l'Atelier, « où en est mon projet ? ». B est la plus spectaculaire à manipuler mais devient moins lisible au-delà d'une dizaine de projets ; A reste la plus proche d'une discussion classique.",
+  "variantes": [
+    {
+      "id": "a",
+      "titre": "Trois postes",
+      "resume": "Graphite et ambre, verre dépoli sur lumière d'atelier ; trois panneaux de verre côte à côte, fil au centre ; signature : les tours se rangent en tranches.",
+      "concept": "Un établi à trois postes : à gauche les projets, au centre le fil des tours qui se range tout seul, à droite le tiroir Aperçu / Code / Fichiers ; la seule chose ouverte en grand est celle qui attend ta main.",
+      "premierEcran": {
+        "comprendre": "Quel projet est ouvert, à quelle étape il en est (frise Plan → Livré, étape courante cerclée d'ambre) et quelle est la prochaine action (le seul bouton ambre de la carte).",
+        "voir": "Trois panneaux de verre sur un fond graphite éclairé d'ambre ; au centre la frise, les anciens tours en tranches d'une ligne, la carte du projet en cours avec sa pastille d'état, et la saisie ancrée en bas.",
+        "faire": "Toucher le bouton ambre de la carte (Lancer la revue, Valider mes choix…), déplier une tranche, ou écrire dans la saisie toujours visible. Sur téléphone : un panneau à la fois, barre Projets · Fil · Aperçu en bas."
+      },
+      "axes": {
+        "composition": "Trois colonnes de verre de même hauteur (272 px | fil | aperçu) sous un titre discret ; sur téléphone, une colonne à la fois et une barre d'onglets en bas.",
+        "hierarchie": "La carte du projet en cours et son bouton ambre d'abord, puis la frise des étapes ; le titre de page est volontairement petit.",
+        "preuve": "Le fil lui-même (data-preuve) : l'historique complet reste là, rangé en tranches, et chaque verdict garde sa pastille.",
+        "premiereInteraction": "Toucher une tranche pour la déplier, ou le bouton ambre de la carte."
+      },
+      "signature": "Les tours se rangent en tranches : quand un tour est fini, il se replie en une ligne (Flip) au-dessus de la carte en cours ; toucher une tranche la déplie à sa place et l'épingle ouverte.",
+      "geste": "Sur téléphone, onglet Fil : touchez la ligne « ▸ Bonjour… » au-dessus de la carte pour la déplier.",
+      "degrade": {
+        "role": "donner de la matière derrière le verre : sans lumière ni grain, un panneau translucide sur un fond uni ne se voit pas comme du verre",
+        "ou": "le fond seulement (trois lueurs ambrées radiales qui respirent lentement, trame d'établi, grain) ; les panneaux et les boutons restent en aplats"
+      },
+      "references": [
+        {
+          "source": "Direction 3 validée — Card Stack (MOTIFS-UI)",
+          "principe": "fiches empilées : les tours passés se tassent en tranches qui gardent leur titre",
+          "ou": "le fil central, au-dessus de la carte en cours",
+          "apport": "l'historique reste lisible sans faire défiler"
+        },
+        {
+          "source": "skill motion-site — Flip",
+          "principe": "déplier ou replier un bloc sans animer sa hauteur (transform seulement)",
+          "ou": "tranches du fil, repère ambré de la frise, indicateur d'onglet",
+          "apport": "un mouvement fluide qui ne décale pas la mise en page (CLS 0 mesuré)"
+        },
+        {
+          "source": "unslop — l'accent réservé à l'action",
+          "principe": "chrome neutre graphite, ambre uniquement sur ce qui demande ta main",
+          "ou": "le bouton primaire de chaque carte, l'étape courante, le projet en cours",
+          "apport": "l'œil trouve tout de suite quoi faire ensuite"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "titre": "Le carrousel",
+      "resume": "Les projets deviennent l'objet principal : un carrousel de cartes de verre, chacune avec son anneau de 7 étapes ; la discussion et la saisie passent au second plan.",
+      "concept": "On ouvre l'Atelier comme on regarde ses chantiers : une rangée de cartes-projets qu'on fait glisser du pouce, chacune montrant d'un coup d'œil où elle en est (anneau Plan → Livré) ; la discussion du projet choisi se lit dessous, et Écrire / Aperçu sont deux boutons flottants.",
+      "premierEcran": {
+        "comprendre": "Combien de projets il y a, et où en est chacun (anneau de 7 crans, n/7 au centre, cran courant en ambre) sans en ouvrir aucun.",
+        "voir": "Mobile : une carte de 78 % de largeur au centre, les voisines inclinées en perspective sur les bords, puis la discussion du projet ouvert ; en bas deux pilules flottantes « Aperçu » et « Écrire » (ambre). Bureau : bande de cartes 420×200 en haut, discussion à gauche, tiroir Aperçu / Code / Fichiers à droite.",
+        "faire": "Faire glisser le carrousel et toucher une carte pour ouvrir le projet ; Écrire ouvre une feuille de saisie par le bas, Aperçu une feuille plein écran. Le crédit épuisé est une bande d'état compacte sous les cartes, avec ses deux boutons."
+      },
+      "axes": {
+        "composition": "Bande horizontale de cartes en tête (carrousel à défilement aimanté sur téléphone), discussion dessous, saisie et aperçu en feuilles ; pas de barre d'onglets, un dock de deux pilules flottantes.",
+        "hierarchie": "Les cartes-projets et leurs anneaux d'abord ; le titre de page n'est lu que par les lecteurs d'écran ; la discussion vient ensuite ; la saisie n'apparaît qu'à la demande.",
+        "preuve": "Les anneaux d'étapes de chaque carte (data-preuve sur la bande) : l'avancement de tous les projets est visible ensemble, avant toute lecture.",
+        "premiereInteraction": "Faire glisser le carrousel du pouce, puis toucher une carte : elle vient au centre et son anneau se remplit."
+      },
+      "signature": "Le carrousel en perspective : les cartes pivotent et s'agrandissent selon leur distance au centre pendant qu'on glisse ; la carte touchée vient se centrer et ses crans faits puis le cran courant s'allument un à un.",
+      "geste": "Sur téléphone, faites glisser la rangée de cartes, puis touchez « API de facturation PME » : elle se centre et son anneau se remplit.",
+      "degrade": {
+        "role": "donner de la matière derrière les cartes de verre",
+        "ou": "le fond seulement (lueurs ambrées placées en haut au centre et en bas à gauche, trame, grain) ; cartes, anneaux et boutons en aplats"
+      },
+      "references": [
+        {
+          "source": "MOTIFS-UI — Cover Flow / carrousel aimanté",
+          "principe": "une rangée d'objets qu'on fait défiler, l'objet central mis en avant par l'échelle et la perspective",
+          "ou": "bande des projets en tête",
+          "apport": "choisir un projet devient un geste du pouce, et l'état de tous les projets est visible sans menu"
+        },
+        {
+          "source": "Direction 3 validée — frise Plan → Livré",
+          "principe": "les 7 étapes du cycle, l'étape courante en ambre",
+          "ou": "l'anneau de chaque carte (7 crans + n/7)",
+          "apport": "la frise devient compacte et comparable d'un projet à l'autre"
+        },
+        {
+          "source": "skill motion-site — Flip et ScrollTrigger",
+          "principe": "transform et opacity seulement, mise à jour au défilement limitée à une par image",
+          "ou": "rotation des cartes, entrée des crans, feuilles Écrire / Aperçu",
+          "apport": "CLS 0 mesuré, réponse au toucher 17 à 25 ms"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "titre": "Le tableau d'état",
+      "resume": "Un tableau de bord d'une seule information : le nom de l'étape du projet ouvert, en très grand, avec le rail des 7 étapes ; projets, aperçu et saisie sont des tiroirs.",
+      "concept": "L'écran répond d'abord à « où en est mon projet ? » : le nom de l'étape (« Revue », « Livré »…) occupe le premier écran comme un panneau d'atelier, le compte de tours et le ton juste dessous ; tout le reste se tire depuis la barre du haut.",
+      "premierEcran": {
+        "comprendre": "Le projet ouvert, son étape actuelle (en toutes lettres, en grand), « Étape n sur 7 » et l'état (prêt, en pause…).",
+        "voir": "Mobile : une barre haute (☰ Projets, pastille « En pause » si le crédit est épuisé, Écrire, Aperçu), puis le panneau d'état géant et le rail vertical des étapes, puis la discussion. Bureau : titre en tranche verticale à gauche, colonne des projets, panneau d'état en haut avec le rail à droite, discussion et tiroir dessous.",
+        "faire": "Ouvrir le tiroir Projets (☰) et changer de projet : l'étape roule vers la nouvelle ; tirer le tiroir du doigt pour le refermer ; la pastille « En pause » ouvre le détail du crédit et ses deux boutons."
+      },
+      "axes": {
+        "composition": "Barre fixe en haut, un grand panneau d'état seul au premier écran, rail vertical des 7 étapes ; projets en tiroir latéral à gauche, aperçu en feuille par la droite, saisie en feuille par le bas.",
+        "hierarchie": "Le nom de l'étape en très grand d'abord, puis « Étape n sur 7 » et le compte de tours ; la discussion ensuite ; le crédit épuisé réduit à une pastille dans la barre.",
+        "preuve": "Le rail des 7 étapes (data-preuve) avec leurs noms, à côté du panneau : l'avancement se lit comme une jauge.",
+        "premiereInteraction": "Toucher ☰ Projets (ou glisser le tiroir) et choisir un autre projet : le panneau d'état roule vers sa nouvelle étape."
+      },
+      "signature": "L'étape qui roule : au changement de projet, le nom de l'étape et la ligne d'état défilent verticalement comme un afficheur à palettes, et le repère ambré glisse sur le rail jusqu'à la nouvelle étape.",
+      "geste": "Sur téléphone, touchez ☰ Projets en haut à gauche, puis « Infolettre hebdomadaire » : le tiroir se referme et l'étape roule jusqu'à « Livré ».",
+      "degrade": {
+        "role": "donner de la matière derrière la barre et les tiroirs de verre",
+        "ou": "le fond seulement (lueurs en haut à droite, en bas et à gauche, trame, grain) ; panneau, rail et boutons en aplats"
+      },
+      "references": [
+        {
+          "source": "MOTIFS-UI — afficheur à palettes (Split-flap)",
+          "principe": "une information unique qui change en roulant, lisible de loin",
+          "ou": "le nom de l'étape et la ligne d'état du panneau",
+          "apport": "le changement d'état se remarque sans relire l'écran"
+        },
+        {
+          "source": "MOTIFS-UI — tiroir latéral glissé au doigt (Draggable)",
+          "principe": "la navigation sort de l'écran et revient d'un geste, relâchée au-delà de 28 % elle se ferme",
+          "ou": "tiroir Projets (avec une copie de la navigation principale)",
+          "apport": "libère le premier écran pour l'état du projet, sans barre d'onglets"
+        },
+        {
+          "source": "unslop — un seul niveau de lecture au premier écran",
+          "principe": "un grand chiffre ou mot, tout le reste au second plan",
+          "ou": "le panneau d'état",
+          "apport": "répond en une seconde à la question la plus fréquente"
+        }
+      ],
+      "recommandee": true
+    },
+    {
+      "id": "a-aplats",
+      "titre": "Trois postes, fond en aplats",
+      "resume": "La variante A sans lueurs ni grain : panneaux pleins sur graphite uni, pour comparer avec le fond éclairé.",
+      "comparaisonDe": "a"
+    },
+    {
+      "id": "b-aplats",
+      "titre": "Le carrousel, fond en aplats",
+      "resume": "La variante B sans lueurs ni grain : panneaux pleins sur graphite uni, pour comparer avec le fond éclairé.",
+      "comparaisonDe": "b"
+    },
+    {
+      "id": "c-aplats",
+      "titre": "Le tableau d'état, fond en aplats",
+      "resume": "La variante C sans lueurs ni grain : panneaux pleins sur graphite uni, pour comparer avec le fond éclairé.",
+      "comparaisonDe": "c"
+    }
+  ],
+  "questions": [
+    {
+      "question": "Fond derrière le verre : lueurs ambrées qui respirent (dégradés radiaux) ou aplats ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Garder les lueurs, la trame et le grain (coupés en mouvement réduit, en pause quand l'onglet est caché)."
+        },
+        {
+          "id": "B",
+          "texte": "Fond en aplats (versions « aplats » de l'aperçu) : panneaux pleins, plus de verre visible."
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Tu as demandé un verre bien visible : sans matière derrière, le flou n'a rien à flouter et les panneaux redeviennent des cartes grises, comme le montrent les versions en aplats."
+    },
+    {
+      "question": "Défilement fluide (Lenis) au bureau : l'Atelier n'a pas de défilement de page, seulement des panneaux qui défilent chacun.",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Pas de Lenis : défilement natif dans chaque panneau (molette, pavé tactile, clavier, lecteurs d'écran inchangés)."
+        },
+        {
+          "id": "B",
+          "texte": "Lenis sur le fil seulement."
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Lenis lisse le défilement de la page ; dans une application à panneaux il ajoute de l'inertie là où l'on veut de la précision et gêne la molette dans les listes imbriquées. La vie vient des entrées, de la frise et de la signature."
+    },
+    {
+      "question": "Paramètres (Abonnements, Modèles, Clés…) dans cette refonte ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Oui, même système (verre, typographie, boutons de 44 px) appliqué aux écrans existants, sans changer leur organisation."
+        },
+        {
+          "id": "B",
+          "texte": "Non, l'Atelier seulement ; les Paramètres dans un second travail."
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Les variantes posent déjà les styles communs ; laisser les Paramètres dans l'ancien style créerait une rupture visible à chaque changement d'onglet."
+    },
+    {
+      "question": "Dans A seulement, les tours finis se replient tout seuls en tranches.",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Repli automatique ; ce qui contient une action possible reste toujours ouvert, une tranche dépliée reste épinglée."
+        },
+        {
+          "id": "B",
+          "texte": "Rien ne se replie seul : un bouton « Tout replier » en tête du fil."
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le repli automatique est ce qui garde le bouton de l'étape suivante à l'écran sans défilement, au téléphone comme au bureau ; la règle « action possible = ouvert » évite de cacher ce qui attend ta main."
+    },
+    {
+      "question": "Onglet Démo (« Aperçu navigateur ») : quel modèle d'aperçu afficher à l'ouverture ?",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Le modèle choisi dans l'Atelier à ce moment-là, changeable depuis la bannière de la Démo."
+        },
+        {
+          "id": "B",
+          "texte": "Toujours le modèle principal (index.html)."
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "On ouvre la Démo pour voir en grand ce qu'on regarde déjà ; revenir au modèle principal ferait perdre ce choix."
+    },
+    {
+      "question": "Nettoyage du sous-domaine de démonstration côté serveur (ancien prototype, cache, sessions) : hors de cette refonte d'interface.",
+      "options": [
+        {
+          "id": "A",
+          "texte": "Le noter comme point à traiter côté serveur ; l'interface, elle, détruit déjà l'ancien cadre à chaque changement de modèle ou de projet."
+        },
+        {
+          "id": "B",
+          "texte": "L'ajouter à ce travail (nouvelle route d'API : modifie la logique métier)."
+        }
+      ],
+      "recommandation": "A",
+      "pourquoi": "La règle du travail interdit de toucher aux appels d'API ; côté navigateur, un seul prototype existe à la fois (cadre supprimé puis recréé, onglet nommé unique)."
+    }
+  ]
+}

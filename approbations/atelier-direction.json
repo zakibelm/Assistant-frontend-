@@ -1,0 +1,129 @@
+{
+  "nom": "atelier",
+  "tour": 1,
+  "date": "2026-12-13T02:33:07.491Z",
+  "commit": "da147b9",
+  "texte": "J'ai dit on va prendre le, pour laisser, on va prendre la direction 3. et on va voir qu'est-ce que ça va donner avec les variantes. Mais il faut pas oublier l'ergonomie. En plus, je ne vois pas dans cette interface de glace morphisme, ni d'animation, ni de motion, ni rien.",
+  "choix": "3",
+  "recommandee": false,
+  "options": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A",
+    "7A"
+  ],
+  "ajustements": "Glassmorphism bien visible (pas seulement sur les couches superposées) et animations GSAP nettement perceptibles ; ne pas oublier l'ergonomie (priorité à l'usage, au téléphone comme au bureau).",
+  "empreinteDirections": "59bb0f9a18dc8ddaeb646a64d3d06682e176b5e51ef55141e88e405ac8fc145f",
+  "direction": {
+    "id": "3",
+    "titre": "L'établi",
+    "concept": "Une console d'atelier en graphite, dense et typographique, où chaque tour est une fiche empilée dans un fil chronologique ; le verre ne sert qu'aux couches qui passent au-dessus (tiroir d'aperçu, palette de commandes, confirmations).",
+    "palette": {
+      "fond": "#131416",
+      "surface": "#1d1f23",
+      "texte": "#ededea",
+      "texteSecondaire": "#a6a49e",
+      "accent": "#ffb357",
+      "surAccent": "#1a1206",
+      "panneau": "#26292e",
+      "surPanneau": "#ededea",
+      "accentSurPanneau": "#ffb357"
+    },
+    "typo": {
+      "titres": {
+        "famille": "IBM Plex Mono",
+        "google": "IBM+Plex+Mono:wght@500;600",
+        "graisse": 600
+      },
+      "texte": {
+        "famille": "IBM Plex Sans",
+        "google": "IBM+Plex+Sans:wght@400;500;600",
+        "graisse": 400
+      },
+      "echelle": "12 / 14 / 15 / 18 / 24 px"
+    },
+    "ton": "Sobre, outillé, chaleureux. Un établi de développeur : tout est à sa place, les étiquettes sont en chasse fixe, et une seule lampe ambre éclaire ce qui demande ta main.",
+    "composition": {
+      "ecrans": [
+        {
+          "nom": "Atelier (projet en cours)",
+          "blocs": {
+            "onglets": "Onglets de projets (comme des onglets de navigateur) · crédit",
+            "rail": "Rail des phases (vertical)",
+            "fil": "Fil des tours en fiches empilées",
+            "saisie": "Saisie en ligne de commande",
+            "tiroir": "Tiroir de verre : Aperçu / Code / Fichiers"
+          },
+          "accent": "fil",
+          "bureau": {
+            "colonnes": "180px 1fr 1fr",
+            "zones": [
+              "onglets onglets onglets",
+              "rail fil tiroir",
+              "rail saisie tiroir"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "onglets",
+              "fil",
+              "saisie"
+            ]
+          }
+        },
+        {
+          "nom": "Paramètres (plus tard, même système)",
+          "blocs": {
+            "onglets": "Mon-Dev-Z12 · nav",
+            "liste": "Liste de réglages en lignes",
+            "detail": "Fiche du réglage"
+          },
+          "accent": "detail",
+          "bureau": {
+            "colonnes": "320px 1fr",
+            "zones": [
+              "onglets onglets",
+              "liste detail"
+            ]
+          },
+          "mobile": {
+            "zones": [
+              "onglets",
+              "liste",
+              "detail"
+            ]
+          }
+        }
+      ]
+    },
+    "signature": {
+      "idee": "La pile des tours : chaque nouveau tour arrive en fiche par le haut du fil, les fiches précédentes se tassent en tranches (Card Stack) qui gardent leur titre et leur verdict ; toucher une tranche la déplie (Flip).",
+      "declencheur": "L'arrivée d'un nouveau tour ou d'un verdict ; toucher une tranche pour la déplier.",
+      "role": "Montrer l'historique d'un projet sans le faire défiler : ce qui s'est passé, dans l'ordre, et ce qui est en cours.",
+      "etatFinal": "La fiche du tour courant ouverte en haut, les tours passés en tranches de 44 px avec leur verdict."
+    },
+    "references": [
+      {
+        "source": "unslop — « On dark themes the primary button can be an off white »",
+        "principe": "chrome neutre graphite, accent réservé à ce qui demande une action",
+        "ou": "seule la fiche qui attend une réponse porte l'ambre",
+        "apport": "l'œil trouve tout de suite où agir"
+      },
+      {
+        "source": "MOTIFS-UI — Card Stack, Command Palette, Number Scroll",
+        "principe": "fiches empilées, palette de commandes, chiffres qui roulent",
+        "ou": "fil des tours, ⌘K pour lancer une action, chrono et bilan",
+        "apport": "densité sans encombrement"
+      },
+      {
+        "source": "motion-site — Flip",
+        "principe": "déplier une fiche sans animer la hauteur",
+        "ou": "tranches du fil",
+        "apport": "historique lisible et fluide"
+      }
+    ]
+  }
+}

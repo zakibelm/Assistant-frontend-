@@ -1,0 +1,230 @@
+{
+  "tour": 1,
+  "recommandation": "Direction 1 — Salle de contrôle, parce qu'elle garde les trois panneaux que tu connais (aucun bouton ne change de place dans ta tête), rend enfin visible l'état et la prochaine action de chaque projet (défaut n° 2), règle le thème sombre cassé (défaut n° 1) et donne au verre un rôle : des couches lisibles posées sur un fond qui indique l'état global. GSAP sert à montrer la progression, pas à décorer.",
+  "specimen": {
+    "titre": "Carnet de rendez-vous clinique",
+    "texte": "Construction · étape 2 sur 3 · 1 min 36 s — 42 tests réussis, 0 échec. Durée estimée : 15 min.",
+    "bouton": "Lancer la revue"
+  },
+  "directions": [
+    {
+      "id": "1",
+      "titre": "Salle de contrôle",
+      "recommandee": true,
+      "concept": "Un poste de pilotage de nuit : trois panneaux de verre fumé posés sur un champ sombre qui prend lentement la couleur de l'état global (bleu : ça travaille, ambre : crédit en pause, vert : livré), avec en tête du fil une frise des phases qui dit où en est le projet ouvert.",
+      "palette": {
+        "fond": "#0a0f1c",
+        "surface": "#151c2e",
+        "texte": "#e8edf7",
+        "texteSecondaire": "#9aa6bf",
+        "accent": "#7aa2ff",
+        "surAccent": "#0a0f1c",
+        "panneau": "#1d2640",
+        "surPanneau": "#e8edf7",
+        "accentSurPanneau": "#7aa2ff"
+      },
+      "typo": {
+        "titres": { "famille": "Space Grotesk", "google": "Space+Grotesk:wght@500;600", "graisse": 600 },
+        "texte": { "famille": "Geist", "google": "Geist:wght@400;500;600", "graisse": 400 },
+        "echelle": "12 / 14 / 16 / 20 / 28 px ; chiffres et identifiants en Geist Mono (tabular-nums)"
+      },
+      "ton": "Précis, nocturne, rassurant. On voit d'un coup d'œil ce qui tourne, ce qui attend une réponse et ce qu'il reste à faire, comme sur un écran de supervision où rien ne clignote sans raison.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Atelier (projet en cours)",
+            "blocs": { "entete": "Mon-Dev-Z12 · nav · crédit", "projets": "Projets (verre, état en pastille)", "frise": "Frise des phases du projet ouvert", "fil": "Fil : cartes d'état + action principale", "saisie": "Saisie + mode (ancrée)", "apercu": "Aperçu / Code / Fichiers (verre)", "onglets": "Barre d'onglets : Projets · Fil · Aperçu" },
+            "accent": "frise",
+            "bureau": { "colonnes": "240px 1fr 1.1fr", "zones": ["entete entete entete", "projets frise apercu", "projets fil apercu", "projets saisie apercu"] },
+            "mobile": { "zones": ["entete", "frise", "fil", "saisie", "onglets"] }
+          },
+          {
+            "nom": "Paramètres (plus tard, même système)",
+            "blocs": { "entete": "Mon-Dev-Z12 · nav", "titre": "Paramètres", "liste": "Rôles · Abonnements · Général (verre)", "detail": "Panneau du réglage ouvert" },
+            "accent": "detail",
+            "bureau": { "colonnes": "280px 1fr", "zones": ["entete entete", "titre titre", "liste detail"] },
+            "mobile": { "zones": ["entete", "titre", "liste", "detail"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "La frise des phases (Plan → Clarification → Revue → Direction → Construction → Preuves → Livré) : quand le serveur renvoie un nouvel état, le repère lumineux glisse jusqu'à la nouvelle phase (GSAP Flip), la phase quittée se remplit, et la carte du fil qui vient de changer s'éclaire une fois.",
+        "declencheur": "Un changement d'état reçu par l'interrogation de /api/turns, ou l'ouverture d'un autre projet (toucher une ligne de la liste).",
+        "role": "Rendre lisible la progression et la prochaine étape, aujourd'hui noyées dans des lignes de texte gris.",
+        "etatFinal": "La frise montre la phase courante surlignée, les phases faites cochées, et la carte concernée garde un liseré d'accent jusqu'au prochain geste."
+      },
+      "references": [
+        { "source": "unslop — Direction (« monde » d'un outil de supervision)", "principe": "neutres teintés vers le monde du produit, une seule couleur d'accent, la richesse concentrée dans un moment", "ou": "fond et panneaux neutres bleu nuit ; la couleur vive est réservée à la frise et à l'action principale", "apport": "le verre reste calme ; l'œil va à l'état et au bouton à presser" },
+        { "source": "MOTIFS-UI — Tab Bar Pill, Progress Steps, Sparkline Cards", "principe": "une barre d'onglets en pilule en mobile ; des étapes de progression ; des chiffres qui s'animent à l'entrée", "ou": "barre Projets · Fil · Aperçu en bas du téléphone ; frise ; bilan de tests et chrono", "apport": "un panneau à la fois sur téléphone, saisie toujours à portée du pouce" },
+        { "source": "motion-site — Flip et gsap.matchMedia", "principe": "déplacer un repère sans animer la mise en page, état final direct en mouvement réduit", "ou": "repère de la frise, carte qui change, ouverture des panneaux", "apport": "mouvement fluide sans décalage (CLS 0) et même information sans animation" }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "La vitrine",
+      "concept": "L'aperçu du projet devient le décor : la page construite occupe tout l'écran, et la discussion, les actions et les projets flottent par-dessus comme des feuilles de verre dépoli clair que l'on écarte pour regarder le résultat.",
+      "palette": {
+        "fond": "#eef1f6",
+        "surface": "#ffffff",
+        "texte": "#121826",
+        "texteSecondaire": "#4b5568",
+        "accent": "#2457d6",
+        "surAccent": "#ffffff",
+        "panneau": "#121826",
+        "surPanneau": "#f4f6fa",
+        "accentSurPanneau": "#8fb0ff"
+      },
+      "typo": {
+        "titres": { "famille": "Sora", "google": "Sora:wght@600;700", "graisse": 600 },
+        "texte": { "famille": "Onest", "google": "Onest:wght@400;500;600", "graisse": 400 },
+        "echelle": "13 / 15 / 17 / 22 / 32 px"
+      },
+      "ton": "Lumineux, aéré, fier du résultat. Le produit construit passe devant ; la machinerie (tours, revue, preuves) se range dans une feuille qu'on tire quand on en a besoin.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Atelier (projet en cours)",
+            "blocs": { "barre": "Mon-Dev-Z12 · projet ouvert ▾ (palette de projets) · crédit", "vitrine": "Aperçu plein cadre (flou derrière les feuilles)", "feuille": "Feuille de verre : fil, action principale, saisie" },
+            "accent": "vitrine",
+            "bureau": { "colonnes": "1fr 420px", "zones": ["barre barre", "vitrine feuille", "vitrine feuille"] },
+            "mobile": { "zones": ["barre", "vitrine", "feuille"] }
+          },
+          {
+            "nom": "Paramètres (plus tard, même système)",
+            "blocs": { "barre": "Mon-Dev-Z12 · nav", "cartes": "Cartes de verre : Rôles, Abonnements, Général", "detail": "Feuille du réglage ouvert" },
+            "accent": "detail",
+            "bureau": { "colonnes": "1fr 420px", "zones": ["barre barre", "cartes detail"] },
+            "mobile": { "zones": ["barre", "cartes", "detail"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "La mise au point : à l'ouverture d'un projet construit ou à la fin d'une construction, l'aperçu passe du flou au net derrière la feuille (fondu croisé entre une copie floutée et la page nette, léger zoom), puis la feuille glisse sur le côté pour dégager la vue.",
+        "declencheur": "Toucher « Voir l'aperçu » ou l'arrivée de l'état « construit » ; glisser la feuille vers le bas (ou le bord) pour la replier, toucher sa poignée pour la rouvrir.",
+        "role": "Montrer que le travail des agents a produit une chose réelle, et séparer « regarder le résultat » de « piloter la boucle ».",
+        "etatFinal": "Aperçu net plein cadre, feuille repliée à une poignée de 56 px qui garde l'état du projet et le bouton principal."
+      },
+      "references": [
+        { "source": "unslop — « Real product, real material »", "principe": "la richesse vient du vrai produit, pas de taches de couleur décoratives", "ou": "ce que le verre floute, c'est l'aperçu réel du projet, jamais un dégradé", "apport": "un glassmorphism qui a une raison d'être" },
+        { "source": "MOTIFS-UI — Bottom Sheet, Command Palette", "principe": "feuille glissante sur téléphone, palette de recherche pour changer de projet", "ou": "feuille du fil ; sélecteur de projet dans la barre", "apport": "toute la largeur pour l'aperçu sur téléphone" },
+        { "source": "motion-site — Draggable + InertiaPlugin", "principe": "geste lancé avec ressort, avec alternative au toucher et au clavier", "ou": "poignée de la feuille", "apport": "un geste qui se sent sur téléphone" }
+      ]
+    },
+    {
+      "id": "3",
+      "titre": "L'établi",
+      "concept": "Une console d'atelier en graphite, dense et typographique, où chaque tour est une fiche empilée dans un fil chronologique ; le verre ne sert qu'aux couches qui passent au-dessus (tiroir d'aperçu, palette de commandes, confirmations).",
+      "palette": {
+        "fond": "#131416",
+        "surface": "#1d1f23",
+        "texte": "#ededea",
+        "texteSecondaire": "#a6a49e",
+        "accent": "#ffb357",
+        "surAccent": "#1a1206",
+        "panneau": "#26292e",
+        "surPanneau": "#ededea",
+        "accentSurPanneau": "#ffb357"
+      },
+      "typo": {
+        "titres": { "famille": "IBM Plex Mono", "google": "IBM+Plex+Mono:wght@500;600", "graisse": 600 },
+        "texte": { "famille": "IBM Plex Sans", "google": "IBM+Plex+Sans:wght@400;500;600", "graisse": 400 },
+        "echelle": "12 / 14 / 15 / 18 / 24 px"
+      },
+      "ton": "Sobre, outillé, chaleureux. Un établi de développeur : tout est à sa place, les étiquettes sont en chasse fixe, et une seule lampe ambre éclaire ce qui demande ta main.",
+      "composition": {
+        "ecrans": [
+          {
+            "nom": "Atelier (projet en cours)",
+            "blocs": { "onglets": "Onglets de projets (comme des onglets de navigateur) · crédit", "rail": "Rail des phases (vertical)", "fil": "Fil des tours en fiches empilées", "saisie": "Saisie en ligne de commande", "tiroir": "Tiroir de verre : Aperçu / Code / Fichiers" },
+            "accent": "fil",
+            "bureau": { "colonnes": "180px 1fr 1fr", "zones": ["onglets onglets onglets", "rail fil tiroir", "rail saisie tiroir"] },
+            "mobile": { "zones": ["onglets", "fil", "saisie"] }
+          },
+          {
+            "nom": "Paramètres (plus tard, même système)",
+            "blocs": { "onglets": "Mon-Dev-Z12 · nav", "liste": "Liste de réglages en lignes", "detail": "Fiche du réglage" },
+            "accent": "detail",
+            "bureau": { "colonnes": "320px 1fr", "zones": ["onglets onglets", "liste detail"] },
+            "mobile": { "zones": ["onglets", "liste", "detail"] }
+          }
+        ]
+      },
+      "signature": {
+        "idee": "La pile des tours : chaque nouveau tour arrive en fiche par le haut du fil, les fiches précédentes se tassent en tranches (Card Stack) qui gardent leur titre et leur verdict ; toucher une tranche la déplie (Flip).",
+        "declencheur": "L'arrivée d'un nouveau tour ou d'un verdict ; toucher une tranche pour la déplier.",
+        "role": "Montrer l'historique d'un projet sans le faire défiler : ce qui s'est passé, dans l'ordre, et ce qui est en cours.",
+        "etatFinal": "La fiche du tour courant ouverte en haut, les tours passés en tranches de 44 px avec leur verdict."
+      },
+      "references": [
+        { "source": "unslop — « On dark themes the primary button can be an off white »", "principe": "chrome neutre graphite, accent réservé à ce qui demande une action", "ou": "seule la fiche qui attend une réponse porte l'ambre", "apport": "l'œil trouve tout de suite où agir" },
+        { "source": "MOTIFS-UI — Card Stack, Command Palette, Number Scroll", "principe": "fiches empilées, palette de commandes, chiffres qui roulent", "ou": "fil des tours, ⌘K pour lancer une action, chrono et bilan", "apport": "densité sans encombrement" },
+        { "source": "motion-site — Flip", "principe": "déplier une fiche sans animer la hauteur", "ou": "tranches du fil", "apport": "historique lisible et fluide" }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "Thème clair et thème sombre : l'original suit le réglage du système (et le sombre est cassé).",
+      "options": [
+        { "id": "A", "texte": "Garder les deux, selon le système : la direction choisie est dessinée dans son thème de référence et je décline l'autre (mêmes rôles de couleur, contrastes AA vérifiés)." },
+        { "id": "B", "texte": "Un seul thème, celui de la direction choisie, quel que soit le réglage du système." }
+      ],
+      "recommandation": "A",
+      "pourquoi": "L'original respecte le système : le retirer serait une régression, et c'est justement le thème sombre qu'il faut réparer."
+    },
+    {
+      "question": "Libellés des boutons d'action (« Lancer la revue », « Construire les 2 variantes », « Valider mes choix »…) : ils sont produits par le script et servent de repères au test de logique.",
+      "options": [
+        { "id": "A", "texte": "Les garder mot pour mot ; seuls les titres de panneaux et le sous-titre de page sont retouchés." },
+        { "id": "B", "texte": "Les réécrire plus courts (je propose une liste et j'adapte le scénario de test en conséquence)." }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Tu les connais, ils décrivent déjà l'action précisément, et le brief dit de ne pas toucher au comportement des boutons."
+    },
+    {
+      "question": "Accents manquants dans des messages du script (« Echec », « Reessaie », « Apercu : deplier »).",
+      "options": [
+        { "id": "A", "texte": "Les corriger (« Échec », « Réessaie », « Aperçu : déplier ») et mettre à jour les deux attentes du test qui les citent : changement de texte, pas de comportement." },
+        { "id": "B", "texte": "Les laisser tels quels." }
+      ],
+      "recommandation": "A",
+      "pourquoi": "C'est de l'orthographe ; un lecteur d'écran prononce mal « Apercu » et la correction est tracée dans le test."
+    },
+    {
+      "question": "Chargement de GSAP (imposé par le brief) dans une page statique sans build.",
+      "options": [
+        { "id": "A", "texte": "Copie locale de gsap 3.13 (gsap + Flip, environ 90 Ko minifiés) servie avec le site, installée par npm dans sorties/atelier (package.json créé, licence GSAP Standard notée)." },
+        { "id": "B", "texte": "Chargement depuis le CDN cdnjs." }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Le site est privé et protégé : pas de dépendance à un domaine tiers, fonctionne même si le CDN est bloqué, version figée."
+    },
+    {
+      "question": "Sur téléphone, les trois panneaux sont empilés et la saisie arrive à 1140 px du haut.",
+      "options": [
+        { "id": "A", "texte": "Un panneau à la fois avec une barre d'onglets en bas (Projets · Fil · Aperçu), saisie ancrée au-dessus, toujours à portée du pouce." },
+        { "id": "B", "texte": "Garder l'empilement, mais mettre le fil et la saisie en premier." }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Tu utilises souvent la page au téléphone : répondre à une clarification ou lancer une revue doit se faire sans défiler."
+    },
+    {
+      "question": "La confirmation avant « Construire en acceptant les réserves » utilise la boîte native du navigateur (confirm).",
+      "options": [
+        { "id": "A", "texte": "La garder telle quelle pour ce travail (même texte, même comportement) ; une boîte intégrée en verre pourra venir plus tard." },
+        { "id": "B", "texte": "La remplacer dès maintenant par une boîte intégrée, même texte et mêmes deux issues." }
+      ],
+      "recommandation": "A",
+      "pourquoi": "C'est une étape qui déclenche un appel payant : on ne touche pas à son comportement sans test dédié."
+    },
+    {
+      "question": "Vie ambiante du fond (champ coloré derrière le verre).",
+      "options": [
+        { "id": "A", "texte": "Animé très lentement (une respiration de 20 à 30 s), coupé en mouvement réduit et quand l'onglet est caché, avec une version en aplats comparée dans le bac à sable." },
+        { "id": "B", "texte": "Fond fixe : le mouvement est réservé aux changements d'état et aux gestes." }
+      ],
+      "recommandation": "A",
+      "pourquoi": "Ta demande parle d'animations ; une respiration lente donne la vie demandée sans gêner la lecture, et l'aplat de comparaison garde la décision honnête."
+    }
+  ]
+}

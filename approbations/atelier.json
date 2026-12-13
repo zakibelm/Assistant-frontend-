@@ -1,0 +1,62 @@
+{
+  "nom": "atelier",
+  "date": "2026-12-13T05:05:55.565Z",
+  "commit": "da147b9",
+  "texte": "On va garder c",
+  "variante": {
+    "id": "c",
+    "empreinte": "e0e194f61152d74ad604102382609df63a9e2722f65384bde22bf213a065377c",
+    "fichiers": {
+      "_reference-serveur/roles.js": "0e8a84aa438554f9a518ab36cb06b9181e3f3fd4f7eeec00c0eecc2c3ef71e4f",
+      "_reference-serveur/server.cjs": "e279c476faee410f683f903fa7af2ff0aeae24a6bae51841dcf36cc2f8d15ed4",
+      "apercu.js": "bb2a8bbb964d4d78f0db988fce7ec3c91c27505b31abf8fa9aa1a37c96bc63dc",
+      "atelier.js": "073b65fbad56aa940f9b2ef7dbb9bb024b3d1a4c2eb6c180579983a5df556718",
+      "demo-bouchons.js": "61fbcfdc0c1fba1ab45d70bb972c4f0daf40078bf37d5e6df8834708fd5a9c72",
+      "demo.js": "ce48e41ae60862adbc9320485285ba55b11b55ca38399631655c0557face7e5b",
+      "disposition-c.css": "f1c95d6637404b668c30170b21a77701911a0b6f3ce9a6336fcf73307a158c1a",
+      "etabli.css": "314897fa368274ce2c01128c51489477b84e3764940bdb198fc5f33e5b35bd7c",
+      "healthz": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "index.html": "75d8bd6b1617d3a20d0f31b70fd20fee32e5074a79d027f175d7fae5d289ffd6",
+      "polices/IBMPlexMono-Medium-Latin1.woff2": "41201b658a328b9d00368215c2f1102770f80b15952ab82631e4006255e6365d",
+      "polices/IBMPlexMono-Regular-Latin1.woff2": "e8993d946649b9d01abb1ed06d574b19d8ea3e66b5c3948602db335c44c18e56",
+      "polices/IBMPlexMono-SemiBold-Latin1.woff2": "b7acd05041ab65f3b7039e218ddd893065e11a07e85ea85019473152a51b6b7d",
+      "polices/IBMPlexSans-Medium-Latin1.woff2": "668a0d9eabbfac0925f431988f56222b8b989ad66a0a78e91bc5889f73fe274a",
+      "polices/IBMPlexSans-Regular-Latin1.woff2": "bdb53f2af84b15e0a742428f5e199dacc3e6fd60776f0aebd9f700e2c97c960f",
+      "polices/IBMPlexSans-SemiBold-Latin1.woff2": "8251b7fc61b580c2f52550fa69b3c49fb94fc333815ad301ca6b1f6d15420f85",
+      "roles.js": "0e8a84aa438554f9a518ab36cb06b9181e3f3fd4f7eeec00c0eecc2c3ef71e4f",
+      "signature.cjs": "cb88a47d3f9a3ac72811d64ba8180b5ffd9e60119d06c6c862a4b4149cc1a7f3",
+      "tests/apercu.test.cjs": "54a841f151259cd5df01120107508e6da078b82a1c924d8bebf87b6dc8321830",
+      "tests/roles.test.cjs": "a500b9508a466de37f208244f0f24bf300b6e2c5c036c7a730f56ee5873395ba",
+      "vendor/Draggable.min.js": "fdc48da4463b95534c3a456d1898f790dcd4afd1e96ee6cf2070cec632aab8fb",
+      "vendor/Flip.min.js": "d2d2f30a8771f814c8002c0c868efe9810640f13a693647297cfd8430c069c79",
+      "vendor/ScrollTrigger.min.js": "308219390e5e3b84cda0c481e70caa9820883ae10bda44e6e9a149a81aac4b3f",
+      "vendor/gsap.min.js": "96c01b81f44a3290e2b4532f55e2c9534b2adc43273a19f3756b2cb41f0fd0b6",
+      "vie.js": "5ddb5a3fa8c2d98c65e466e3532191f46e43dc4220daf39606f3394d45e270aa"
+    }
+  },
+  "options": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A",
+    "7A"
+  ],
+  "remarques": "Ajouts demandés par l'utilisateur, déjà présents dans la variante : bouton « Aperçu navigateur » qui ouvre le prototype en plein écran dans un onglet unique, avec bannière en haut (← Retour, étiquette DÉMO, projet, choix du modèle) ; changer de modèle ou de projet efface l'ancien prototype (un seul à la fois). Rien ne doit être poussé sans validation explicite de l'utilisateur.",
+  "entree": {
+    "empreinte": "52d71bb1177c453ca90d3ad591b003dc007fb1aa8f1ea5655dab90041a368e42",
+    "fichiers": {
+      "_reference-serveur/roles.js": "0e8a84aa438554f9a518ab36cb06b9181e3f3fd4f7eeec00c0eecc2c3ef71e4f",
+      "_reference-serveur/server.cjs": "e279c476faee410f683f903fa7af2ff0aeae24a6bae51841dcf36cc2f8d15ed4",
+      "apercu.js": "bb2a8bbb964d4d78f0db988fce7ec3c91c27505b31abf8fa9aa1a37c96bc63dc",
+      "atelier.js": "35df92b66d85c07843d8ddc5b5dd2e6624ebf2ebbaac3386230ec8841b046179",
+      "healthz": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "index.html": "2a1194b20bb8964474609a743d00328fec72e35ca4d984f0a49e1b02c0e600f7",
+      "roles.js": "0e8a84aa438554f9a518ab36cb06b9181e3f3fd4f7eeec00c0eecc2c3ef71e4f",
+      "tests/apercu.test.cjs": "54a841f151259cd5df01120107508e6da078b82a1c924d8bebf87b6dc8321830",
+      "tests/roles.test.cjs": "a500b9508a466de37f208244f0f24bf300b6e2c5c036c7a730f56ee5873395ba"
+    }
+  },
+  "exceptions": []
+}

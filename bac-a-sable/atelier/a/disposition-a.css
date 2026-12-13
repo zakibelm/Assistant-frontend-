@@ -1,0 +1,23 @@
+/* Variante A « Trois postes » : projets | fil (frise + tranches + saisie ancrée) | tiroir.
+   Titre de page discret sur une ligne : c'est le fil, et la carte qui attend ta main, qui se lisent d'abord. */
+main:has(.at) > h1{font-size:18px;display:inline-block;margin:0 12px 8px 0}
+@media (min-width:901px){main:has(.at) > .sub{display:inline-block;margin:0 0 8px;font-size:14px}}
+@media (min-width:901px){
+  .at{grid-template-columns:272px minmax(0,1.15fr) minmax(0,1fr)}
+  .at.nl{grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr)}
+  .at.nr{grid-template-columns:272px minmax(0,1fr) 64px}
+  .at.nl.nr{grid-template-columns:64px minmax(0,1fr) 64px}
+  .at.nl > .at-projets .at-b{display:none}
+  .at.nl > .at-projets .at-titre{display:none}
+  .at.nl > .at-projets .at-h{justify-content:center;padding:8px}
+  .at.nl > .at-projets .at-tg{margin:0}
+  .at.nr > .at-tiroir .at-b,.at.nr > .at-tiroir .at-tablist{display:none}
+  .at.nr > .at-tiroir .at-h{justify-content:center;padding:8px}
+  .at-fil .at-in{border-top:1px solid var(--trait)}
+}
+
+/* Crédit épuisé : une bande d'état compacte, pas le premier bloc lu du fil */
+.at-alertes .at-alerte{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;margin:6px 0;border-radius:12px}
+.at-alertes .at-alerte .t{font-size:14px}
+.at-alertes .at-alerte .d{flex-basis:100%;order:3;font-size:12.5px}
+.at-alertes .at-alerte .at-actions{margin:0 0 0 auto}

@@ -1,0 +1,100 @@
+/* Variante B « Le carrousel » : chaque projet est un grand objet, une fiche de verre avec l'anneau de ses
+   sept étapes. On les balaie au doigt ; la fiche ouverte porte la lampe. Le fil vient dessous.
+   Écrire et Aperçu sont des boutons flottants qui ouvrent des feuilles : la saisie n'occupe pas l'avant-plan. */
+main:has(.at) > h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+main:has(.at) > .sub{display:none}
+.at-dock,.at-voile,.at-feuille-h{display:none}
+@media (min-width:901px){.at .at-fermer{display:none!important}}
+
+/* La fiche-projet et son anneau */
+.at-projet{--d:84px;display:grid;grid-template-columns:var(--d) minmax(0,1fr);align-items:center;column-gap:14px;row-gap:2px;text-align:left;padding:14px 16px;min-height:120px}
+.at-projet::before{display:none}
+.at-projet .t{font:600 16px/1.25 var(--mono);color:var(--texte)}
+.at-projet > .t,.at-projet > .at-empty{grid-column:2}
+.at-projet > .at-anneau{grid-row:1 / span 2}
+.at-anneau{position:relative;width:var(--d);height:var(--d);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 0 0 6px rgba(0,0,0,.18)}
+.at-cran{position:absolute;left:50%;top:50%;width:calc(var(--d) * .13);height:calc(var(--d) * .13);margin:calc(var(--d) * -.065);border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
+  transform:rotate(calc(var(--k) * 51.43deg - 90deg)) translateX(calc(var(--d) * .38))}
+.at-cran[data-etat="fait"]{background:var(--texte-2);border-color:var(--texte-2)}
+.at-cran[data-etat="courant"]{background:var(--accent);border-color:var(--accent);box-shadow:0 0 12px rgba(255,179,87,.8)}
+.at-anneau-c{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:calc(var(--d) * .33);font-family:var(--mono);color:var(--texte)}
+.at-anneau-c b{font-size:calc(var(--d) * .3);font-weight:600;line-height:1}
+.at-anneau-c small{font-size:calc(var(--d) * .14);color:var(--texte-2)}
+.at-projet[data-ton="travail"] .at-anneau,.at-projet[data-ton="attente"] .at-anneau{box-shadow:inset 0 0 0 1px rgba(255,179,87,.45),0 0 0 6px rgba(0,0,0,.18),0 0 30px rgba(255,179,87,.18)}
+
+/* Crédit : un bandeau de statut, pas un bloc qui passe devant */
+.at-statut:empty{display:none}
+.at-statut .at-alerte{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;margin:0;border-radius:12px}
+.at-statut .at-alerte .t{font-size:14px}
+.at-statut .at-alerte .d{flex-basis:100%;font-size:12.5px;order:3}
+.at-statut .at-alerte .at-actions{margin:0 0 0 auto}
+
+@media (min-width:901px){
+  .at{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"projets projets" "statut statut" "fil tiroir" "compo tiroir";row-gap:12px}
+  .at > .at-compo{grid-area:compo;border-radius:var(--r-l);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 40%),var(--verre);-webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);border:1px solid rgba(255,255,255,.11)}
+  .at > .at-compo .at-in{padding-bottom:6px}
+  .at > .at-projets{grid-area:projets;flex-direction:row;align-items:stretch;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+  .at > .at-projets::before,.at > .at-projets::after{display:none}
+  .at-projets .at-projet{--d:132px;width:420px;min-height:200px;padding:22px 24px;border-radius:24px}
+  .at-projets .at-projet .t{font-size:20px}
+  .at > .at-statut{grid-area:statut}
+  .at > .at-fil{grid-area:fil}
+  .at > .at-tiroir{grid-area:tiroir}
+  .at-projets .at-h{flex-direction:column;justify-content:center;border:0;min-width:96px;flex:none}
+  .at-projets .at-tg{margin:0}
+  .at-liste{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:6px 4px 10px}
+  .at-projets-liste{flex-direction:row;gap:14px}
+  .at-projets-liste li{flex:none;scroll-snap-align:start}
+  .at-projet{width:330px}
+  .at.nl > .at-projets .at-b{display:none}
+  .at.nr{grid-template-columns:minmax(0,1fr) 64px}
+  .at.nr > .at-tiroir .at-b,.at.nr > .at-tiroir .at-tablist,.at.nr > .at-tiroir .at-outils{display:none}
+  .at.nr > .at-tiroir .at-h{justify-content:center;padding:8px}
+}
+
+@media (max-width:900px){
+  :root{--barre-mobile:0px}
+  main{padding:6px 0 140px}
+  main:has(.at){height:auto;display:block}
+  .at{display:flex;flex-direction:column;gap:14px}
+  .at > .at-col{display:flex;flex:none}
+  .at > .at-projets{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+  .at > .at-projets::before,.at > .at-projets::after{display:none}
+  .at-projets .at-h{border:0;min-height:0;padding:6px 16px 0}
+  .at-projets .at-titre{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--texte-2)}
+  .at-liste{overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;padding:10px 11vw 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .at-liste::-webkit-scrollbar{display:none}
+  .at-projets-liste{flex-direction:row;gap:12px}
+  .at-projets-liste li{flex:none;scroll-snap-align:center}
+  .at-projet{--d:min(46vw,190px);width:78vw;max-width:340px;min-height:min(54vh,430px);grid-template-columns:1fr;justify-items:center;align-content:center;text-align:center;row-gap:8px;padding:22px 18px;border-radius:24px}
+  .at-projet > .t,.at-projet > .at-empty{grid-column:1}
+  .at-projet > .at-anneau{grid-row:auto;margin-bottom:10px}
+  .at-projet .t{font-size:20px}
+  .at-projet .at-empty{font-size:14px}
+  .at-statut{margin:0 12px}
+  .at > .at-fil{margin:0 12px;overflow:visible}
+  .at-fil > .at-msgs{overflow:visible;flex:none}
+  .at-fil > .at-frise-box{display:none}
+  /* Feuilles : Écrire (en bas) et Aperçu (presque plein écran), fermées par défaut */
+  .at > .at-compo,.at > .at-tiroir{position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;visibility:hidden;transform:translateY(105%);border-radius:22px 22px 0 0}
+  .at > .at-compo{background:rgba(24,25,28,.97);border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -20px 50px rgba(0,0,0,.5);padding-bottom:env(safe-area-inset-bottom)}
+  .at > .at-tiroir{top:7vh}
+  .at[data-vue="ecrire"] .at-compo,.at[data-vue="apercu"] > .at-tiroir{visibility:visible;transform:none}
+  .at-feuille-h{display:flex;align-items:center;gap:8px;padding:10px 12px 0}
+  .at-feuille-h .at-titre{flex:1}
+  .at-fermer{display:inline-flex;margin-left:auto}
+  .at-tiroir .at-h .at-fermer{order:9}
+  .at-voile{position:fixed;inset:0;z-index:8;background:rgba(8,8,10,.55)}
+  .at[data-vue="ecrire"] .at-voile,.at[data-vue="apercu"] .at-voile{display:block}
+  .at-dock{position:fixed;z-index:7;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:0;background:none;border:0;box-shadow:none}
+  .at-dock .at-vue{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;font:600 14px/1 var(--mono);color:var(--texte);
+    background:rgba(29,31,35,.72);-webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -10px rgba(0,0,0,.7);touch-action:manipulation}
+  .at-dock .at-vue-ecrire{min-height:60px;padding:0 22px;background:var(--accent);color:var(--sur-accent);border-color:transparent;box-shadow:0 14px 34px -8px rgba(255,179,87,.55)}
+  .at-dock .at-vue:active{scale:.94}
+  .at-dock .at-vue-ic{font-size:17px}
+  .at-dock .at-vue-indic{display:none}
+}
+/* Lumière de B : la lampe est au-dessus du carrousel, au centre ; une contre-lumière basse à gauche */
+.fond .l1{left:calc(50% - 40vmax);top:-46vmax}
+.fond .l2{right:auto;left:-34vmax;bottom:-36vmax}
+.fond .l3{left:52%;top:46%}

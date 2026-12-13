@@ -1,0 +1,209 @@
+<!doctype html>
+<html data-fond="aplats" lang="fr" data-variante="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mon-Dev-Z12</title>
+<meta name="theme-color" content="#131416">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='3' fill='%23ffb357'/%3E%3C/svg%3E">
+<link rel="preload" href="polices/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/IBMPlexMono-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="etabli.css">
+<link rel="stylesheet" href="disposition-b.css">
+<script src="demo-bouchons.js"></script>
+<script src="demo.js"></script>
+</head>
+<body>
+<div class="fond" aria-hidden="true"><span class="lueur l1"></span><span class="lueur l2"></span><span class="lueur l3"></span><span class="lueur l-etat l-ok"></span><span class="lueur l-etat l-erreur"></span><span class="trame"></span><span class="grain"></span></div>
+<header class="entete"><span class="brand" translate="no">Mon-Dev-Z12</span><nav id="nav"></nav></header>
+<main id="app"></main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="roles.js"></script>
+<script src="apercu.js?v=1"></script>
+<script src="vie.js"></script>
+<script src="atelier.js?v=38"></script>
+<script>
+(function(){
+  var KEY='mondev.roles.mode', app=document.getElementById('app'), nav=document.getElementById('nav');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function item(href,t,d){var a=el(href?'a':'div','item');if(href)a.href=href;a.appendChild(el('div','t',t));a.appendChild(el('div','d',d));return a;}
+  function para(c,x){c.appendChild(el('p','sub',x));}
+  function settingsHome(c){
+    para(c,'Régler le fonctionnement de la plateforme.');
+    c.appendChild(item('#/parametres/roles','Rôles','Choisir qui construit et qui audite.'));
+    c.appendChild(item('#/parametres/abonnements','Abonnements','Claude et ChatGPT utilisés par la plateforme.'));
+    c.appendChild(item(null,'Général','Bientôt.'));
+  }
+  function abonnements(c){
+para(c,'La plateforme utilise tes abonnements, sans clé d\'API et sans facturation à l\'usage.');
+var list=el('div');c.appendChild(list);
+var data=null,names=[['claude','Claude'],['chatgpt','ChatGPT']];
+function state(v){
+if(!data||typeof v!=='boolean'||typeof data.updated!=='string')return 'inconnu';
+var age=Date.now()-Date.parse(data.updated);
+if(!(age<=300000))return 'inconnu';
+return v?'ok':'non';
+}
+var ACT=["demarrage","attente","attente_code","verification"],panels={};
+function panel(prov){
+if(panels[prov])return panels[prov];
+var root=el('div'),tm=null,until=0,t0=0,seen=false,url='';
+var msg=el('p','note'),btn=el('button',null,'Connecter'),link=el('p'),open=el('button',null,'Ouvrir'),big=el('div','bigcode'),why=el('p','sub'),form=el('p'),inp=el('input'),ok=el('button',null,'Valider');
+msg.setAttribute('role','status');btn.type='button';open.type='button';ok.type='button';inp.type='text';inp.maxLength=200;inp.autocomplete='off';
+inp.placeholder='Colle ici le code affiché par Claude';inp.setAttribute('aria-label','Colle ici le code affiché par Claude');
+why.textContent=prov==='chatgpt'?'Ouvre le lien, connecte-toi à ChatGPT et saisis ce code. Cette page se met à jour toute seule.':'Ouvre le lien, autorise l\'accès, puis copie le code que Claude affiche et colle-le ci-dessous.';
+link.appendChild(open);form.appendChild(inp);form.appendChild(ok);
+[msg,btn,link,big,why,form].forEach(function(x){root.appendChild(x);});
+[msg,link,big,why,form].forEach(function(x){x.style.display='none';});
+function say(t){msg.textContent=t;msg.style.display=t?'':'none';}
+function stop(){if(tm){clearInterval(tm);tm=null;}}
+function view(j){var s=j.state,act=ACT.indexOf(s)>=0;url=(typeof j.url==='string'&&j.url)?j.url:'';
+link.style.display=(act&&url)?'':'none';why.style.display=(act&&url)?'':'none';
+big.textContent=(prov==='chatgpt'&&act&&typeof j.code==='string')?j.code:'';big.style.display=big.textContent?'':'none';
+form.style.display=(prov==='claude'&&act&&url&&s!=='verification')?'':'none';
+btn.style.display=(act||s==='connecte')?'none':'';}
+function handle(j){var s=j.state,act=ACT.indexOf(s)>=0;
+if(act)seen=true;else if(!seen&&s!=='aucune'&&Date.now()-t0<6000)return;
+view(j);
+if(s==='demarrage')say('Préparation de la connexion…');
+else if(s==='attente'||s==='attente_code')say(prov==='chatgpt'?'En attente de ta validation sur ChatGPT…':'En attente du code…');
+else if(s==='verification')say('Vérification en cours…');
+else if(s==='connecte'){stop();say('Connecté ✓');load();}
+else if(s==='echec'){stop();say(prov==='claude'?'Code refusé ou connexion interrompue. Vérifie le code et réessaie : clique sur « Connecter » pour recommencer.':'La connexion a échoué. Recommence : clique sur « Connecter ».');}
+else if(s==='expire'){stop();say('Le lien a expiré. Recommence : clique sur « Connecter ».');}
+else if(s==='trop_tot'){stop();say('Patiente une minute avant de recommencer.');}
+else if(s==='deja_connecte'){stop();say('Cet abonnement est déjà connecté sur le serveur. Recharge l\'écran.');load();}}
+function tick(){if(!root.isConnected){stop();return;}
+if(Date.now()>until){stop();view({state:'expire'});say('Le temps est écoulé. Recommence : clique sur « Connecter ».');return;}
+fetch('/api/subscriptions/'+prov+'/login',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&root.isConnected)handle(j);}).catch(function(){});}
+function begin(){stop();seen=false;t0=Date.now();until=t0+600000;view({state:'demarrage'});say('Préparation de la connexion…');tick();tm=setInterval(tick,3000);}
+btn.addEventListener('click',function(){btn.disabled=true;say('Démarrage…');
+fetch('/api/subscriptions/'+prov+'/start',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){btn.disabled=false;
+if(r.status===202){begin();return;}
+if(r.status===409){say('Une connexion est déjà en cours, ou ce compte est déjà connecté.');load();begin();return;}
+say('Impossible de démarrer la connexion. Réessaie dans un instant.');}).catch(function(){btn.disabled=false;say('Le serveur ne répond pas. Réessaie dans un instant.');});});
+open.addEventListener('click',function(){if(url)window.open(url,'_blank','noopener,noreferrer');});
+ok.addEventListener('click',function(){var v=inp.value.trim();
+if(!/^[A-Za-z0-9_#-]{10,200}$/.test(v)){say('Le code semble incorrect ou incomplet. Recopie-le en entier.');return;}
+ok.disabled=true;
+fetch('/api/subscriptions/claude/code',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:v})}).then(function(r){ok.disabled=false;inp.value='';v='';
+if(r.status===202){say('Code envoyé, vérification en cours…');form.style.display='none';return;}
+if(r.status===422){say('Vérifie le code et réessaie.');return;}
+say('Le code n\'a pas pu être envoyé. Réessaie.');}).catch(function(){ok.disabled=false;inp.value='';say('Le serveur ne répond pas. Réessaie.');});});
+fetch('/api/subscriptions/'+prov+'/login',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&ACT.indexOf(j.state)>=0&&!tm){seen=true;t0=Date.now();until=t0+600000;handle(j);tm=setInterval(tick,3000);}}).catch(function(){});
+panels[prov]=root;return root;}
+var cred=null;
+function loadCredit(){fetch('/api/credit',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){cred=j&&j.connu?j:null;draw();}).catch(function(){cred=null;draw();});}
+function creditBox(prov,cr){var b=el('div','warn');b.appendChild(el('div','t','Crédit épuisé — travail en pause'));var m='Les tours utilisant cet abonnement sont suspendus.';if(cr.prochain_essai){var d=new Date(cr.prochain_essai);if(!isNaN(d.getTime()))m+=' Nouvel essai automatique vers '+d.toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})+'.';}b.appendChild(el('div','d',m));var bt=el('button','btn','Réessayer maintenant');bt.addEventListener('click',function(){bt.disabled=true;fetch('/api/credit/'+prov+'/clear',{method:'POST',credentials:'same-origin'}).then(function(){setTimeout(loadCredit,3000);}).catch(function(){bt.disabled=false;});});b.appendChild(bt);return b;}
+function draw(){
+list.textContent='';
+names.forEach(function(n){
+var s=state(data&&data[n[0]]),k=el('div','card');
+k.appendChild(el('div','t',n[1]));
+k.appendChild(el('div','d',s==='ok'?'Connecté':s==='non'?'Non connecté':'État inconnu'));
+var cr=cred&&cred[n[0]];if(cr&&cr.epuise)k.appendChild(creditBox(n[0],cr));if(s==='non')k.appendChild(panel(n[0]));
+list.appendChild(k);
+});
+}
+function load(){loadCredit();fetch('/api/subscriptions',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){data=j;draw();}).catch(function(){data=null;draw();});}
+draw();load();
+var tm=setInterval(function(){if(!list.isConnected){clearInterval(tm);return;}load();},30000);
+c.appendChild(el('p','note','Si le crédit d\'un abonnement est épuisé, le travail est mis en pause et tu es prévenu.'));
+}
+function rolesPanel(c){
+    var mode=Roles.DEFAULT, testeur='claude', name={claude:'Claude',codex:'Codex'};
+    var testeurKey='mondev.roles.testeur';
+    function validMode(value){return typeof value==='string'&&Object.prototype.hasOwnProperty.call(Roles.MODES,value);}
+    function validTesteur(value){return value==='claude'||value==='codex';}
+    try{
+      var s=localStorage.getItem(KEY), t=localStorage.getItem(testeurKey);
+      if(validMode(s)) mode=s;
+      if(validTesteur(t)) testeur=t;
+    }catch(e){}
+    para(c,'L\'exécuteur n\'est jamais son propre auditeur.');
+    var card=el('div','card'),rows=el('tbody'),msg=el('span');msg.id='msg';msg.setAttribute('role','status');
+    var executeur=el('select'), executeurLabel=el('label','t','Exécuteur');
+    executeur.id='roles-executeur';executeurLabel.htmlFor=executeur.id;
+    [['auto','Automatique (choix du projet)'],['claude_exec','Claude'],['codex_exec','Codex']].forEach(function(choix){
+      var option=el('option',null,choix[1]);option.value=choix[0];executeur.appendChild(option);
+    });
+    card.appendChild(executeurLabel);card.appendChild(executeur);
+    para(card,'Appliqué à la construction : Claude ou Codex forcent le bâtisseur ; Automatique garde celui du projet.');
+    c.appendChild(card);
+    var auditeurCard=el('div','card'), auditeur=el('p'), alternance;
+    auditeurCard.appendChild(el('div','t','Auditeur'));
+    auditeur.setAttribute('aria-live','polite');auditeurCard.appendChild(auditeur);
+    para(auditeurCard,"Imposé par le moteur : l'exécuteur ne peut pas être son propre auditeur.");
+    c.appendChild(auditeurCard);
+    function drawExecuteur(){
+      if(mode==='alternance'&&!alternance){
+        alternance=el('option',null,'Alternance (non appliquée)');
+        alternance.value='alternance';alternance.disabled=true;executeur.appendChild(alternance);
+      }
+      if(mode!=='alternance'&&alternance){alternance.remove();alternance=null;}
+      executeur.value=mode;
+      auditeur.textContent=mode==='claude_exec'?'Codex (l\'autre fournisseur)':
+        mode==='codex_exec'?'Claude (l\'autre fournisseur)':"L'autre fournisseur que le bâtisseur du projet";
+    }
+    var testeurCard=el('div','card'), label=el('label','t','Testeur'), select=el('select');
+    label.htmlFor='roles-testeur';select.id='roles-testeur';
+    ['claude','codex'].forEach(function(k){var option=el('option',null,name[k]);option.value=k;select.appendChild(option);});
+    select.value=testeur;
+    testeurCard.appendChild(label);testeurCard.appendChild(select);
+    para(testeurCard,'Écrit les tests à partir du plan, sans voir le code. Reste le même pendant tout un projet.');
+    para(testeurCard,'Enregistré, pas encore appliqué à la construction.');
+    var avertissement=el('p','note');avertissement.setAttribute('aria-live','polite');
+    testeurCard.appendChild(avertissement);c.appendChild(testeurCard);
+    function drawTesteur(){
+      if(mode==='auto'||mode==='alternance') avertissement.textContent='Le bâtisseur varie ; le testeur reste fixe.';
+      else if(mode===testeur+'_exec') avertissement.textContent="Le testeur et le bâtisseur sont le même modèle : l'indépendance est réduite.";
+      else avertissement.textContent='';
+      avertissement.hidden=!avertissement.textContent;
+    }
+    select.addEventListener('change',function(){testeur=select.value;msg.textContent='';drawTesteur();});
+    var c2=el('div','card');c2.appendChild(el('div','t','Aperçu indicatif (non appliqué à la construction)'));c2.lastChild.style.marginBottom='8px';
+    var tb=el('table'),th=el('thead'),tr0=el('tr');['Phase','Exécuteur','Auditeur'].forEach(function(h){tr0.appendChild(el('th',null,h));});th.appendChild(tr0);tb.appendChild(th);tb.appendChild(rows);c2.appendChild(tb);c.appendChild(c2);
+    function draw(){rows.textContent='';Roles.PHASES.forEach(function(p,i){var a=Roles.assign(mode,i),tr=el('tr');[p.label,name[a.executor],name[a.auditor]].forEach(function(v){tr.appendChild(el('td',null,v));});rows.appendChild(tr);});}
+    executeur.addEventListener('change',function(){
+      mode=executeur.value;msg.textContent='';drawExecuteur();draw();drawTesteur();
+    });
+    c.appendChild(el('p','note','Abonnements uniquement: si le crédit d\'un abonnement est épuisé, le travail est mis en pause et tu es prévenu. Aucune facturation à l\'usage.'));
+    var p=el('p'),b=el('button',null,'Enregistrer');b.type='button';p.appendChild(b);p.appendChild(msg);c.appendChild(p);
+    b.addEventListener('click',function(){
+      var choix={mode:mode,testeur:testeur};
+      try{localStorage.setItem(KEY,choix.mode);localStorage.setItem(testeurKey,choix.testeur);}catch(e){}
+      fetch('/api/settings/roles',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(choix)}).then(function(r){
+        msg.textContent=r.ok?'Choix enregistré sur le serveur.':'Échec de l\'enregistrement serveur (copie locale gardée).';
+      }).catch(function(){msg.textContent='Serveur injoignable (copie locale gardée).';});
+    });
+    fetch('/api/settings/roles',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j)return;
+      if(validMode(j.mode))mode=j.mode;
+      if(validTesteur(j.testeur)){testeur=j.testeur;select.value=testeur;}
+      drawExecuteur();draw();drawTesteur();
+    }).catch(function(){});
+    drawExecuteur();draw();drawTesteur();
+  }
+  var R={
+    '/atelier':{t:'Atelier',top:'/atelier',f:function(c){window.mondevAtelier(c);}},
+    '/projets':{t:'Projets',top:'/projets',f:function(c){para(c,'Aucun projet pour le moment. Tes projets apparaîtront ici.');}},
+    '/parametres':{t:'Paramètres',top:'/parametres',f:settingsHome},
+    '/parametres/roles':{t:'Rôles',top:'/parametres',up:true,f:rolesPanel},
+    '/parametres/abonnements':{t:'Abonnements',top:'/parametres',up:true,f:abonnements}
+  };
+  function render(){
+    var h=location.hash.slice(1)||'/parametres', r=R[h]||R['/parametres'];
+    nav.textContent='';[['/projets','Projets'],['/atelier','Atelier'],['/parametres','Paramètres']].forEach(function(n){var a=el('a',n[0]===r.top?'on':'',n[1]);a.href='#'+n[0];nav.appendChild(a);});
+    app.textContent='';
+    if(r.up){var b=el('a','back','← Paramètres');b.href='#/parametres';app.appendChild(b);}
+    app.appendChild(el('h1',null,r.t));r.f(app);document.title=r.t+' — Mon-Dev-Z12';
+  }
+  window.addEventListener('hashchange',render);render();
+})();
+</script>
+</body>
+</html>
