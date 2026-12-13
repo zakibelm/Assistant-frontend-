@@ -80,7 +80,7 @@ main:has(.at) > .sub{display:none}
   .at-haut{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;margin:0 -12px 0 -24px;padding:8px 12px calc(8px) 12px;border-radius:0 0 18px 18px;
     background:var(--verre-barre);-webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);border:1px solid var(--blanc-12);border-top:0;box-shadow:inset 0 -1px 0 var(--lampe-18),0 16px 40px -20px var(--ombre-80)}
   .at-haut .at-vue{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--blanc-05);border:1px solid var(--blanc-12);color:var(--texte);font:600 13px/1 var(--mono);touch-action:manipulation}
-
+  .at-haut .at-vue:active{scale:.94}
   .at-haut .at-vue-ecrire{margin-left:auto}
   .at-haut .at-vue-ic{font-size:16px;color:var(--accent)}
   .at-haut .at-vue[aria-expanded="true"]{border-color:var(--lampe-60)}
