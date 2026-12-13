@@ -114,3 +114,9 @@ main:has(.at) > .sub{display:none}
   .at-voile{position:fixed;inset:0;z-index:8;background:var(--voile)}
   .at:not([data-vue="fil"]) > .at-voile{display:block}
 }
+/*@p3*/
+/* Lumière : la lampe éclaire l'état depuis la droite ; le bas gauche reste dans l'ombre */
+.fond .l1{left:auto;right:-30vmax;top:-30vmax}
+.fond .l2{right:auto;left:20%;bottom:-48vmax}
+.fond .l3{left:-12%;top:30%}
+/*@/p3*/

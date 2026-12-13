@@ -11,19 +11,19 @@
 
 :root{
   color-scheme:dark;
-  --fond:#10141a; --surface:#181d25; --panneau:#20262f;
-  --texte:#eef1f5; --texte-2:#9aa5b3; --texte-3:#8a95a3;
-  --accent:#7aa2ff; --sur-accent:#10141a; --accent-doux:rgba(122,162,255,.14); --accent-bord:rgba(122,162,255,.55);
+  --fond:#131416; --surface:#1d1f23; --panneau:#26292e;
+  --texte:#ededea; --texte-2:#a6a49e; --texte-3:#8f8d87;
+  --accent:#ffb357; --sur-accent:#1a1206; --accent-doux:rgba(255,179,87,.14); --accent-bord:rgba(255,179,87,.55);
   --ok:#8fd19e; --erreur:#ff9b8f; --pause:#e9c46a;
   --trait:rgba(255,255,255,.09); --trait-fort:rgba(255,255,255,.16);
-  --verre:var(--surface); --verre-clair:rgba(255,255,255,.045);
-  --flou:none;
-  --accent-clair:#a9c2ff; --accent-survol:#9ab8ff; --accent-texte:#c4d5ff; --pause-texte:#f3d58c;
-  --feuille:var(--surface); --verre-barre:var(--surface); --voile:rgba(8,8,10,.55); --cadre:#fff;
-  /* Palette provisoire (celle de l'original, mode sombre) jusqu'à la passe des couleurs. Échelles d'opacité : voiles blancs (verre, traits), ombres, lumière ambrée, états */
+  --verre:rgba(29,31,35,.46); --verre-clair:rgba(255,255,255,.045);
+  --flou:blur(22px) saturate(160%);
+  --accent-clair:#ffd29a; --accent-survol:#ffc276; --accent-texte:#ffd7a6; --pause-texte:#f3d58c;
+  --feuille:rgba(24,25,28,.97); --verre-barre:rgba(29,31,35,.7); --voile:rgba(8,8,10,.55); --cadre:#fff;
+  /* Échelles d'opacité : voiles blancs (verre, traits), ombres, lumière ambrée, états */
   --blanc-015:rgba(255,255,255,.015); --blanc-02:rgba(255,255,255,.02); --blanc-03:rgba(255,255,255,.03); --blanc-035:rgba(255,255,255,.035); --blanc-04:rgba(255,255,255,.04); --blanc-045:rgba(255,255,255,.045); --blanc-05:rgba(255,255,255,.05); --blanc-06:rgba(255,255,255,.06); --blanc-07:rgba(255,255,255,.07); --blanc-08:rgba(255,255,255,.08); --blanc-09:rgba(255,255,255,.09); --blanc-10:rgba(255,255,255,.10); --blanc-11:rgba(255,255,255,.11); --blanc-12:rgba(255,255,255,.12); --blanc-13:rgba(255,255,255,.13); --blanc-14:rgba(255,255,255,.14); --blanc-16:rgba(255,255,255,.16); --blanc-18:rgba(255,255,255,.18); --blanc-26:rgba(255,255,255,.26); --blanc-35:rgba(255,255,255,.35);
   --ombre-18:rgba(0,0,0,.18); --ombre-20:rgba(0,0,0,.2); --ombre-25:rgba(0,0,0,.25); --ombre-28:rgba(0,0,0,.28); --ombre-35:rgba(0,0,0,.35); --ombre-50:rgba(0,0,0,.5); --ombre-75:rgba(0,0,0,.75); --ombre-80:rgba(0,0,0,.8);
-  --lampe-12:rgba(122,162,255,.12); --lampe-15:rgba(122,162,255,.15); --lampe-18:rgba(122,162,255,.18); --lampe-35:rgba(122,162,255,.35); --lampe-40:rgba(122,162,255,.4); --lampe-55:rgba(122,162,255,.55); --lampe-60:rgba(122,162,255,.6); --lampe-70:rgba(122,162,255,.7); --lampe-75:rgba(122,162,255,.75); --lampe-80:rgba(122,162,255,.8);
+  --lampe-12:rgba(255,179,87,.12); --lampe-15:rgba(255,179,87,.15); --lampe-18:rgba(255,179,87,.18); --lampe-35:rgba(255,179,87,.35); --lampe-40:rgba(255,179,87,.4); --lampe-55:rgba(255,179,87,.55); --lampe-60:rgba(255,179,87,.6); --lampe-70:rgba(255,179,87,.7); --lampe-75:rgba(255,179,87,.75); --lampe-80:rgba(255,179,87,.8);
   --pause-10:rgba(233,196,106,.10); --pause-12:rgba(233,196,106,.12); --pause-45:rgba(233,196,106,.45); --pause-50:rgba(233,196,106,.5);
   --ok-45:rgba(143,209,158,.45);
   --erreur-45:rgba(255,155,143,.45);
@@ -39,6 +39,36 @@ body{margin:0;color:var(--texte);font:400 15px/1.55 var(--sans);-webkit-font-smo
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
+/*@p3*/
+/* ---------- Le fond : matière pour que le verre se voie ---------- */
+.fond{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(120% 80% at 50% -10%,#1b1c1f 0%,var(--fond) 60%)}
+.fond .lueur{position:absolute;border-radius:50%;pointer-events:none}
+.fond .l1{width:80vmax;height:80vmax;left:-20vmax;top:-34vmax;background:radial-gradient(closest-side,rgba(255,179,87,.44),rgba(255,140,40,.14) 55%,transparent 72%)}
+.fond .l2{width:70vmax;height:70vmax;right:-20vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(255,150,70,.32),rgba(140,80,30,.12) 60%,transparent 75%)}
+.fond .l3{width:50vmax;height:50vmax;left:30%;top:18%;background:radial-gradient(closest-side,rgba(255,196,130,.26),rgba(170,180,200,.08) 50%,transparent 72%)}
+.fond .l-etat{width:56vmax;height:56vmax;left:20%;top:-20vmax;opacity:0}
+.fond .l-ok{background:radial-gradient(closest-side,rgba(143,209,158,.22),transparent 70%)}
+.fond .l-erreur{background:radial-gradient(closest-side,rgba(255,120,100,.20),transparent 70%)}
+body:has(.at[data-ton="ok"]) .fond .l-ok{opacity:1}
+body:has(.at[data-ton="erreur"]) .fond .l-erreur{opacity:1}
+.fond .trame{position:absolute;inset:-2px;opacity:.55;background-image:
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:32px 32px;-webkit-mask-image:radial-gradient(130% 90% at 30% 0%,#000 30%,transparent 85%);mask-image:radial-gradient(130% 90% at 30% 0%,#000 30%,transparent 85%)}
+.fond .grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+/* ---------- Le verre ---------- */
+.verre,header.entete,.at-col,.card,a.item,div.item{
+  position:relative;background:linear-gradient(180deg,var(--blanc-06),var(--blanc-015) 40%),var(--verre);
+  -webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);
+  border:1px solid var(--blanc-11);
+  box-shadow:inset 0 1px 0 var(--blanc-16),inset 0 0 0 1px var(--blanc-02),0 30px 60px -30px var(--ombre-75),0 2px 6px var(--ombre-25)}
+/* Reflet diagonal et bord lumineux ambré (la lampe de l'établi qui accroche l'arête du verre) */
+.at-col::before,.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(118deg,var(--blanc-13) 0%,var(--blanc-04) 18%,transparent 34%),radial-gradient(120% 60% at 50% -10%,rgba(255,190,120,.10),transparent 60%)}
+.at-col::after,.card::after{content:"";position:absolute;left:8%;right:8%;top:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,205,150,.9),transparent);box-shadow:0 0 14px 1px var(--lampe-35)}
+
+/*@/p3*/
 /* ---------- En-tête et navigation ---------- */
 header.entete{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:0 16px;min-height:var(--entete);border-width:0 0 1px;border-radius:0}
 .brand{font:600 15px/1 var(--mono);letter-spacing:-.01em;white-space:nowrap;display:flex;align-items:center;gap:8px}
