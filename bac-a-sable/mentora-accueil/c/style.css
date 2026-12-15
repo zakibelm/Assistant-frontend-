@@ -261,4 +261,4 @@ dialog::backdrop{background:rgba(5,12,10,.6);backdrop-filter:blur(6px)}
 .etapes span{font-size:14.5px}
 .seance-vue .appli-corps{min-height:440px}
 
-@media (max-width:980px){.seance-vue{display:none}.etapes li.on{background:rgba(143,179,154,.08)}}
+@media (max-width:899px){.seance-vue{display:none}.etapes li.on{background:rgba(143,179,154,.08)}}
