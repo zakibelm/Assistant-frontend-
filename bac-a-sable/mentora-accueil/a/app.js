@@ -84,7 +84,7 @@
         const piste = $('#piste');
         const distance = () => Math.max(0, piste.scrollWidth - window.innerWidth);
         const horizontal = gsap.to(piste, { x: () => -distance(), ease: 'none',
-          scrollTrigger: { trigger: '#epingle', start: 'center center', end: () => '+=' + distance(), pin: true, scrub: 0.6,
+          scrollTrigger: { trigger: '#epingle', start: 'top top', end: () => '+=' + distance(), pin: true, scrub: 0.6,
             invalidateOnRefresh: true, anticipatePin: 1,
             onUpdate: (self) => barres.forEach((b, i) => gsap.set(b, { scaleX: gsap.utils.clamp(0, 1, self.progress * 4.6 - i * 0.9) })) } });
         const scenes = $$('.scene');

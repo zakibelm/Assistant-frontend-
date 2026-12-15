@@ -81,6 +81,7 @@ h2{font-size:clamp(30px,3.8vw,48px);margin-bottom:14px}
 .tete p{color:var(--gris);font-size:18px}
 /* Parcours horizontal */
 .parcours{padding-bottom:0}
+@media (min-width:900px){.parcours{padding-top:0}.epingle{padding:100px 0 16px}.parcours .tete{margin-bottom:24px}.scene{min-height:min(440px,54vh)}}
 .epingle{padding:12px 0}
 .piste-cadre{overflow:hidden}
 .piste{display:flex;gap:clamp(16px,2vw,28px);padding:0 clamp(16px,4vw,40px) 8px;width:max-content}
@@ -93,7 +94,7 @@ h2{font-size:clamp(30px,3.8vw,48px);margin-bottom:14px}
 .doc .ligne.h{background:rgba(184,115,51,.35)}
 .doc .titre-doc{font-weight:800;font-size:14px;color:var(--foret-2)}
 .doc .meta{font-size:12px;color:var(--gris)}
-.note{position:absolute;right:14px;font-size:12.5px;font-weight:700;background:var(--foret);color:#fff;border-radius:10px;padding:7px 10px;max-width:58%}
+.note{position:absolute;right:-6px;box-shadow:0 10px 24px -10px rgba(36,74,64,.6);font-size:12.5px;font-weight:700;background:var(--foret);color:#fff;border-radius:10px;padding:7px 10px;max-width:58%}
 .grille-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sp{border-radius:12px;border:1px solid var(--ligne);background:#fff;padding:10px;font-size:12.5px;font-weight:700;color:var(--gris);text-align:center}
 .sp.on{border-color:var(--sauge);color:var(--foret-2);box-shadow:0 0 0 4px rgba(143,179,154,.25)}
@@ -227,11 +228,11 @@ dialog::backdrop{background:rgba(28,40,35,.5);backdrop-filter:blur(4px)}
 </section>
 
 <section class="parcours" id="parcours">
+  <div class="epingle" id="epingle">
   <div class="wrap tete">
     <h2 data-revele>Du cas qui fait peur à la réponse que vous maîtrisez</h2>
     <p data-revele>Suivez une séance du début à la fin. Faites défiler : le parcours avance avec vous.</p>
-  </div>
-  <div class="epingle" id="epingle"><div class="piste-cadre" id="pisteCadre">
+  </div><div class="piste-cadre" id="pisteCadre">
     <div class="piste" id="piste">
       <article class="scene verre">
         <div><span class="n">La veille</span><h3>23 h. Le cas fait six pages.</h3><p>Une société, trois exercices, des notes en bas de page. Vous ne savez pas par où commencer, et l'examen est dans deux semaines.</p></div>
@@ -239,7 +240,7 @@ dialog::backdrop{background:rgba(28,40,35,.5);backdrop-filter:blur(4px)}
       </article>
       <article class="scene verre">
         <div><span class="n">Vous le déposez</span><h3>Le coach le lit avec vous.</h3><p>Il repère ce qu'on vous demande vraiment, les montants qui comptent et les normes en jeu. Le cas devient une liste claire.</p></div>
-        <div class="vue doc" aria-hidden="true"><div class="titre-doc">Cas 4 : Groupe Laurentides inc.</div><div class="meta">Lu par le coach</div><div class="ligne" style="width:92%"></div><div class="ligne h" data-surligne style="width:80%"></div><div class="ligne" style="width:88%"></div><div class="ligne h" data-surligne style="width:64%"></div><div class="ligne" style="width:90%"></div><div class="ligne h" data-surligne style="width:72%"></div><div class="note" style="top:62px">Question réelle : constater le produit ?</div><div class="note" style="top:150px">Seuil de signification : 2&nbsp;% du BAI</div></div>
+        <div class="vue doc" aria-hidden="true"><div class="titre-doc">Cas 4 : Groupe Laurentides inc.</div><div class="meta">Lu par le coach</div><div class="ligne" style="width:92%"></div><div class="ligne h" data-surligne style="width:80%"></div><div class="ligne" style="width:88%"></div><div class="ligne h" data-surligne style="width:64%"></div><div class="ligne" style="width:90%"></div><div class="ligne h" data-surligne style="width:72%"></div><div class="note" style="top:96px">Question réelle : constater le produit ?</div><div class="note" style="top:196px">Seuil de signification : 2&nbsp;% du BAI</div></div>
       </article>
       <article class="scene verre">
         <div><span class="n">L'équipe se met au travail</span><h3>Il appelle les bons spécialistes.</h3><p>Audit pour les procédures, fiscalité pour l'impact, finance pour les chiffres. Chacun travaille sur sa partie et cite la page de la norme.</p></div>
