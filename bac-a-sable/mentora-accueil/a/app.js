@@ -47,7 +47,7 @@
       gsap.from('[data-entree]', { y: 18, opacity: 0, duration: 0.7, stagger: 0.08, delay: 0.25, ease: 'power3.out' });
       gsap.from('header .nav', { y: -16, opacity: 0, duration: 0.6, ease: 'power2.out' });
 
-      /* 2. Signature : une séance qui se déroule une fois (question, répartition, enseignement, sources). */
+      /* 2. Signature : une séance qui se déroule une fois (question, répartition, enseignement). */
       const echelle = $$('.echelle span', seance);
       const seanceTl = gsap.timeline({ delay: 0.7, defaults: { ease: 'power3.out' } });
       seanceTl
@@ -61,8 +61,7 @@
         .add(() => sp[2].classList.add('on'), '+=0.1')
         .from('[data-s="a"]', { y: 16, opacity: 0, duration: 0.55 }, '+=0.15')
         .from(echelle, { opacity: 0.25, duration: 0.3, stagger: 0.35, ease: 'none' }, '<0.1')
-        .from('[data-s="t"]', { opacity: 0, y: 6, duration: 0.6 }, '<0.5')
-        .from('[data-s="c"]', { scale: 0.8, opacity: 0, duration: 0.35, stagger: 0.12, ease: 'back.out(2)' });
+        .from('[data-s="t"]', { opacity: 0, y: 6, duration: 0.6 }, '<0.5');
       const rejouer = () => { sp.forEach((n) => n.classList.remove('on')); seanceTl.restart(true); };
       $('#rejouer').addEventListener('click', rejouer);
 

@@ -4,10 +4,10 @@
   "variantes": [
     { "id": "a", "titre": "La séance",
       "concept": "La preuve d'abord : le premier écran montre une vraie séance qui se déroule, puis le parcours de l'étudiant défile à l'horizontale en cinq scènes.",
-      "premierEcran": "Titre à gauche, panneau de verre à droite où la question, la répartition aux spécialistes et la réponse graduée sourcée apparaissent une fois.",
-      "axes": { "composition": "deux colonnes, démonstration à droite, puis piste horizontale épinglée", "hierarchie": "le titre puis la séance en direct", "preuve": "dans le premier écran : réponse graduée avec sources NCA 240", "premiereInteraction": "rejouer la séance, puis faire défiler la piste du parcours" },
+      "premierEcran": "Titre à gauche, panneau de verre à droite où la question, la répartition aux spécialistes et la réponse graduée apparaissent une fois.",
+      "axes": { "composition": "deux colonnes, démonstration à droite, puis piste horizontale épinglée", "hierarchie": "le titre puis la séance en direct", "preuve": "dans le premier écran : réponse graduée (essai, indice, réponse)", "premiereInteraction": "rejouer la séance, puis faire défiler la piste du parcours" },
       "motifs": ["Horizontal Scroll", "Number Scroll", "Glass Card"],
-      "signature": "La séance se déroule : question, le coach trace ses liens vers trois spécialistes, puis l'essai, l'indice et la réponse avec ses pages.",
+      "signature": "La séance se déroule : question, le coach trace ses liens vers trois spécialistes, puis l'essai, l'indice et la réponse complète.",
       "geste": "Ouvrir la page et regarder le panneau de droite, ou toucher « Rejouer la séance ».",
       "references": [{ "source": "landing Z12 AI CFO Suite", "principe": "verre dépoli sur champs de couleur, GSAP + ScrollTrigger + SplitText + Lenis", "ou": "en-tête, panneau de séance, scènes", "apport": "même niveau de finition que le CFO, dans le thème Mentora" }] },
     { "id": "b", "titre": "Le récit",

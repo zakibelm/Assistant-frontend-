@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentora CPA, variante B : le récit</title>
 <meta name="claude:search" content="Aperçu de page d'accueil pour un coach et tuteur de l'examen de CPA, racontée comme un récit au défilement. Le livre en verre du logo ouvre la page, puis cinq chapitres se lisent pendant qu'un schéma montre le fonctionnement du coach, de la veille de l'examen à la réussite. Thème vert sauge et crème, verre dépoli, animations GSAP.">
-<meta name="description" content="Mentora CPA : un coach qui vous enseigne l'examen de CPA, entouré de spécialistes qui calculent et citent leurs sources.">
+<meta name="description" content="Mentora CPA : un coach qui vous enseigne l'examen de CPA, entouré de spécialistes qui calculent et expliquent chaque étape.">
 <meta name="theme-color" content="#2F5D50">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,7 +178,7 @@ dialog::backdrop{background:rgba(28,40,35,.5);backdrop-filter:blur(4px)}
       <article class="chapitre" data-etat="3">
         <span class="k"><i></i>L'équipe se met au travail</span>
         <p class="dit" data-remplir>Il réunit les spécialistes qu'il faut : audit, fiscalité, finance.</p>
-        <p class="plus">Chacun traite sa partie et cite la page de la norme, appuyé sur 782 documents CPA.</p>
+        <p class="plus">Chacun traite sa partie, appuyé sur 782 documents CPA.</p>
       </article>
       <article class="chapitre" data-etat="4">
         <span class="k"><i></i>Il vous enseigne</span>
@@ -220,7 +220,7 @@ dialog::backdrop{background:rgba(28,40,35,.5);backdrop-filter:blur(4px)}
           <g id="d-echelle" font-size="12.5">
             <g><rect x="60" y="440" width="110" height="40" rx="10" fill="#e2ece5"/><text x="115" y="465" fill="#244a40" text-anchor="middle">Votre essai</text></g>
             <g><rect x="185" y="415" width="110" height="65" rx="10" fill="#cfe0d4"/><text x="240" y="452" fill="#244a40" text-anchor="middle">Indice</text></g>
-            <g><rect x="310" y="390" width="110" height="90" rx="10" fill="#B87333"/><text x="365" y="440" fill="#fff" text-anchor="middle">Réponse</text><text x="365" y="458" fill="#fbe9d9" text-anchor="middle" font-size="11">sourcée</text></g>
+            <g><rect x="310" y="390" width="110" height="90" rx="10" fill="#B87333"/><text x="365" y="440" fill="#fff" text-anchor="middle">Réponse</text><text x="365" y="458" fill="#fbe9d9" text-anchor="middle" font-size="11">complète</text></g>
           </g>
           <!-- La réussite -->
           <g id="d-ok"><circle cx="240" cy="250" r="78" fill="#2F5D50"/><circle cx="240" cy="250" r="92" fill="none" stroke="rgba(143,179,154,.6)" stroke-width="10"/><path id="p-ok" pathLength="1" d="M205 252 l24 24 l48 -52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><text x="240" y="372" font-size="15" fill="#244a40" text-anchor="middle">Cas maîtrisé</text></g>
@@ -236,7 +236,7 @@ dialog::backdrop{background:rgba(28,40,35,.5);backdrop-filter:blur(4px)}
     <div class="chiffres">
       <div class="chiffre verre" data-carte><b data-compte="782">782</b><span>documents CPA dans la base, manuels 2024 compris</span></div>
       <div class="chiffre verre" data-carte><b data-compte="9">9</b><span>spécialistes autour d'un coach qui enseigne</span></div>
-      <div class="chiffre verre" data-carte><b>p.&nbsp;N</b><span>chaque réponse indique la page où lire la suite</span></div>
+      <div class="chiffre verre" data-carte><b data-compte="3">3</b><span>niveaux d'aide : votre essai, un indice, puis la réponse</span></div>
     </div>
     <div class="liste">
       <div class="point" data-carte><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/></svg><div><h3>Vous comprenez au lieu de mémoriser</h3><p>Essai, indice, réponse : vous n'êtes jamais coincé, et la solution arrive quand vous l'avez cherchée.</p></div></div>
@@ -268,9 +268,9 @@ dialog::backdrop{background:rgba(28,40,35,.5);backdrop-filter:blur(4px)}
 <section class="faq" id="faq">
   <div class="wrap faq-l">
     <h2 data-revele>Questions fréquentes</h2>
-    <details><summary>Mentora remplace-t-il mes manuels ou mon cours ?</summary><p>Non. Mentora vous aide à comprendre, à pratiquer et à vérifier. Il s'appuie sur les documents CPA de sa base et vous indique où lire la suite.</p></details>
+    <details><summary>Mentora remplace-t-il mes manuels ou mon cours ?</summary><p>Non. Mentora vous aide à comprendre, à pratiquer et à vérifier. Il s'appuie sur les documents CPA de sa base pour vous expliquer chaque notion.</p></details>
     <details><summary>Comment obtenir un accès ?</summary><p>Faites une demande d'accès. Une fois votre demande acceptée, vous recevez par courriel un code d'invitation pour créer votre compte.</p></details>
-    <details><summary>Les taux et montants fiscaux sont-ils à jour ?</summary><p>Mentora ne donne pas de taux ou de seuil de mémoire : il cite la source de sa base, ou indique « à confirmer » quand l'information n'y est pas.</p></details>
+    <details><summary>Les taux et montants fiscaux sont-ils à jour ?</summary><p>Mentora ne donne pas de taux ou de seuil de mémoire : il s'appuie sur sa base, ou indique « à confirmer » quand l'information n'y est pas.</p></details>
     <details><summary>Mes documents sont-ils partagés ?</summary><p>Non. Les documents que vous déposez restent dans votre espace et ne servent qu'à vos propres questions.</p></details>
   </div>
 </section>
