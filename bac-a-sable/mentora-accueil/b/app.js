@@ -85,7 +85,7 @@
       /* 2. Signature : le texte de chaque chapitre se remplit pendant la lecture. */
       const remplis = $$('[data-remplir]').map((p) => SplitText.create(p, { type: 'words' }));
       remplis.forEach((s) => gsap.fromTo(s.words, { opacity: 0.2 }, { opacity: 1, stagger: 0.1, ease: 'none',
-        scrollTrigger: { trigger: s.elements[0], start: 'top 78%', end: 'bottom 48%', scrub: true } }));
+        scrollTrigger: { trigger: s.elements[0], start: ordi ? 'top 78%' : 'top 96%', end: ordi ? 'bottom 48%' : 'bottom 68%', scrub: true } }));
       $$('.chapitre').forEach((ch) => gsap.from($$('.k, .plus, .actions', ch), { y: 20, opacity: 0.35, duration: 0.7, stagger: 0.1, ease: 'power3.out',
         scrollTrigger: { trigger: ch, start: 'top 70%', once: true } }));
 
