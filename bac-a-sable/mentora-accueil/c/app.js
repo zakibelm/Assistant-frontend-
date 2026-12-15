@@ -93,7 +93,7 @@
       ScrollTrigger.batch('[data-carte]', { start: 'top 90%', once: true,
         onEnter: (lot) => gsap.from(lot, { y: 28, opacity: 0.35, duration: 0.8, stagger: 0.08, ease: 'power3.out' }) });
       gsap.from('.mini-graph i', { scaleY: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.mini-graph', start: 'top 85%', once: true } });
-      gsap.from('.mm', { x: 18, opacity: 0, duration: 0.6, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.mini-echelle', start: 'top 85%', once: true } });
+      gsap.from('.mm', { x: 18, opacity: 0.35, duration: 0.6, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.mini-echelle', start: 'top 85%', once: true } });
       $$('[data-compte]').forEach((el) => {
         const fin = +el.dataset.compte; const o = { v: 0 };
         gsap.to(o, { v: fin, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true },
