@@ -32,7 +32,7 @@
         .to(['#d-doc', '#d-surl'], { opacity: 0.35 })
         .to('#d-echelle > g', { opacity: 1, y: 0, stagger: 0.15, ease: 'power3.out' }, '<')
         .addLabel('e4')
-        .to(['#d-doc', '#d-surl', '#p-doc', '#d-coach', '#d-liens', '#d-sp', '#d-echelle'], { opacity: 0.08 })
+        .to(['#d-doc', '#d-surl', '#p-doc', '#d-coach', '#d-liens', '#d-sp', '#d-echelle'], { opacity: 0.04 })
         .to('#d-ok', { opacity: 1, scale: 1, ease: 'back.out(1.5)' }, '<0.1')
         .to('#p-ok', { strokeDashoffset: 0, opacity: 1, duration: 0.5 }, '-=0.2')
         .addLabel('e5');
