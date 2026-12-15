@@ -20,13 +20,13 @@
       gsap.set(['#d-surl', '#d-coach', '#d-sp > g', '#d-echelle > g', '#d-ok'], { opacity: 0 });
       gsap.set(['#d-coach', '#d-ok'], { scale: 0.8, transformOrigin: '50% 50%' });
       gsap.set('#d-echelle > g', { y: 24 });
-      gsap.set(['#p-doc', '#d-liens path', '#p-ok'], { strokeDasharray: 1, strokeDashoffset: 1 });
+      gsap.set(['#p-doc', '#d-liens path', '#p-ok'], { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 });
       tl.addLabel('e1')
         .to('#d-surl', { opacity: 1 })
-        .to('#p-doc', { strokeDashoffset: 0 }, '<')
+        .to('#p-doc', { strokeDashoffset: 0, opacity: 1 }, '<')
         .to('#d-coach', { opacity: 1, scale: 1, ease: 'back.out(1.6)' }, '<0.25')
         .addLabel('e2')
-        .to('#d-liens path', { strokeDashoffset: 0, stagger: 0.1 })
+        .to('#d-liens path', { strokeDashoffset: 0, opacity: 1, stagger: 0.1 })
         .to('#d-sp > g', { opacity: 1, stagger: 0.12 }, '<0.2')
         .addLabel('e3')
         .to(['#d-doc', '#d-surl'], { opacity: 0.35 })
@@ -34,7 +34,7 @@
         .addLabel('e4')
         .to(['#d-doc', '#d-surl', '#p-doc', '#d-coach', '#d-liens', '#d-sp', '#d-echelle'], { opacity: 0.08 })
         .to('#d-ok', { opacity: 1, scale: 1, ease: 'back.out(1.5)' }, '<0.1')
-        .to('#p-ok', { strokeDashoffset: 0, duration: 0.5 }, '-=0.2')
+        .to('#p-ok', { strokeDashoffset: 0, opacity: 1, duration: 0.5 }, '-=0.2')
         .addLabel('e5');
       return tl;
     };
@@ -76,8 +76,8 @@
       gsap.from('#livre', { scale: 0.9, opacity: 0, duration: 1, ease: 'power3.out' });
       gsap.from('[data-entree]', { y: 16, opacity: 0, duration: 0.7, stagger: 0.08, delay: 0.55, ease: 'power3.out' });
 
-      /* Le livre s'approche et s'efface pendant qu'on entre dans le récit (épinglé sur ordinateur). */
-      gsap.timeline({ scrollTrigger: { trigger: '#ouverture', start: 'top top', end: ordi ? '+=70%' : 'bottom top', pin: ordi, scrub: 0.6 } })
+      /* Le livre s'approche et s'efface pendant qu'on entre dans le récit. */
+      gsap.timeline({ scrollTrigger: { trigger: '#ouverture', start: 'top top', end: 'bottom top', scrub: 0.6 } })
         .to('#livre', { scale: 1.35, opacity: 0, ease: 'none' })
         .to('#ouverture h1, #ouverture [data-entree]', { y: -50, opacity: 0, stagger: 0.04, ease: 'none' }, 0);
       chapitres(); /* après l'épinglage de l'ouverture, pour que les positions en tiennent compte */
