@@ -253,3 +253,10 @@ dialog::backdrop{background:rgba(5,12,10,.6);backdrop-filter:blur(6px)}
   .marque span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Séance épinglée : tout tient dans l'écran sous l'en-tête */
+.seance-txt h2{font-size:clamp(30px,3.1vw,44px);margin-bottom:24px}
+.etapes{margin-bottom:24px}
+.etapes li{padding:11px 14px 11px 50px}
+.etapes li::before{top:11px}
+.etapes span{font-size:14.5px}
+.seance-vue .appli-corps{min-height:440px}

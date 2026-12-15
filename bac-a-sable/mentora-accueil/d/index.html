@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentora CPA, variante D : l'Atelier</title>
+<meta name="claude:search" content="Aperçu de page d'accueil premium et claire pour Mentora CPA, coach et tuteur de l'examen de CPA. Une bande inclinée en dégradé vert forêt, sauge et cuivre porte le titre, à côté de cartes de l'application superposées ; onglets d'une séance, comparaison avec un assistant générique. Style des grandes pages SaaS, animations GSAP.">
+<meta name="description" content="Mentora CPA : un coach qui vous enseigne l'examen de CPA, avec neuf spécialistes et une base de 782 documents CPA.">
+<meta name="theme-color" content="#2F5D50">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="entete" id="entete">
+  <div class="wrap nav">
+    <a class="marque" href="/landing.html" aria-label="Mentora CPA, accueil"><img src="logo-mentora.png" alt="" width="40" height="36"><span>Mentora CPA</span></a>
+    <nav class="liens" aria-label="Navigation principale">
+      <a href="#seance">Une séance</a>
+      <a href="#difference">La différence</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lien-discret" href="/login" data-auth>Se connecter</a>
+      <a class="btn btn-fonce btn-petit" href="#acces" data-acces>Demander un accès</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="bande" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <div class="wrap hero-g">
+    <div class="hero-texte">
+      <p class="pastille" data-entree><i></i>Coach et tuteur pour l'examen de CPA</p>
+      <h1 id="titre">Réussir le CPA en comprenant chaque cas.</h1>
+      <p class="chapo" data-entree>Un coach qui part de votre essai, neuf spécialistes qui font le travail technique, et une méthode qui vous laisse chercher avant de vous donner la réponse.</p>
+      <div class="actions" data-entree>
+        <a class="btn btn-clair" href="#acces" data-acces>Demander un accès <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ligne" href="/register">J'ai un code d'invitation</a>
+      </div>
+    </div>
+
+    <div class="compo" aria-label="Aperçu de l'application Mentora" role="img">
+      <div class="fen fen-fil" data-plan="1">
+        <div class="fen-t"><span class="pts"><i></i><i></i><i></i></span><b>Cas 4 · Groupe Laurentides</b><em>Mode coach</em></div>
+        <div class="bulle moi">Je ne sais pas par où commencer pour la constatation des produits.<span class="pj">Cas-4-Laurentides.pdf · 6 pages</span></div>
+        <div class="bulle coach"><span class="qui"><span class="mk">C</span>Coach Mentora</span>
+          <div class="ech"><span class="ok">Votre essai ✓</span><span class="act">Indice</span><span>Réponse</span></div>
+          Bon début : vous avez repéré le transfert de contrôle. <b>Indice :</b> qui supporte le risque au 31 décembre ?
+        </div>
+      </div>
+      <div class="fen fen-plan" data-plan="2">
+        <small>Plan de travail</small>
+        <div class="pl fait"><span class="av">C</span>Lecture du cas<em>fait</em></div>
+        <div class="pl fait"><span class="av">AB</span>Procédures d'audit<em>fait</em></div>
+        <div class="pl cours"><span class="av">SM</span>Incidence fiscale<em>en cours</em></div>
+      </div>
+      <div class="fen fen-ok" data-plan="3"><span class="coche">✓</span><div><b>Question de vérification réussie</b><small>Cas 4 maîtrisé</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="preuve">
+  <div class="wrap preuve-g">
+    <div data-revele><b data-compte="782">782</b><span>documents CPA dans la base, dont les manuels 2024</span></div>
+    <div data-revele><b data-compte="9">9</b><span>spécialistes en audit, fiscalité, finance et plus</span></div>
+    <div data-revele><b data-compte="3">3</b><span>niveaux d'aide pour ne jamais rester coincé</span></div>
+  </div>
+</section>
+
+<section class="seance" id="seance">
+  <div class="wrap">
+    <div class="tete">
+      <p class="sur" data-revele>Une séance avec Mentora</p>
+      <h2 data-revele>Quatre temps, du cas qui bloque à la réponse maîtrisée.</h2>
+    </div>
+    <div class="onglets-g">
+      <div class="onglets" role="tablist" aria-label="Les étapes d'une séance">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true" class="ong on"><b>Vous déposez le cas</b><span>Énoncé, copie ou PDF : le coach le lit avec vous et isole la vraie question.</span><i class="barre"><i></i></i></button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" class="ong"><b>L'équipe se met au travail</b><span>Le coach choisit les spécialistes utiles et suit leur travail dans le plan.</span><i class="barre"><i></i></i></button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" class="ong"><b>Il vous enseigne</b><span>Votre essai d'abord, un indice ensuite, la réponse complète quand vous êtes prêt.</span><i class="barre"><i></i></i></button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" class="ong"><b>Vous vérifiez</b><span>Une question de vérification confirme que vous avez compris.</span><i class="barre"><i></i></i></button>
+      </div>
+      <div class="panneaux">
+        <div class="pan on" role="tabpanel" id="p1" aria-labelledby="t1">
+          <div class="pan-t"><b>Nouveau cas</b><em>Lecture par le coach</em></div>
+          <div class="doc"><div class="doc-t">Cas 4 : Groupe Laurentides inc.<small>Simulation d'examen · 6 pages</small></div>
+            <i style="width:92%"></i><i class="h" style="width:78%"></i><i style="width:86%"></i><i class="h" style="width:60%"></i><i style="width:90%"></i><i style="width:70%"></i><i class="h" style="width:82%"></i></div>
+          <div class="notes"><span>Question réelle : à quel moment constater le produit ?</span><span>Seuil de signification : 2 % du bénéfice avant impôts</span></div>
+        </div>
+        <div class="pan" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <div class="pan-t"><b>Plan de travail</b><em>3 spécialistes</em></div>
+          <div class="equipe-plan">
+            <div class="ep fait"><span class="av">AB</span><div><b>Alexandre Bouchard</b><small>Audit · procédures sur les produits</small></div><em>fait</em></div>
+            <div class="ep cours"><span class="av">SM</span><div><b>Sophie Mercier</b><small>Fiscalité · incidence sur l'impôt</small></div><em>en cours</em></div>
+            <div class="ep"><span class="av">SB</span><div><b>Sarah Blackwell</b><small>Finance · effet sur les flux</small></div><em>à venir</em></div>
+          </div>
+        </div>
+        <div class="pan" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <div class="pan-t"><b>Enseignement</b><em>Coach Mentora</em></div>
+          <div class="escalier"><div class="es"><span>1</span><b>Votre essai</b><small>« Je constaterais le produit à la livraison. »</small></div><div class="es act"><span>2</span><b>Indice</b><small>Qui supporte le risque au 31 décembre ?</small></div><div class="es"><span>3</span><b>Réponse complète</b><small>Conclusion, calcul et piège à éviter.</small></div></div>
+        </div>
+        <div class="pan" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <div class="pan-t"><b>Vérification</b><em>Fin de séance</em></div>
+          <div class="verif"><div class="rond">✓</div><b>Question de vérification réussie</b><small>Cas 4 maîtrisé · prochain sujet proposé : regroupements d'entreprises</small><div class="dos"><span>Points maîtrisés <b>3</b></span><span>À revoir <b>1</b></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="difference" id="difference">
+  <div class="wrap">
+    <div class="tete clair">
+      <p class="sur" data-revele>La différence</p>
+      <h2 data-revele>Un assistant donne une réponse. Mentora vous apprend à la trouver.</h2>
+    </div>
+    <div class="compare" role="table" aria-label="Comparaison entre un assistant générique et Mentora">
+      <div class="c-tete" role="row"><span role="columnheader"></span><span role="columnheader">Un assistant générique</span><span role="columnheader" class="m">Mentora CPA</span></div>
+      <div class="c-l" role="row" data-ligne><span role="rowheader">Face à un cas</span><span role="cell">Donne la solution tout de suite</span><span role="cell" class="m">Part de votre essai, donne un indice, puis la réponse</span></div>
+      <div class="c-l" role="row" data-ligne><span role="rowheader">Expertise</span><span role="cell">Une seule voix pour tout</span><span role="cell" class="m">Un coach et neuf spécialistes CPA</span></div>
+      <div class="c-l" role="row" data-ligne><span role="rowheader">Calculs</span><span role="cell">Un résultat, sans les étapes</span><span role="cell" class="m">Chaque étape posée et expliquée</span></div>
+      <div class="c-l" role="row" data-ligne><span role="rowheader">Taux et seuils</span><span role="cell">De mémoire</span><span role="cell" class="m">Tirés de sa base CPA, ou « à confirmer »</span></div>
+      <div class="c-l" role="row" data-ligne><span role="rowheader">Le lendemain</span><span role="cell">Repart de zéro</span><span role="cell" class="m">Reprend votre dossier de révision</span></div>
+    </div>
+    <div class="relance" data-revele><a class="btn btn-clair" href="#acces" data-acces>Essayer avec un vrai cas</a></div>
+  </div>
+</section>
+
+<section class="atouts">
+  <div class="wrap">
+    <div class="tete"><p class="sur" data-revele>Dans l'application</p><h2 data-revele>Tout ce qui sert vos révisions.</h2></div>
+    <div class="grille">
+      <article class="tuile grande" data-carte>
+        <div class="maquette calc" aria-hidden="true"><div class="calc-t">Valeur actuelle d'une annuité</div><div><span>Flux annuel</span><b>120 000 $</b></div><div><span>Taux (CMPC)</span><b>8 %</b></div><div><span>Facteur, 5 ans</span><b>3,99271</b></div><div class="tot"><span>Valeur actuelle</span><b>479 125 $</b></div></div>
+        <h3>Des calculs posés étape par étape</h3><p>VAN, DPA, écarts, ratios : chaque chiffre est expliqué, sans montant inventé.</p>
+      </article>
+      <article class="tuile" data-carte>
+        <div class="maquette graph" aria-hidden="true"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:86%"></i></div>
+        <h3>Tableaux, graphiques, PDF</h3><p>Une réponse devient un rapport à garder.</p>
+      </article>
+      <article class="tuile" data-carte>
+        <div class="maquette dossier" aria-hidden="true"><span class="ok">Transfert de contrôle</span><span class="ok">Seuil de signification</span><span class="rev">Contrats à éléments multiples</span></div>
+        <h3>Votre dossier de révision</h3><p>Vous reprenez des jours plus tard, là où vous étiez.</p>
+      </article>
+      <article class="tuile large" data-carte>
+        <div class="maquette equipe" aria-hidden="true"><span>Sophie M.<small>Fiscalité</small></span><span>Alexandre B.<small>Audit</small></span><span>Natalie C.<small>Trésorerie</small></span><span>Isabelle R.<small>Gouvernance</small></span><span>Marc T.<small>Gestion</small></span><span>Sarah B.<small>Finance</small></span></div>
+        <h3>Neuf spécialistes, un coach qui orchestre</h3><p>Le coach choisit qui travaille sur votre question, seul ou à plusieurs. Vos documents restent dans votre espace.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-g">
+    <h2 data-revele>Questions fréquentes</h2>
+    <div>
+      <details data-carte><summary>Mentora remplace-t-il mes manuels ou mon cours ?</summary><p>Non. Mentora vous aide à comprendre, à pratiquer et à vérifier. Il s'appuie sur les documents CPA de sa base pour vous expliquer chaque notion.</p></details>
+      <details data-carte><summary>Comment obtenir un accès ?</summary><p>Faites une demande d'accès. Une fois votre demande acceptée, vous recevez par courriel un code d'invitation pour créer votre compte.</p></details>
+      <details data-carte><summary>Les taux et montants fiscaux sont-ils à jour ?</summary><p>Mentora ne donne pas de taux ou de seuil de mémoire : il s'appuie sur sa base, ou indique « à confirmer » quand l'information n'y est pas.</p></details>
+      <details data-carte><summary>Mes documents sont-ils partagés ?</summary><p>Non. Les documents que vous déposez restent dans votre espace et ne servent qu'à vos propres questions.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="bande bande-fin" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <div class="wrap fin-g">
+    <div>
+      <h2 data-revele>Le prochain cas, vous le comprendrez avec nous.</h2>
+      <p data-revele>Demandez un accès : votre code d'invitation arrive par courriel, et votre première séance peut commencer le soir même.</p>
+      <div class="actions" data-revele><a class="btn btn-clair" href="#acces" data-acces>Demander un accès</a><a class="btn btn-ligne" href="/login" data-auth>Se connecter</a></div>
+    </div>
+    <img src="logo-mentora.png" alt="Mentora CPA" width="300" height="272" loading="lazy" data-revele>
+  </div>
+</section>
+</main>
+
+<footer class="pied"><div class="wrap"><span>© <span id="annee">2026</span> Mentora CPA · Z12</span><span><a href="/login" data-auth>Se connecter</a> · <a href="/register">Créer un compte avec un code</a></span></div></footer>
+
+<dialog id="acces" aria-labelledby="accesTitre">
+  <div class="dlg">
+    <div id="accesForm">
+      <h3 id="accesTitre">Demander un accès à Mentora</h3>
+      <p class="s">Laissez vos coordonnées : nous vous enverrons un code d'invitation par courriel.</p>
+      <form id="formAcces" novalidate>
+        <label for="fNom">Nom</label><input id="fNom" name="name" autocomplete="name" required>
+        <label for="fCourriel">Courriel</label><input id="fCourriel" name="email" type="email" autocomplete="email" required>
+        <label for="fEcole">École, cabinet ou entreprise</label><input id="fEcole" name="company" autocomplete="organization" required>
+        <div class="piege" aria-hidden="true"><label for="fSite">Site web</label><input id="fSite" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="msg" id="accesMsg" role="status" aria-live="polite"></div>
+        <div class="bas">
+          <button type="button" class="btn btn-ligne-f" id="accesFermer">Annuler</button>
+          <button type="submit" class="btn btn-fonce" id="accesEnvoi">Envoyer la demande</button>
+        </div>
+      </form>
+    </div>
+    <div id="accesOk" hidden>
+      <h3>Demande reçue</h3>
+      <p class="s">Merci ! Vous recevrez votre code d'invitation par courriel dès que votre demande sera acceptée.</p>
+      <div class="bas"><button type="button" class="btn btn-fonce" id="accesOkFermer">Fermer</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="acces.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

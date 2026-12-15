@@ -77,7 +77,7 @@
       /* 3. La séance rejouée pas à pas, épinglée et liée au défilement (ordinateur). */
       if (ordi) {
         etat(copie, 1); marquer(1);
-        ScrollTrigger.create({ trigger: '.seance-g', start: 'center center', end: '+=260%', pin: true, anticipatePin: 1,
+        ScrollTrigger.create({ trigger: '.seance-g', start: 'center 54%', end: '+=260%', pin: true, anticipatePin: 1,
           onUpdate: (s) => { const n = Math.min(4, 1 + Math.floor(s.progress * 4)); if (+copie.dataset.etat !== n) { etat(copie, n); marquer(n); } } });
       } else {
         /* Téléphone : chaque étape fait avancer la fenêtre quand on y arrive. */
