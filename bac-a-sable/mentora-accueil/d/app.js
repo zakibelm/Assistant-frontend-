@@ -74,7 +74,7 @@
           tour.set($('.barre i', o), { scaleX: 0 });
         });
       };
-      arreterAuto = () => { if (tour) { tour.kill(); tour = null; } gsap.set('.barre i', { scaleX: 0 }); arreterAuto = () => {}; };
+      arreterAuto = () => { if (tour) { tour.kill(); tour = null; } gsap.set('.barre i', { scaleX: 0 }); document.querySelector('.onglets').classList.add('manuel'); arreterAuto = () => {}; };
       const declencheur = ScrollTrigger.create({ trigger: '.onglets-g', start: 'top 70%', once: true, onEnter: lancer });
 
       /* 4. Le reste se dévoile depuis un état visible. */
