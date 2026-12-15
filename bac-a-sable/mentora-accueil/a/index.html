@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentora CPA, variante A : la séance</title>
+<meta name="claude:search" content="Aperçu de page d'accueil pour un coach et tuteur de l'examen de CPA. On regarde une séance se dérouler en direct, puis on fait défiler un parcours horizontal en cinq scènes, de la veille de l'examen à la réussite. Thème vert sauge et crème, cartes en verre dépoli, animations GSAP au défilement.">
+<meta name="description" content="Mentora CPA : un coach qui vous enseigne l'examen de CPA, entouré de spécialistes qui calculent et citent leurs sources.">
+<meta name="theme-color" content="#2F5D50">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--foret:#2F5D50;--foret-2:#244a40;--sauge:#8FB39A;--sauge-c:#dfeae2;--cuivre:#B87333;--cuivre-f:#8a5222;--creme:#FAF7EF;--encre:#1c2823;--gris:#52605a;--ligne:rgba(47,93,80,.14);--verre:rgba(255,255,255,.58);--verre-b:rgba(255,255,255,.78);--ombre:0 24px 60px -24px rgba(36,74,64,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--creme);color:var(--encre);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--foret)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.06;margin:0;color:var(--foret-2)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+/* Fond : deux champs de couleur fixes, sans mouvement */
+.fond{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 50vh at 85% 8%,rgba(143,179,154,.45),transparent 70%),radial-gradient(45vw 40vh at 5% 30%,rgba(184,115,51,.14),transparent 70%),radial-gradient(70vw 60vh at 50% 110%,rgba(143,179,154,.30),transparent 70%),var(--creme)}
+.verre{background:var(--verre);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--verre-b);box-shadow:var(--ombre),inset 0 1px 0 rgba(255,255,255,.9)}
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font:700 15px/1 Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s,box-shadow .2s,scale .16s}
+.btn:active{scale:.97}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--cuivre);outline-offset:3px}
+.btn-p{background:var(--foret);color:#fff;box-shadow:0 10px 24px -10px rgba(47,93,80,.7)}
+.btn-p:hover{background:var(--foret-2)}
+.btn-v{background:rgba(255,255,255,.6);color:var(--foret-2);border-color:rgba(47,93,80,.22);backdrop-filter:blur(10px)}
+.btn-v:hover{background:#fff}
+.btn svg{width:18px;height:18px}
+/* En-tête */
+header{position:sticky;top:0;z-index:20;padding:12px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 10px 0 16px;border-radius:20px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--foret-2);font-weight:800;font-size:18px}
+.marque img{height:40px;width:auto}
+.liens{display:flex;align-items:center;gap:6px}
+.liens a.l{color:var(--gris);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;transition:background-color .2s,color .2s}
+.liens a.l:hover{color:var(--foret-2);background:rgba(143,179,154,.22)}
+/* Héros */
+.hero{padding:clamp(28px,6vw,72px) 0 clamp(48px,7vw,96px)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,64px);align-items:center}
+.surtitre{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--cuivre-f);font-size:15px;margin-bottom:18px}
+.surtitre i{width:28px;height:2px;background:var(--cuivre);display:block}
+h1{font-size:clamp(38px,5.4vw,66px);margin-bottom:22px}
+h1 em{font-style:normal;color:var(--foret)}
+.chapo{font-size:clamp(17px,1.5vw,19px);color:var(--gris);max-width:540px;margin-bottom:30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.preuves{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:var(--gris);font-size:14.5px}
+.preuves b{color:var(--foret-2);font-size:22px;font-weight:800;margin-right:6px}
+/* La séance (signature) */
+.seance{border-radius:26px;padding:clamp(16px,2vw,22px);position:relative}
+.seance-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:13.5px;color:var(--gris);font-weight:600}
+.pastille{display:inline-flex;align-items:center;gap:8px;background:rgba(143,179,154,.25);color:var(--foret-2);border-radius:999px;padding:6px 12px;font-weight:700}
+.pastille i{width:8px;height:8px;border-radius:50%;background:var(--foret)}
+.rejouer{background:none;border:1px solid var(--ligne);border-radius:10px;min-height:36px;padding:0 12px;color:var(--foret-2);font:600 13px Manrope,sans-serif;cursor:pointer;transition:background-color .2s}
+.rejouer:hover{background:#fff}
+.bulle{border-radius:16px;padding:13px 15px;font-size:14.5px;line-height:1.55}
+.bulle .qui{display:block;font-size:12.5px;font-weight:800;color:var(--foret);margin-bottom:3px}
+.b-q{background:#fff;border:1px solid var(--ligne);margin-left:12%}
+.reseau{position:relative;margin:14px 0;height:122px}
+.reseau svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.reseau path{fill:none;stroke:var(--sauge);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.noeud{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;white-space:nowrap;background:#fff;border:1px solid var(--ligne);color:var(--gris)}
+.noeud.coach{background:var(--foret);color:#fff;border-color:var(--foret)}
+.noeud.on{color:var(--foret-2);border-color:var(--sauge);box-shadow:0 0 0 4px rgba(143,179,154,.28)}
+.noeud .av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;background:var(--sauge-c);color:var(--foret-2)}
+.noeud.coach .av{background:rgba(255,255,255,.2);color:#fff}
+.b-r{background:rgba(255,255,255,.72);border:1px solid var(--verre-b)}
+.echelle{display:flex;gap:6px;margin:10px 0 2px;flex-wrap:wrap}
+.echelle span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sauge-c);color:var(--foret-2)}
+.echelle span.f{background:var(--cuivre);color:#fff}
+.source{display:inline-block;margin:8px 6px 0 0;font-size:12px;font-weight:700;color:var(--cuivre-f);background:#f6ebdf;border-radius:7px;padding:3px 9px}
+/* Sections */
+section{padding:clamp(64px,9vw,120px) 0}
+.tete{max-width:760px;margin-bottom:clamp(32px,4vw,52px)}
+h2{font-size:clamp(30px,3.8vw,48px);margin-bottom:14px}
+.tete p{color:var(--gris);font-size:18px}
+/* Parcours horizontal */
+.parcours{padding-bottom:0}
+.epingle{padding:12px 0}
+.piste-cadre{overflow:hidden}
+.piste{display:flex;gap:clamp(16px,2vw,28px);padding:0 clamp(16px,4vw,40px) 8px;width:max-content}
+.scene{width:min(78vw,820px);border-radius:28px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:center;min-height:440px}
+.scene .n{font-weight:800;color:var(--cuivre-f);font-size:15px;margin-bottom:12px;display:block}
+.scene h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
+.scene p{color:var(--gris);font-size:16.5px}
+.vue{border-radius:20px;background:rgba(255,255,255,.7);border:1px solid var(--verre-b);padding:18px;min-height:280px;position:relative;overflow:hidden}
+.doc .ligne{height:9px;border-radius:5px;background:#e7ece8;margin:10px 0}
+.doc .ligne.h{background:rgba(184,115,51,.35)}
+.doc .titre-doc{font-weight:800;font-size:14px;color:var(--foret-2)}
+.doc .meta{font-size:12px;color:var(--gris)}
+.note{position:absolute;right:14px;font-size:12.5px;font-weight:700;background:var(--foret);color:#fff;border-radius:10px;padding:7px 10px;max-width:58%}
+.grille-sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sp{border-radius:12px;border:1px solid var(--ligne);background:#fff;padding:10px;font-size:12.5px;font-weight:700;color:var(--gris);text-align:center}
+.sp.on{border-color:var(--sauge);color:var(--foret-2);box-shadow:0 0 0 4px rgba(143,179,154,.25)}
+.sp small{display:block;font-weight:600;font-size:11px;color:var(--gris);margin-top:2px}
+.coach-c{margin:14px auto 0;width:max-content;background:var(--foret);color:#fff;border-radius:12px;padding:9px 14px;font-weight:800;font-size:13px}
+.marche{display:grid;gap:10px}
+.marche div{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:12px 14px;background:#fff;border:1px solid var(--ligne)}
+.marche b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--sauge-c);color:var(--foret-2);font-size:13px}
+.marche div.f b{background:var(--cuivre);color:#fff}
+.marche span{font-size:14px;color:var(--encre)}
+.marche small{display:block;color:var(--gris);font-size:12.5px}
+.reussi{display:grid;place-items:center;text-align:center;gap:14px;min-height:280px}
+.reussi .rond{width:86px;height:86px;border-radius:50%;background:var(--foret);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(143,179,154,.3)}
+.reussi .rond svg{width:40px;height:40px}
+.reussi p{color:var(--encre);font-weight:700}
+.progression{display:flex;gap:8px;justify-content:center;margin-top:28px}
+.progression i{width:34px;height:4px;border-radius:2px;background:rgba(47,93,80,.18);display:block;overflow:hidden;position:relative}
+.progression i b{position:absolute;inset:0;background:var(--foret);transform-origin:left;transform:scaleX(0)}
+/* Bandeau action */
+.appel{margin-top:clamp(56px,7vw,96px);border-radius:28px;padding:clamp(24px,3vw,36px) clamp(22px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.appel p{font-size:clamp(20px,2.2vw,26px);font-weight:800;color:var(--foret-2);max-width:620px;line-height:1.25}
+/* Atouts */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.tuile{border-radius:24px;padding:26px;grid-column:span 2;display:flex;flex-direction:column;gap:10px}
+.tuile.l{grid-column:span 3}
+.tuile svg{width:30px;height:30px;color:var(--foret)}
+.tuile h3{font-size:20px;line-height:1.2}
+.tuile p{color:var(--gris);font-size:15.5px}
+.chiffre-g{font-size:clamp(44px,5vw,64px);font-weight:800;color:var(--foret);letter-spacing:-.03em;line-height:1}
+/* Équipe */
+.equipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.membre{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px 16px}
+.membre .av{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:var(--foret-2);background:linear-gradient(140deg,#fff,var(--sauge-c));border:1px solid var(--verre-b)}
+.membre b{display:block;color:var(--foret-2);font-size:15.5px}
+.membre span{font-size:13.5px;color:var(--gris)}
+.membre.coach .av{background:var(--foret);color:#fff}
+/* FAQ */
+.faq{max-width:860px}
+.faq details{border-radius:18px;margin-bottom:12px;padding:0 22px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--cuivre-f);font-size:22px;line-height:1;transition:rotate .2s}
+.faq details[open] summary::after{rotate:45deg}
+.faq p{color:var(--gris);padding:0 0 20px}
+/* Fin */
+.fin{background:var(--foret);color:#fff;padding:clamp(72px,10vw,130px) 0;position:relative;overflow:hidden}
+.fin-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.fin h2{color:#fff;font-size:clamp(34px,4.6vw,58px)}
+.fin p{color:#d5e5db;font-size:18px;margin:18px 0 30px;max-width:560px}
+.fin .btn-p{background:var(--creme);color:var(--foret-2);box-shadow:none}
+.fin .btn-p:hover{background:#fff}
+.fin .btn-v{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.fin .btn-v:hover{background:rgba(255,255,255,.1)}
+.fin img{width:min(320px,70%);margin:0 auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+footer{background:var(--foret-2);color:#cfe0d6;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+/* Dialogue d'accès (logique d'origine) */
+dialog{border:none;border-radius:22px;padding:0;max-width:460px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(0,0,0,.25);background:var(--creme)}
+dialog::backdrop{background:rgba(28,40,35,.5);backdrop-filter:blur(4px)}
+.dlg{padding:28px}
+.dlg h3{font-size:22px;margin-bottom:6px}
+.dlg p.s{margin:0 0 16px;color:var(--gris);font-size:14.5px}
+.dlg label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+.dlg input{width:100%;min-height:46px;padding:10px 12px;border:1px solid rgba(47,93,80,.25);border-radius:12px;font:16px Manrope,sans-serif;background:#fff}
+.dlg input:focus{outline:3px solid var(--sauge);border-color:var(--foret)}
+.dlg .bas{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.msg{font-size:14px;margin-top:12px;min-height:20px}
+.msg.err{color:#a52a1f}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Adaptatif */
+@media (max-width:980px){.hero-g,.fin-g{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tuile,.tuile.l{grid-column:span 1}.equipe{grid-template-columns:repeat(2,minmax(0,1fr))}.liens a.l{display:none}.fin img{display:none}}
+@media (max-width:899px){.piste-cadre{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.scene{scroll-snap-align:center;grid-template-columns:1fr;width:86vw;min-height:0}.progression{display:none}}
+@media (max-width:600px){.bento,.equipe{grid-template-columns:1fr}.liens .btn-v{display:none}.marque span{display:none}.b-q{margin-left:0}.noeud{font-size:12px;padding:6px 9px}.preuves b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <div class="nav verre">
+      <a class="marque" href="/landing.html" aria-label="Mentora CPA, accueil"><img src="logo-mentora.png" alt="" width="44" height="40"><span>Mentora CPA</span></a>
+      <nav class="liens" aria-label="Navigation principale">
+        <a class="l" href="#parcours">Le parcours</a>
+        <a class="l" href="#atouts">Ce que fait Mentora</a>
+        <a class="l" href="#faq">Questions</a>
+        <a class="btn btn-v" href="/login" data-auth>Se connecter</a>
+        <a class="btn btn-p" href="#acces" data-acces>Demander un accès</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <p class="surtitre" data-entree><i></i>Coach et tuteur pour l'examen de CPA</p>
+      <h1 id="titre">Comprenez chaque cas. <em>Le jour J, vous saurez le refaire.</em></h1>
+      <p class="chapo" data-entree>Mentora est un coach qui vous enseigne, entouré de neuf spécialistes en audit, fiscalité, finance et information financière. Il part de votre essai, vous donne un indice, puis la réponse sourcée quand vous êtes prêt.</p>
+      <div class="actions" data-entree>
+        <a class="btn btn-p" href="#acces" data-acces>Demander un accès <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-v" href="/register">J'ai un code d'invitation</a>
+      </div>
+      <div class="preuves" data-entree>
+        <span><b data-compte="782">782</b>documents CPA</span>
+        <span><b data-compte="9">9</b>spécialistes et un coach</span>
+        <span><b>p.&nbsp;N</b>chaque source citée</span>
+      </div>
+    </div>
+
+    <div class="seance verre" id="seance" aria-label="Exemple de séance avec Mentora">
+      <div class="seance-t"><span class="pastille"><i></i>Séance en cours</span><button class="rejouer" type="button" id="rejouer">Rejouer la séance</button></div>
+      <div class="bulle b-q" data-s="q"><span class="qui">Vous</span>Je bloque sur la NCA 240 : qu'est-ce que l'auditeur doit faire face à un risque de fraude ?</div>
+      <div class="reseau" data-s="r" aria-hidden="true">
+        <svg viewBox="0 0 400 122" preserveAspectRatio="none"><path pathLength="1" d="M200 26 C200 70 70 60 70 100"/><path pathLength="1" d="M200 26 L200 100"/><path pathLength="1" d="M200 26 C200 70 330 60 330 100"/></svg>
+        <div class="noeud coach" style="left:50%;top:22px"><span class="av">C</span>Coach Mentora</div>
+        <div class="noeud" data-sp style="left:17.5%;top:100px"><span class="av">AB</span>Audit</div>
+        <div class="noeud" data-sp style="left:50%;top:100px"><span class="av">ÉC</span>Normes</div>
+        <div class="noeud" data-sp style="left:82.5%;top:100px"><span class="av">IR</span>Éthique</div>
+      </div>
+      <div class="bulle b-r" data-s="a"><span class="qui">Coach Mentora</span>
+        <div class="echelle" aria-label="Niveaux d'aide"><span>Votre essai</span><span>Indice</span><span class="f">Réponse</span></div>
+        <span data-s="t">Bon départ : vous avez nommé l'évaluation des risques. Il manque la réponse de l'auditeur. Il conçoit des procédures adaptées, garde son esprit critique et communique toute fraude soupçonnée aux responsables de la gouvernance. Piège classique : il vise une assurance raisonnable, pas la détection de toute fraude.</span><br>
+        <span class="source" data-s="c">NCA 240, p.&nbsp;4</span><span class="source" data-s="c">NCA 240, p.&nbsp;7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="parcours" id="parcours">
+  <div class="wrap tete">
+    <h2 data-revele>Du cas qui fait peur à la réponse que vous maîtrisez</h2>
+    <p data-revele>Suivez une séance du début à la fin. Faites défiler : le parcours avance avec vous.</p>
+  </div>
+  <div class="epingle" id="epingle"><div class="piste-cadre" id="pisteCadre">
+    <div class="piste" id="piste">
+      <article class="scene verre">
+        <div><span class="n">La veille</span><h3>23 h. Le cas fait six pages.</h3><p>Une société, trois exercices, des notes en bas de page. Vous ne savez pas par où commencer, et l'examen est dans deux semaines.</p></div>
+        <div class="vue doc" aria-hidden="true"><div class="titre-doc">Cas 4 : Groupe Laurentides inc.</div><div class="meta">Simulation d'examen · 6 pages</div><div class="ligne" style="width:92%"></div><div class="ligne" style="width:80%"></div><div class="ligne" style="width:88%"></div><div class="ligne" style="width:64%"></div><div class="ligne" style="width:90%"></div><div class="ligne" style="width:72%"></div><div class="ligne" style="width:84%"></div><div class="ligne" style="width:58%"></div></div>
+      </article>
+      <article class="scene verre">
+        <div><span class="n">Vous le déposez</span><h3>Le coach le lit avec vous.</h3><p>Il repère ce qu'on vous demande vraiment, les montants qui comptent et les normes en jeu. Le cas devient une liste claire.</p></div>
+        <div class="vue doc" aria-hidden="true"><div class="titre-doc">Cas 4 : Groupe Laurentides inc.</div><div class="meta">Lu par le coach</div><div class="ligne" style="width:92%"></div><div class="ligne h" data-surligne style="width:80%"></div><div class="ligne" style="width:88%"></div><div class="ligne h" data-surligne style="width:64%"></div><div class="ligne" style="width:90%"></div><div class="ligne h" data-surligne style="width:72%"></div><div class="note" style="top:62px">Question réelle : constater le produit ?</div><div class="note" style="top:150px">Seuil de signification : 2&nbsp;% du BAI</div></div>
+      </article>
+      <article class="scene verre">
+        <div><span class="n">L'équipe se met au travail</span><h3>Il appelle les bons spécialistes.</h3><p>Audit pour les procédures, fiscalité pour l'impact, finance pour les chiffres. Chacun travaille sur sa partie et cite la page de la norme.</p></div>
+        <div class="vue" aria-hidden="true"><div class="grille-sp"><div class="sp on">Audit<small>NCA, IFRS</small></div><div class="sp on">Fiscalité<small>TPS, TVQ</small></div><div class="sp">Trésorerie</div><div class="sp">Gouvernance</div><div class="sp on">Finance<small>VAN, CMPC</small></div><div class="sp">Gestion</div><div class="sp">Lecture</div><div class="sp">Normes</div><div class="sp">Crédits</div></div><div class="coach-c">Le coach orchestre</div></div>
+      </article>
+      <article class="scene verre">
+        <div><span class="n">Il vous enseigne</span><h3>Votre essai d'abord, la réponse ensuite.</h3><p>Le coach ne récite pas. Il part de ce que vous avez écrit, vous donne un indice, puis la réponse complète avec un exemple chiffré et le piège à éviter.</p></div>
+        <div class="vue marche" aria-hidden="true"><div><b>1</b><span>Votre essai<small>« Je comptabiliserais le produit à la livraison. »</small></span></div><div><b>2</b><span>Indice<small>Regardez qui contrôle le bien au 31 décembre.</small></span></div><div class="f"><b>3</b><span>Réponse sourcée<small>IFRS 15, par. 38, avec le calcul étape par étape.</small></span></div></div>
+      </article>
+      <article class="scene verre">
+        <div><span class="n">Le jour J</span><h3>Vous reconnaissez le cas. Vous savez le refaire.</h3><p>Une question de vérification à la fin de chaque séance confirme que vous avez compris. Vous reprenez le fil des jours plus tard, là où vous étiez.</p><div class="actions" style="margin-top:22px"><a class="btn btn-p" href="#acces" data-acces>Commencer ma préparation</a></div></div>
+        <div class="vue reussi" aria-hidden="true"><div class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><p>Question de vérification réussie</p><small style="color:var(--gris)">Cas 4 maîtrisé · prochain : regroupements d'entreprises</small></div>
+      </article>
+    </div>
+  </div>
+  <div class="progression" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+  <div class="wrap">
+    <div class="appel verre" data-revele><p>Votre prochaine séance peut commencer ce soir.</p><a class="btn btn-p" href="#acces" data-acces>Demander un accès</a></div>
+  </div>
+</section>
+
+<section id="atouts">
+  <div class="wrap">
+    <div class="tete"><h2 data-revele>Un tuteur conçu pour l'examen, pas un assistant générique</h2><p data-revele>Tout ce qui sert vos révisions, rien qui vous distrait.</p></div>
+    <div class="bento">
+      <div class="tuile l verre" data-carte><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/></svg><h3>Un coach qui enseigne</h3><p>Essai, indice, réponse : vous n'êtes jamais coincé, et vous ne recevez jamais la solution sans l'avoir cherchée. Si les bases manquent, il les reprend d'abord.</p></div>
+      <div class="tuile l verre" data-carte><div class="chiffre-g" data-compte="782">782</div><h3>documents CPA qui citent leurs pages</h3><p>Manuels 2024 de finance, d'audit, de fiscalité et d'information financière, normes et cas corrigés. Chaque réponse indique où lire la suite.</p></div>
+      <div class="tuile verre" data-carte><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h8"/></svg><h3>Des calculs posés</h3><p>VAN, DPA, écarts, ratios : chaque chiffre est expliqué, sans montant inventé.</p></div>
+      <div class="tuile verre" data-carte><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg><h3>Tableaux et graphiques</h3><p>Une réponse devient un tableau, un graphique ou un rapport PDF.</p></div>
+      <div class="tuile verre" data-carte><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><h3>Le fil gardé</h3><p>Chaque conversation garde son dossier : vous reprenez des jours plus tard.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tete"><h2 data-revele>Votre équipe de révision</h2><p data-revele>Le coach choisit qui travaille sur votre question, seul ou à plusieurs.</p></div>
+    <div class="equipe">
+      <div class="membre coach verre" data-carte><div class="av">C</div><div><b>Coach Mentora</b><span>Vous enseigne et orchestre l'équipe</span></div></div>
+      <div class="membre verre" data-carte><div class="av">SM</div><div><b>Sophie Mercier</b><span>Fiscalité, TPS/TVQ, DPA</span></div></div>
+      <div class="membre verre" data-carte><div class="av">AB</div><div><b>Alexandre Bouchard</b><span>Audit, NCA, IFRS, NCECF</span></div></div>
+      <div class="membre verre" data-carte><div class="av">NC</div><div><b>Natalie Chen</b><span>Trésorerie et fonds de roulement</span></div></div>
+      <div class="membre verre" data-carte><div class="av">IR</div><div><b>Isabelle Roy</b><span>Gouvernance, conformité, éthique</span></div></div>
+      <div class="membre verre" data-carte><div class="av">MT</div><div><b>Marc Tremblay</b><span>Analyse et comptabilité de gestion</span></div></div>
+      <div class="membre verre" data-carte><div class="av">SB</div><div><b>Sarah Blackwell</b><span>VAN, TRI, CMPC, évaluation</span></div></div>
+      <div class="membre verre" data-carte><div class="av">JL</div><div><b>Jean-François Lebel</b><span>Lit vos copies, photos et PDF</span></div></div>
+      <div class="membre verre" data-carte><div class="av">ÉC</div><div><b>Émilie Côté</b><span>Bonne version des normes et taux</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="tete"><h2 data-revele>Questions fréquentes</h2></div>
+    <details class="verre" data-carte><summary>Mentora remplace-t-il mes manuels ou mon cours ?</summary><p>Non. Mentora vous aide à comprendre, à pratiquer et à vérifier. Il s'appuie sur les documents CPA de sa base et vous indique où lire la suite.</p></details>
+    <details class="verre" data-carte><summary>Comment obtenir un accès ?</summary><p>Faites une demande d'accès. Une fois votre demande acceptée, vous recevez par courriel un code d'invitation pour créer votre compte.</p></details>
+    <details class="verre" data-carte><summary>Les taux et montants fiscaux sont-ils à jour ?</summary><p>Mentora ne donne pas de taux ou de seuil de mémoire : il cite la source de sa base, ou indique « à confirmer » quand l'information n'y est pas.</p></details>
+    <details class="verre" data-carte><summary>Mes documents sont-ils partagés ?</summary><p>Non. Les documents que vous déposez restent dans votre espace et ne servent qu'à vos propres questions.</p></details>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="wrap fin-g">
+    <div>
+      <h2 data-revele>Entrez. Votre coach vous attend.</h2>
+      <p data-revele>Demandez un accès : vous recevrez votre code d'invitation par courriel, et votre première séance peut commencer le soir même.</p>
+      <div class="actions" data-revele><a class="btn btn-p" href="#acces" data-acces>Demander un accès</a><a class="btn btn-v" href="/login" data-auth>Se connecter</a></div>
+    </div>
+    <img src="logo-mentora.png" alt="Logo Mentora CPA" width="320" height="290" loading="lazy" data-revele>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="annee">2026</span> Mentora CPA · Z12</span><span><a href="/login" data-auth>Se connecter</a> · <a href="/register">Créer un compte avec un code</a></span></div></footer>
+
+<dialog id="acces" aria-labelledby="accesTitre">
+  <div class="dlg">
+    <div id="accesForm">
+      <h3 id="accesTitre">Demander un accès à Mentora</h3>
+      <p class="s">Laissez vos coordonnées : nous vous enverrons un code d'invitation par courriel.</p>
+      <form id="formAcces" novalidate>
+        <label for="fNom">Nom</label><input id="fNom" name="name" autocomplete="name" required>
+        <label for="fCourriel">Courriel</label><input id="fCourriel" name="email" type="email" autocomplete="email" required>
+        <label for="fEcole">École, cabinet ou entreprise</label><input id="fEcole" name="company" autocomplete="organization" required>
+        <div class="piege" aria-hidden="true"><label for="fSite">Site web</label><input id="fSite" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="msg" id="accesMsg" role="status" aria-live="polite"></div>
+        <div class="bas">
+          <button type="button" class="btn btn-v" id="accesFermer">Annuler</button>
+          <button type="submit" class="btn btn-p" id="accesEnvoi">Envoyer la demande</button>
+        </div>
+      </form>
+    </div>
+    <div id="accesOk" hidden>
+      <h3>Demande reçue</h3>
+      <p class="s">Merci ! Vous recevrez votre code d'invitation par courriel dès que votre demande sera acceptée.</p>
+      <div class="bas"><button type="button" class="btn btn-p" id="accesOkFermer">Fermer</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="acces.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "tour": 1,
+  "recommandation": "A",
+  "variantes": [
+    { "id": "a", "titre": "La séance",
+      "concept": "La preuve d'abord : le premier écran montre une vraie séance qui se déroule, puis le parcours de l'étudiant défile à l'horizontale en cinq scènes.",
+      "premierEcran": "Titre à gauche, panneau de verre à droite où la question, la répartition aux spécialistes et la réponse graduée sourcée apparaissent une fois.",
+      "axes": { "composition": "deux colonnes, démonstration à droite, puis piste horizontale épinglée", "hierarchie": "le titre puis la séance en direct", "preuve": "dans le premier écran : réponse graduée avec sources NCA 240", "premiereInteraction": "rejouer la séance, puis faire défiler la piste du parcours" },
+      "motifs": ["Horizontal Scroll", "Number Scroll", "Glass Card"],
+      "signature": "La séance se déroule : question, le coach trace ses liens vers trois spécialistes, puis l'essai, l'indice et la réponse avec ses pages.",
+      "geste": "Ouvrir la page et regarder le panneau de droite, ou toucher « Rejouer la séance ».",
+      "references": [{ "source": "landing Z12 AI CFO Suite", "principe": "verre dépoli sur champs de couleur, GSAP + ScrollTrigger + SplitText + Lenis", "ou": "en-tête, panneau de séance, scènes", "apport": "même niveau de finition que le CFO, dans le thème Mentora" }] },
+    { "id": "b", "titre": "Le récit",
+      "concept": "L'émotion d'abord : le livre en verre ouvre la page, puis cinq chapitres racontent la veille de l'examen jusqu'à la réussite pendant qu'un schéma montre le mécanisme.",
+      "premierEcran": "Composition centrée : le logo en grand, le titre en Fraunces, deux actions.",
+      "axes": { "composition": "centrée, puis texte à gauche et schéma collant à droite", "hierarchie": "la promesse émotionnelle puis le récit", "preuve": "révélée au fil du récit : schéma du coach, des spécialistes et de l'échelle essai-indice-réponse", "premiereInteraction": "faire défiler pour lire le récit" },
+      "motifs": ["Sticky Zoom", "Text Fill", "Pin & Swap"],
+      "signature": "Pendant que chaque phrase se remplit à la lecture, le schéma passe d'un état à l'autre : le cas, le coach, les spécialistes, l'enseignement, la réussite.",
+      "geste": "Faire défiler lentement depuis le haut de la page.",
+      "references": [{ "source": "landing Z12 AI CFO Suite", "principe": "verre dépoli, GSAP", "ou": "schéma, chiffres, carte finale", "apport": "continuité de finition avec le CFO" }] }
+  ]
+}

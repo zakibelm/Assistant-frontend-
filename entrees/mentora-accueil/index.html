@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentora CPA — Coach pour réussir l'examen de CPA</title>
+<meta name="description" content="Mentora CPA : un coach et des agents spécialisés pour préparer l'examen de CPA, appuyés sur une base de connaissances CPA qui cite ses sources.">
+<meta property="og:title" content="Mentora CPA — Coach pour réussir l'examen de CPA">
+<meta property="og:description" content="Un coach et des spécialistes CPA qui expliquent, calculent et citent leurs sources. Préparez l'examen avec des cas réels.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/logo-mentora.png">
+<meta property="og:site_name" content="Mentora CPA">
+<meta name="theme-color" content="#1d4d40">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{--vert:#1d4d40;--vert-2:#2a6b59;--or:#b8892f;--or-clair:#fbf6ea;--encre:#1f2522;--gris:#5c6661;--fond:#faf8f3;--ligne:#e6e0d2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--encre);background:var(--fond);line-height:1.6}
+a{color:var(--vert)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:rgba(250,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.marque{display:flex;align-items:center;text-decoration:none}
+.marque img{height:50px;width:auto}
+.liens{display:flex;align-items:center;gap:22px}
+.liens a.l{color:var(--gris);text-decoration:none;font-size:15px}
+.liens a.l:hover{color:var(--vert)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid transparent;font-family:inherit}
+.btn-plein{background:var(--vert);color:#fff}
+.btn-plein:hover{background:var(--vert-2)}
+.btn-contour{background:#fff;color:var(--vert);border-color:var(--vert)}
+.btn-or{background:var(--or);color:#fff}
+.hero{padding:78px 0 64px;background:radial-gradient(1100px 420px at 70% -10%,rgba(184,137,47,.14),transparent 60%),radial-gradient(900px 380px at 0% 0%,rgba(29,77,64,.10),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.sur-titre{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1;margin:0 0 20px;color:var(--vert);letter-spacing:-.01em}
+.chapo{font-size:19px;color:var(--gris);margin:0 0 30px;max-width:560px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-carte{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:22px;box-shadow:0 18px 50px rgba(29,77,64,.12)}
+.bulle{border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.bulle:last-child{margin-bottom:0}
+.bulle.q{background:var(--or-clair);border:1px solid #efe0bd}
+.bulle.r{background:#f2f6f4;border:1px solid #dbe6e1}
+.bulle .qui{font-size:12px;font-weight:700;color:var(--vert);display:block;margin-bottom:4px}
+.source{display:inline-block;margin-top:6px;font-size:12px;color:var(--vert);background:#e8f0ec;border-radius:6px;padding:2px 8px}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;max-width:640px}
+.chiffre b{display:block;font-size:28px;color:var(--vert)}
+.chiffre span{font-size:14px;color:var(--gris)}
+section{padding:72px 0}
+section.alt{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+h2{font-size:clamp(26px,3.2vw,36px);color:var(--vert);margin:0 0 12px;line-height:1.2}
+.intro{color:var(--gris);font-size:17px;max-width:680px;margin:0 0 40px}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.carte{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:24px}
+section.alt .carte{background:var(--fond)}
+.carte .ico{font-size:26px;margin-bottom:10px}
+.carte h3{margin:0 0 8px;font-size:18px}
+.carte p{margin:0;color:var(--gris);font-size:15px}
+.etapes{counter-reset:e;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.etape{padding:24px;border-left:3px solid var(--or);background:#fff;border-radius:0 14px 14px 0}
+.etape::before{counter-increment:e;content:counter(e,decimal-leading-zero);display:block;font-weight:800;color:var(--or);font-size:15px;margin-bottom:6px}
+.etape h3{margin:0 0 6px;font-size:18px}
+.etape p{margin:0;color:var(--gris);font-size:15px}
+.equipe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.membre{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px}
+.membre b{display:block;color:var(--vert)}
+.membre span{font-size:13.5px;color:var(--gris)}
+.faq details{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--gris);margin:10px 0 0}
+.cta-fin{text-align:center;background:var(--vert);color:#fff;border-radius:22px;padding:52px 24px}
+.cta-fin h2{color:#fff}
+.cta-fin p{color:#d7e6df;margin:0 0 26px}
+footer{padding:34px 0;color:var(--gris);font-size:14px;border-top:1px solid var(--ligne)}
+.pied{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+dialog{border:none;border-radius:18px;padding:0;max-width:460px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,30,26,.55)}
+.dlg{padding:26px}
+.dlg h3{margin:0 0 6px;color:var(--vert);font-size:21px}
+.dlg p.s{margin:0 0 18px;color:var(--gris);font-size:14.5px}
+.dlg label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px}
+.dlg input{width:100%;padding:11px 12px;border:1px solid var(--ligne);border-radius:9px;font:inherit;font-size:15px}
+.dlg input:focus{outline:2px solid var(--vert-2);border-color:transparent}
+.dlg .bas{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.msg{font-size:14px;margin-top:12px;min-height:20px}
+.msg.err{color:#b3261e}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:900px){.hero-grid,.grille,.etapes{grid-template-columns:1fr}.equipe{grid-template-columns:1fr 1fr}.liens a.l{display:none}.hero{padding-top:48px}}
+@media (max-width:520px){.liens .btn-contour{display:none}.chiffres{grid-template-columns:1fr 1fr 1fr;gap:10px}.chiffre b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="marque" href="/landing.html" aria-label="Mentora CPA, accueil"><img src="/logo-mentora.png" alt="Mentora CPA"></a>
+    <nav class="liens" aria-label="Navigation principale">
+      <a class="l" href="#fonctionnement">Comment ça marche</a>
+      <a class="l" href="#atouts">Ce que fait Mentora</a>
+      <a class="l" href="#faq">Questions</a>
+      <a class="btn btn-contour" href="/login" data-auth>Se connecter</a>
+      <a class="btn btn-plein" href="#acces" data-acces>Demander un accès</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="sur-titre">Préparation à l'examen de CPA</span>
+      <h1>Votre coach CPA, entouré d'une équipe de spécialistes.</h1>
+      <p class="chapo">Posez une question ou déposez un cas. Mentora répartit le travail entre ses spécialistes en audit, fiscalité, finance et information financière, puis vous rend une réponse claire, chiffrée et sourcée, comme à l'examen.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="#acces" data-acces>Demander un accès</a>
+        <a class="btn btn-contour" href="/register">J'ai un code d'invitation</a>
+      </div>
+      <div class="chiffres">
+        <div class="chiffre"><b>782</b><span>documents CPA dans la base</span></div>
+        <div class="chiffre"><b>9</b><span>spécialistes et un coach</span></div>
+        <div class="chiffre"><b>p. N</b><span>chaque source citée</span></div>
+      </div>
+    </div>
+    <div class="hero-carte" aria-label="Exemple de réponse">
+      <div class="bulle q"><span class="qui">Vous</span>Quelles sont les responsabilités de l'auditeur face à la fraude selon la NCA 240 ?</div>
+      <div class="bulle r"><span class="qui">Alexandre Bouchard · Audit</span>L'auditeur évalue les risques de fraude dès le début de la mission, conçoit des procédures adaptées et communique toute fraude suspectée aux responsables de la gouvernance.<br><span class="source">NCA 240, p. 4</span> <span class="source">NCA 240, p. 7</span></div>
+      <div class="bulle r"><span class="qui">Coach Mentora</span>Piège à l'examen : l'auditeur ne cherche pas toute fraude, il vise une assurance raisonnable. Question de vérification : à qui signaler si la direction est impliquée ?</div>
+    </div>
+  </div>
+</section>
+
+<section id="fonctionnement">
+  <div class="wrap">
+    <h2>Comment ça marche</h2>
+    <p class="intro">Pas de réglage compliqué : vous travaillez comme avec un tuteur, et le coach orchestre l'équipe pour vous.</p>
+    <div class="etapes">
+      <div class="etape"><h3>Posez votre question ou votre cas</h3><p>Une notion, un calcul, un cas d'examen complet : collez l'énoncé ou joignez le document.</p></div>
+      <div class="etape"><h3>Le coach répartit le travail</h3><p>Il choisit les spécialistes utiles, seuls ou en séquence, et suit le fil de la conversation.</p></div>
+      <div class="etape"><h3>Vous recevez une réponse d'examen</h3><p>Réponse courte, étapes, exemple chiffré, piège à éviter et question de vérification, avec les sources.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="atouts" class="alt">
+  <div class="wrap">
+    <h2>Ce que fait Mentora</h2>
+    <p class="intro">Un environnement conçu pour l'examen de CPA, pas un assistant générique.</p>
+    <div class="grille">
+      <div class="carte"><div class="ico">🎓</div><h3>Un coach qui explique</h3><p>Définitions simples, étapes numérotées, pièges classiques et question pour vérifier votre compréhension.</p></div>
+      <div class="carte"><div class="ico">📚</div><h3>Une base CPA qui cite ses sources</h3><p>Manuels, normes, notes de cours et cas corrigés. Les réponses s'appuient sur ces documents et indiquent la page.</p></div>
+      <div class="carte"><div class="ico">🧮</div><h3>Des calculs posés étape par étape</h3><p>VAN, DPA, écarts, ratios : chaque chiffre est expliqué, sans montant inventé de mémoire.</p></div>
+      <div class="carte"><div class="ico">📊</div><h3>Tableaux et graphiques</h3><p>Le bac à sable transforme une réponse en tableau, en graphique ou en rapport exportable en PDF.</p></div>
+      <div class="carte"><div class="ico">🧭</div><h3>Le fil de vos révisions gardé</h3><p>Chaque conversation garde un dossier de contexte : vous reprenez où vous étiez, même des jours plus tard.</p></div>
+      <div class="carte"><div class="ico">🔒</div><h3>Vos documents restent à vous</h3><p>Ce que vous déposez reste dans votre espace. La base CPA commune est séparée de vos documents personnels.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>L'équipe de spécialistes</h2>
+    <p class="intro">Neuf spécialistes couvrent les compétences de l'examen ; le coach choisit qui travaille sur votre question.</p>
+    <div class="equipe">
+      <div class="membre"><b>Sophie Mercier</b><span>Fiscalité : impôt fédéral et Québec, TPS/TVQ, DPA</span></div>
+      <div class="membre"><b>Alexandre Bouchard</b><span>Audit et information financière : NCA, IFRS, NCECF</span></div>
+      <div class="membre"><b>Natalie Chen</b><span>Trésorerie et fonds de roulement</span></div>
+      <div class="membre"><b>Isabelle Roy</b><span>Gouvernance, conformité et éthique</span></div>
+      <div class="membre"><b>Marc Tremblay</b><span>Analyse financière et comptabilité de management</span></div>
+      <div class="membre"><b>Sarah Blackwell</b><span>Finance d'entreprise : VAN, TRI, CMPC, évaluation</span></div>
+      <div class="membre"><b>Jean-François Lebel</b><span>Lecture de vos copies, photos et cas en PDF</span></div>
+      <div class="membre"><b>Émilie Côté</b><span>Bonne version des normes, lois et taux pour la session</span></div>
+      <div class="membre"><b>Patrick Gagnon</b><span>Aide gouvernementale et crédits d'impôt</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap faq">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Mentora remplace-t-il mes manuels ou mon cours ?</summary><p>Non. Mentora vous aide à comprendre, à pratiquer et à vérifier. Il s'appuie sur les documents CPA de sa base et vous indique où lire la suite.</p></details>
+    <details><summary>Comment obtenir un accès ?</summary><p>Faites une demande d'accès avec le bouton ci-dessous. Une fois votre demande acceptée, vous recevez par courriel un code d'invitation pour créer votre compte.</p></details>
+    <details><summary>Les taux et montants fiscaux sont-ils à jour ?</summary><p>Mentora ne donne pas de taux ou de seuil de mémoire : il cite la source de sa base, ou indique « à confirmer » quand l'information n'y est pas.</p></details>
+    <details><summary>Mes documents sont-ils partagés ?</summary><p>Non. Les documents que vous déposez restent dans votre espace et ne servent qu'à vos propres questions.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-fin">
+      <h2>Prêt à vous entraîner avec Mentora ?</h2>
+      <p>Demandez un accès : vous recevrez votre code d'invitation par courriel.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-or" href="#acces" data-acces>Demander un accès</a>
+        <a class="btn btn-contour" href="/login" data-auth>Se connecter</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap pied">
+    <span>© <span id="annee">2026</span> Mentora CPA — Z12</span>
+    <span><a href="/login" data-auth>Se connecter</a> · <a href="/register">Créer un compte avec un code</a></span>
+  </div>
+</footer>
+
+<dialog id="acces" aria-labelledby="accesTitre">
+  <div class="dlg">
+    <div id="accesForm">
+      <h3 id="accesTitre">Demander un accès à Mentora</h3>
+      <p class="s">Laissez vos coordonnées : nous vous enverrons un code d'invitation par courriel.</p>
+      <form id="formAcces" novalidate>
+        <label for="fNom">Nom</label><input id="fNom" name="name" autocomplete="name" required>
+        <label for="fCourriel">Courriel</label><input id="fCourriel" name="email" type="email" autocomplete="email" required>
+        <label for="fEcole">École, cabinet ou entreprise</label><input id="fEcole" name="company" autocomplete="organization" required>
+        <div class="piege" aria-hidden="true"><label for="fSite">Site web</label><input id="fSite" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="msg" id="accesMsg" role="status" aria-live="polite"></div>
+        <div class="bas">
+          <button type="button" class="btn btn-contour" id="accesFermer">Annuler</button>
+          <button type="submit" class="btn btn-plein" id="accesEnvoi">Envoyer la demande</button>
+        </div>
+      </form>
+    </div>
+    <div id="accesOk" hidden>
+      <h3>Demande reçue</h3>
+      <p class="s">Merci ! Vous recevrez votre code d'invitation par courriel dès que votre demande sera acceptée.</p>
+      <div class="bas"><button type="button" class="btn btn-plein" id="accesOkFermer">Fermer</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+document.getElementById('annee').textContent = new Date().getFullYear();
+(function () {
+  const dlg = document.getElementById('acces');
+  const form = document.getElementById('formAcces');
+  const msg = document.getElementById('accesMsg');
+  const envoi = document.getElementById('accesEnvoi');
+  const formWrap = document.getElementById('accesForm');
+  const ok = document.getElementById('accesOk');
+  let declencheur = null;
+  function ouvrir(e) {
+    if (e) e.preventDefault();
+    declencheur = e && e.currentTarget;
+    formWrap.hidden = false; ok.hidden = true; msg.textContent = ''; msg.className = 'msg'; envoi.disabled = false;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    document.getElementById('fNom').focus();
+  }
+  function fermer() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  document.querySelectorAll('[data-acces]').forEach(a => a.addEventListener('click', ouvrir));
+  if (location.hash === '#acces') window.addEventListener('load', () => ouvrir(null));
+  document.getElementById('accesFermer').addEventListener('click', fermer);
+  document.getElementById('accesOkFermer').addEventListener('click', fermer);
+  dlg.addEventListener('click', e => { if (e.target === dlg) fermer(); });
+  dlg.addEventListener('close', () => {
+    if (declencheur && declencheur.focus) declencheur.focus();
+    if (location.hash === '#acces') history.replaceState(null, '', location.pathname + location.search);
+  });
+  const CHAMPS = 'Indiquez votre nom, un courriel valide et votre école, cabinet ou entreprise.';
+  const RESEAU = 'Le service ne répond pas. Réessayez dans quelques minutes.';
+  const erreur = t => { msg.className = 'msg err'; msg.textContent = t; envoi.disabled = false; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const nom = (d.name || '').trim(), courriel = (d.email || '').trim(), ecole = (d.company || '').trim();
+    if (nom.length < 2 || ecole.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(courriel)) { erreur(CHAMPS); return; }
+    envoi.disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi…';
+    try {
+      const r = await fetch('/api/access-requests', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: nom, email: courriel, company: ecole, lang: 'fr', website: d.website || '' }) });
+      if (r.status === 429) { erreur('Trop de demandes en peu de temps. Réessayez dans une heure.'); return; }
+      if (r.status === 400) { erreur(CHAMPS); return; }
+      if (!r.ok) { erreur(RESEAU); return; }
+      formWrap.hidden = true; ok.hidden = false; ok.querySelector('button').focus();
+    } catch (err) { erreur(RESEAU); }
+  });
+})();
+/* Visiteur déjà connecté : « Se connecter » mène au Studio */
+(function () {
+  if (!window.fetch) return;
+  fetch('/api/auth/local/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    .then(r => { if (r.status !== 200) return; document.querySelectorAll('[data-auth]').forEach(a => { a.setAttribute('href', '/'); a.textContent = 'Ouvrir le Studio'; }); })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
