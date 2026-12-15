@@ -167,7 +167,7 @@ dialog::backdrop{background:rgba(28,40,35,.5);backdrop-filter:blur(4px)}
 .piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* Adaptatif */
 @media (max-width:980px){.hero-g,.fin-g{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tuile,.tuile.l{grid-column:span 1}.equipe{grid-template-columns:repeat(2,minmax(0,1fr))}.liens a.l{display:none}.fin img{display:none}}
-@media (max-width:899px){.piste-cadre{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.scene{scroll-snap-align:center;grid-template-columns:1fr;width:86vw;min-height:0}.progression{display:none}}
+@media (max-width:899px){.piste-cadre{scrollbar-width:none;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.scene{scroll-snap-align:center;grid-template-columns:1fr;width:86vw;min-height:0}.progression{display:none}}
 @media (max-width:600px){.bento,.equipe{grid-template-columns:1fr}.liens .btn-v{display:none}.marque span{display:none}.b-q{margin-left:0}.noeud{font-size:12px;padding:6px 9px}.preuves b{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
