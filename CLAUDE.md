@@ -92,6 +92,7 @@ Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-gu
     ├── settings.json      réglages versionnés : garde-fous.cjs (avant Edit, Write et Bash, après Bash), hooks impeccable, hook de démarrage, permissions
     ├── hooks/demarrage.sh installe les dépendances (et donc les hooks git) au début d'une session dans le cloud
     ├── rules/             règles chargées seulement quand on touche aux fichiers visés
+    │   ├── communes.md    toujours chargée : règles partagées avec Mon-Dev-Z12 (source unique, copiée là-bas)
     │   ├── outils.md      outils/, package.json, CI
     │   ├── traces.md      entrees/, approbations/, decision.json : jamais à la main
     │   ├── livrables.md   sorties/, bac-a-sable/, creations/ : logique intacte, périmètre, planchers de qualité
