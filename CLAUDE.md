@@ -32,11 +32,15 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 
 ```
 .
-├── CLAUDE.md              ce fichier
+├── CLAUDE.md              ce fichier (vue d'ensemble ; les règles détaillées par dossier sont dans .claude/rules/)
+├── README.md              présentation du dépôt
+├── MOTIFS-UI.md           vocabulaire de 140 motifs d'interface (utilisé par expert-frontend)
 ├── VEILLE.md              dépôts GitHub repérés, mis de côté pour plus tard
 ├── LICENCES.md            licence et provenance de chaque skill
 ├── .mcp.json              serveur MCP chrome-devtools (contrôle visuel)
-├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | apercu | serveur | comparaison)
+├── .nvmrc                 version de Node (22), lue aussi par GitHub Actions
+├── .impeccable/config.json  configuration partagée du détecteur de design (exceptions comprises)
+├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | apercu | serveur | comparaison | ci…)
 ├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design)
 ├── entrees/<nom>/         interfaces déposées + BRIEF.md (jamais modifiées par l'agent) ; sur la branche principale : demo seulement
 ├── bac-a-sable/<nom>/     variantes proposées pendant l'audit (a = recommandée, b…) + propositions.json
@@ -47,7 +51,15 @@ Cet atelier sert à refaire des interfaces existantes. On dépose une interface 
 ├── modeles/               BRIEF.md (à remplir au dépôt), LIVRAISON.md (rempli par l'agent)
 ├── outils/                captures, lighthouse, accessibilite, logique, apercu, serveur, comparaison… (.cjs) + commun.cjs
 │   └── tests/             tests unitaires des outils (npm test, sans navigateur)
+├── .github/workflows/     atelier.yml : npm test puis npm run ci à chaque commit
 └── .claude/
+    ├── settings.json      partagé : permissions, hooks (démarrage, contrôle de design impeccable)
+    ├── hooks/demarrage.sh installe les dépendances au début d'une session dans le cloud
+    ├── rules/             règles chargées seulement quand on touche aux fichiers visés
+    │   ├── outils.md      outils/, package.json, CI
+    │   ├── traces.md      entrees/, approbations/, decision.json : jamais à la main
+    │   ├── livrables.md   sorties/, bac-a-sable/ : logique intacte, planchers de qualité
+    │   └── scenarios.md   tests/ : attentes et régressions
     ├── agents/
     │   ├── expert-frontend.md               audite et refait (le seul qui modifie les sorties)
     │   ├── impeccable-finish-reviewer.md    relecteur indépendant, lecture seule
@@ -80,6 +92,7 @@ Toutes les réponses, rapports, commentaires et messages de commit sont en fran�
 
 ## Notes pratiques
 
-- **Outils** : Node 18 ou plus récent ; `npm ci` installe Playwright et Lighthouse aux versions figées par `package-lock.json`, puis `npx playwright install chromium`. Pour une interface avec build, lancer son serveur de dev et passer `--url http://localhost:PORT` aux outils.
+- **Outils** : Node 22 (`.nvmrc`) ; `npm ci` installe Playwright et Lighthouse aux versions figées par `package-lock.json`, puis `npx playwright install chromium`. Pour une interface avec build, lancer son serveur de dev et passer `--url http://localhost:PORT` aux outils.
 - **Chrome DevTools** : le serveur démarre avec `npx chrome-devtools-mcp@1.12.0` et a besoin de Chrome ; Claude Code demande d'approuver les serveurs de `.mcp.json` au premier lancement. Dans un conteneur sans écran ou en root, il ne démarre pas : les scripts de `outils/` font alors les mêmes contrôles.
-- **Hooks d'impeccable** (contrôle de design après chaque modification) : ils sont dans `.claude/settings.local.json`, fichier personnel non versionné. Sur un nouveau poste, relancer `npx impeccable install --providers=claude --scope=project`.
+- **Réglages partagés** : `.claude/settings.json` (versionné) déclare les permissions et les hooks. Les modifications à la main de `entrees/`, `approbations/` et `decision.json` demandent une confirmation ; lire `.env` et forcer un push sont refusés. Les préférences personnelles vont dans `.claude/settings.local.json` (non versionné).
+- **Hooks d'impeccable** (contrôle de design après chaque modification, passe complète en fin de tour) : déclarés dans `.claude/settings.json`, donc actifs sur tout poste sans réinstallation. Le moteur (23 Mo) est téléchargé et vérifié par le lanceur au premier passage. Pour les couper dans ce projet : `.claude/skills/impeccable/scripts/impeccable hooks off`. Ne pas relancer `npx impeccable install` : il les réécrirait dans `settings.local.json` et ils tourneraient deux fois.

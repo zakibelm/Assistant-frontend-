@@ -37,11 +37,13 @@ Thumbs.db
 .vscode/
 *.swp
 
-# Réglages Claude personnels (hooks d'impeccable posés par son installateur)
+# Réglages Claude personnels (les réglages partagés, hooks compris, sont dans .claude/settings.json)
 .claude/settings.local.json
+CLAUDE.local.md
 
-# Cache du hook impeccable
-/.impeccable/
+# Impeccable : cache et consentement personnels ignorés, configuration partagée versionnée
+/.impeccable/*
+!/.impeccable/config.json
 
 # Résultats régénérés par outils/logique.cjs
 tests/*/resultat-*.json
