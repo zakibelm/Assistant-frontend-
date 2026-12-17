@@ -65,11 +65,14 @@ Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-gu
 
 ```
 .
-├── CLAUDE.md              ce fichier
+├── CLAUDE.md              ce fichier (vue d'ensemble ; les règles détaillées par dossier sont dans .claude/rules/)
+├── README.md              présentation du dépôt
 ├── VEILLE.md              dépôts GitHub repérés, mis de côté pour plus tard
 ├── FEUILLE-DE-ROUTE.md    décisions sur l'évolution de l'atelier (dont le futur service en ligne)
 ├── LICENCES.md            licence et provenance de chaque skill
 ├── .mcp.json              serveur MCP chrome-devtools (contrôle visuel)
+├── .nvmrc                 version de Node (22), lue aussi par GitHub Actions
+├── .impeccable/config.json  configuration partagée du détecteur de design (exceptions comprises)
 ├── package.json           scripts npm des outils (npm run captures | lighthouse | accessibilite | logique | perimetre | apercu | serveur | comparaison)
 ├── skills-lock.json       registre de l'outil `skills` (hallmark, motion-design, web-design-guidelines, reanimate)
 ├── entrees/<nom>/         interfaces déposées + BRIEF.md, ou brief seul (création), + inspirations/ (inspiration) ; jamais modifiées par l'agent ; sur la branche principale : demo seulement
@@ -84,8 +87,15 @@ Les règles de l'atelier s'appliquent : CSS natif d'abord, guides `modern-web-gu
 │   ├── garde-fous.cjs     garde-fous : hook git, hooks Claude Code, contrôle de branche de la CI
 │   ├── git-hooks/         pre-commit et pre-merge-commit (core.hooksPath, posé par npm ci)
 │   └── tests/             tests unitaires des outils (npm test, sans navigateur)
+├── .github/workflows/     atelier.yml : npm test puis npm run ci à chaque commit
 └── .claude/
-    ├── settings.json      réglages versionnés : outils/garde-fous.cjs avant Edit, Write et Bash, et après Bash
+    ├── settings.json      réglages versionnés : garde-fous.cjs (avant Edit, Write et Bash, après Bash), hooks impeccable, hook de démarrage, permissions
+    ├── hooks/demarrage.sh installe les dépendances (et donc les hooks git) au début d'une session dans le cloud
+    ├── rules/             règles chargées seulement quand on touche aux fichiers visés
+    │   ├── outils.md      outils/, package.json, CI
+    │   ├── traces.md      entrees/, approbations/, decision.json : jamais à la main
+    │   ├── livrables.md   sorties/, bac-a-sable/, creations/ : logique intacte, périmètre, planchers de qualité
+    │   └── scenarios.md   tests/ : attentes, régressions, périmètre, exemptions
     ├── agents/
     │   ├── expert-frontend.md               audite et refait (le seul qui modifie les sorties)
     │   ├── impeccable-finish-reviewer.md    relecteur indépendant, lecture seule
@@ -134,4 +144,5 @@ Toutes les réponses, rapports, commentaires et messages de commit sont en fran�
 - **Chrome DevTools** : le serveur démarre avec `npx chrome-devtools-mcp@1.12.0` et a besoin de Chrome ; Claude Code demande d'approuver les serveurs de `.mcp.json` au premier lancement. Dans un conteneur sans écran ou en root, il ne démarre pas : les scripts de `outils/` font alors les mêmes contrôles.
 - **Mesurer le mouvement d'une référence, jamais reprendre son apparence** : sur une référence tierce, Reanimate ne sert qu'à une spécification chiffrée (déclencheur, ordre, décalages, durées, courbe), d'après laquelle l'agent écrit son propre mouvement ; textes, images, logo, polices, couleurs, shaders et modèles d'un autre site ne sont jamais repris. Les règles de `motion-site` l'emportent sur la spécification.
 - **Reanimate** : `bash .claude/skills/reanimate/scripts/setup.sh` une fois par poste (demande Bun ≥ 1.1, macOS ou Linux ; installe dans le dossier du skill sa propre version de Playwright, un Chromium à côté de celui de l'atelier et ffmpeg, environ 250 Mo). Ses dossiers de travail `.reanimate/` ne sont pas versionnés. La CI n'en dépend pas.
-- **Hooks d'impeccable** (contrôle de design après chaque modification) : ils sont dans `.claude/settings.local.json`, fichier personnel non versionné. Sur un nouveau poste, relancer `npx impeccable install --providers=claude --scope=project`.
+- **Réglages partagés** : `.claude/settings.json` (versionné) déclare les hooks et les permissions : les outils de l'atelier (`npm run …`, `node outils/…`) se lancent sans confirmation ; lire `.env` et forcer un push sont refusés. Les préférences personnelles vont dans `.claude/settings.local.json` (non versionné).
+- **Hooks d'impeccable** (contrôle de design après chaque modification, passe complète en fin de tour) : déclarés dans `.claude/settings.json`, donc actifs sur tout poste sans réinstallation. Le moteur (23 Mo) est téléchargé et vérifié par le lanceur au premier passage. Pour les couper dans ce projet : `.claude/skills/impeccable/scripts/impeccable hooks off`. Ne pas relancer `npx impeccable install` : il les réécrirait dans `settings.local.json` et ils tourneraient deux fois.
