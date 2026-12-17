@@ -1,8 +1,20 @@
 {
   "nom": "demo",
-  "commit": "15f85ad",
-  "date": "2026-11-21T02:09:55.418Z",
+  "commit": "21df9ef",
+  "execution": "d73a8ee2-9c6b-4aff-866a-58a8884d3fc3",
+  "date": "2026-12-17T14:10:01.943Z",
+  "type": "statique",
   "passe": true,
+  "manifeste": {
+    "livrable": "ac18f505d0483245006ac98e51320b1a414e23cd032a38bdfb38253c05346545",
+    "approbation": "c31863d1a4577532b58fa228af58635c883d9084aafcee542338c6e2945ba966",
+    "tests": "fc3568136b0e558820297f70ebc8d8c4ba51ca639c05f1b1222e6e6e692d3a55",
+    "entree": "72a0a3f0945b6a32bba6c7d28de2e640c66e9184846811224eafbabd47d288e3",
+    "configuration": "e8611bcef7ab6011d6e3ed361b48e6b93b4ff64db6191a067784b581de37c809",
+    "build": null
+  },
+  "manques": [],
+  "exemptions": {},
   "etapes": {
     "logique": true,
     "approbation": true,
@@ -12,6 +24,28 @@
     "accessibilite": true,
     "lighthouse": true,
     "seuils": true,
-    "decision": true
+    "decision": true,
+    "comparaison": true
+  },
+  "statuts": {
+    "logique": "RÉUSSI",
+    "approbation": "RÉUSSI",
+    "regressions": "RÉUSSI",
+    "captures": "RÉUSSI",
+    "interactions": "RÉUSSI",
+    "accessibilite": "RÉUSSI",
+    "lighthouse": "RÉUSSI",
+    "seuils": "RÉUSSI",
+    "decision": "RÉUSSI",
+    "comparaison": "RÉUSSI"
+  },
+  "echecs": [],
+  "constats": {
+    "modernite": {
+      "avant": 0,
+      "apres": 0,
+      "ajouts": [],
+      "version": "1.0.1"
+    }
   }
 }

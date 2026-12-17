@@ -16,8 +16,11 @@ function lighthouse(mesures = MESURES, notes = NOTES) {
   return { appareils: { mobile: { notes, mesures, echecs: [] }, bureau: { notes, mesures, echecs: [] } } };
 }
 function axe(violations = []) {
-  return { pages: { '/': { mobile: { violations }, bureau: { violations: [] } } }, total: {} };
+  const total = { critique: 0, grave: 0, modere: 0, mineur: 0 };
+  violations.forEach((v) => { total[v.impact] = (total[v.impact] || 0) + 1; });
+  return { pages: { '/': { mobile: { violations }, bureau: { violations: [] } } }, total };
 }
+const INTERACTIONS = { clavier: { arrets: 3, sansFocusVisible: [], piege: false }, zoom: { 'zoom-200': { debordement: false } }, mouvementReduit: { pages: { '/': { animationsEnBoucle: [], videosEnLecture: 0 } } }, etats: [] };
 
 // Lance seuils.cjs sur un jeu de rapports ; renvoie { code, sortie }.
 function seuils(rapports) {
@@ -25,7 +28,7 @@ function seuils(rapports) {
   const dossier = path.join(RACINE, 'references', nom);
   fs.mkdirSync(dossier, { recursive: true });
   try {
-    const tous = { 'apres-controle.json': { tailles: { mobile: PROPRE, tablette: PROPRE, bureau: PROPRE } }, 'lighthouse-avant.json': lighthouse(), 'lighthouse-apres.json': lighthouse(), ...rapports };
+    const tous = { 'apres-controle.json': { tailles: { mobile: PROPRE, tablette: PROPRE, bureau: PROPRE } }, 'lighthouse-avant.json': lighthouse(), 'lighthouse-apres.json': lighthouse(), 'apres-accessibilite.json': axe(), 'apres-interactions.json': INTERACTIONS, ...rapports };
     for (const [f, contenu] of Object.entries(tous)) if (contenu) fs.writeFileSync(path.join(dossier, f), JSON.stringify(contenu));
     const r = spawnSync(process.execPath, [SEUILS, nom], { encoding: 'utf8' });
     return { code: r.status, sortie: r.stdout + r.stderr };
@@ -78,7 +81,19 @@ test('une violation modérée nouvelle bloque, une modérée héritée passe', (
 });
 
 test('un débordement horizontal après refonte bloque', () => {
-  const r = seuils({ 'apres-controle.json': { tailles: { mobile: { ...PROPRE, debordementHorizontal: true, largeurContenu: 480 } } } });
+  const r = seuils({ 'apres-controle.json': { tailles: { mobile: { ...PROPRE, debordementHorizontal: true, largeurContenu: 480 }, tablette: PROPRE, bureau: PROPRE } } });
   assert.equal(r.code, 2, r.sortie);
   assert.match(r.sortie, /débordement/);
+});
+
+test('M0-03 : un rapport d\'accessibilité ou d\'interactions absent, ou un rapport incomplet, bloque', () => {
+  assert.equal(seuils({ 'apres-accessibilite.json': null }).code, 2);
+  assert.equal(seuils({ 'apres-interactions.json': null }).code, 2);
+  const sansBureau = { appareils: { mobile: lighthouse().appareils.mobile } };
+  const r = seuils({ 'lighthouse-apres.json': sansBureau });
+  assert.equal(r.code, 2);
+  assert.match(r.sortie, /bureau/);
+  assert.equal(seuils({ 'lighthouse-apres.json': lighthouse({ ...MESURES, lcp: Number.NaN }) }).code, 2, 'NaN devient null en JSON : refusé');
+  assert.equal(seuils({ 'lighthouse-apres.json': lighthouse(MESURES, { ...NOTES, seo: 140 }) }).code, 2, 'note hors de 0 à 100');
+  assert.equal(seuils({ 'apres-controle.json': { tailles: { mobile: PROPRE } } }).code, 2, 'tailles manquantes');
 });

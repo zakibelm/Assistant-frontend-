@@ -2,6 +2,11 @@
 // Vérifie qu'une livraison respecte les seuils de qualité de l'atelier.
 // Usage : node outils/seuils.cjs <nom>
 // Lit references/<nom>/lighthouse-avant.json, lighthouse-apres.json et apres-controle.json.
+// Rapports validés AVANT tout calcul (outils/preuves.cjs) : un rapport absent, vide, incomplet ou aux
+// valeurs non finies ou hors domaine fait échouer les seuils (code 2) — on ne valide jamais sur du vide.
+// Obligatoires : lighthouse-apres.json, apres-controle.json, apres-accessibilite.json et
+// apres-interactions.json (ces deux derniers dispensés seulement par une exemption écrite de leur
+// contrôle, tests/<nom>/exemptions.json) ; en refonte, les mêmes rapports « avant ».
 // Échoue (code 2) si :
 //   - une note Lighthouse baisse entre avant et après (tolérance de 2 points pour la performance,
 //     qui varie d'une exécution à l'autre) ;
@@ -16,7 +21,9 @@
 //     ou vidéo en lecture sous mouvement réduit, état interactif impossible à capturer.
 const fs = require('fs');
 const path = require('path');
-const { RACINE, lireArguments, arreter, trierConsole } = require('./commun.cjs');
+const { RACINE, lireArguments, arreter, trierConsole, sansOriginal } = require('./commun.cjs');
+const { validerLighthouse, validerControle, validerAxe, validerInteractions } = require('./preuves.cjs');
+const { exemptions } = require('./verdict.cjs');
 
 const ACCESSIBILITE_MIN = 95;
 const TOLERANCE = { performance: 2 };
@@ -33,6 +40,31 @@ const avant = lire('lighthouse-avant.json');
 const apres = lire('lighthouse-apres.json');
 const controle = lire('apres-controle.json');
 if (!apres || !controle) arreter(`mesures « après » manquantes dans references/${nom}/ (lighthouse-apres.json, apres-controle.json).`);
+
+// Schémas stricts : chaque rapport attendu doit exister et être complet.
+{
+  const original = !sansOriginal(nom);
+  const exempte = exemptions(RACINE, nom).exemptions;
+  const invalides = [];
+  const exiger = (fichier, valider, obligatoire) => {
+    const r = lire(fichier);
+    if (!r) { if (obligatoire) invalides.push(`${fichier} : absent`); return; }
+    invalides.push(...valider(r, fichier));
+  };
+  for (const etat of original ? ['avant', 'apres'] : ['apres']) {
+    exiger(`lighthouse-${etat}.json`, validerLighthouse, true);
+    exiger(`${etat}-controle.json`, validerControle, true);
+    exiger(`${etat}-accessibilite.json`, validerAxe, !exempte.accessibilite);
+    exiger(`${etat}-interactions.json`, validerInteractions, !exempte.interactions);
+  }
+  // Un rapport « avant » présent sans original (création) est validé aussi, s'il existe.
+  if (!original) { exiger('lighthouse-avant.json', validerLighthouse, false); exiger('avant-controle.json', validerControle, false); }
+  if (invalides.length) {
+    console.log(`✗ ${nom} : ${invalides.length} rapport(s) absent(s) ou invalide(s) : les seuils ne peuvent pas être vérifiés.`);
+    invalides.forEach((e) => console.log('  ' + e));
+    process.exit(2);
+  }
+}
 
 const echecs = [];
 for (const [appareil, { notes }] of Object.entries(apres.appareils)) {

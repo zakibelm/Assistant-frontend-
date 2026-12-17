@@ -1,7 +1,7 @@
 {
   "nom": "demo",
-  "date": "2026-11-15T02:40:38.279Z",
-  "commit": "27c51e3",
+  "date": "2026-12-17T14:06:05.344Z",
+  "commit": "21df9ef",
   "livrable": true,
   "relecture": {
     "disposition": "ship",
@@ -22,18 +22,31 @@
     "exceptions": []
   },
   "livrable_empreinte": "ac18f505d0483245006ac98e51320b1a414e23cd032a38bdfb38253c05346545",
+  "manifeste": {
+    "livrable": "ac18f505d0483245006ac98e51320b1a414e23cd032a38bdfb38253c05346545",
+    "approbation": "c31863d1a4577532b58fa228af58635c883d9084aafcee542338c6e2945ba966",
+    "tests": "fc3568136b0e558820297f70ebc8d8c4ba51ca639c05f1b1222e6e6e692d3a55",
+    "entree": "72a0a3f0945b6a32bba6c7d28de2e640c66e9184846811224eafbabd47d288e3",
+    "configuration": "e8611bcef7ab6011d6e3ed361b48e6b93b4ff64db6191a067784b581de37c809"
+  },
   "controles": {
-    "commit": "27c51e3",
-    "date": "2026-11-15T02:40:05.906Z",
+    "commit": "21df9ef",
+    "execution": "42bb21e5-e635-4829-ba8b-d4c5c3c73ad0",
+    "date": "2026-12-17T14:05:35.618Z",
+    "configuration": "e8611bcef7ab6011d6e3ed361b48e6b93b4ff64db6191a067784b581de37c809",
+    "build": null,
     "etapes": {
       "logique": true,
       "approbation": true,
       "regressions": true,
       "captures": true,
       "interactions": true,
+      "accessibilite": true,
       "lighthouse": true,
-      "seuils": true
-    }
+      "seuils": true,
+      "comparaison": true
+    },
+    "exemptions": {}
   },
-  "note": "Relecture : « fix » au 1er tour (6 corrections, commit 04e315e), « ship » au verdict ; ce « ship » couvre les 6 corrections notées, pas une nouvelle relecture complète."
+  "note": "Décision réenregistrée après la fusion de la PR #6 dans main : livrable inchangé, seuls les tests ont reçu detectePar pour les régressions 5 et 6."
 }
