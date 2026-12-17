@@ -1,7 +1,7 @@
 {
   "nom": "demo",
   "etat": "apres",
-  "date": "2026-11-21T02:09:33.692Z",
+  "date": "2026-12-17T14:08:54.689Z",
   "appareils": {
     "mobile": {
       "notes": {
@@ -14,11 +14,28 @@
         "lcp": 1356,
         "cls": 0,
         "tbt": 0,
-        "fcp": 983,
-        "si": 983,
+        "fcp": 957,
+        "si": 957,
         "poids": 98402
       },
-      "echecs": []
+      "echecs": [],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 1356,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 1364,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 1353,
+          "cls": 0
+        }
+      ]
     },
     "bureau": {
       "notes": {
@@ -28,15 +45,32 @@
         "seo": 100
       },
       "mesures": {
-        "lcp": 328,
+        "lcp": 324,
         "cls": 0,
         "tbt": 0,
-        "fcp": 248,
-        "si": 248,
+        "fcp": 244,
+        "si": 244,
         "poids": 98402
       },
-      "echecs": []
+      "echecs": [],
+      "passages": [
+        {
+          "performance": 100,
+          "lcp": 323,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 325,
+          "cls": 0
+        },
+        {
+          "performance": 100,
+          "lcp": 324,
+          "cls": 0
+        }
+      ]
     }
   },
-  "page": "http://127.0.0.1:43273/"
+  "page": "http://127.0.0.1:45875/"
 }

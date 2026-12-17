@@ -144,9 +144,13 @@ if (action === 'enregistrer') {
   const a = lireApprobation(nom);
   if (!a) arreter(`aucune approbation pour ${nom} : enregistrez-la d'abord.`);
   if (!cle) arreter('usage : node outils/approbation.cjs exception <nom> <cle-observation> --raison "…"');
-  if (!opts.raison || opts.raison === true) arreter('--raison est obligatoire : quel changement l\'utilisateur a approuvé.');
+  if (!opts.raison || opts.raison === true || String(opts.raison).trim().length < 15) arreter('--raison est obligatoire (15 caractères au moins) : quel changement l\'utilisateur a approuvé.');
   const preuve = preuveUtilisateur('exception', opts.texte, a.date, 10);
-  a.exceptions = a.exceptions.filter((e) => e.observation !== cle).concat({ observation: cle, raison: opts.raison, texte: opts.texte, preuve, date: new Date().toISOString() });
+  // Périmètre : l'exception ne couvre que cette observation. Auteur : l'utilisateur, prouvé par son message journalisé.
+  a.exceptions = a.exceptions.filter((e) => e.observation !== cle).concat({
+    observation: cle, perimetre: `observation « ${cle} » du scénario de ${nom}`, raison: String(opts.raison).trim(),
+    auteur: 'utilisateur', texte: opts.texte, preuve, date: new Date().toISOString(),
+  });
   fs.writeFileSync(fichierApprobation(nom), JSON.stringify(a, null, 2) + '\n');
   console.log(`✓ Écart approuvé enregistré pour ${nom} : « ${cle} » (${opts.raison})`);
 } else if (action === 'direction') {

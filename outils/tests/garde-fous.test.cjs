@@ -302,10 +302,10 @@ test('approbation.cjs : une validation exige un vrai message de l\'utilisateur',
     parler('/refonte demo valide');
     r = outil('enregistrer', 'demo', '--variante', 'a', '--texte', 'valide');
     assert.equal(r.status, 0, r.stdout + r.stderr);
-    r = outil('exception', 'demo', 'statut', '--raison', 'texte réécrit', '--texte', 'oui je valide le nouveau texte');
+    r = outil('exception', 'demo', 'statut', '--raison', 'texte du statut réécrit', '--texte', 'oui je valide le nouveau texte');
     assert.notEqual(r.status, 0, 'attaque : l\'agent s\'accorde une exception');
     parler('oui je valide le nouveau texte du statut');
-    r = outil('exception', 'demo', 'statut', '--raison', 'texte réécrit', '--texte', 'oui je valide le nouveau texte');
+    r = outil('exception', 'demo', 'statut', '--raison', 'texte du statut réécrit', '--texte', 'oui je valide le nouveau texte');
     assert.equal(r.status, 0, r.stdout + r.stderr);
     void g;
   } finally { fin(); }

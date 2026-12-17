@@ -14,6 +14,7 @@ Le parcours est déduit de `entrees/<nom>/` : une interface (`index.html` ou `at
 
 - **La solution** (branche principale) : `outils/`, `.claude/`, `modeles/`, la documentation, et une seule interface d'exemple, `demo`, qui sert de banc d'essai à la chaîne complète. Rien d'autre.
 - **Un travail** (la refonte d'une interface) vit sur sa propre branche **`travaux/<nom>`** : `entrees/<nom>`, `bac-a-sable/<nom>`, `sorties/<nom>`, `references/<nom>`, `tests/<nom>`, `approbations/<nom>*.json` et ses commits n'arrivent jamais sur la branche principale. `/refonte` crée la branche au début du travail.
+- **Confidentialité** : séparer par branche organise, cela ne protège pas. Un travail client ne se pousse jamais sur un dépôt public : `node outils/depot.cjs verifier-prive` avant le premier envoi de `travaux/<nom>` (code 2 public, 3 invérifiable : on ne pousse pas, la branche reste locale).
 - **Une amélioration de l'outil** trouvée pendant un travail se fait sur la branche principale (commit séparé), puis se récupère dans la branche du travail avec `git merge`.
 - **Travaux passés** : figés sur `archives/travaux-2026-11` (non rejouée par la CI).
 

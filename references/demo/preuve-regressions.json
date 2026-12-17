@@ -1,48 +1,156 @@
 {
   "nom": "demo",
-  "date": "2026-11-26T20:42:39.697Z",
+  "date": "2026-12-17T14:06:42.667Z",
+  "manifeste": {
+    "livrable": "ac18f505d0483245006ac98e51320b1a414e23cd032a38bdfb38253c05346545",
+    "approbation": "c31863d1a4577532b58fa228af58635c883d9084aafcee542338c6e2945ba966",
+    "tests": "fc3568136b0e558820297f70ebc8d8c4ba51ca639c05f1b1222e6e6e692d3a55",
+    "entree": "72a0a3f0945b6a32bba6c7d28de2e640c66e9184846811224eafbabd47d288e3",
+    "configuration": "e8611bcef7ab6011d6e3ed361b48e6b93b4ff64db6191a067784b581de37c809"
+  },
+  "controle": {
+    "statut": "PASS",
+    "assertions": [],
+    "raison": "",
+    "date": "2026-12-17T14:06:11.011Z"
+  },
   "regressions": [
     {
       "description": "le champ email est renommé (le formulaire n'envoie plus « email »)",
       "cote": "apres",
+      "detectePar": [
+        "champs"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "boutonsEssai",
+        "formules",
+        "champs",
+        "statutIncomplet",
+        "statutSansMessage",
+        "statutSansEmail",
+        "statutEnvoye",
+        "champsApresEnvoi",
+        "boutonsEssai",
+        "formules",
+        "champs",
+        "statutIncomplet",
+        "statutSansMessage",
+        "statutSansEmail",
+        "statutEnvoye",
+        "champsApresEnvoi",
+        "scenario"
+      ],
       "bloquee": true,
-      "raison": "erreurs : scénario interrompu : locator.fill: Timeout 8000ms exceeded."
+      "raison": "champs : attendu [\"email\",\"message\",\"nom\"], obtenu undefined ; champs : avant [\"email\",\"message\",\"nom\"] → après undefined"
     },
     {
       "description": "la formule Pro ne déclenche plus choosePlan()",
       "cote": "apres",
+      "detectePar": [
+        "formules",
+        "scenario"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "boutonsEssai",
+        "formules",
+        "champs",
+        "statutIncomplet",
+        "statutSansMessage",
+        "statutSansEmail",
+        "statutEnvoye",
+        "champsApresEnvoi",
+        "boutonsEssai",
+        "formules",
+        "champs",
+        "statutIncomplet",
+        "statutSansMessage",
+        "statutSansEmail",
+        "statutEnvoye",
+        "champsApresEnvoi",
+        "scenario"
+      ],
       "bloquee": true,
-      "raison": "erreurs : scénario interrompu : page.click: Timeout 8000ms exceeded."
+      "raison": "formules : attendu [\"free\",\"pro\",\"team\"], obtenu undefined ; formules : avant [\"free\",\"pro\",\"team\"] → après undefined ; scénario interrompu : page.click: Timeout 8000ms exceeded."
     },
     {
       "description": "les champs ne sont plus vidés après l'envoi",
       "cote": "apres",
+      "detectePar": [
+        "champsApresEnvoi"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "champsApresEnvoi",
+        "champsApresEnvoi"
+      ],
       "bloquee": true,
-      "raison": "champsApresEnvoi : les trois champs doivent être vidés après envoi (obtenu [\"Alice\",\"alice@example.com\",\"Bonjour\"])"
+      "raison": "champsApresEnvoi : les trois champs doivent être vidés après envoi (obtenu [\"Alice\",\"alice@example.com\",\"Bonjour\"]) ; champsApresEnvoi : avant [\"\",\"\",\"\"] → après [\"Alice\",\"alice@example.com\",\"Bonjour\""
     },
     {
       "description": "un formulaire incomplet est accepté, dans l'original ET la refonte",
       "cote": "les-deux",
+      "detectePar": [
+        "statutIncomplet"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "statutIncomplet",
+        "statutSansMessage",
+        "statutSansEmail",
+        "statutEnvoye"
+      ],
       "bloquee": true,
       "raison": "statutIncomplet : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\""
     },
     {
       "description": "le message devient facultatif (un email seul suffit)",
       "cote": "apres",
+      "detectePar": [
+        "statutSansMessage"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "statutSansMessage",
+        "statutEnvoye",
+        "statutSansMessage",
+        "statutEnvoye"
+      ],
       "bloquee": true,
-      "raison": "statutSansMessage : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\""
+      "raison": "statutSansMessage : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\" ; statutSansMessage : avant \"Merci de remplir l'email et le message.\" → après \"Message env"
     },
     {
       "description": "l'email devient facultatif (un message seul suffit)",
       "cote": "apres",
+      "detectePar": [
+        "statutSansEmail"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "statutSansEmail",
+        "statutEnvoye",
+        "statutSansEmail",
+        "statutEnvoye"
+      ],
       "bloquee": true,
-      "raison": "statutSansEmail : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\""
+      "raison": "statutSansEmail : attendu \"Merci de remplir l'email et le message.\", obtenu \"Message envoyé, merci Alice !\" ; statutSansEmail : avant \"Merci de remplir l'email et le message.\" → après \"Message envoyé,"
     },
     {
       "description": "un bouton d'essai gratuit disparaît",
       "cote": "apres",
+      "detectePar": [
+        "boutonsEssai"
+      ],
+      "statut": "ASSERTION_FAILED",
+      "assertions": [
+        "boutonsEssai",
+        "dialogues",
+        "boutonsEssai",
+        "dialogues"
+      ],
       "bloquee": true,
-      "raison": "boutonsEssai : attendu 2, obtenu 1"
+      "raison": "boutonsEssai : attendu 2, obtenu 1 ; boutonsEssai : avant 2 → après 1"
     }
   ]
 }
