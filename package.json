@@ -31,10 +31,10 @@
     "prepare": "node outils/garde-fous.cjs installer"
   },
   "devDependencies": {
-    "axe-core": "4.14.0",
-    "lighthouse": "12.8.2",
-    "modern-web-guidance": "1.0.1",
-    "playwright": "1.63.0"
+    "axe-core": "4.14.1",
+    "lighthouse": "13.9.0",
+    "modern-web-guidance": "1.0.5",
+    "playwright": "1.66.1"
   },
   "engines": {
     "node": ">=22"
